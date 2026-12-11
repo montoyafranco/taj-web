@@ -1,4 +1,6 @@
 ---
+import FlagIcon from './FlagIcon.astro';
+
 export interface Props {
   updatedDate?: string;
   note?: string;
@@ -7,13 +9,13 @@ export interface Props {
 
 const {
   updatedDate = 'Verificado en Tokio · 2026',
-  note = 'Escrito desde la experiencia real viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio). Todo lo publicado es abierto y gratuito para que puedas hacer tus trámites por tu cuenta, sin comisiones ocultas de agencias.',
+  note = 'Escrito por el equipo de Te Ayudo Japón desde nuestra experiencia real viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio) y encadenando la Working Holiday en Alemania. Todo el contenido es abierto y gratuito para que puedas hacer tus trámites por tu cuenta, sin comisiones ocultas de agencias.',
   class: className = '',
 } = Astro.props;
 ---
 
 <aside
-  aria-label="Sobre el autor"
+  aria-label="Sobre el equipo editorial"
   data-toc-ignore
   class:list={[
     'bg-white border border-slate-200/90 rounded-[20px] p-6 sm:p-8 mb-8 shadow-sm',
@@ -23,27 +25,50 @@ const {
   <div class="flex flex-col sm:flex-row items-start gap-5">
     <a
       href="/sobre-mi"
-      class="shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-dark text-white font-extrabold text-xl flex items-center justify-center shadow-xs hover:scale-[1.03] transition-transform"
-      aria-label="Perfil de Franco Montoya"
+      class="shrink-0 w-16 h-16 rounded-2xl overflow-hidden shadow-xs hover:scale-[1.03] transition-transform ring-1 ring-black/10"
+      aria-label="Sobre Te Ayudo Japón"
     >
-      FM
+      <svg viewBox="0 0 64 64" class="w-full h-full block" role="img" aria-label="Monograma TAJ — Te Ayudo Japón">
+        <defs>
+          <linearGradient id="tajMonogramGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4A55A2" />
+            <stop offset="100%" stop-color="#2E3678" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="url(#tajMonogramGrad)" />
+        <circle cx="48" cy="17" r="7.5" fill="#BC002D" stroke="#FFFFFF" stroke-width="1.5" />
+        <line x1="12" y1="47" x2="52" y2="47" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round" />
+        <text
+          x="30"
+          y="39"
+          text-anchor="middle"
+          font-family="Poppins, system-ui, sans-serif"
+          font-size="18"
+          font-weight="800"
+          letter-spacing="-0.5"
+          fill="#FFFFFF"
+        >
+          TAJ
+        </text>
+      </svg>
     </a>
 
     <div class="flex-1 min-w-0">
       <div class="flex flex-wrap items-center gap-2 mb-1.5">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-primary">
-          🇯🇵 Adachi-ku, Tokio
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-primary">
+          <FlagIcon code="jp" size="xs" />
+          <span>Adachi-ku, Tokio</span>
         </span>
         <span class="text-xs font-medium text-slate-500">{updatedDate}</span>
       </div>
 
       <p class="text-lg sm:text-xl font-extrabold text-ink mb-0.5">
         <a href="/sobre-mi" class="hover:text-primary transition-colors">
-          Franco Montoya
+          Agus · Equipo TeAyudoJapón
         </a>
       </p>
       <p class="text-xs sm:text-sm font-semibold text-primary-dark mb-3">
-        Fundador de Te Ayudo Japón · Viviendo en Takenotsuka, Adachi-ku (Tokio)
+        Equipo editorial de Te Ayudo Japón · Experiencia real en Tokio (Adachi-ku) y Alemania
       </p>
 
       <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-4">
@@ -55,7 +80,7 @@ const {
           href="/sobre-mi"
           class="inline-flex items-center gap-1.5 text-primary hover:text-primary-dark underline-offset-4 hover:underline"
         >
-          Conocé mi historia y cómo trabajo →
+          Conocé quiénes somos y cómo verificamos cada guía →
         </a>
         <a
           href="https://wa.me/543513592220"

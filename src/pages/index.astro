@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FlagIcon, { type FlagCode } from '../components/FlagIcon.astro';
 
 const guides = [
   {
@@ -59,40 +60,40 @@ const guides = [
   },
 ];
 
-const countryGuides = [
+const countryGuides: { href: string; flag: FlagCode; name: string; summary: string }[] = [
   {
     href: '/working-holiday?pais=argentina',
-    flag: '🇦🇷',
+    flag: 'ar',
     name: 'Argentina (2027)',
     summary: '400 cupos (4×100 trimestral), turno CABA y envío >300 km.',
   },
   {
     href: '/working-holiday/chile',
-    flag: '🇨🇱',
+    flag: 'cl',
     name: 'Chile (2027)',
     summary: '200 cupos, CLP 94.000 al retirar, cartolas o aval de padres.',
   },
   {
     href: '/working-holiday/espana',
-    flag: '🇪🇸',
+    flag: 'es',
     name: 'España (2027)',
     summary: '700 cupos, Anexos A–D, saldo 15 días y médico 3 semanas.',
   },
   {
     href: '/working-holiday/uruguay',
-    flag: '🇺🇾',
+    flag: 'uy',
     name: 'Uruguay',
     summary: '100 cupos/año en Montevideo, Anexo 2 en inglés y Anexo 3 NHI.',
   },
   {
-    href: '/working-holiday/panama-brasil',
-    flag: '🇵🇦🇧🇷',
-    name: 'Panamá y Brasil',
-    summary: 'Nuevos convenios fines 2026: Panamá 100/año y Brasil 500/año.',
+    href: '/working-holiday/panama',
+    flag: 'pa',
+    name: 'Panamá',
+    summary: '100 cupos/año desde nov 2026, orden de llegada y B/. 4.200 ó B/. 2.200 + pasaje.',
   },
   {
     href: '/visas-sin-convenio',
-    flag: '🌎',
+    flag: 'latam',
     name: 'Países sin convenio',
     summary: 'Colombia, México, Perú, Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
   },
@@ -101,15 +102,15 @@ const countryGuides = [
 const services = [
   {
     title: 'Revisión de Carpeta / CV / Plan',
-    description: 'Analizo tus anexos, Plan de Viaje (80/20) y extractos antes de tu cita en cualquier embajada o para Alemania desde Tokio.',
+    description: 'Analizamos tus anexos, Plan de Viaje (80/20) y extractos antes de tu cita en cualquier embajada o para Alemania desde Tokio.',
     price: '$20 USD',
-    href: 'https://wa.me/543513592220?text=Hola%20Franco!%20Estaba%20viendo%20la%20parte%20de%20revisi%C3%B3n%20de%20CV%20en%20la%20web%20y%20quer%C3%ADa%20sacarme%20un%20par%20de%20dudas.%20%C2%BFMe%20cont%C3%A1s%20un%20poco%20m%C3%A1s%3F',
+    href: 'https://wa.me/543513592220?text=Hola%20Agus!%20Estaba%20viendo%20la%20parte%20de%20revisi%C3%B3n%20de%20CV%20en%20la%20web%20y%20quer%C3%ADa%20sacarme%20un%20par%20de%20dudas.%20%C2%BFMe%20cont%C3%A1s%20un%20poco%20m%C3%A1s%3F',
   },
   {
     title: 'Asesoría 1 a 1 (45 min)',
     description: 'Para postulantes de todo el mundo hispanohablante o residentes en Tokio aplicando a Alemania: viaje, finanzas y estrategia.',
     price: '$35 USD',
-    href: 'https://wa.me/543513592220?text=Hola%20Franco!%20Vi%20lo%20de%20la%20asesor%C3%ADa%20personalizada%20en%20Te%20Ayudo%20Jap%C3%B3n.%20Me%20gustar%C3%ADa%20charlar%20con%20vos%20para%20ver%20si%20mi%20perfil%20aplica%20bien.',
+    href: 'https://wa.me/543513592220?text=Hola%20Agus!%20Vi%20lo%20de%20la%20asesor%C3%ADa%20personalizada%20en%20Te%20Ayudo%20Jap%C3%B3n.%20Me%20gustar%C3%ADa%20charlar%20con%20el%20equipo%20para%20ver%20si%20mi%20perfil%20aplica%20bien.',
   },
   {
     title: 'Apoyo Logístico',
@@ -122,7 +123,7 @@ const services = [
 
 <BaseLayout
   title="Te Ayudo Japón | La Guía Definitiva 2026–2027 para Hispanohablantes"
-  description="Vivir en Japón no tiene por qué ser difícil. Guías técnicas en español para Argentina, Chile, España, Uruguay, Panamá, Brasil y países sin convenio Working Holiday."
+  description="Vivir en Japón no tiene por qué ser difícil. Guías técnicas en español para Argentina, Chile, España, Uruguay, Panamá y países sin convenio Working Holiday."
   canonicalPath="/"
 >
   <main>
@@ -138,7 +139,7 @@ const services = [
           Vivir en Japón <br />ahora es simple
         </h1>
         <p class="text-lg sm:text-xl max-w-[760px] mx-auto mb-9 text-ink-muted">
-          Guías paso a paso en español para viajeros de Argentina, Chile, España, Uruguay, Panamá, Brasil y toda Hispanoamérica. Sin vueltas ni sobreprecios.
+          Guías paso a paso en español para viajeros de Argentina, Chile, España, Uruguay, Panamá y toda Hispanoamérica. Sin vueltas ni sobreprecios.
         </p>
         <a
           href="#guias"
@@ -176,8 +177,9 @@ const services = [
         <div class="mt-12 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
             <div>
-              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
-                🌎 Guías por País y Embajada
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
+                <FlagIcon code="latam" size="xs" />
+                <span>Guías por País y Embajada</span>
               </span>
               <h3 class="text-xl sm:text-2xl font-extrabold text-ink">
                 Requisitos explícitos según tu pasaporte
@@ -197,7 +199,7 @@ const services = [
                 href={cg.href}
                 class="group bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-primary/40 rounded-2xl p-4 transition-all flex items-start gap-3"
               >
-                <span class="text-2xl shrink-0 leading-none mt-0.5" aria-hidden="true">{cg.flag}</span>
+                <FlagIcon code={cg.flag} size="md" class="mt-0.5" />
                 <div class="min-w-0">
                   <div class="font-extrabold text-sm sm:text-base text-ink group-hover:text-primary">
                     {cg.name}

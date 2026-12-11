@@ -130,3 +130,12 @@ main [id] {
 .guide-table tbody tr:last-child td {
   border-bottom: none;
 }
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

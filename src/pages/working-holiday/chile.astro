@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -60,12 +61,16 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🇨🇱 Chile • Embajada de Japón en Santiago (Ciclo 2027)"
     title="Working Holiday Japón para Chilenos"
     subtitle="Paso a paso oficial y de trinchera: 200 cupos anuales, cita previa online, CLP 94.000 al retirar, aval notarial de padres, carpeta sin corchetes y supervivencia desde el Día 1."
     backHref="/working-holiday?pais=chile"
     backLabel="← Volver al Selector Working Holiday"
-  />
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="cl" size="sm" />
+      <span>Chile • Embajada de Japón en Santiago (Ciclo 2027)</span>
+    </Fragment>
+  </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard

@@ -9,6 +9,11 @@
       "source": "/home",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/working-holiday/panama-brasil",
+      "destination": "/working-holiday/panama",
+      "permanent": true
     }
   ]
 }

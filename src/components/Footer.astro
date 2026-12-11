@@ -1,10 +1,17 @@
+---
+import FlagIcon from './FlagIcon.astro';
+---
+
 <footer id="contacto" class="bg-footer-bg text-slate-200 pt-16 pb-8 mt-20">
   <div class="max-w-[1100px] mx-auto px-6">
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
       <div>
-        <h3 class="text-white text-lg font-bold mb-4">🇯🇵 Te Ayudo Japón</h3>
+        <h3 class="text-white text-lg font-bold mb-4 inline-flex items-center gap-2">
+          <FlagIcon code="jp" size="sm" />
+          <span>Te Ayudo Japón</span>
+        </h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Tu compañero de confianza en la aventura nipona por Tokio y más allá.
+          Tu equipo de confianza en la aventura nipona por Tokio y más allá.
         </p>
       </div>
 
@@ -13,7 +20,7 @@
         <ul class="space-y-2.5 text-sm">
           <li>
             <a href="/sobre-mi" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Sobre mí (Franco en Tokio)
+              Quiénes somos (Equipo en Tokio)
             </a>
           </li>
           <li>
@@ -57,7 +64,10 @@
               WhatsApp Directo (Asesorías)
             </a>
           </li>
-          <li class="text-slate-300">Adachi-ku, Tokyo 🇯🇵</li>
+          <li class="text-slate-300 inline-flex items-center gap-2">
+            <span>Adachi-ku, Tokyo</span>
+            <FlagIcon code="jp" size="xs" />
+          </li>
         </ul>
       </div>
     </div>

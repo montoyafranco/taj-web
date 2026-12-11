@@ -25,9 +25,9 @@ const {
       {backLabel}
     </a>
   </div>
-  {badge && (
-    <span class="inline-block bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4">
-      {badge}
+  {(Astro.slots.has('badge') || badge) && (
+    <span class="inline-flex items-center justify-center gap-2 bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4">
+      <slot name="badge">{badge}</slot>
     </span>
   )}
   <h1 class="text-3xl sm:text-5xl font-extrabold text-primary leading-tight tracking-tight mb-3">

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -60,12 +61,16 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🇪🇸 España • Madrid y Consulados Generales (Ciclo 2027)"
     title="Working Holiday Japón para Españoles"
     subtitle="Todos los detalles del ciclo 2027: 700 plazas anuales, tasa gratuita, certificado bancario emitido en 15 días, texto literal obligatorio del certificado médico y consejos prácticos en Tokio."
     backHref="/working-holiday?pais=espana"
     backLabel="← Volver al Selector Working Holiday"
-  />
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="es" size="sm" />
+      <span>España • Madrid y Consulados Generales (Ciclo 2027)</span>
+    </Fragment>
+  </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -60,12 +61,16 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🇺🇾 Uruguay • Embajada del Japón en Montevideo"
     title="Working Holiday Japón para Uruguayos"
     subtitle="Todos los requisitos de la Embajada en Montevideo: 100 cupos al año, arancel gratuito, solvencia bancaria, Anexo 2 en inglés, Anexo 3 de salud y tips de llegada a Tokio."
     backHref="/working-holiday?pais=uruguay"
     backLabel="← Volver al Selector Working Holiday"
-  />
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="uy" size="sm" />
+      <span>Uruguay • Embajada del Japón en Montevideo</span>
+    </Fragment>
+  </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -74,10 +75,16 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🇯🇵 ✈️ 🇩🇪 • La Biblia del Encadenamiento 2026"
     title="Working Holiday Alemania desde Japón"
     subtitle="La guía técnica más completa en español para ciudadanos elegibles (Argentina, Chile, Uruguay y más) que residen legalmente en Japón con Zairyu Card y quieren encadenar su próximo año en Europa sin volver a su país."
-  />
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="jp" size="sm" />
+      <span aria-hidden="true">→</span>
+      <FlagIcon code="de" size="sm" />
+      <span>• La Biblia del Encadenamiento 2026</span>
+    </Fragment>
+  </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
@@ -277,12 +284,25 @@ const faqItems = [
           </thead>
           <tbody>
             <tr>
-              <td><strong>🇦🇷 Argentina</strong></td>
+              <td>
+                <strong class="inline-flex items-center gap-2">
+                  <FlagIcon code="ar" size="sm" />
+                  <span>Argentina</span>
+                </strong>
+              </td>
               <td><strong>Máximo 6 meses en total</strong> durante los 12 meses de visa (continuos o fraccionados).</td>
               <td>Podés repartir esos 6 meses en uno o varios empleos, pero la suma total trabajada dentro del año no debe superar 6 meses.</td>
             </tr>
             <tr>
-              <td><strong>🇨🇱 Chile / 🇺🇾 Uruguay</strong></td>
+              <td>
+                <strong class="inline-flex items-center gap-2 flex-wrap">
+                  <FlagIcon code="cl" size="sm" />
+                  <span>Chile</span>
+                  <span>/</span>
+                  <FlagIcon code="uy" size="sm" />
+                  <span>Uruguay</span>
+                </strong>
+              </td>
               <td><strong>Máximo 6 meses por empleador</strong> (según acuerdo bilateral).</td>
               <td>Podés trabajar todo el año cambiando de empleador al cumplir los 6 meses en cada empresa.</td>
             </tr>

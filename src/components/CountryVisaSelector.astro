@@ -1,19 +1,20 @@
 ---
+import FlagIcon, { type FlagCode } from './FlagIcon.astro';
+
 interface CountryTab {
   slug: string;
-  flag: string;
+  flag: FlagCode;
   name: string;
   embassy: string;
   embassyUrl: string;
   badge: string;
   cupos: string;
   arancel: string;
-  modalidad: string;
   solvencia: string;
+  modalidad: string;
   reglaFormal: string;
   guideUrl: string;
   guideLabel: string;
-  extraNotes?: string[];
   checklist: { id: string; label: string; detail: string }[];
   retirementItems?: string[];
 }
@@ -21,17 +22,18 @@ interface CountryTab {
 const countries: CountryTab[] = [
   {
     slug: 'argentina',
-    flag: '🇦🇷',
+    flag: 'ar',
     name: 'Argentina',
     embassy: 'Embajada del Japón en Buenos Aires (Reglas 2027)',
     embassyUrl: 'https://www.ar.emb-japan.go.jp/',
     badge: '400 cupos/año (4 × 100 trimestrales) · Gratuita',
-    cupos: '400 visas/año en 4 períodos trimestrales de 100 cupos (ene-mar, abr-jun, jul-sep, oct-dic). Turnos habilitados para presentarse desde el 1er día hábil de cada trimestre.',
+    cupos:
+      '400 visas/año en 4 períodos trimestrales de 100 cupos (ene-mar, abr-jun, jul-sep, oct-dic). Turnos habilitados para presentarse desde el 1er día hábil de cada trimestre.',
     arancel: 'Gratuita (¥0 / ARS 0).',
-    modalidad:
-      'Turno previo obligatorio para trámites presenciales en CABA (no se reciben carpetas sin turno). Residentes a >300 km de CABA pueden enviar por correo postal (bajo responsabilidad del solicitante) o presentar mediante apoderado con poder en formato libre firmado a mano y copia de DNI. En todos los casos el retiro del pasaporte con visa es personal y presencial.',
     solvencia:
       'Cuenta propia (titular o cotitular) con extractos de los últimos 3 meses: USD 4.000 sin pasajes, USD 3.000 con pasaje de ida, o USD 2.000 con pasajes de ida y vuelta (o equivalente en ARS al tipo de cambio oficial).',
+    modalidad:
+      'Turno previo obligatorio para trámites presenciales en CABA (no se reciben carpetas sin turno). Residentes a >300 km de CABA pueden enviar por correo postal (bajo responsabilidad del solicitante) o presentar mediante apoderado con poder en formato libre firmado a mano y copia de DNI. En todos los casos el retiro del pasaporte con visa es personal y presencial.',
     reglaFormal:
       'NO abrochar ni engrapar ningún documento. Firmas siempre de puño y letra (sin firmas digitales o escaneadas). Campos vacíos del formulario se completan con "N/A".',
     guideUrl: '#reglas-argentina-2027',
@@ -101,17 +103,19 @@ const countries: CountryTab[] = [
   },
   {
     slug: 'chile',
-    flag: '🇨🇱',
+    flag: 'cl',
     name: 'Chile',
     embassy: 'Embajada de Japón en Santiago (Ciclo 2027)',
     embassyUrl: 'https://www.cl.emb-japan.go.jp/',
     badge: '200 cupos/año · Arancel CLP 94.000 al retirar',
-    cupos: '200 visas/año. Agendamiento exclusivamente mediante formulario online de cita previa de la Sección Consular.',
-    arancel: 'CLP 94.000 pagados únicamente en efectivo al momento de retirar el visado aprobado.',
-    modalidad:
-      'Presentación y retiro estrictamente personal en la Embajada de Japón en Santiago con cita previa online.',
+    cupos:
+      '200 visas/año. Agendamiento exclusivamente mediante formulario online de cita previa de la Sección Consular.',
+    arancel:
+      'CLP 94.000 pagados únicamente en efectivo al momento de retirar el visado aprobado.',
     solvencia:
       'Cartolas o extractos bancarios de los últimos 3 meses (cuenta corriente, ahorro, Vista, RUT o depósito a plazo, con nombre y dirección; no se aceptan tarjetas de crédito ni préstamos). Admite aval económico de los padres adjuntando certificado de nacimiento, carta de garante notarial original y cartolas de los últimos 3 meses de los padres.',
+    modalidad:
+      'Presentación y retiro estrictamente personal en la Embajada de Japón en Santiago con cita previa online.',
     reglaFormal:
       'No engrapar ni corchetear los documentos. Firma manuscrita en tinta negra o azul ("N/A" o "Ninguno" en campos sin datos).',
     guideUrl: '/working-holiday/chile',
@@ -176,17 +180,18 @@ const countries: CountryTab[] = [
   },
   {
     slug: 'espana',
-    flag: '🇪🇸',
+    flag: 'es',
     name: 'España',
     embassy: 'Embajada en Madrid / Consulados Generales (Ciclo 2027)',
     embassyUrl: 'https://www.es.emb-japan.go.jp/',
     badge: '700 cupos/año · Gratuita',
-    cupos: '700 visas/año distribuidas por demarcación consular (Madrid, Barcelona, Las Palmas).',
+    cupos:
+      '700 visas/año distribuidas por demarcación consular (Madrid, Barcelona, Las Palmas).',
     arancel: 'Gratuita (€0).',
-    modalidad:
-      'Solicitud presencial con cita previa según demarcación, entre 3 meses y 3 semanas antes del viaje. Tramitación mínima de 5 días hábiles.',
     solvencia:
       '€4.000 sin billete de avión, €3.000 con billete de ida, o €2.000 con billete de ida y vuelta, mediante certificado de saldo bancario actual expedido en los últimos 15 días (con nombre del titular, banco, fecha y saldo).',
+    modalidad:
+      'Solicitud presencial con cita previa según demarcación, entre 3 meses y 3 semanas antes del viaje. Tramitación mínima de 5 días hábiles.',
     reglaFormal:
       'El certificado médico debe haber sido emitido en las últimas 3 semanas e incluir literalmente la fórmula exigida. Foto profesional en papel brillante (no fotomatón).',
     guideUrl: '/working-holiday/espana',
@@ -241,17 +246,17 @@ const countries: CountryTab[] = [
   },
   {
     slug: 'uruguay',
-    flag: '🇺🇾',
+    flag: 'uy',
     name: 'Uruguay',
     embassy: 'Embajada del Japón en Montevideo',
     embassyUrl: 'https://www.uy.emb-japan.go.jp/',
     badge: '100 cupos/año · Gratuita',
     cupos: '100 visas/año.',
     arancel: 'Gratuita.',
-    modalidad:
-      'Solicitud presencial con turno previo ante la Embajada del Japón en Montevideo (con residencia vigente).',
     solvencia:
       'USD 2.000 para manutención inicial + pasaje de ida y vuelta comprado, o ~USD 2.200 adicionales para cubrir el pasaje, acreditado con extracto bancario a nombre del solicitante de los últimos 3 meses.',
+    modalidad:
+      'Solicitud presencial con turno previo ante la Embajada del Japón en Montevideo (con residencia vigente).',
     reglaFormal:
       'El Plan de Viaje (Anexo 2) debe redactarse en inglés detallando mes a mes actividades, destinos y motivos. No engrapar hojas.',
     guideUrl: '/working-holiday/uruguay',
@@ -315,81 +320,91 @@ const countries: CountryTab[] = [
     ],
   },
   {
-    slug: 'panama-brasil',
-    flag: '🇵🇦🇧🇷',
-    name: 'Panamá y Brasil',
-    embassy: 'Embajada en Ciudad de Panamá y Misiones en Brasil (Convenios fines 2026)',
+    slug: 'panama',
+    flag: 'pa',
+    name: 'Panamá',
+    embassy: 'Embajada de Japón en Ciudad de Panamá (Convenio Nov 2026)',
     embassyUrl: 'https://www.panama.emb-japan.go.jp/',
-    badge: 'Panamá: 100/año · Brasil: 500/año',
-    cupos: 'Panamá: 100 cupos/año (vigente desde noviembre de 2026, por orden de llegada). Brasil: 500 cupos/año (iniciado en diciembre de 2026, apertura inicial de 100 cupos).',
-    arancel: 'Solicitud gratuita en Brasil; en Panamá verificar arancel consular vigente en la sede al presentar.',
-    modalidad:
-      'Panamá: asignación por orden de llegada en la Embajada en Ciudad de Panamá. Brasil: solicitud gratuita ante representaciones diplomáticas de Japón en Brasil según jurisdicción consular.',
+    badge: '100 cupos/año · Vigente desde nov 2026 · Orden de llegada',
+    cupos:
+      '100 cupos/año (vigente desde noviembre de 2026). Asignación por orden de llegada en Ciudad de Panamá.',
+    arancel:
+      'Verificar arancel consular vigente directamente en la sede al presentar la carpeta.',
     solvencia:
-      'Panamá: B/. 4.200 sin pasaje o B/. 2.200 con pasaje ida y vuelta comprado + manutención inicial (~B/. 2.000), extracto bancario últimos 3 meses. Brasil: solvencia bancaria oficial según instructivo de tu consulado japonés en Brasil.',
+      'B/. 4.200 sin pasaje comprado, o B/. 2.200 con pasaje de ida y vuelta emitido más fondos de manutención inicial (~B/. 2.000), acreditado con extracto bancario de los últimos 3 meses.',
+    modalidad:
+      'Presentación presencial por orden de llegada en la Embajada de Japón en Ciudad de Panamá cumpliendo íntegramente los requisitos documentales.',
     reglaFormal:
-      'En Panamá las fechas del Plan de Viaje deben coincidir exactamente con las de los pasajes/reservas. En Brasil revisar la jurisdicción exacta (Brasilia, São Paulo, Río, Curitiba, etc.).',
-    guideUrl: '/working-holiday/panama-brasil',
-    guideLabel: 'Abrir Guía Completa Panamá y Brasil →',
-    extraNotes: [
-      '🇧🇷 Brasil: Convenio iniciado en diciembre de 2026 con cupo anual de 500 visas (apertura inicial de 100 cupos), solicitud gratuita ante la Embajada en Brasilia o Consulados Generales bajo requisitos bilaterales oficiales.',
-    ],
+      'Las fechas del Plan de Viaje deben coincidir exactamente con las de tus pasajes o reservas. No engrapar hojas y firmar siempre de puño y letra.',
+    guideUrl: '/working-holiday/panama',
+    guideLabel: 'Abrir Guía Completa Panamá →',
     checklist: [
       {
-        id: 'pb-pasaporte',
-        label: 'Pasaporte panameño vigente (o brasileño si aplicás en Brasil)',
-        detail: 'Con vigencia mínima y páginas libres.',
+        id: 'pa-pasaporte',
+        label: 'Pasaporte panameño vigente',
+        detail: 'Original en buen estado, ideal con más de 1 año de vigencia y páginas libres.',
       },
       {
-        id: 'pb-id',
-        label: 'Cédula de identidad vigente',
-        detail: 'Original y copia (Panamá) / RG o documento equivalente (Brasil).',
+        id: 'pa-cedula',
+        label: 'Cédula de identidad personal vigente',
+        detail: 'Original y fotocopia legible acreditando residencia en Panamá.',
       },
       {
-        id: 'pb-form',
-        label: 'Formulario de solicitud + foto carnet',
-        detail: 'Firmado a mano con foto reciente fondo blanco en papel fotográfico.',
+        id: 'pa-form',
+        label: 'Formulario de solicitud completo + foto carnet',
+        detail: 'Firmado de puño y letra con foto reciente fondo blanco en papel fotográfico.',
       },
       {
-        id: 'pb-cv',
-        label: 'Currículum Vitae y Nota de motivación',
-        detail: 'Trayectoria académica/laboral y razones culturales del viaje.',
+        id: 'pa-cv',
+        label: 'Currículum Vitae (CV)',
+        detail: 'Trayectoria académica y laboral actualizada sin huecos cronológicos.',
       },
       {
-        id: 'pb-plan',
+        id: 'pa-plan',
         label: 'Plan de viaje coincidente con las fechas del pasaje',
-        detail: 'Itinerario mes a mes coherente con tus tickets o reservas.',
+        detail: 'Itinerario mes a mes coherente con tus tickets o reservas aéreas.',
       },
       {
-        id: 'pb-nhi',
+        id: 'pa-motivacion',
+        label: 'Nota de motivación',
+        detail: 'Carta con enfoque turístico y cultural (regla 80/20) y planes al regresar.',
+      },
+      {
+        id: 'pa-nhi',
         label: 'Declaración jurada NHI firmada a mano o seguro internacional',
-        detail: 'Cobertura sanitaria desde el ingreso a Japón.',
+        detail: 'Compromiso de inscripción al NHI al llegar o póliza médica internacional.',
       },
       {
-        id: 'pb-medico',
-        label: 'Certificado médico + Certificado de antecedentes penales nacional',
-        detail: 'Récord policivo vigente (Panamá) y certificado de aptitud física.',
+        id: 'pa-medico',
+        label: 'Certificado médico de buena salud',
+        detail: 'Emitido por médico habilitado con fecha reciente.',
       },
       {
-        id: 'pb-fondos',
-        label: 'Extracto bancario últimos 3 meses (Panamá: B/. 4.200 ó B/. 2.200 c/ pasaje + ~B/. 2.000)',
-        detail: 'A nombre del solicitante con movimientos recientes.',
+        id: 'pa-penales',
+        label: 'Récord policivo / Certificado de antecedentes penales',
+        detail: 'Emitido por autoridad panameña competente dentro de su validez.',
+      },
+      {
+        id: 'pa-fondos',
+        label: 'Extracto bancario últimos 3 meses (B/. 4.200 ó B/. 2.200 + manutención)',
+        detail: 'B/. 4.200 sin pasaje o B/. 2.200 con pasaje ida y vuelta + fondos de manutención (~B/. 2.000).',
       },
     ],
   },
   {
     slug: 'sin-convenio',
-    flag: '🌎',
-    name: 'Sin convenio WHV',
+    flag: 'latam',
+    name: 'Sin convenio',
     embassy: 'Ecuador, Colombia, México, Perú, Bolivia y resto de Latinoamérica',
     embassyUrl: 'https://www.mofa.go.jp/j_info/visit/visa/index.html',
     badge: 'Sin acuerdo WHV · 4 vías legales reales',
     cupos: 'No existe cupo Working Holiday para estos pasaportes.',
-    arancel: 'Depende del visado alternativo (Estudiante, Trabajo, Tokutei Ginou o Nómada Digital).',
-    modalidad:
-      'Si tenés doble nacionalidad de un país con convenio (ej. pasaporte español, italiano, argentino, chileno o uruguayo), podés aplicar con ese pasaporte cumpliendo la regla de residencia que exija su embajada. Si no, debés tramitar una de las visas regulares de Japón.',
+    arancel:
+      'Depende del visado alternativo (Estudiante, Trabajo, Tokutei Ginou o Nómada Digital).',
     solvencia:
       'Varía según visa: Escuela de idioma exige solvencia para matrícula + manutención (~¥1.5M–¥2M/año); Nómada Digital exige ingresos anuales de ¥10.000.000+ y seguro privado.',
+    modalidad:
+      'Si tenés doble nacionalidad de un país con convenio (ej. pasaporte español, italiano, argentino, chileno, uruguayo o panameño), podés aplicar con ese pasaporte cumpliendo la regla de residencia de su embajada. Si no, debés tramitar una de las visas regulares de Japón.',
     reglaFormal:
       'Cuidado con el tope de 28 horas: la Visa de Estudiante (Ryūgaku) permite trabajar solo con permiso Shikakugai Katsudō y hasta 28 horas semanales estrictas (a diferencia de la WHV que no tiene límite fijo de 28 h).',
     guideUrl: '/visas-sin-convenio',
@@ -433,8 +448,9 @@ const countries: CountryTab[] = [
 >
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
     <div>
-      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
-        🌎 Selector Consular Interactivo 2026–2027
+      <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
+        <FlagIcon code="latam" size="xs" />
+        <span>Selector Consular Interactivo 2026–2027</span>
       </span>
       <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
         Elegí tu pasaporte para ver requisitos explícitos de tu Embajada
@@ -445,31 +461,33 @@ const countries: CountryTab[] = [
     </div>
   </div>
 
-  <!-- Barra de pestañas horizontal deslizable mobile-first -->
-  <div
-    role="tablist"
-    aria-label="Países y acuerdos Working Holiday Japón"
-    class="flex overflow-x-auto gap-2 pb-3 mb-6 border-b border-slate-200 snap-x"
-  >
-    {countries.map((c, idx) => (
-      <button
-        type="button"
-        role="tab"
-        id={`tab-${c.slug}`}
-        data-country-tab={c.slug}
-        aria-selected={idx === 0 ? 'true' : 'false'}
-        aria-controls={`panel-${c.slug}`}
-        class:list={[
-          'snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer',
-          idx === 0
-            ? 'bg-primary text-white border-primary shadow-xs'
-            : 'bg-slate-50 text-ink-muted border-slate-200 hover:border-primary/40 hover:text-primary',
-        ]}
-      >
-        <span aria-hidden="true">{c.flag}</span>
-        <span>{c.name}</span>
-      </button>
-    ))}
+  <!-- Barra de pestañas tipo segmented-control con scroll horizontal limpio -->
+  <div class="bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 mb-6">
+    <div
+      role="tablist"
+      aria-label="Países y acuerdos Working Holiday Japón"
+      class="flex overflow-x-auto scrollbar-none gap-1.5 snap-x"
+    >
+      {countries.map((c, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${c.slug}`}
+          data-country-tab={c.slug}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${c.slug}`}
+          class:list={[
+            'snap-start shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer whitespace-nowrap',
+            idx === 0
+              ? 'bg-white text-primary border-primary/35 ring-1 ring-primary/15 shadow-sm'
+              : 'bg-transparent text-slate-600 border-transparent hover:bg-white/70 hover:text-ink',
+          ]}
+        >
+          <FlagIcon code={c.flag} size="sm" />
+          <span>{c.name}</span>
+        </button>
+      ))}
+    </div>
   </div>
 
   <!-- Paneles por país -->
@@ -481,71 +499,75 @@ const countries: CountryTab[] = [
       data-country-panel={c.slug}
       class={idx === 0 ? 'block space-y-5' : 'hidden space-y-5'}
     >
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-indigo-50/70 border border-primary/15 rounded-2xl p-4 sm:p-5">
-        <div>
-          <p class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
-            {c.flag} {c.embassy}
-          </p>
-          <p class="text-sm sm:text-base font-extrabold text-ink">{c.badge}</p>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 border border-primary/15 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <FlagIcon code={c.flag} size="lg" class="mt-0.5 sm:mt-0" />
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-primary mb-0.5">
+              {c.embassy}
+            </p>
+            <p class="text-sm sm:text-base font-extrabold text-ink">{c.badge}</p>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href={c.guideUrl}
+            class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs"
+          >
+            {c.guideLabel}
+          </a>
           <a
             href={c.embassyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl"
+            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
           >
-            Web oficial de Embajada ↗
-          </a>
-          <a
-            href={c.guideUrl}
-            class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl"
-          >
-            {c.guideLabel}
+            Web oficial Embajada ↗
           </a>
         </div>
       </div>
 
-      <!-- Datos rápidos -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">🎟️ Cupos</div>
+      <!-- Ficha técnica superior en grilla limpia -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Cupos</div>
           <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.cupos}</p>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">💴 Arancel Consular</div>
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Arancel</div>
           <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.arancel}</p>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">🗓️ Modalidad y Plazos</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.modalidad}</p>
-        </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">🏦 Solvencia Económica</div>
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Fondos exigidos</div>
           <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.solvencia}</p>
+        </div>
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Modalidad de cita</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.modalidad}</p>
         </div>
       </div>
 
-      {c.extraNotes && c.extraNotes.length > 0 && (
-        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-xs sm:text-sm text-emerald-950 space-y-1.5">
-          {c.extraNotes.map((note) => (
-            <p class="font-medium">{note}</p>
-          ))}
-        </div>
-      )}
-
-      <!-- Checklist interactiva -->
+      <!-- Checklist interactiva con barra de progreso visual -->
       <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <p class="text-sm sm:text-base font-extrabold text-ink">
-            📋 Checklist de Carpeta ({c.name})
-          </p>
+          <div class="flex items-center gap-2.5">
+            <FlagIcon code={c.flag} size="sm" />
+            <p class="text-sm sm:text-base font-extrabold text-ink">
+              Checklist de Carpeta ({c.name})
+            </p>
+          </div>
           <div class="flex items-center gap-3">
             <span
               data-checklist-counter={c.slug}
               class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-primary tabular-nums"
             >
               0 / {c.checklist.length} listos
+            </span>
+            <span
+              data-checklist-percent={c.slug}
+              class="text-xs font-extrabold text-slate-500 tabular-nums"
+            >
+              0%
             </span>
             <button
               type="button"
@@ -557,9 +579,24 @@ const countries: CountryTab[] = [
           </div>
         </div>
 
+        <div
+          class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          data-checklist-progress-wrap={c.slug}
+        >
+          <div
+            data-checklist-bar={c.slug}
+            class="h-full rounded-full bg-primary transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+
         <ul class="space-y-2.5">
           {c.checklist.map((item) => (
-            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50/70 hover:bg-indigo-50/40 border border-slate-200/70 transition-colors">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 hover:bg-indigo-50/40 has-[:checked]:bg-emerald-50/70 has-[:checked]:border-emerald-200/90 border border-slate-200/70 transition-colors">
               <input
                 type="checkbox"
                 id={`chk-${item.id}`}
@@ -567,7 +604,7 @@ const countries: CountryTab[] = [
                 data-check-id={item.id}
                 class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary shrink-0 cursor-pointer"
               />
-              <label for={`chk-${item.id}`} class="text-xs sm:text-sm cursor-pointer leading-snug">
+              <label for={`chk-${item.id}`} class="text-xs sm:text-sm cursor-pointer leading-snug flex-1">
                 <span class="font-bold text-ink block">{item.label}</span>
                 <span class="text-ink-muted">{item.detail}</span>
               </label>
@@ -578,7 +615,7 @@ const countries: CountryTab[] = [
         {c.retirementItems && c.retirementItems.length > 0 && (
           <div class="mt-4 bg-amber-50/90 border border-amber-200 rounded-xl p-4">
             <p class="text-xs sm:text-sm font-extrabold text-amber-950 mb-1.5">
-              🎫 Obligatorio al retirar el pasaporte visado:
+              Obligatorio al retirar el pasaporte visado:
             </p>
             <ul class="list-disc pl-5 text-xs sm:text-sm text-amber-950 space-y-1">
               {c.retirementItems.map((ret) => (
@@ -591,7 +628,7 @@ const countries: CountryTab[] = [
 
       <!-- Regla formal -->
       <div class="bg-red-50/80 border-l-4 border-red-600 rounded-r-xl p-4 text-xs sm:text-sm text-red-950">
-        <strong>⚠️ Regla formal en ventanilla:</strong> {c.reglaFormal}
+        <strong>Regla formal en ventanilla:</strong> {c.reglaFormal}
       </div>
     </div>
   ))}
@@ -601,7 +638,12 @@ const countries: CountryTab[] = [
   (() => {
     const STORAGE_COUNTRY_KEY = 'taj_selected_country';
     const STORAGE_CHECKLIST_KEY = 'taj_wh_checklist_v1';
-    const validSlugs = ['argentina', 'chile', 'espana', 'uruguay', 'panama-brasil', 'sin-convenio'];
+    const validSlugs = ['argentina', 'chile', 'espana', 'uruguay', 'panama', 'sin-convenio'];
+
+    const normalizeSlug = (raw) => {
+      if (raw === 'panama-brasil') return 'panama';
+      return validSlugs.includes(raw || '') ? raw : '';
+    };
 
     const root = document.getElementById('selector-pais');
     if (!root) return;
@@ -626,25 +668,46 @@ const countries: CountryTab[] = [
 
     const updateCounter = (slug) => {
       const counter = root.querySelector(`[data-checklist-counter="${slug}"]`);
-      if (!counter) return;
+      const percentEl = root.querySelector(`[data-checklist-percent="${slug}"]`);
+      const bar = root.querySelector(`[data-checklist-bar="${slug}"]`);
+      const wrap = root.querySelector(`[data-checklist-progress-wrap="${slug}"]`);
       const items = checkboxes.filter((cb) => cb.getAttribute('data-check-country') === slug);
       const checked = items.filter((cb) => cb.checked).length;
-      counter.textContent = `${checked} / ${items.length} listos`;
+      const pct = items.length > 0 ? Math.round((checked / items.length) * 100) : 0;
+
+      if (counter) {
+        counter.textContent = `${checked} / ${items.length} listos`;
+      }
+      if (percentEl) {
+        percentEl.textContent = `${pct}%`;
+        percentEl.classList.toggle('text-emerald-700', pct === 100);
+        percentEl.classList.toggle('text-slate-500', pct < 100);
+      }
+      if (bar) {
+        bar.style.width = `${pct}%`;
+        bar.classList.toggle('bg-emerald-500', pct === 100);
+        bar.classList.toggle('bg-primary', pct < 100);
+      }
+      if (wrap) {
+        wrap.setAttribute('aria-valuenow', String(pct));
+      }
     };
 
     const activateCountry = (slug, updateUrl) => {
-      const target = validSlugs.includes(slug) ? slug : 'argentina';
+      const target = normalizeSlug(slug) || 'argentina';
 
       tabs.forEach((tab) => {
         const isActive = tab.getAttribute('data-country-tab') === target;
         tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tab.classList.toggle('bg-primary', isActive);
-        tab.classList.toggle('text-white', isActive);
-        tab.classList.toggle('border-primary', isActive);
-        tab.classList.toggle('shadow-xs', isActive);
-        tab.classList.toggle('bg-slate-50', !isActive);
-        tab.classList.toggle('text-ink-muted', !isActive);
-        tab.classList.toggle('border-slate-200', !isActive);
+        tab.classList.toggle('bg-white', isActive);
+        tab.classList.toggle('text-primary', isActive);
+        tab.classList.toggle('border-primary/35', isActive);
+        tab.classList.toggle('ring-1', isActive);
+        tab.classList.toggle('ring-primary/15', isActive);
+        tab.classList.toggle('shadow-sm', isActive);
+        tab.classList.toggle('bg-transparent', !isActive);
+        tab.classList.toggle('text-slate-600', !isActive);
+        tab.classList.toggle('border-transparent', !isActive);
 
         if (isActive && typeof tab.scrollIntoView === 'function' && updateUrl) {
           tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -668,20 +731,14 @@ const countries: CountryTab[] = [
       }
     };
 
-    // Estado inicial desde ?pais= o localStorage
     const params = new URLSearchParams(window.location.search);
-    const paramSlug = params.get('pais');
+    const paramSlug = normalizeSlug(params.get('pais'));
     let savedSlug = '';
     try {
-      savedSlug = localStorage.getItem(STORAGE_COUNTRY_KEY) || '';
+      savedSlug = normalizeSlug(localStorage.getItem(STORAGE_COUNTRY_KEY) || '');
     } catch {}
 
-    const initialSlug = validSlugs.includes(paramSlug || '')
-      ? paramSlug
-      : validSlugs.includes(savedSlug)
-        ? savedSlug
-        : 'argentina';
-
+    const initialSlug = paramSlug || savedSlug || 'argentina';
     activateCountry(initialSlug, false);
 
     tabs.forEach((tab) => {
@@ -691,7 +748,6 @@ const countries: CountryTab[] = [
       });
     });
 
-    // Restaurar checkboxes
     const checklistState = loadChecklistState();
     checkboxes.forEach((cb) => {
       const id = cb.getAttribute('data-check-id');

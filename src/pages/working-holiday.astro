@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -65,10 +66,14 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🇯🇵 Visa Working Holiday • Reglas 2026–2027"
     title="Working Holiday Japón: Guía Maestra"
     subtitle="Requisitos detallados para Argentina, Chile, España, Uruguay y Panamá, con el esquema 2027 de 400 cupos trimestrales, escala de fondos, checklist oficial de anexos y cómo armar tu Plan de Viaje sin que te reboten."
-  />
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="jp" size="sm" />
+      <span>Visa Working Holiday • Reglas 2026–2027</span>
+    </Fragment>
+  </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
@@ -186,7 +191,7 @@ const faqItems = [
     </figure>
 
     <ContentSection>
-      <h2>1. Requisitos por País Hispanohablante (Argentina, Chile, España, Uruguay, Panamá y Brasil)</h2>
+      <h2>1. Requisitos por País Hispanohablante (Argentina, Chile, España, Uruguay y Panamá)</h2>
       <p>
         Aunque el espíritu del programa <em>Working Holiday</em> de Japón es idéntico para todos los convenios bilaterales —permitirte vacacionar en Japón durante un año mientras trabajás de forma ocasional para cubrir gastos—, <strong>cada embajada fija sus propios cupos, aranceles, reglas de seguro médico y formas de aplicar</strong>. Elegí tu país abajo para ver el checklist oficial exacto o abrí la guía dedicada de tu nacionalidad.
       </p>
@@ -207,7 +212,12 @@ const faqItems = [
           </thead>
           <tbody>
             <tr>
-              <td><strong>🇦🇷 Argentina</strong></td>
+              <td>
+                <strong class="inline-flex items-center gap-2">
+                  <FlagIcon code="ar" size="sm" />
+                  <span>Argentina</span>
+                </strong>
+              </td>
               <td>18 a 30 años</td>
               <td><strong>400 / año</strong> (4 × 100 trimestral 2027)</td>
               <td>Gratuita</td>
@@ -215,7 +225,14 @@ const faqItems = [
               <td>USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta</td>
             </tr>
             <tr>
-              <td><strong><a href="/working-holiday/chile" class="text-primary underline hover:text-primary-dark">🇨🇱 Chile →</a></strong></td>
+              <td>
+                <strong>
+                  <a href="/working-holiday/chile" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
+                    <FlagIcon code="cl" size="sm" />
+                    <span>Chile →</span>
+                  </a>
+                </strong>
+              </td>
               <td>18 a 30 años</td>
               <td><strong>200 / año</strong> (cita online)</td>
               <td>CLP 94.000 en efectivo al retirar</td>
@@ -223,7 +240,14 @@ const faqItems = [
               <td>Cartolas últimos 3 meses (admite aval notarial de padres)</td>
             </tr>
             <tr>
-              <td><strong><a href="/working-holiday/espana" class="text-primary underline hover:text-primary-dark">🇪🇸 España →</a></strong></td>
+              <td>
+                <strong>
+                  <a href="/working-holiday/espana" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
+                    <FlagIcon code="es" size="sm" />
+                    <span>España →</span>
+                  </a>
+                </strong>
+              </td>
               <td>18 a 30 años</td>
               <td><strong>700 / año</strong> (Madrid y Consulados)</td>
               <td>Gratuita</td>
@@ -231,7 +255,14 @@ const faqItems = [
               <td>€4.000 s/ billete · €3.000 c/ ida · €2.000 c/ ida y vuelta (certificado 15 días)</td>
             </tr>
             <tr>
-              <td><strong><a href="/working-holiday/uruguay" class="text-primary underline hover:text-primary-dark">🇺🇾 Uruguay →</a></strong></td>
+              <td>
+                <strong>
+                  <a href="/working-holiday/uruguay" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
+                    <FlagIcon code="uy" size="sm" />
+                    <span>Uruguay →</span>
+                  </a>
+                </strong>
+              </td>
               <td>18 a 30 años</td>
               <td><strong>100 / año</strong> (turno Montevideo)</td>
               <td>Gratuita</td>
@@ -239,15 +270,48 @@ const faqItems = [
               <td>USD 2.000 + pasaje ida y vuelta o ~USD 2.200 adicionales</td>
             </tr>
             <tr>
-              <td><strong><a href="/working-holiday/panama-brasil" class="text-primary underline hover:text-primary-dark">🇵🇦 Panamá y 🇧🇷 Brasil →</a></strong></td>
+              <td>
+                <strong>
+                  <a href="/working-holiday/panama" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
+                    <FlagIcon code="pa" size="sm" />
+                    <span>Panamá →</span>
+                  </a>
+                </strong>
+              </td>
               <td>18 a 30 años</td>
-              <td>Panamá: <strong>100/año</strong> · Brasil: <strong>500/año</strong></td>
-              <td>Gratuita (Brasil)</td>
+              <td><strong>100 / año</strong> (nov 2026, orden de llegada)</td>
+              <td>Verificar arancel consular vigente</td>
               <td>Declaración NHI firmada a mano o seguro internacional</td>
-              <td>Panamá: B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta + ~B/. 2.000</td>
+              <td>B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta + ~B/. 2.000</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td>
+                <strong class="inline-flex items-center gap-2">
+                  <FlagIcon code="br" size="sm" />
+                  <span>Brasil</span>
+                </strong>
+                <span class="block text-xs text-slate-500 font-normal mt-0.5">Nota regional (lusófona)</span>
+              </td>
+              <td>18 a 30 años</td>
+              <td><strong>500 / año</strong> (vigente desde dic 2026)</td>
+              <td>Gratuita</td>
+              <td>Requisitos bilaterales en Japón/Brasil</td>
+              <td>
+                Convenio propio para quienes posean pasaporte brasileño. Ver{' '}
+                <a href="https://www.br.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-primary-dark">
+                  Embajada en Brasilia ↗
+                </a>
+              </td>
             </tr>
             <tr>
-              <td><strong><a href="/visas-sin-convenio" class="text-primary underline hover:text-primary-dark">🌎 Países sin convenio →</a></strong></td>
+              <td>
+                <strong>
+                  <a href="/visas-sin-convenio" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
+                    <FlagIcon code="latam" size="sm" />
+                    <span>Países sin convenio →</span>
+                  </a>
+                </strong>
+              </td>
               <td>Según visa</td>
               <td>Sin acuerdo WHV</td>
               <td>Según visado</td>
@@ -563,7 +627,7 @@ const faqItems = [
     <ContextualCta
       topic="Working Holiday Japón"
       title="¿Querés que revisemos tu Plan de Viaje, anexos y fondos antes de tu turno?"
-      description="Si tenés dudas sobre cómo justificar tus extractos bancarios, armar el Anexo 2 sin riesgo de rechazo o coordinar el envío a más de 300 km de CABA, escribime directo."
+      description="Si tenés dudas sobre cómo justificar tus extractos bancarios, armar el Anexo 2 sin riesgo de rechazo o coordinar el envío a más de 300 km de CABA, escribinos directo."
       whatsappLabel="Revisar mi carpeta por WhatsApp"
     />
 
@@ -573,7 +637,7 @@ const faqItems = [
       category="migratoria"
       officialSourceName="Embajada del Japón en Argentina (MOFA)"
       officialSourceUrl="https://www.ar.emb-japan.go.jp/"
-      extraNote="Las guías satélite de Chile, España, Uruguay, Panamá y Brasil enlazan a sus respectivas sedes diplomáticas."
+      extraNote="Las guías satélite de Chile, España, Uruguay y Panamá enlazan a sus respectivas sedes diplomáticas."
     />
   </main>
 </BaseLayout>

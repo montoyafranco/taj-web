@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -59,10 +60,14 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🌎 Colombia, México, Perú, Ecuador, Bolivia y más"
     title="Alternativas Legales si tu País No Tiene Working Holiday"
     subtitle="La verdad sin humo sobre por qué estos pasaportes no acceden a la WHV de Japón, cuándo sirve la doble nacionalidad y las 4 visas reales para vivir y trabajar legalmente allá."
-  />
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="latam" size="sm" />
+      <span>Colombia, México, Perú, Ecuador, Bolivia y más</span>
+    </Fragment>
+  </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
