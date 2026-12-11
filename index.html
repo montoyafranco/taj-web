@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C0P26WTETJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-C0P26WTETJ');
+    </script>
+    <meta name="description" content="Guía completa para latinos que quieren vivir en Japón. Working Holiday, alojamiento, trabajo y trámites explicados por argentinos en Tokio.">
+    <meta name="keywords" content="vivir en japón, working holiday japón, latinos en japón, guía japón español, alquiler tokio, uber eats japón">
+    <meta name="author" content="Te Ayudo Japón">
+    
+    <title>Te Ayudo Japón | Guía Definitiva 2026</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇯🇵</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" as="style">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
+    
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root { 
+            --primary: #4A55A2; 
+            --primary-dark: #37408A; 
+            --secondary: #7895CB; 
+            --highlight: #FFD93D; 
+            --text: #2D3436; 
+            /* CORRECCIÓN DE ACCESIBILIDAD: Gris más oscuro para mejor lectura */
+            --text-light: #4A5568; 
+            --bg: #F9FAFB; 
+            --white: #FFFFFF; 
+            --radius: 20px; 
+            --shadow-md: 0 10px 30px rgba(74, 85, 162, 0.1); 
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+        }
+
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+        
+        h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; color: var(--text); }
+        h1 { font-size: 3.5rem; letter-spacing: -1px; }
+        h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--primary); font-weight: 700; }
+        p { margin-bottom: 1rem; color: var(--text-light); }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== HEADER STICKY ===== */
+        .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 1rem 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav { background: var(--primary); color: white !important; padding: 10px 24px; border-radius: 50px; font-weight: 600; box-shadow: 0 4px 15px rgba(74, 85, 162, 0.3); }
+        .btn-nav:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--primary); background: none; border: none; }
+
+        /* ===== HERO ===== */
+        .hero { padding: 80px 0 60px; text-align: center; background: radial-gradient(circle at top right, rgba(120, 149, 203, 0.12), transparent 50%); overflow: hidden; }
+        .hero-badge { background: #FFF8D6; color: #B78900; border: 1px solid #FFEBA4; padding: 8px 20px; border-radius: 25px; font-size: 0.85rem; font-weight: 700; display: inline-block; margin-bottom: 24px; }
+        .hero h1 { margin-bottom: 20px; color: var(--primary); }
+        .hero p { font-size: 1.2rem; max-width: 650px; margin: 0 auto 30px; }
+
+        /* ===== SECCIONES ===== */
+        section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        
+        .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .guide-card { background: var(--white); border-radius: var(--radius); padding: 36px; border: 2px solid rgba(0,0,0,0.04); transition: var(--transition); position: relative; display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; min-height: 220px; }
+        .guide-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--secondary); }
+        
+        .icon-box { font-size: 2.8rem; margin-bottom: 20px; background: linear-gradient(135deg, #F0F4FF, #E8EDFF); width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
+        
+        .guide-card.germany { border: 2px solid #FFCE00; background: linear-gradient(to bottom right, #fff, #FFFDF0); }
+        .guide-card.germany .icon-box { background: #FFF8D6; font-size: 2.2rem; }
+
+        /* ===== SERVICIOS ===== */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: white; border: 2px solid #F0F2F5; border-radius: var(--radius); padding: 35px; text-align: center; transition: var(--transition); }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .price { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+        .btn-primary { display: block; width: 100%; background: var(--primary); color: white; padding: 14px 32px; border-radius: 12px; font-weight: 600; margin-top: 15px; border: none; cursor: pointer; text-align: center; }
+
+        /* ===== FOOTER ===== */
+        footer { background: #1E2325; margin-top: 100px; font-size: 0.95rem; 
+            /* CORRECCIÓN: Texto más claro para fondo oscuro */
+            color: #CBD5E0; 
+            padding: 60px 0 30px; 
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col a:hover { color: var(--highlight); text-decoration: underline; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; }
+
+        /* ===== MOBILE CORRECTIONS ===== */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links { position: fixed; top: 70px; left: 0; width: 100%; background: white; flex-direction: column; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: none; border-bottom: 2px solid var(--primary); gap: 20px; }
+            .nav-links.active { display: flex; animation: slideDown 0.3s ease; }
+            .nav-links a { width: 100%; text-align: center; padding: 12px; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+            h1 { font-size: 2.5rem !important; }
+        }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">🇯🇵 Te Ayudo Japón</a>
+            <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#guias" onclick="closeMenu()">Guías</a>
+                <a href="#servicios" onclick="closeMenu()">Servicios</a>
+                <a href="#contacto" class="btn-nav" onclick="closeMenu()">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <span class="hero-badge">👋 Creado por latinos para latinos</span>
+            <h1>Vivir en Japón <br>ahora es simple</h1>
+            <p>Guías paso a paso, en español y sin vueltas. Desde tu llegada al aeropuerto hasta conseguir tu primer empleo.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="guias">
+            <div class="container">
+                <div class="section-header">
+                    <h2>📚 Todo lo que necesitas saber</h2>
+                    <p>Elige un tema para empezar</p>
+                </div>
+                <div class="guides-grid">
+                    <a href="/working-holiday" class="guide-card"><div class="icon-box">✈️</div><h3>Working Holiday</h3><p>Requisitos 2026, formularios traducidos y cómo aplicar sin errores.</p></a>
+                    <a href="/alojamiento" class="guide-card"><div class="icon-box">🏠</div><h3>Alojamiento</h3><p>Alquilar sin garante ni regalo. Lista de inmobiliarias amigables.</p></a>
+                    <a href="/trabajo" class="guide-card"><div class="icon-box">🚴</div><h3>Trabajo y Uber</h3><p>Estrategia de ingresos, referidos y trabajo en fábricas.</p></a>
+                    <a href="/tramites" class="guide-card"><div class="icon-box">🏦</div><h3>Trámites Día 1</h3><p>Registro en la municipalidad, cuenta de banco y celular.</p></a>
+                    <a href="/transporte" class="guide-card"><div class="icon-box">🚇</div><h3>Transporte</h3><p>Domina el tren, las tarjetas IC (Suica/Pasmo) y pases baratos.</p></a>
+                    <a href="/salud" class="guide-card"><div class="icon-box">🏥</div><h3>Salud</h3><p>Hospitales que hablan español y cómo usar el seguro NHI.</p></a>
+                    <a href="/presupuesto" class="guide-card"><div class="icon-box">💰</div><h3>Costo de Vida</h3><p>Presupuesto real mensual para Tokio y Osaka. Calculadora de gastos.</p></a>
+                    <a href="/wh-alemania" class="guide-card germany"><div class="icon-box">🗺️</div><h3>Próximo: Alemania</h3><p>¿Se termina tu visa? Guía técnica para aplicar a la WH Alemania desde Tokio.</p></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🤝 Ayuda Personalizada</h2>
+                    <p>Cuando las guías no alcanzan</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <h3>📄 Revisión de CV/Visa</h3>
+                        <p>Analizo tus documentos antes de que los envíes para evitar rechazos.</p>
+                        <div class="price">$20 USD</div>
+                        <a href="#" class="btn-primary coming-soon">Solicitar</a>
+                    </article>
+                    <article class="service-card">
+                        <h3>🗣️ Asesoría 1 a 1</h3>
+                        <p>45 minutos por videollamada para planificar tu viaje a detalle.</p>
+                        <div class="price">$35 USD</div>
+                        <a href="#" class="btn-primary coming-soon">Agendar</a>
+                    </article>
+                    <article class="service-card">
+                        <h3>📦 Apoyo Logístico</h3>
+                        <p>Ayuda con mudanzas pequeñas o trámites telefónicos en japonés.</p>
+                        <div class="price">A cotizar</div>
+                        <a href="#" class="btn-primary coming-soon">Consultar</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>🇯🇵 Te Ayudo Japón</h4>
+                    <p>Tu compañero de confianza en la aventura nipona.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="/privacidad">Política de Privacidad</a></li>
+                        <li><a href="#" class="coming-soon">Términos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="mailto:fmontoya.pro@gmail.com">fmontoya.pro@gmail.com</a></li>
+                        <li>Tokyo, Japan 🇯🇵</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Te Ayudo Japón. Hecho con ❤️ en Adachi-ku, Tokio.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+        document.addEventListener('click', function(event) {
+            if (!document.getElementById('navLinks').contains(event.target) && !document.querySelector('.hamburger').contains(event.target)) {
+                closeMenu();
+            }
+        });
+        document.querySelectorAll('.coming-soon').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('🚧 Sección en Construcción: Estamos trabajando en ello.');
+            });
+        });
+    </script>
+</body>
+</html>
