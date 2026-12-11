@@ -16,5 +16,7 @@ Desktop.ini
 .vercel
 *.log
 
-# Dependencias (por si se agregan en el futuro)
+# Dependencias y build de Astro
 node_modules/
+dist/
+.astro/

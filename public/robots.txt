@@ -1,0 +1,25 @@
+# Archivo robots.txt optimizado para teayudojapon.com
+
+# 1. Reglas para todos los buscadores buenos (Google, Bing)
+User-agent: *
+Allow: /
+
+# 2. Evitar contenido duplicado (URLs con parámetros de búsqueda)
+Disallow: /*?*
+Disallow: /cgi-bin/
+
+# 3. Bloquear Bots de IA y Scrapers agresivos (Protege tu ancho de banda)
+# No queremos que IAs entren a leer tu contenido para entrenarse gratis
+User-agent: CCBot
+Disallow: /
+User-agent: ChatGPT-User
+Disallow: /
+User-agent: GPTBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+
+# 4. Mapa del sitio oficial
+Sitemap: https://teayudojapon.com/sitemap.xml

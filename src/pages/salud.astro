@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import AlertBox from '../components/AlertBox.astro';
+---
+
+<BaseLayout
+  title="Salud y Hospitales en Japón 2026 | Te Ayudo Japón"
+  description="Guía técnica: Cómo evitar multas en hospitales, clínicas bilingües, dentistas cubiertos por el seguro y farmacia básica."
+  canonicalPath="/salud"
+>
+  <GuideHeader
+    title="Salud y Hospitales"
+    subtitle="Navega el sistema médico japonés sin barreras idiomáticas ni gastos sorpresa."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <ContentSection>
+      <h2>1. El Sistema: Clínica vs. Hospital</h2>
+      <p>
+        En Japón, el sistema está diseñado para que primero visites a un médico de cabecera. Ir directo a un hospital grande es un error costoso.
+      </p>
+
+      <AlertBox variant="danger" icon="⚠️">
+        <p>
+          <strong>La &quot;Multa&quot; Sentei Ryo:</strong> Si vas a un hospital grande (como el <b>St. Luke&apos;s</b> o el <b>Sanno</b>) sin una carta de derivación, te cobrarán un recargo de entre <b>¥7,700 y ¥11,000</b>. El seguro NO cubre este monto.
+        </p>
+      </AlertBox>
+
+      <h3>El camino eficiente:</h3>
+      <ol class="list-decimal pl-6 space-y-2 text-ink-muted">
+        <li>
+          Buscá una <b>Clínica Local</b> (Kuriniiku) de la especialidad que necesitás.
+        </li>
+        <li>
+          Si el problema requiere estudios complejos (Resonancias, Cirugías), el médico emitirá una <b>Shokaijo</b> (Carta de referencia).
+        </li>
+        <li>
+          Con esa carta, pedís turno en el hospital grande y ahorrás el recargo.
+        </li>
+      </ol>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Hospitales &quot;Foreigner Friendly&quot; en Tokio</h2>
+      <p>Lugares con staff bilingüe y departamentos dedicados a extranjeros.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Hospital</th>
+              <th>Zona</th>
+              <th>Especialidad / Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>St. Luke&apos;s International</b></td>
+              <td>Tsukiji</td>
+              <td>Considerado el mejor para extranjeros. Casi todo el staff habla inglés.</td>
+            </tr>
+            <tr>
+              <td><b>NCGM (Center for Global Health)</b></td>
+              <td>Shinjuku</td>
+              <td>Tienen traductores de español disponibles bajo petición.</td>
+            </tr>
+            <tr>
+              <td><b>Iwai Orthopaedic</b></td>
+              <td>Edogawa / Adachi</td>
+              <td>Especialistas en columna y huesos. Ideal si tenés problemas de espalda.</td>
+            </tr>
+            <tr>
+              <td><b>Sanno Hospital</b></td>
+              <td>Roppongi</td>
+              <td>Atención premium, muy utilizado por expatriados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <AlertBox variant="tip" icon="📞">
+        <p>
+          <strong>Servicio Himawari:</strong> Si no sabés qué clínica hay abierta cerca de tu casa (ej. en Adachi City), llamá al <b>03-5285-8181</b>. Te buscan médicos por zona e idioma.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Dentistas y el Seguro (NHI)</h2>
+      <p>
+        A diferencia de muchos países, el seguro nacional japonés <b>sí cubre</b> gran parte de la odontología.
+      </p>
+      <ul class="list-none pl-0 space-y-3 my-4 text-ink-muted">
+        <li class="relative pl-8 before:content-['🩺'] before:absolute before:left-0">
+          <strong>Cubierto (Pagás el 30%):</strong> Limpiezas, caries, tratamiento de conducto, extracciones.
+        </li>
+        <li class="relative pl-8 before:content-['🩺'] before:absolute before:left-0">
+          <strong>No Cubierto (Pagás 100%):</strong> Brackets (Ortodoncia), implantes estéticos, blanqueamiento.
+        </li>
+      </ul>
+      <p>
+        <strong>Dato 200%:</strong> Pedí siempre una <b>limpieza dental (Teiki Kenshin)</b> cada 6 meses. Es muy barata con seguro (aprox ¥3,000) y evita problemas graves.
+      </p>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Farmacia y el Okusuri Techo</h2>
+      <p>
+        Cuando el médico te dé una receta, tenés que ir a una <b>Chosetsu Yakkyoku</b> (Farmacia de recetas).
+      </p>
+
+      <AlertBox variant="money" icon="📘">
+        <p>
+          <strong>Okusuri Techo:</strong> Es una libretita azul donde anotan tus medicinas. <b>Llevala siempre.</b> Si la presentás, el costo de gestión de la farmacia baja unos ¥100-¥200 cada vez. Además, evita que te den drogas incompatibles entre sí.
+        </p>
+      </AlertBox>
+
+      <h3>Botiquín Básico (Matsumoto Kiyoshi / Welcia)</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Síntoma</th>
+              <th>Nombre en Japón</th>
+              <th>Equivalente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fiebre / Dolor General</td>
+              <td><b>Loxonin S</b> o <b>EVE Quick</b></td>
+              <td>Ibuprofeno fuerte / rápido.</td>
+            </tr>
+            <tr>
+              <td>Estómago / Resaca</td>
+              <td><b>Ohta Isan</b></td>
+              <td>Antiácido herbal muy efectivo.</td>
+            </tr>
+            <tr>
+              <td>Alergia</td>
+              <td><b>Allegra FX</b></td>
+              <td>Fexofenadina (No da sueño).</td>
+            </tr>
+            <tr>
+              <td>Dolor de Garganta</td>
+              <td><b>Nodonu-ru Spray</b></td>
+              <td>Spray antiséptico para garganta.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. ¿Qué hacer en una Emergencia?</h2>
+      <p>Si la situación es crítica, no dudes en pedir ayuda.</p>
+      <AlertBox variant="danger" icon="🚑">
+        <p>
+          <strong>🚑 Ambulancia: Marcá 119</strong><br />
+          Es gratuita, pero solo debe usarse para emergencias reales. Tené tu Zairyu Card y tarjeta de seguro a mano.
+        </p>
+      </AlertBox>
+      <AlertBox variant="tip" icon="☎️">
+        <p>
+          <strong>☎️ Consulta Rápida: Marcá #7119</strong><br />
+          Si no sabés si necesitás una ambulancia o si podés esperar a mañana, llamá acá. Médicos y enfermeros te asesoran sobre la gravedad de tus síntomas.
+        </p>
+      </AlertBox>
+    </ContentSection>
+  </main>
+</BaseLayout>

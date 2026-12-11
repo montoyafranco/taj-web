@@ -1,0 +1,18 @@
+---
+export interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: className = '' } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'bg-white rounded-[20px] p-6 sm:p-10 mb-8 shadow-sm border border-slate-200/80 guide-prose',
+    className,
+  ]}
+>
+  <slot />
+</section>

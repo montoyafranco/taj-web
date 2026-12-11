@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = [
+  {
+    href: '/working-holiday',
+    icon: '✈️',
+    title: 'Working Holiday',
+    description: 'Requisitos 2026, formularios traducidos y cómo aplicar sin errores.',
+  },
+  {
+    href: '/alojamiento',
+    icon: '🏠',
+    title: 'Alojamiento',
+    description: 'Alquileres sin garante ni "Key Money". Inmobiliarias para extranjeros.',
+  },
+  {
+    href: '/trabajo',
+    icon: '🚴',
+    title: 'Trabajo y Uber',
+    description: 'Estrategia de ingresos semanales y empleos en fábricas (Yakin).',
+  },
+  {
+    href: '/tramites',
+    icon: '🏦',
+    title: 'Trámites Día 1',
+    description: 'Zairyu, My Number y cuenta en Yucho Bank. El paso a paso.',
+  },
+  {
+    href: '/transporte',
+    icon: '🚇',
+    title: 'Transporte',
+    description: 'Dominá el tren, la Suica en iPhone y viajá barato entre ciudades.',
+  },
+  {
+    href: '/salud',
+    icon: '🏥',
+    title: 'Salud',
+    description: 'Hospitales con staff en español y seguro nacional (NHI).',
+  },
+  {
+    href: '/presupuesto',
+    icon: '💰',
+    title: 'Costo de Vida',
+    description: 'Presupuesto real para Tokio y Osaka. Precios del súper y ahorro.',
+  },
+  {
+    href: '/wh-alemania',
+    icon: '🗺️',
+    title: 'Próximo: Alemania',
+    description: '¿Se termina tu visa? Te explico cómo aplicar a la WH Alemania desde Tokio.',
+    highlight: true,
+  },
+];
+
+const services = [
+  {
+    title: 'Revisión de CV/Visa',
+    description: 'Analizo tus documentos antes de que los envíes para evitar errores.',
+    price: '$20 USD',
+    href: 'https://wa.me/543513592220?text=Hola%20Franco!%20Estaba%20viendo%20la%20parte%20de%20revisi%C3%B3n%20de%20CV%20en%20la%20web%20y%20quer%C3%ADa%20sacarme%20un%20par%20de%20dudas.%20%C2%BFMe%20cont%C3%A1s%20un%20poco%20m%C3%A1s%3F',
+  },
+  {
+    title: 'Asesoría 1 a 1',
+    description: 'Charlemos 45 min para planificar tu viaje, finanzas y perfil profesional.',
+    price: '$35 USD',
+    href: 'https://wa.me/543513592220?text=Hola%20Franco!%20Vi%20lo%20de%20la%20asesor%C3%ADa%20personalizada%20en%20Te%20Ayudo%20Jap%C3%B3n.%20Me%20gustar%C3%ADa%20charlar%20con%20vos%20para%20ver%20si%20mi%20perfil%20aplica%20bien.',
+  },
+  {
+    title: 'Apoyo Logístico',
+    description: 'Ayuda con mudanzas en Tokio o trámites telefónicos en japonés.',
+    price: 'A cotizar',
+    href: 'https://wa.me/543513592220?text=Hola!%20Te%20escribo%20desde%20la%20secci%C3%B3n%20de%20ayuda%20log%C3%ADstica.%20Tengo%20un%20tr%C3%A1mite/mudanza%20pendiente%20en%20Tokio%20y%20quer%C3%ADa%20consultarte%20c%C3%B3mo%20podemos%20hacer.',
+  },
+];
+---
+
+<BaseLayout
+  title="Te Ayudo Japón | La Guía Definitiva 2026 para Latinos"
+  description="Vivir en Japón no tiene por qué ser difícil. Guías técnicas sobre visas, trabajo y trámites sin sobreprecios."
+  canonicalPath="/"
+>
+  <main>
+    <header
+      class="py-16 sm:py-24 text-center px-6"
+      style="background: radial-gradient(circle at top right, rgba(120, 149, 203, 0.15), transparent 60%);"
+    >
+      <div class="max-w-[1100px] mx-auto">
+        <span class="inline-block bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-5 py-2 rounded-full text-sm font-bold mb-6">
+          👋 Creado por latinos para latinos
+        </span>
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-primary leading-tight tracking-tight mb-5">
+          Vivir en Japón <br />ahora es simple
+        </h1>
+        <p class="text-lg sm:text-xl max-w-[700px] mx-auto mb-9 text-ink-muted">
+          Guías paso a paso, en español y sin vueltas. Desde tu llegada al aeropuerto hasta conseguir tu primer empleo en Tokio.
+        </p>
+        <a
+          href="#guias"
+          class="inline-block bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-xl font-bold shadow-sm hover:-translate-y-0.5"
+        >
+          Ver las Guías
+        </a>
+      </div>
+    </header>
+
+    <section id="guias" class="py-16 sm:py-20 px-6">
+      <div class="max-w-[1100px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-12">
+          📚 Todo lo que necesitás saber
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {guides.map((guide) => (
+            <a
+              href={guide.href}
+              class:list={[
+                'rounded-[20px] p-8 flex flex-col text-inherit transition-all duration-300 hover:-translate-y-2 hover:shadow-xl',
+                guide.highlight
+                  ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
+                  : 'bg-white border border-slate-200/80 hover:border-primary',
+              ]}
+            >
+              <div class="text-4xl mb-5 bg-[#EEF2FF] w-16 h-16 flex items-center justify-center rounded-2xl">
+                {guide.icon}
+              </div>
+              <h3 class="text-xl font-bold text-ink mb-2">{guide.title}</h3>
+              <p class="text-ink-muted text-sm sm:text-base">{guide.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-16 px-6 bg-white">
+      <div class="max-w-[1100px] mx-auto">
+        <div class="bg-slate-50 rounded-[30px] p-6 sm:p-12">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-7">🆘 ¿Tenés una urgencia?</h2>
+          <div class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border-l-[5px] border-primary shadow-xs">
+              <strong>¿Perdiste tu Zairyu Card?</strong> Hacé la denuncia en la Koban más cercana y pedí el duplicado.
+            </div>
+            <div class="bg-white p-5 rounded-2xl border-l-[5px] border-primary shadow-xs">
+              <strong>¿Cobradores de NHK?</strong> Decí &quot;TV arimasen&quot; y no firmés nada. Es legal.
+            </div>
+            <div class="bg-white p-5 rounded-2xl border-l-[5px] border-primary shadow-xs">
+              <strong>¿Urgencia médica?</strong> Usá el sistema <em>Himawari</em> para buscar médicos en tu idioma.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="py-16 sm:py-20 px-6">
+      <div class="max-w-[1100px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-6">
+          🤝 Ayuda Personalizada
+        </h2>
+
+        <div class="bg-[#F0FDF4] border border-dashed border-[#22C55E] rounded-[25px] p-7 sm:p-8 mb-12 text-center">
+          <h3 class="text-[#166534] font-bold text-xl sm:text-2xl mb-2.5">
+            🤝 Consulta libre de cargo
+          </h3>
+          <p class="text-[#166534] text-sm sm:text-base max-w-[850px] mx-auto opacity-95">
+            Nuestra meta es ser tu primera opción en Japón, <strong>sin sobreprecios</strong>. Si algún precio no te convence, escribinos igual. Estamos para ayudarnos entre todos y encontrar la mejor solución para vos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {services.map((service) => (
+            <article class="bg-white border border-slate-200/80 rounded-[20px] p-8 sm:p-10 text-center flex flex-col justify-between shadow-xs">
+              <div>
+                <h3 class="text-xl font-bold text-ink mb-3">{service.title}</h3>
+                <p class="text-ink-muted text-sm sm:text-base">{service.description}</p>
+                <div class="text-4xl font-extrabold text-primary my-6">{service.price}</div>
+              </div>
+              <a
+                href={service.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full bg-primary hover:bg-primary-dark text-white py-4 px-5 rounded-xl font-bold text-center"
+              >
+                Consultar
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="comunidad" class="py-16 sm:py-20 px-6 bg-[#EEF2FF]">
+      <div class="max-w-[1100px] mx-auto text-center">
+        <div class="bg-white p-8 sm:p-14 rounded-[20px] shadow-[0_10px_30px_rgba(74,85,162,0.08)]">
+          <div class="text-4xl mx-auto mb-5 bg-[#EEF2FF] w-16 h-16 flex items-center justify-center rounded-2xl">
+            🙌
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-4">Unite a la Comunidad</h2>
+          <p class="max-w-[600px] mx-auto mb-8 text-ink-muted text-base sm:text-lg">
+            No estás solo en esto. Somos una red de latinos en Japón compartiendo data real, ofertas de trabajo y ayuda mutua.
+          </p>
+          <div class="flex justify-center flex-wrap gap-4">
+            <a
+              href="https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-9 py-4 rounded-xl shadow-sm"
+            >
+              Unirse al Grupo de WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

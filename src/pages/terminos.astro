@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+---
+
+<BaseLayout
+  title="Términos y Condiciones | Te Ayudo Japón"
+  description="Términos de uso y deslinde de responsabilidad legal de la plataforma Te Ayudo Japón."
+  canonicalPath="/terminos"
+>
+  <GuideHeader
+    badge="Aviso Legal y de Responsabilidad"
+    title="Términos y Condiciones"
+    subtitle="Leé esto para entender cómo funciona nuestra comunidad."
+  />
+
+  <main class="max-w-[900px] mx-auto px-6">
+    <ContentSection class="[&>h2]:!text-ink [&>h2]:!text-2xl [&>h2]:!mt-7 [&>h2]:!border-b-2 [&>p]:leading-relaxed">
+      <p>
+        Al acceder y utilizar <strong>Te Ayudo Japón</strong>, aceptás cumplir con los siguientes términos y condiciones. Si no estás de acuerdo con alguna parte de estos términos, te recomendamos no utilizar el sitio.
+      </p>
+
+      <h2>1. Carácter Informativo</h2>
+      <p>
+        Toda la información proporcionada en este sitio, incluyendo guías sobre visas (Working Holiday), trámites bancarios, salud y empleo, es de carácter puramente <strong>informativo y basado en experiencias personales</strong>. No somos abogados de inmigración, contadores públicos ni agentes oficiales del gobierno japonés.
+      </p>
+
+      <h2>2. Deslinde de Responsabilidad</h2>
+      <p>
+        Las leyes en Japón (especialmente las migratorias y fiscales) cambian con frecuencia. <strong>Te Ayudo Japón</strong> no garantiza la exactitud absoluta de la información al momento de tu lectura. No nos hacemos responsables por:
+      </p>
+      <ul class="bullet-list">
+        <li>Rechazos de visa o problemas legales derivados de seguir la información del sitio.</li>
+        <li>Cambios inesperados en los requisitos de plataformas de terceros (Uber, Rocket, etc.).</li>
+        <li>Decisiones financieras o de salud tomadas basadas en nuestro contenido.</li>
+      </ul>
+      <p>
+        <em>Siempre recomendamos verificar la información con fuentes oficiales (Embajadas, City Hall, etc.).</em>
+      </p>
+
+      <h2>3. Servicios de Asesoría Personalizada</h2>
+      <p>
+        Los servicios de pago (Revisión de CV y Asesorías 1 a 1) son servicios de consultoría basados en nuestra experiencia. La contratación de estos servicios <strong>no garantiza</strong> la obtención de una visa o un empleo, ya que la decisión final depende de las autoridades japonesas o los empleadores.
+      </p>
+
+      <h2>4. Enlaces a Terceros</h2>
+      <p>
+        Nuestro sitio contiene enlaces a sitios web de terceros (inmobiliarias, seguros de viaje, servicios de remesas). No tenemos control ni responsabilidad sobre el contenido o las prácticas de privacidad de dichos sitios.
+      </p>
+
+      <h2>5. Propiedad Intelectual</h2>
+      <p>
+        El contenido, diseño y logos de <strong>Te Ayudo Japón</strong> son propiedad exclusiva de sus creadores. Queda prohibida la reproducción total o parcial del contenido con fines comerciales sin autorización previa por escrito.
+      </p>
+
+      <h2>6. Jurisdicción</h2>
+      <p>
+        Cualquier disputa relacionada con el uso de este sitio se regirá por los principios de buena fe y, en última instancia, bajo la normativa aplicable en Tokio, Japón.
+      </p>
+
+      <h2>7. Contacto</h2>
+      <p>
+        Si tenés dudas sobre estos términos, podés escribirnos a:{' '}
+        <a href="mailto:fmontoya.pro@gmail.com" class="font-bold text-primary underline">
+          fmontoya.pro@gmail.com
+        </a>
+        .
+      </p>
+    </ContentSection>
+  </main>
+</BaseLayout>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import AlertBox from '../components/AlertBox.astro';
+---
+
+<BaseLayout
+  title="Presupuesto y Ahorro en Japón 2026 | Te Ayudo Japón"
+  description="Costo de vida real en Tokio, ahorro de impuestos (Furusato Nozei), avisos sobre el Juminzei y hacks de supermercado."
+  canonicalPath="/presupuesto"
+>
+  <GuideHeader
+    title="Finanzas y Ahorro"
+    subtitle="Controla tus yenes, optimiza tus impuestos y vive mejor con menos."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <ContentSection>
+      <h2>1. El Costo de Entrada: Sharehouse vs. Depto</h2>
+      <p>
+        Uno de los errores más comunes es subestimar el costo de &quot;llave en mano&quot;. En Japón, entrar a un departamento vacío es una inversión pesada.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Sharehouse (Adachi/Suginami)</th>
+              <th>Depto Privado (1K)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Alquiler Mes 1</b></td>
+              <td>¥60,000</td>
+              <td>¥75,000</td>
+            </tr>
+            <tr>
+              <td><b>Depósito / Regalo (Shikikin/Reikin)</b></td>
+              <td>¥20,000</td>
+              <td>¥150,000</td>
+            </tr>
+            <tr>
+              <td><b>Comisión e Inmobiliaria</b></td>
+              <td>¥0</td>
+              <td>¥80,000</td>
+            </tr>
+            <tr>
+              <td><b>Muebles y Electrodomésticos</b></td>
+              <td>¥0 (Todo incluido)</td>
+              <td>¥120,000 (Viene vacío)</td>
+            </tr>
+            <tr class="[&>td]:!bg-[#EEF2FF] [&>td]:!font-extrabold [&>td]:!text-primary-dark">
+              <td><b>TOTAL PARA ENTRAR</b></td>
+              <td><b>¥80,000 - ¥90,000</b></td>
+              <td><b>¥425,000+</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Recomendación:</strong> Empezá en una sharehouse (como <b>GG House</b> o <b>Oakhouse</b>) y mudate a un depto privado recién al segundo año cuando ya tengas estabilidad.
+      </p>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Presupuesto Mensual Realista (2026)</h2>
+      <p>Basado en un estilo de vida de soltero en zonas como Adachi-ku o Edogawa (Tokio económico).</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Ítem</th>
+              <th>Costo Estimado</th>
+              <th>Truco de Ahorro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Vivienda (Gastos incl.)</b></td>
+              <td>¥65,000</td>
+              <td>Zonas periféricas pero bien conectadas.</td>
+            </tr>
+            <tr>
+              <td><b>Comida</b></td>
+              <td>¥35,000</td>
+              <td>Comprar en <b>Gyomu Super</b> y cocinar.</td>
+            </tr>
+            <tr>
+              <td><b>Celular e Internet</b></td>
+              <td>¥3,500</td>
+              <td><b>Rakuten Mobile</b> (Data ilimitada).</td>
+            </tr>
+            <tr>
+              <td><b>Seguro de Salud y Pensión</b></td>
+              <td>¥18,000</td>
+              <td>Pedí exención de pensión (Menjo) si ganás poco.</td>
+            </tr>
+            <tr>
+              <td><b>Salidas y Ocio</b></td>
+              <td>¥30,000</td>
+              <td>Aprovechá los <em>Nomihodai</em> (Barra libre).</td>
+            </tr>
+            <tr class="[&>td]:!bg-[#EEF2FF] [&>td]:!font-extrabold [&>td]:!text-primary-dark">
+              <td><b>TOTAL ESTIMADO</b></td>
+              <td><b>¥151,500</b></td>
+              <td><b>aprox. $1,050 USD</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. La &quot;Bomba&quot; del Impuesto de Residencia</h2>
+      <AlertBox variant="danger" icon="💣">
+        <p>
+          <strong>Alerta Roja Juminzei:</strong> El primer año en Japón pagás ¥0 porque se calcula sobre el año anterior. En <b>Junio de tu segundo año</b>, te llegará una factura de aprox. el 10% de tus ingresos totales del año 1.<br />
+          <b>Ejemplo:</b> Si ganaste ¥3,000,000, preparate para pagar ¥150,000 de golpe o en 4 cuotas.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Hacks Financieros de &quot;Trinchera&quot;</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
+          <span class="text-4xl block mb-3">🎁</span>
+          <span class="font-extrabold text-xl text-primary block mb-2">Furusato Nozei</span>
+          <p class="!mb-0">
+            Donás tus impuestos a una ciudad rural y ellos te envían comida (Arroz, carne, fruta).<br />
+            <b>Hack:</b> Usá la web <b>Satoful</b>. Pagás lo mismo pero comés gratis.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
+          <span class="text-4xl block mb-3">💸</span>
+          <span class="font-extrabold text-xl text-primary block mb-2">Remesas con Wise</span>
+          <p class="!mb-0">
+            No uses bancos para enviar dinero a Argentina o Latam. Usá <b>Wise</b> o <b>Revolut</b>. Las comisiones son hasta 8 veces más bajas y el cambio es el real.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
+          <span class="text-4xl block mb-3">📝</span>
+          <span class="font-extrabold text-xl text-primary block mb-2">Deducción de Gastos</span>
+          <p class="!mb-0">
+            Si sos Freelancer (Uber, Dev, Profe), podés deducir parte de tu alquiler y luz como &quot;gastos de oficina&quot; en el <b>Kakutei Shinkoku</b> para pagar menos impuestos.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
+          <span class="text-4xl block mb-3">🏷️</span>
+          <span class="font-extrabold text-xl text-primary block mb-2">El Sticker Amarillo</span>
+          <p class="!mb-0">
+            Andá al súper (Life, Summit, Aeon) después de las <b>20:00</b>. Buscá el sticker de <b>50% OFF (Hangaku)</b>. Podés cenar por ¥300.
+          </p>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Jimoty: La Mina de Oro del &quot;Gratis&quot;</h2>
+      <p>
+        En Japón tirar cosas grandes cuesta plata. Por eso, mucha gente regala heladeras, lavarropas y camas.
+      </p>
+      <AlertBox variant="warning" icon="✨">
+        <p>
+          <strong>Tip de Oro:</strong> Descargate la App <b>Jimoty (ジモティー)</b>. Buscá &quot;¥0&quot; en tu zona. Podés amueblar toda tu casa solo pagando el flete (o pidiéndole a un amigo con camioneta).
+        </p>
+      </AlertBox>
+    </ContentSection>
+  </main>
+</BaseLayout>

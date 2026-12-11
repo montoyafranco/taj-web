@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import AlertBox from '../components/AlertBox.astro';
+---
+
+<BaseLayout
+  title="Trámites y Burocracia Japón 2026 | Te Ayudo Japón"
+  description="Guía completa: Zairyu Card, My Number, Reembolso de Pensión, Impuestos para Uber y trámites de salida."
+  canonicalPath="/tramites"
+>
+  <GuideHeader
+    title="Burocracia y Trámites 2026"
+    subtitle="Todo lo necesario para estar legal, trabajar y recuperar tu dinero al irte."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <div
+      class="text-white p-8 sm:p-10 rounded-3xl mb-10 text-center"
+      style="background: linear-gradient(135deg, #4A55A2 0%, #37408A 100%);"
+    >
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">📍 Todo en un mismo lugar</h2>
+      <p class="text-white/95 max-w-2xl mx-auto">
+        El <b>Registro de Domicilio</b>, el <b>Seguro de Salud (Hoken)</b> y la <b>Exención de Pensión (Nenkin)</b> se hacen <u>en el mismo edificio</u> (City Hall / Kuyakusho).
+      </p>
+      <p class="mt-3 text-sm font-bold text-white">
+        ✅ Entrás con tu pasaporte y salís con todo resuelto en una mañana.
+      </p>
+    </div>
+
+    <ContentSection>
+      <h2>0. El &quot;Huevo y la Gallina&quot;: Banco y Teléfono</h2>
+      <p>
+        Para abrir cuenta de banco necesitás número japonés, y para el número necesitás banco. Aquí la solución:
+      </p>
+      <ol class="space-y-4 mt-4 list-none pl-0">
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">
+            1
+          </span>
+          <div>
+            <strong>SIM Card:</strong> Contratá <b>Rakuten Mobile</b> o <b>Mobal</b> con tu tarjeta de débito/crédito extranjera.
+          </div>
+        </li>
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">
+            2
+          </span>
+          <div>
+            <strong>Yucho Bank:</strong> Con tu número de SIM, andá al banco del correo (JP Post Bank). Aceptan extranjeros recién llegados.
+          </div>
+        </li>
+      </ol>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>1. Zairyu Card y Juminhyo</h2>
+      <p>Tenés 14 días para registrar tu dirección oficial al dorso de tu tarjeta de residencia.</p>
+      <AlertBox variant="tip" icon="💡">
+        <p>
+          <strong>Paso Maestro:</strong> Pedí 3 copias del <b>Juminhyo</b> con el My Number impreso. Es requisito para <b>Uber Eats, Rocket, alquileres y bancos.</b>
+        </p>
+      </AlertBox>
+      <h3>El Sello Hanko</h3>
+      <p>
+        Hacé tu sello en las máquinas de <em>Don Quijote</em> por ¥1,000. Muchos bancos todavía lo exigen para abrir cuentas.
+      </p>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. My Number: Tu ID Digital</h2>
+      <p>Vital para recibir pagos de plataformas de delivery y para transferencias por <b>Wise</b>.</p>
+      <AlertBox variant="money" icon="📄">
+        <p>
+          <strong>Hack:</strong> Tramitá la tarjeta plástica para imprimir papeles oficiales en el Konbini y para activar los <b>MyNa Points</b> (dinero gratis en puntos).
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Salud, Pensión e Impuestos</h2>
+      <AlertBox variant="danger" icon="⚠️">
+        <p>
+          <strong>Impuesto de Residencia:</strong> El primer año pagás ¥0, pero el segundo te llega una factura pesada. ¡Ahorrá el 10% mensual para esto!
+        </p>
+      </AlertBox>
+      <p>
+        <strong>Nenkin (Pensión):</strong> Si ganás poco, pedí la <b>Exención Total (Menjo)</b>. Si te vas de Japón, podés pedir el <b>Lump-sum Withdrawal</b> para recuperar lo aportado.
+      </p>
+    </ContentSection>
+
+    <ContentSection class="bg-slate-50">
+      <h2>🆘 Problemas Comunes y Soluciones</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Cobradores de NHK</h3>
+          <p>
+            Si no tenés TV, decí: <b>&quot;TV arimasen&quot;</b>. No firmés nada si no consumís el servicio de aire japonés.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Licencia de Conducir</h3>
+          <p>
+            Traducí con JAF (¥3,000) y rendí el <em>Gaimen Kirikae</em>. Es el examen simplificado para extranjeros.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Basura Pesada (Sodai Gomi)</h3>
+          <p>
+            Para tirar muebles, comprá el sticker en el Lawson después de pedir turno en el sitio web de tu municipalidad.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Mudanza y Salida</h3>
+          <p>
+            Hacé siempre el <b>Tenshutsu</b> (Baja) antes de mudarte. Al irte de Japón definitivamente, cerrá tu seguro para no acumular deuda.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Vacaciones (Re-entry)</h3>
+          <p>
+            En el aeropuerto, marcá la casilla <b>Special Re-entry Permit</b> o perderás tu visa al salir del país.
+          </p>
+        </div>
+      </div>
+    </ContentSection>
+  </main>
+</BaseLayout>

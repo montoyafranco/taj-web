@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import AlertBox from '../components/AlertBox.astro';
+---
+
+<BaseLayout
+  title="Guía Maestra de Trabajo Japón 2026 | Te Ayudo Japón"
+  description="Estrategias de cash flow semanal, Uber Eats, Resort Baito, Fábricas y comunidad de apoyo."
+  canonicalPath="/trabajo"
+>
+  <GuideHeader
+    title="Trabajar en Japón 2026"
+    subtitle="Estrategias reales para sobrevivir, ahorrar y progresar."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <div class="bg-[#E7F7EF] border-2 border-[#25D366] rounded-[20px] p-7 sm:p-10 text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#054c3f] mb-3">💬 Ayuda Paso a Paso</h2>
+      <p class="text-ink-muted max-w-2xl mx-auto mb-6">
+        ¿Dudas con Uber, trámites o qué mochila comprar? Unite a nuestra comunidad. Te damos una mano con el registro y cualquier duda sobre vivir en Japón.
+      </p>
+      <a
+        href="https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-3 bg-[#054c3f] hover:bg-[#043a30] text-white px-9 py-4 rounded-full font-extrabold shadow-lg"
+      >
+        UNIRME A LA COMUNIDAD
+      </a>
+    </div>
+
+    <ContentSection>
+      <h2>💸 El Secreto del &quot;Cash Flow&quot; Semanal</h2>
+      <p>
+        En Japón los sueldos se pagan a mes vencido (día 25). Si llegás a principio de mes, podés estar 50 días sin un yen.
+      </p>
+      <AlertBox variant="money" icon="💵">
+        <p>
+          <strong>La Estrategia:</strong> Dedicá tus mañanas a buscar un trabajo estable (Baito) y tus tardes a <b>Uber Eats / Rocket</b>. Esto te garantiza ingresos semanales para comida y transporte.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🚀 Delivery: Tu Cajero Automático</h2>
+      <AlertBox variant="danger" icon="⚠️">
+        <p>
+          <strong>⚠️ ADVERTENCIA:</strong> No inicies el registro hasta tener:
+          <b>Zairyu Card con dirección registrada, cuenta bancaria y teléfono japonés.</b>
+          Si subís fotos incompletas, Uber puede bloquear tu identidad de forma permanente.
+        </p>
+      </AlertBox>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7">
+        <div
+          class="rounded-[20px] p-9 text-center text-white"
+          style="background: linear-gradient(135deg, #06C167 0%, #044a28 100%);"
+        >
+          <h3 class="!text-white !mt-0 !mb-3 !text-2xl">Uber Eats</h3>
+          <p class="!text-white/95 !mb-6">Volumen masivo. Ideal para el 80% de tus horas de trabajo.</p>
+          <a
+            href="https://www.uber.com/signup/drive/deliver/?invite_code=feb9dev7fcyx"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block bg-white hover:bg-slate-100 text-ink px-8 py-3.5 rounded-full font-extrabold"
+          >
+            REGISTRARSE
+          </a>
+        </div>
+
+        <div
+          class="rounded-[20px] p-9 text-center text-white"
+          style="background: linear-gradient(135deg, #FF4B2B 0%, #8b1200 100%);"
+        >
+          <h3 class="!text-white !mt-0 !mb-3 !text-2xl">Rocket Now</h3>
+          <p class="!text-white/95 !mb-6">Excelente para complementar y optimizar tiempos.</p>
+          <a
+            href="https://rocketnowdriver.app.link/kwKqEa2Lt0b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block bg-white hover:bg-slate-100 text-ink px-8 py-3.5 rounded-full font-extrabold"
+          >
+            REGISTRARSE
+          </a>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🏦 Administración Básica</h2>
+      <h3>Cuenta Bancaria (Yucho Gin-ko)</h3>
+      <p>
+        La mayoría de bancos piden 6 meses de residencia. La excepción es <b>JP Post Bank (Yucho)</b>. Podés abrirla apenas llegás presentando tu Zairyu Card y My Number.
+      </p>
+
+      <h3>Currículum (Rirekisho)</h3>
+      <AlertBox variant="tip" icon="📄">
+        <p>
+          <strong>Hack Profesional:</strong> No compres papeles. Andá a un Konbini (Lawson/7-Eleven), usá la máquina multifunción y buscá &quot;Print Services &gt; Rirekisho&quot;. Te imprime el formato oficial por monedas.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🔍 Buscadores y Portales</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Plataforma</th>
+              <th>Nivel Japonés</th>
+              <th>Especialidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TownWork</strong></td>
+              <td>N3 / Intermedio</td>
+              <td>Restaurantes, logística, tiendas. El más grande.</td>
+            </tr>
+            <tr>
+              <td><strong>Baitoru</strong></td>
+              <td>N4 / Básico</td>
+              <td>Muy visual. Podés ver videos del staff antes de aplicar.</td>
+            </tr>
+            <tr>
+              <td><strong>Yolo Japan</strong></td>
+              <td>Nulo / N5</td>
+              <td>Hecho para extranjeros. Trabajos simples y encuestas pagas.</td>
+            </tr>
+            <tr>
+              <td><strong>GaijinPot</strong></td>
+              <td>Inglés / Nulo</td>
+              <td>Educación y puestos corporativos &quot;foreign-friendly&quot;.</td>
+            </tr>
+            <tr>
+              <td><strong>JapanDev / TokyoDev</strong></td>
+              <td>Inglés</td>
+              <td>Específico para perfiles tecnológicos (IT).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🏔️ Resort Baito: Ahorro Agresivo</h2>
+      <p>
+        Es la mejor opción para visas Working Holiday. Trabajás en Ryokans (hoteles tradicionales), centros de esquí o granjas.
+      </p>
+      <AlertBox variant="money" icon="🏔️">
+        <p>
+          <strong>El Gran Hack:</strong> El <b>alojamiento y la comida son GRATIS</b>. Gasto mensual = ¥0. Podés ahorrar casi todo tu sueldo (≈ ¥150,000 - ¥200,000 al mes).
+        </p>
+      </AlertBox>
+      <h3>Agencias Recomendadas:</h3>
+      <ul class="check-list">
+        <li><b>Resort Baito Dive (Apptli):</b> El mejor soporte y paciencia con extranjeros.</li>
+        <li><b>Humanic (Rizoba.com):</b> La base de datos más grande de todo Japón.</li>
+        <li><b>Alpha Resort:</b> Especialistas en Onsens de lujo. Suelen pagar un poco más.</li>
+        <li><b>Agri-Navi:</b> Específico para granjas y agricultura (Hokkaido/Nagano).</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🏭 Fábricas y Turno Nocturno (Yakin)</h2>
+      <p>
+        Dinero seguro sin hablar japonés. Generalmente se entra por agencias (Haken) como <b>World Intec</b>.
+      </p>
+      <AlertBox variant="tip" icon="🌙">
+        <p>
+          <strong>El Extra del 25%:</strong> Por ley, trabajar entre las 10 PM y las 5 AM paga un <b>25% más</b> por hora. Si el básico es ¥1,200, de noche cobrás ¥1,500.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🏢 Hello Work</h2>
+      <p>
+        Es la oficina de empleo del gobierno. Tienen una base de datos gigante y, en sedes como la de <b>Shinjuku</b> o <b>Ueno</b>, ofrecen traductores gratuitos en español para ayudarte con la entrevista y el CV.
+      </p>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🗣️ Vocabulario de Supervivencia</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-slate-100 p-4 rounded-xl"><b>Baito:</b> Trabajo part-time.</div>
+        <div class="bg-slate-100 p-4 rounded-xl"><b>Shifuto:</b> El turno.</div>
+        <div class="bg-slate-100 p-4 rounded-xl"><b>Zangyo:</b> Horas extra.</div>
+        <div class="bg-slate-100 p-4 rounded-xl"><b>Mensetsu:</b> Entrevista.</div>
+      </div>
+    </ContentSection>
+  </main>
+</BaseLayout>

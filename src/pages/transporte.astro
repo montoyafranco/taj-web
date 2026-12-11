@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import AlertBox from '../components/AlertBox.astro';
+---
+
+<BaseLayout
+  title="Guía de Transporte en Japón 2026 | Te Ayudo Japón"
+  description="Domina los trenes, Mobile Suica, reglas de bicicletas y cómo viajar barato por Japón (Willer Bus, Seishun 18)."
+  canonicalPath="/transporte"
+>
+  <GuideHeader
+    title="Transporte y Movilidad"
+    subtitle="Domina el sistema de trenes más eficiente del mundo y ahorra dinero cada día."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <ContentSection>
+      <h2>1. Tarjetas IC (Suica y Pasmo)</h2>
+      <p>
+        En Japón ya no se usan tickets de papel. Todo funciona con tarjetas de contacto que también sirven para pagar en Konbinis y máquinas de vending.
+      </p>
+
+      <AlertBox variant="danger" icon="⚠️">
+        <p>
+          <strong>⚠️ Crisis de Chips 2026:</strong><br />
+          Sigue siendo difícil conseguir tarjetas físicas (plástico). Si no tienes una, la solución es 100% digital.
+        </p>
+      </AlertBox>
+
+      <h3>📱 Mobile Suica (El Hack Definitivo)</h3>
+      <p>Si tienes iPhone 8 o superior, no necesitas tarjeta física:</p>
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
+            1
+          </span>
+          <div>Abre <b>Apple Wallet</b> y pulsa el botón &quot;+&quot;.</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
+            2
+          </span>
+          <div>Elige &quot;Tarjeta de tránsito&quot; y busca &quot;Suica&quot; o &quot;Pasmo&quot;.</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
+            3
+          </span>
+          <div>
+            <strong>TIP 200%:</strong> Las tarjetas <b>VISA extranjeras</b> suelen fallar al cargar saldo. Usa <b>Mastercard o AMEX</b> para evitar errores de pago.
+          </div>
+        </li>
+      </ol>
+      <p>
+        Si eres Android, solo funcionará si tu teléfono fue comprado en Japón (tecnología <em>FeliCa</em>).
+      </p>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Tipos de Trenes (No te equivoques)</h2>
+      <p>
+        En el mismo andén pueden pasar trenes que paran en todas las estaciones y otros que se saltan la tuya. Fijate en los carteles:
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>En Japonés</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Local</strong></td>
+              <td>各駅停車 (Kakueki)</td>
+              <td>Para en ABSOLUTAMENTE todas las estaciones. Es el más lento.</td>
+            </tr>
+            <tr>
+              <td><strong>Rapid / Express</strong></td>
+              <td>快速 / 急行</td>
+              <td>Se salta las estaciones pequeñas. Cuesta lo mismo que el local.</td>
+            </tr>
+            <tr>
+              <td><strong>Limited Express</strong></td>
+              <td>特急 (Tokkyu)</td>
+              <td>
+                Es muy rápido, pero <b>requiere un ticket extra</b>. Si te subes solo con la Suica, el guarda te cobrará multa.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. El Hack del &quot;Teiki-ken&quot; (Pase Mensual)</h2>
+      <p>
+        Si tienes un trabajo fijo, la empresa por ley te paga el transporte. Ellos te darán el dinero para comprar el <b>Commuter Pass</b>.
+      </p>
+
+      <AlertBox variant="tip" icon="💡">
+        <p>
+          <strong>💡 El Truco del Viajero Inteligente:</strong><br />
+          El pase mensual te da viajes <b>ILIMITADOS</b> entre tu estación A y B. Puedes bajar y subir en cualquier estación intermedia sin pagar un yen extra.<br />
+          <em>Tip:</em> Si vives en Adachi y trabajas en Shinjuku, busca una ruta que pase por Akihabara para poder ir de paseo gratis los findes.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Bicicletas: Ahorro y Reglas</h2>
+      <p>
+        Es el transporte más barato. Puedes conseguir una &quot;Mamachari&quot; (bici de ciudad) usada en grupos de Facebook o <em>Jimoty</em> por ¥5,000.
+      </p>
+
+      <h3>Registro y Seguro (Obligatorios)</h3>
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
+            1
+          </span>
+          <div>
+            <strong>Bo-han Toroku:</strong> Registro contra robos (¥600). Debe estar a tu nombre.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
+            2
+          </span>
+          <div>
+            <strong>Seguro Civil:</strong> Es obligatorio en Tokio. Si causas un accidente, el seguro cubre los daños. Se compra en el 7-Eleven o Lawson.
+          </div>
+        </li>
+      </ol>
+
+      <AlertBox variant="danger" icon="🚫">
+        <p>
+          <strong>🚫 El &quot;Camión de la Basura&quot;:</strong><br />
+          Si dejas la bici mal estacionada en la calle, el ayuntamiento se la lleva. La multa de rescate suele ser de <b>¥5,000</b>. Busca siempre los <em>Churinjo</em> (estacionamientos) de ¥100 por día.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Viajar por Japón sin quedar en quiebra</h2>
+      <p>Olvidate del Shinkansen (Tren Bala) si estás cuidando el mango. Estas son las opciones reales:</p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Medio</th>
+              <th>Costo Medio</th>
+              <th>Hack</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bus Nocturno</strong></td>
+              <td>¥3,000 - ¥6,000</td>
+              <td>
+                Usa <b>Willer Express</b>. Ahorras una noche de hotel y llegas a destino a las 7 AM.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Seishun 18 Kippu</strong></td>
+              <td>¥2,410 por día</td>
+              <td>
+                Solo disponible en vacaciones. Viajes ilimitados en trenes locales por todo Japón.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Vuelos Low Cost</strong></td>
+              <td>¥4,500+</td>
+              <td>
+                <b>Peach o Jetstar</b>. A veces es más barato que el bus si compras con un mes de antelación.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+  </main>
+</BaseLayout>

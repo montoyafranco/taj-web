@@ -1,0 +1,31 @@
+---
+export interface Props {
+  variant?: 'tip' | 'money' | 'danger' | 'warning';
+  icon: string;
+  class?: string;
+}
+
+const { variant = 'tip', icon, class: className = '' } = Astro.props;
+
+const variantStyles: Record<'tip' | 'money' | 'danger' | 'warning', string> = {
+  tip: 'bg-blue-50 border-blue-800 text-blue-900',
+  money: 'bg-green-50 border-green-800 text-green-900',
+  danger: 'bg-red-50 border-red-800 text-red-900',
+  warning: 'bg-amber-50 border-amber-700 text-amber-900',
+};
+---
+
+<div
+  class:list={[
+    'p-5 sm:p-6 rounded-2xl my-6 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-3 sm:gap-5 items-start border-l-[6px] leading-relaxed',
+    variantStyles[variant],
+    className,
+  ]}
+>
+  <div class="text-3xl flex items-center justify-center sm:justify-start leading-none" aria-hidden="true">
+    {icon}
+  </div>
+  <div class="text-center sm:text-left [&>p]:text-inherit [&>p]:mb-2 [&>p:last-child]:mb-0">
+    <slot />
+  </div>
+</div>

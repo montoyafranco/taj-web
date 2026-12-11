@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada | Te Ayudo Japón"
+  description="La página que buscas no existe o cambió de dirección."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <main class="min-h-[70vh] flex items-center justify-center px-6 py-16">
+    <div class="bg-white p-10 sm:p-12 rounded-[20px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-slate-200/80 max-w-[500px] w-full text-center">
+      <span class="text-6xl block mb-3" aria-hidden="true">🗾❓</span>
+      <h1 class="text-7xl sm:text-8xl font-extrabold text-primary leading-none mb-4">404</h1>
+      <h2 class="text-2xl font-semibold text-ink mb-4">¡Te perdiste en Tokio!</h2>
+      <p class="text-ink-muted mb-8 leading-relaxed">
+        La página que buscas no existe, cambió de nombre o se tomó el último tren de la noche sin avisar.
+      </p>
+      <a
+        href="/"
+        class="inline-block bg-primary hover:bg-primary-dark text-white px-9 py-4 rounded-full font-semibold shadow-[0_5px_15px_rgba(74,85,162,0.3)] hover:-translate-y-0.5"
+      >
+        Volver al Inicio
+      </a>
+    </div>
+  </main>
+</BaseLayout>

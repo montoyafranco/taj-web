@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import AlertBox from '../components/AlertBox.astro';
+---
+
+<BaseLayout
+  title="Working Holiday Japón 2026: Guía Completa de Aplicación"
+  description="Requisitos, fondos y el hack del seguro médico para la Visa Working Holiday Japón. Información real para Argentina y Latam."
+  canonicalPath="/working-holiday"
+>
+  <GuideHeader
+    title="Working Holiday Japón"
+    subtitle="La guía definitiva para aplicar con éxito y vivir un año en Japón."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <ContentSection>
+      <h2>📋 Requisitos Generales</h2>
+      <ul class="check-list">
+        <li><strong>Nacionalidad:</strong> Argentina, Chile, Uruguay, España, etc.</li>
+        <li><strong>Edad:</strong> 18 a 30 años (inclusive al aplicar).</li>
+        <li><strong>Sin hijos:</strong> No se permiten dependientes.</li>
+        <li><strong>Fondos:</strong> Demostrar solvencia para los primeros meses.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>🏥 Salud y Seguro: El caso Argentina</h2>
+      <p>
+        A diferencia de otras visas Working Holiday del mundo, para Japón la exigencia del seguro médico depende de tu pasaporte.
+      </p>
+
+      <AlertBox variant="tip" icon="🇦🇷">
+        <p>
+          <strong>Para Argentinos:</strong> La Embajada de Japón en Argentina <b>NO exige</b> contratar un seguro internacional por adelantado. En su lugar, deberás firmar una <b>declaración jurada</b> comprometiéndote a inscribirte en el Seguro Nacional de Salud (NHI) apenas llegues a Japón.
+        </p>
+      </AlertBox>
+
+      <h3>Seguro Nacional de Salud (NHI)</h3>
+      <p>Este seguro es obligatorio para todos los residentes. Se tramita en la municipalidad de tu barrio.</p>
+      <ul class="check-list">
+        <li>Cubre el 70% de las facturas médicas y dentales.</li>
+        <li>La cuota para recién llegados es de aprox. ¥2,000 al mes.</li>
+      </ul>
+
+      <AlertBox variant="money" icon="🏥">
+        <p>
+          <strong>Otros Pasaportes:</strong> Si aplicas con pasaporte de <b>España o Chile</b>, revisa bien los requisitos, ya que suelen pedir la póliza internacional paga por el año completo al momento de la cita.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>💰 Fondos Económicos (Filtro 2026)</h2>
+      <p>Debes demostrar que tienes el dinero en una cuenta bancaria a tu nombre.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Situación</th>
+              <th>Monto Requerido (Referencia)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Con pasajes de avión</b></td>
+              <td>Aprox. USD 2,000 en el banco.</td>
+            </tr>
+            <tr>
+              <td><b>Sin pasajes</b></td>
+              <td>Aprox. USD 4,000 (Suman el valor del ticket).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>📅 Plan de Viaje y Motivación</h2>
+      <AlertBox variant="tip" icon="📄">
+        <p>
+          <strong>Consejo Diligente:</strong> El plan de viaje debe ser 80% turismo. Mencioná que vas a ir a festivales, visitar Kioto y que el trabajo será solo para solventar esos viajes. No lo presentes como una &quot;búsqueda laboral&quot;.
+        </p>
+      </AlertBox>
+
+      <h3>Checklist de Carpeta</h3>
+      <ul class="check-list">
+        <li>Formulario de solicitud (con foto 4.5x4.5).</li>
+        <li>Pasaporte y fotocopia.</li>
+        <li>Currículum Vitae.</li>
+        <li>Carta de motivación.</li>
+        <li>Plan de viaje detallado mes por mes.</li>
+        <li>Certificado médico y de antecedentes penales.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection class="bg-slate-50">
+      <h2>🆘 Problemas Típicos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Cumplir 31 años</h3>
+          <p>
+            Podés aplicar hasta el día antes de cumplir los 31. Una vez emitida, la visa tiene validez de un año para entrar a Japón.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Bancos Digitales</h3>
+          <p>
+            Si usas bancos como Brubank o Mercado Pago, pedí un certificado de saldo oficial. Algunas embajadas son estrictas con los resúmenes de aplicaciones.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-xl">Rechazos</h3>
+          <p>
+            Si te rechazan, no podés volver a aplicar por 6 meses. La causa #1 es un plan de viaje que no convence al cónsul.
+          </p>
+        </div>
+      </div>
+    </ContentSection>
+  </main>
+</BaseLayout>
