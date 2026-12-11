@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ContentSection from '../../components/ContentSection.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Desde cuándo rige la Working Holiday de Japón para Panamá y cómo se asignan los 100 cupos?',
+    answer:
+      'El convenio entre Panamá y Japón entró en vigencia en noviembre de 2026 con un cupo de 100 visas anuales. La asignación en la Embajada de Japón en Ciudad de Panamá se realiza por orden de llegada cumpliendo íntegramente los requisitos documentales.',
+  },
+  {
+    question: '¿Cuántos fondos debo demostrar si aplico con pasaporte panameño?',
+    answer:
+      'Debés acreditar al menos B/. 4.200 (equivalente en USD) si no tenés pasaje comprado, o B/. 2.200 con pasaje de ida y vuelta emitido más fondos de manutención inicial (~B/. 2.000), mediante extractos bancarios de los últimos 3 meses.',
+  },
+  {
+    question: '¿Cómo funciona el nuevo convenio de Brasil iniciado en diciembre de 2026?',
+    answer:
+      'El acuerdo bilateral Japón–Brasil comenzó en diciembre de 2026 con un cupo anual de 500 visas (con una apertura inicial de 100 cupos). La solicitud es gratuita ante las representaciones diplomáticas de Japón en Brasil (Embajada en Brasilia y Consulados Generales según jurisdicción) bajo sus requisitos bilaterales oficiales.',
+  },
+  {
+    question: '¿Las fechas del Plan de Viaje de Panamá tienen que coincidir con los pasajes?',
+    answer:
+      'Sí. La Embajada en Ciudad de Panamá exige explícitamente que las fechas del Plan de Viaje coincidan con las fechas de entrada/salida de los pasajes o reservas presentadas y respeten la vigencia de ingreso tras la emisión.',
+  },
+  {
+    question: '¿Puedo presentar la Declaración Jurada del NHI en Panamá en vez de un seguro privado?',
+    answer:
+      'Sí, el instructivo contempla presentar la Declaración Jurada de inscripción al Seguro Nacional de Salud japonés (NHI) firmada a mano o una póliza de seguro médico internacional equivalente.',
+  },
+  {
+    question: '¿Qué pasa si tengo doble nacionalidad brasileña o panameña y vivo en otro país?',
+    answer:
+      'Las Working Holiday bilaterales exigen presentar el trámite ante la embajada o consulado correspondiente al país de la nacionalidad con la que aplicás, cumpliendo el requisito de residencia habitual que fije cada misión diplomática.',
+  },
+];
+---
+
+<BaseLayout
+  title="Working Holiday Japón Panamá y Brasil 2026–2027: Nuevos Convenios y Requisitos | Te Ayudo Japón"
+  description="Guía completa de los nuevos convenios Working Holiday Japón para Panamá (100 cupos/año desde nov 2026, B/. 4.200 o B/. 2.200 + pasaje) y Brasil (500 cupos/año desde dic 2026, gratuita)."
+  keywords="working holiday japon panama 2026 2027, working holiday japon brasil 2026 2027, visa working holiday japon panameños, working holiday japao brasil 500 vagas, embajada japon ciudad de panama"
+  canonicalPath="/working-holiday/panama-brasil"
+  isGuide={true}
+  articleTitle="Working Holiday Japón para Panamá y Brasil (Nuevos Convenios 2026–2027)"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday' },
+    { name: 'Panamá y Brasil', url: 'https://teayudojapon.com/working-holiday/panama-brasil' },
+  ]}
+>
+  <GuideHeader
+    badge="🇵🇦🇧🇷 Nuevos Convenios Fines 2026 • Ciclo 2027"
+    title="Working Holiday Japón: Panamá y Brasil"
+    subtitle="Guía práctica de los dos acuerdos más recientes de Japón en América Latina: 100 cupos/año por orden de llegada en Panamá y 500 cupos/año gratuitos en Brasil."
+    backHref="/working-holiday?pais=panama-brasil"
+    backLabel="← Volver al Selector Working Holiday"
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Nuevos Convenios Panamá y Brasil"
+      badge="TL;DR • Vigentes desde fines de 2026"
+      costoOficial="Brasil: Gratuita · Panamá: verificar tasa consular vigente en sede"
+      fondosDemostrables="Panamá: B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta + ~B/. 2.000 (extracto 3 meses)"
+      tiempoTramite="Panamá: 100 cupos/año (nov 2026) · Brasil: 500 cupos/año (dic 2026, apertura inicial 100)"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Embajada de Japón en Panamá"
+      fuenteOficialUrl="https://www.panama.emb-japan.go.jp/"
+    >
+      <p>
+        <strong>Dos hitos históricos en la región:</strong> Panamá estrenó su programa en <strong>noviembre de 2026</strong> (orden de llegada) y Brasil inició el suyo en <strong>diciembre de 2026</strong> con <strong>500 cupos anuales</strong> gratuitos (apertura inicial de 100 cupos).
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection>
+      <h2>1. Panorama Oficial: Panamá (Nov 2026) y Brasil (Dic 2026)</h2>
+      <p>
+        A diferencia de los convenios históricos de Argentina o Chile, los programas de <strong>Panamá y Brasil</strong> arrancaron recién a fines de 2026, por lo que hay mucha confusión en redes sociales. Estas son las reglas oficiales confirmadas para cada país:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-lg">🇵🇦 Panamá (100 cupos/año · Noviembre 2026)</h3>
+          <ul class="bullet-list !mb-0 text-sm">
+            <li><strong>Cupos:</strong> 100 visas anuales asignadas <strong>por orden de llegada</strong> en la Embajada de Japón en Ciudad de Panamá.</li>
+            <li><strong>Edad:</strong> 18 a 30 años inclusive al momento de presentar la carpeta.</li>
+            <li><strong>Solvencia:</strong> B/. 4.200 sin pasaje o B/. 2.200 con pasaje ida y vuelta comprado + manutención inicial (~B/. 2.000), con extracto bancario de los últimos 3 meses.</li>
+            <li><strong>Coincidencia de fechas:</strong> El Plan de Viaje debe coincidir exactamente con las fechas de tus pasajes.</li>
+          </ul>
+        </div>
+
+        <div class="bg-emerald-50/60 border border-emerald-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-emerald-900 !text-lg">🇧🇷 Brasil (500 cupos/año · Diciembre 2026)</h3>
+          <ul class="bullet-list !mb-0 text-sm text-emerald-950">
+            <li><strong>Cupos:</strong> 500 visas anuales (convenio iniciado en diciembre de 2026 con apertura inicial de 100 cupos).</li>
+            <li><strong>Arancel:</strong> Solicitud <strong>gratuita</strong> ante las representaciones diplomáticas de Japón en Brasil (Embajada en Brasilia y Consulados Generales según tu estado).</li>
+            <li><strong>Edad y espíritu:</strong> 18 a 30 años inclusive, residencia en Brasil, intención primordial vacacional y primera vez en el programa.</li>
+            <li><strong>Fuente oficial Brasil:</strong>{' '}
+              <a
+                href="https://www.br.emb-japan.go.jp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold underline text-emerald-800 hover:text-primary"
+              >
+                Embajada de Japón en Brasilia ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Tabla de Requisitos Documentales Explícitos (Panamá y Base Bilateral)</h2>
+      <p>
+        En la Embajada en Ciudad de Panamá (y como checklist de referencia para los requisitos bilaterales de Brasil, validando los formularios locales de tu consulado brasileño) debés preparar la carpeta completa sin abrochar ni engrapar hojas:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Requisito Explícito</th>
+              <th>Regla Formal en Ventanilla</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasaporte vigente</strong></td>
+              <td>Pasaporte panameño vigente (o brasileño si aplicás en Brasil) con páginas libres.</td>
+              <td>Original en perfecto estado; ideal &gt;1 año de vigencia.</td>
+            </tr>
+            <tr>
+              <td><strong>Cédula de identidad vigente</strong></td>
+              <td>Cédula panameña vigente (o RG en Brasil) acreditando residencia local.</td>
+              <td>Original + copia legible.</td>
+            </tr>
+            <tr>
+              <td><strong>Formulario de solicitud</strong></td>
+              <td>Formulario consular completo sin campos vacíos ambiguos.</td>
+              <td><strong>Firmado de puño y letra</strong> (no digital).</td>
+            </tr>
+            <tr>
+              <td><strong>Foto carnet</strong></td>
+              <td>Foto reciente fondo blanco liso, rostro despejado.</td>
+              <td>Impresa en papel fotográfico real y pegada sin ganchos.</td>
+            </tr>
+            <tr>
+              <td><strong>Currículum Vitae (CV)</strong></td>
+              <td>Historial de estudios y trabajos actualizado.</td>
+              <td>Formato oficial ordenado cronológicamente.</td>
+            </tr>
+            <tr>
+              <td><strong>Plan de viaje</strong></td>
+              <td>Itinerario estimado mes a mes por Japón.</td>
+              <td><strong>Fechas coincidentes</strong> con los pasajes o reservas.</td>
+            </tr>
+            <tr>
+              <td><strong>Nota de motivación</strong></td>
+              <td>Carta explicando interés cultural y planes al volver.</td>
+              <td>Enfoque turístico/cultural (regla 80/20).</td>
+            </tr>
+            <tr>
+              <td><strong>Declaración NHI o seguro internacional</strong></td>
+              <td>Declaración jurada de inscripción al NHI <strong>firmada a mano</strong> o póliza médica internacional.</td>
+              <td>Cobertura garantizada al residir en Japón.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado médico</strong></td>
+              <td>Certificado de buena salud física general.</td>
+              <td>Emitido por médico habilitado con fecha reciente.</td>
+            </tr>
+            <tr>
+              <td><strong>Antecedentes penales nacional</strong></td>
+              <td>Récord policivo / certificado nacional de antecedentes penales vigente.</td>
+              <td>Emitido por la autoridad nacional competente.</td>
+            </tr>
+            <tr>
+              <td><strong>Extracto bancario (3 meses)</strong></td>
+              <td>Panamá: B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta + ~B/. 2.000 manutención.</td>
+              <td>A nombre del titular cubriendo los últimos 3 meses.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Solvencia Económica y Cuidado con el Orden de Llegada</h2>
+      <p>
+        En <strong>Panamá</strong>, como los primeros 100 cupos anuales se asignan <strong>por orden de llegada</strong>, el mayor error es perder el turno por un detalle bancario o una discrepancia de fechas:
+      </p>
+      <ul class="check-list">
+        <li><strong>B/. 4.200 vs. B/. 2.200 + pasaje:</strong> Al estar la economía panameña dolarizada, presentá tus estados de cuenta oficiales de los últimos 3 meses en balboas/dólares con membrete del banco y tu nombre completo.</li>
+        <li><strong>Coincidencia exacta de fechas:</strong> Si presentás pasaje o reserva ida y vuelta para bajar el piso bancario a B/. 2.200 + ~B/. 2.000 de manutención inicial, verificá que el día de llegada del vuelo sea exactamente el día 1 de tu Plan de Viaje y del Formulario.</li>
+        <li><strong>Brasil (500 cupos gratuitos):</strong> Verificá antes tu jurisdicción consular (Brasilia, São Paulo, Río de Janeiro, Curitiba, Manaos, Recife, Belém o Porto Alegre), ya que cada Consulado General en Brasil publica su propio calendario y sistema de atención.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Cómo Armar el Plan de Viaje y la Carta de Motivación sin Rebotes</h2>
+      <p>
+        Al tratarse de convenios nuevos con cupos acotados (especialmente los 100 lugares de Panamá), las secciones consulares aplican el mismo criterio estricto de Japón: <strong>la Working Holiday es para vacacionar e intercambiar cultura, no para trabajar tiempo completo todo el año</strong>.
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Fórmula 80/20:</strong> Armá un itinerario realista por estaciones (Kanto/Tokio, Kansai/Kioto-Osaka, Alpes Japoneses, Hokkaido o Kyushu) mostrando curiosidad por la historia, gastronomía, idioma y tradiciones locales.</li>
+        <li><strong>El trabajo como apoyo:</strong> Aclará que llevás ahorros propios y que eventualmente harías un <em>part-time</em> breve para practicar japonés o solventar traslados internos.</li>
+        <li><strong>Prohibido escribir:</strong> &quot;Voy a ahorrar yenes trabajando todo el año&quot; o &quot;Busco quedarme a vivir permanentemente en Japón&quot;.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Tips de Trinchera al Aterrizar en Japón</h2>
+      <p>
+        Apenas pises Japón con tu visa aprobada, aplican exactamente las mismas reglas prácticas que para cualquier residente Working Holiday:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Kuyakusho en 14 días, NHI y Yucho Bank:</strong> Empadronate en la municipalidad, inscribite al NHI (sobre todo si presentaste la declaración jurada en vez de seguro privado) y abrí cuenta bancaria en <strong>Yucho Bank</strong>. Ver{' '}
+          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Koban y NHK:</strong> Ante extravío de la Zairyu Card denunciá en la <strong>Koban</strong> más cercana; si pasan cobradores de NHK decí <strong>&quot;TV arimasen&quot;</strong> sin firmar nada.
+        </li>
+        <li>
+          <strong>Himawari, Gyomu Super, Hangaku y Jimoty ¥0:</strong> Buscá médicos en tu idioma con <strong>Himawari</strong> (<a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>), hacé las compras en <strong>Gyomu Super</strong> cazando etiquetas <strong>Hangaku</strong> (50% off nocturno) y equipá tu habitación a ¥0 en <strong>Jimoty</strong> (<a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a>).
+        </li>
+        <li>
+          <strong>Cash flow semanal y prohibiciones:</strong> Recordá la prohibición absoluta de trabajar en entretenimiento adulto o apuestas. Para generar ingresos semanales rápidos podés usar <strong>Uber Eats</strong> y <strong>Rocket Now</strong> (<a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a>) y revisar la retención del 20,42% en{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: Working Holiday Panamá y Brasil"
+      subtitle="Dudas sobre los nuevos convenios de fines de 2026, cupos por orden de llegada y solvencia."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Working Holiday Japón desde Panamá o Brasil"
+      title="¿Querés validar tu Plan de Viaje y carpeta antes de presentarte en Ciudad de Panamá o Brasil?"
+      description="Revisamos tus anexos, la coincidencia de fechas con tus vuelos, la carta de motivación y tu estrategia de llegada a Tokio para que no pierdas el cupo por un error formal."
+      whatsappLabel="Consultar carpeta Panamá / Brasil por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada de Japón en Panamá / Embajada en Brasil"
+      officialSourceUrl="https://www.panama.emb-japan.go.jp/"
+      extraNote="Para postulantes de Brasil, consultá también https://www.br.emb-japan.go.jp/ y la jurisdicción de tu Consulado General."
+    />
+  </main>
+</BaseLayout>

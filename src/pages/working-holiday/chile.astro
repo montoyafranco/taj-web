@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ContentSection from '../../components/ContentSection.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Cuántos cupos hay por año para chilenos y cómo se saca la cita en Santiago?',
+    answer:
+      'La Embajada de Japón en Santiago otorga 200 visas Working Holiday al año. El agendamiento se realiza exclusivamente a través del formulario online de cita previa habilitado por la Sección Consular, y tanto la entrega de la carpeta como el retiro del pasaporte son estrictamente personales.',
+  },
+  {
+    question: '¿Cuándo y cómo se pagan los CLP 94.000 del arancel consular?',
+    answer:
+      'No pagás nada el día que entregás los papeles. Si tu visa es aprobada, abonás CLP 94.000 únicamente en efectivo el día del retiro en ventanilla (no aceptan tarjetas de débito, crédito ni transferencias), junto con tu comprobante de retiro y el certificado del seguro internacional de viaje por 1 año.',
+  },
+  {
+    question: '¿Puedo demostrar solvencia económica con Cuenta RUT o con aval de mis padres?',
+    answer:
+      'Sí. La embajada acepta cartolas o extractos de los últimos 3 meses de cuenta corriente, ahorro, Cuenta Vista, Cuenta RUT o depósito a plazo (siempre con tu nombre y dirección; no sirven tarjetas de crédito ni créditos de consumo). También podés presentar aval económico de tus padres adjuntando tu certificado de nacimiento, una carta de garante notarial original y las cartolas de los últimos 3 meses de ellos.',
+  },
+  {
+    question: '¿Tengo que comprar el seguro médico internacional antes de presentar la carpeta?',
+    answer:
+      'Para la cita inicial de presentación no necesitás haberlo comprado todavía, pero es requisito obligatorio exhibir el certificado de Seguro Internacional de Viaje contratado por 1 año completo el día que vas a retirar la visa aprobada. Sin la póliza impresa y los CLP 94.000 en efectivo no te entregan el pasaporte.',
+  },
+  {
+    question: '¿El Certificado de Antecedentes Penales de Chile necesita apostilla de La Haya?',
+    answer:
+      'No. La Embajada de Japón en Santiago solicita el Certificado de Antecedentes para fines especiales o particulares emitido por el Registro Civil chileno sin apostilla. Verificá que sea reciente al momento de tu cita.',
+  },
+  {
+    question: '¿Puedo trabajar sin límite de horas en Japón y luego aplicar a Alemania desde Tokio?',
+    answer:
+      'La Working Holiday no tiene un tope fijo de 28 horas semanales como la visa de estudiante, siempre que el trabajo sea complementario al viaje y no sea en locales de entretenimiento adulto o apuestas. Y antes de terminar tu año en Japón, podés usar tu Zairyu Card vigente para tramitar la Working Holiday de Alemania directo desde Tokio.',
+  },
+];
+---
+
+<BaseLayout
+  title="Working Holiday Japón para Chilenos 2027: Requisitos, Cartolas y Cita | Te Ayudo Japón"
+  description="Guía completa para chilenos (Ciclo 2027): 200 cupos en Santiago, cita online, arancel CLP 94.000 en efectivo, cartolas o aval notarial de padres, seguro por 1 año y tips al llegar a Tokio."
+  keywords="working holiday japon chile 2027, visa working holiday japon chilenos, embajada japon santiago cita, clp 94000 working holiday japon, aval padres working holiday japon chile"
+  canonicalPath="/working-holiday/chile"
+  isGuide={true}
+  articleTitle="Working Holiday Japón para Chilenos (Ciclo 2027): Requisitos y Guía de Trinchera"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday' },
+    { name: 'Chile 2027', url: 'https://teayudojapon.com/working-holiday/chile' },
+  ]}
+>
+  <GuideHeader
+    badge="🇨🇱 Chile • Embajada de Japón en Santiago (Ciclo 2027)"
+    title="Working Holiday Japón para Chilenos"
+    subtitle="Paso a paso oficial y de trinchera: 200 cupos anuales, cita previa online, CLP 94.000 al retirar, aval notarial de padres, carpeta sin corchetes y supervivencia desde el Día 1."
+    backHref="/working-holiday?pais=chile"
+    backLabel="← Volver al Selector Working Holiday"
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Working Holiday Japón — Chile (2027)"
+      badge="TL;DR • Embajada en Santiago"
+      costoOficial="CLP 94.000 (solo en efectivo al retirar el visado aprobado)"
+      fondosDemostrables="Cartolas últimos 3 meses (Corriente, Ahorro, Vista, RUT o DAP) o aval notarial de padres"
+      tiempoTramite="200 cupos/año · Cita previa online · Presentación y retiro personal"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Embajada de Japón en Chile"
+      fuenteOficialUrl="https://www.cl.emb-japan.go.jp/"
+    >
+      <p>
+        <strong>Regla clave en Santiago:</strong> No se engrapa ni corchetea ningún papel, los formularios van en español con tinta negra o azul y el <strong>Seguro Internacional por 1 año</strong> se exige obligatorio al momento del retiro junto con los CLP 94.000.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection>
+      <h2>1. Cómo Funciona el Convenio Chile–Japón (Ciclo 2027)</h2>
+      <p>
+        El acuerdo Working Holiday entre Chile y Japón permite a ciudadanos chilenos de <strong>18 a 30 años inclusive</strong> residir y viajar por Japón hasta por 1 año (365 días desde el ingreso), financiando parte de su estadía mediante trabajos ocasionales.
+      </p>
+      <ul class="check-list">
+        <li><strong>Cupo anual:</strong> <strong>200 visas por año</strong> gestionadas ante la Sección Consular de la Embajada de Japón en Santiago.</li>
+        <li><strong>Agendamiento exclusivo online:</strong> La hora se pide únicamente mediante el formulario online de cita previa de la Sección Consular. No atienden carpetas espontáneas sin cita.</li>
+        <li><strong>Trámite 100% personal:</strong> Tanto la entrega de documentos como el retiro del pasaporte visado deben realizarse personalmente en Santiago (no por terceros).</li>
+        <li><strong>Ventana de ingreso y entrada única:</strong> Una vez estampada la visa, tenés 90 días (3 meses) para ingresar a Japón; es de entrada única (si salís de paseo durante tu estadía debés pedir Permiso de Reingreso Especial en el aeropuerto).</li>
+      </ul>
+
+      <CalloutBox type="tip" title="Atención con la edad y viajes anteriores">
+        <p>
+          Podés postular hasta el día previo a cumplir 31 años, siempre que no hayas obtenido antes la Working Holiday de Japón y viajes sin hijos ni cónyuge dependientes bajo este visado.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Checklist Documental Explícito (Embajada en Santiago)</h2>
+      <p>
+        Ordená la carpeta exactamente según el instructivo oficial chileno. <strong>Regla de oro formal:</strong> no engrapar ni corchetear ninguna hoja (usá clips removibles o separadores plásticos simples si necesitás ordenar).
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Formato y Requisitos Explícitos</th>
+              <th>Vigencia / Regla Formal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasaporte chileno original</strong></td>
+              <td>Documento original en buen estado con al menos <strong>3 páginas en blanco</strong>.</td>
+              <td>Vigencia mínima de <strong>6 meses</strong> al postular (ideal &gt;1 año).</td>
+            </tr>
+            <tr>
+              <td><strong>Formulario de solicitud</strong></td>
+              <td>Rellenado en <strong>español</strong>. Escribir <strong>&quot;N/A&quot;</strong> o <strong>&quot;Ninguno&quot;</strong> donde no corresponda.</td>
+              <td><strong>Firma manuscrita</strong> en tinta negra o azul (sin firma digital).</td>
+            </tr>
+            <tr>
+              <td><strong>1 fotografía color</strong></td>
+              <td>Tamaño <strong>35 × 45 mm</strong> de estudio fotográfico en papel fotográfico de calidad.</td>
+              <td>Tomada en los últimos <strong>6 meses</strong>; fondo liso sin sombras.</td>
+            </tr>
+            <tr>
+              <td><strong>Reserva de pasaje de ida</strong></td>
+              <td>Comprobante de reserva aérea (no hace falta pagar ticket definitivo aún si usás reserva).</td>
+              <td>Debe mostrar fechas de tránsito y llegada a Japón coherentes con el plan.</td>
+            </tr>
+            <tr>
+              <td><strong>Currículum Vitae (CV)</strong></td>
+              <td>Formato oficial de la embajada redactado en <strong>español</strong>.</td>
+              <td>Sin vacíos cronológicos entre estudios y trabajos.</td>
+            </tr>
+            <tr>
+              <td><strong>Resumen de actividades mes a mes</strong></td>
+              <td>Formato oficial de la embajada detallando ciudades y actividades del año.</td>
+              <td>Enfoque 80% turismo/cultura y 20% trabajo ocasional.</td>
+            </tr>
+            <tr>
+              <td><strong>Declaración de intenciones</strong></td>
+              <td>Carta de motivación redactada a computador.</td>
+              <td>Extensión mínima obligatoria: <strong>1 página A4</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado de antecedentes penales</strong></td>
+              <td>Para fines especiales o particulares (Registro Civil).</td>
+              <td><strong>Sin apostilla</strong>; emitido recientemente.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado médico</strong></td>
+              <td>Certificado de aptitud física emitido por médico cirujano habilitado.</td>
+              <td>Debe confirmar buena salud general para viajar.</td>
+            </tr>
+            <tr>
+              <td><strong>Solvencia económica (3 meses)</strong></td>
+              <td>Cartolas/extractos bancarios de los últimos 3 meses (o aval de padres).</td>
+              <td>Con nombre y dirección visibles; no sirven tarjetas ni préstamos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="trampa" title="Qué llevás el día del retiro (sin esto no te dan el pasaporte)">
+        <p>
+          Cuando te aprueben la visa y te citen a retirar en la Embajada en Santiago, tenés que presentar tres cosas juntas: <strong>1)</strong> tu <strong>comprobante de retiro</strong>, <strong>2)</strong> <strong>CLP 94.000 en efectivo</strong> exacto y <strong>3)</strong> el <strong>certificado de Seguro Internacional de Viaje contratado por 1 año completo</strong>.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Cartolas Bancarias y Aval Económico de los Padres</h2>
+      <p>
+        La Sección Consular en Santiago es muy clara sobre qué instrumentos sirven y cuáles rebotan al instante al acreditar liquidez de los últimos 3 meses:
+      </p>
+      <ul class="check-list">
+        <li><strong>Cuentas válidas:</strong> Cuenta Corriente, Cuenta de Ahorro, Cuenta Vista, Cuenta RUT o Depósito a Plazo. Las cartolas de los últimos 3 meses deben mostrar claramente tu <strong>nombre completo y dirección</strong>.</li>
+        <li><strong>Instrumentos rechazados:</strong> No se aceptan cupos de tarjetas de crédito, líneas de crédito ni comprobantes de préstamos bancarios o fondos previsionales no líquidos.</li>
+        <li><strong>Aval económico de los padres (ventaja clave en Chile):</strong> Si tus cartolas propias no alcanzan o recién egresaste, podés respaldarte con tus padres presentando tres documentos: <strong>certificado de nacimiento</strong> (para acreditar vínculo), <strong>carta de garante notarial original</strong> firmada ante notario y <strong>cartolas bancarias de los últimos 3 meses</strong> de tus padres.</li>
+      </ul>
+
+      <CalloutBox type="hack" title="Evitá movimientos sospechosos de último minuto">
+        <p>
+          No transfieras todo el monto el día anterior al cierre de la tercera cartola sin respaldo: mantené un historial estable en los 3 meses previos o adjuntá documentación breve (finiquito, boletas de honorarios, liquidaciones de sueldo) si hubo un ingreso grande reciente.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Plan de Viaje y Declaración de Intenciones: Estrategia Anti-Rechazo</h2>
+      <p>
+        Tanto el Resumen de Actividades mes a mes (formato embajada) como tu Declaración de Intenciones (mínimo 1 página A4 a computador) se evalúan bajo un mismo filtro: confirmar que vas a conocer Japón, su cultura e idioma, y no a emigrar exclusivamente a trabajar.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        <div class="bg-emerald-50/70 border border-emerald-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-emerald-900 !text-lg">✅ Qué escribir (Fórmula 80/20)</h3>
+          <ul class="bullet-list !mb-0 text-sm text-emerald-950">
+            <li>Dividí el año por estaciones y regiones (ej. primavera en Kanto/Tokio, verano en Hokkaido o Alpes Japoneses, otoño en Kioto/Kansai, invierno en Kyushu o nieve).</li>
+            <li>Mencioná actividades culturales concretas (festivales <em>Matsuri</em>, clases de japonés, gastronomía regional, templos y museos).</li>
+            <li>Ubicá el trabajo como complemento puntual (<em>part-time</em> en hostelería o turismo para practicar el idioma y estirar ahorros).</li>
+            <li>Cerrá explicando qué proyecto profesional o académico retomás al volver a Chile.</li>
+          </ul>
+        </div>
+
+        <div class="bg-red-50/70 border border-red-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-red-900 !text-lg">❌ Frases que activan rechazo</h3>
+          <ul class="bullet-list !mb-0 text-sm text-red-950">
+            <li><em>&quot;Quiero trabajar 50 horas semanales todo el año para juntar dólares.&quot;</em></li>
+            <li><em>&quot;Mi plan es quedarme a vivir definitivamente en Japón.&quot;</em></li>
+            <li><em>&quot;No llevo ahorros suficientes porque pienso empezar a repartir en Uber el día 1.&quot;</em></li>
+            <li>Fechas de reserva de pasaje que no coinciden con el mes 1 del resumen de actividades.</li>
+          </ul>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Tips de Trinchera al Aterrizar en Japón (Desde el Día 1)</h2>
+      <p>
+        Cuando ya tengas la visa estampada en Santiago y aterrices en Tokio u Osaka, arranca la parte práctica de vivir en Japón sin pagar de más:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Kuyakusho (14 días) y Yucho Bank:</strong> Registrá tu dirección en la municipalidad (<em>Kuyakusho</em>), sumate al Seguro Nacional de Salud japonés (NHI — recordá que en Chile te exigen igual el seguro privado de 1 año para retirar la visa) y abrí cuenta en <strong>Yucho Bank</strong> para recibir sueldos locales. Ver{' '}
+          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Koban si perdés la Zairyu Card:</strong> Llevá siempre tu tarjeta de residencia encima. Si la perdés, denunciá al instante en la comisaría de barrio (<strong>Koban</strong>) más cercana y tramitá el duplicado en Inmigración.
+        </li>
+        <li>
+          <strong>Cobradores de NHK:</strong> Si golpean tu puerta pidiendo suscripción de TV pública, respondé amablemente <strong>&quot;TV arimasen&quot;</strong> y no firmes nada.
+        </li>
+        <li>
+          <strong>Médicos en tu idioma con Himawari:</strong> Para buscar clínicas con atención en español o inglés en Tokio usá el sistema oficial <strong>Himawari</strong> (detallado en{' '}
+          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>).
+        </li>
+        <li>
+          <strong>Ahorro real en Tokio:</strong> Comprá en <strong>Gyomu Super</strong>, cazá los stickers <strong>Hangaku</strong> (50% de descuento nocturno en supermercados) y amueblá tu pieza a costo ¥0 usando <strong>Jimoty</strong>. Ver{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto →</a> y{' '}
+          <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento →</a>
+        </li>
+        <li>
+          <strong>Cash flow semanal y próximo destino:</strong> Para generar ingresos rápidos mientras buscás empleo fijo podés combinar <strong>Uber Eats</strong> y <strong>Rocket Now</strong> (ver{' '}
+          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a> y retenciones en{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>). Y ojo con la prohibición total de trabajar en entretenimiento adulto o apuestas. Al final de tu año, chilenos en Tokio también pueden evaluar{' '}
+          <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">encadenar la WH Alemania →</a>
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: Working Holiday Japón desde Chile"
+      subtitle="Dudas reales sobre los 200 cupos anuales, CLP 94.000, aval notarial de padres y seguro por 1 año."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Working Holiday Japón desde Chile"
+      title="¿Querés revisar tus cartolas, aval notarial y Declaración de Intenciones antes de tu cita en Santiago?"
+      description="Revisamos mano a mano tu carpeta chilena, el formato del Resumen de Actividades y tu carta de 1 página A4 para evitar errores de forma o rebotes."
+      whatsappLabel="Consultar mi carpeta Chile por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada de Japón en Chile (Sección Consular)"
+      officialSourceUrl="https://www.cl.emb-japan.go.jp/"
+    />
+  </main>
+</BaseLayout>

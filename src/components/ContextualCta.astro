@@ -14,12 +14,12 @@ export interface Props {
 const {
   topic,
   title = `¿Te quedaron dudas sobre ${topic}?`,
-  description = 'Si preferís revisar tu caso puntual mano a mano antes de mandar papeles o tomar una decisión, escribime directo desde Tokio. Sin agencias ni sobreprecios.',
+  description = 'Acompañamiento directo y sin sobreprecios para postulantes de cualquier país hispanohablante (Argentina, Chile, España, Uruguay, Panamá, Brasil o países sin convenio) y residentes en Tokio aplicando a Alemania.',
   whatsappMessage = `Hola Franco! Estaba leyendo la guía sobre ${topic} en Te Ayudo Japón y quería hacerte una consulta.`,
   whatsappLabel = 'Consultar por WhatsApp',
   emailSubject = `Consulta sobre ${topic} — Te Ayudo Japón`,
   emailLabel = 'Consultar por Email',
-  badge = '💬 Asesoramiento Directo desde Tokio',
+  badge = '💬 Asesoramiento Directo desde Tokio · Pan-Hispánico',
   class: className = '',
 } = Astro.props;
 
@@ -40,7 +40,29 @@ const emailHref = `mailto:fmontoya.pro@gmail.com?subject=${encodeURIComponent(em
       {badge}
     </span>
     <h3 class="text-xl sm:text-2xl font-extrabold text-ink mb-2 leading-snug">{title}</h3>
-    <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">{description}</p>
+    <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">{description}</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+      <div class="bg-white/90 border border-slate-200/90 rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary">📄 Revisión Carpeta / CV / Plan</span>
+          <span class="text-sm font-extrabold text-primary">$20 USD</span>
+        </div>
+        <p class="text-xs text-ink-muted leading-relaxed">
+          Controlamos tus anexos, Plan de Viaje (80/20), carta de motivación y extractos bancarios según las reglas de tu embajada o para Alemania desde Tokio.
+        </p>
+      </div>
+
+      <div class="bg-white/90 border border-primary/25 rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary">🎯 Asesoría 1 a 1 (45 min)</span>
+          <span class="text-sm font-extrabold text-primary">$35 USD</span>
+        </div>
+        <p class="text-xs text-ink-muted leading-relaxed">
+          Videollamada personalizada para definir visa, presupuesto real, llegada a Tokio o encadenamiento a Alemania. Si el precio no te cierra, escribinos igual.
+        </p>
+      </div>
+    </div>
 
     <div class="flex flex-col sm:flex-row gap-3">
       <a
@@ -63,7 +85,10 @@ const emailHref = `mailto:fmontoya.pro@gmail.com?subject=${encodeURIComponent(em
     </div>
 
     <p class="text-xs text-slate-500 mt-4">
-      Respuesta directa de Franco Montoya · Consulta inicial sin cargo · <a href="/sobre-mi" class="text-primary font-semibold hover:underline">Cómo funcionan las asesorías</a>
+      Consulta inicial libre de cargo · Sin sobreprecios ·{' '}
+      <a href="/sobre-mi" class="text-primary font-semibold hover:underline">Cómo funcionan las asesorías</a>
+      {' · '}
+      <a href="/terminos" class="text-slate-600 hover:text-primary underline">Alcance informativo (no gestoría legal)</a>
     </p>
   </div>
 </aside>

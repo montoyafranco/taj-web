@@ -8,6 +8,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
@@ -536,5 +537,11 @@ const faqItems = [
     />
 
     <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada de Alemania en Tokio / Consulado en Osaka-Kobe"
+      officialSourceUrl="https://japan.diplo.de/ja-en"
+    />
   </main>
 </BaseLayout>

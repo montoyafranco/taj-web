@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Puedo sacar la Working Holiday de Japón con pasaporte de Colombia, México, Perú, Ecuador o Bolivia?',
+    answer:
+      'No directamente. Ninguno de esos países tiene convenio Working Holiday vigente con Japón. La única excepción es contar con una segunda nacionalidad que sí tenga acuerdo (por ejemplo, pasaporte español, italiano, alemán, argentino, chileno o uruguayo) y cumplir con los requisitos de residencia y sede consular que exija esa embajada.',
+  },
+  {
+    question: '¿Cuántas horas puedo trabajar con la Visa de Estudiante (Ryūgaku) en Japón?',
+    answer:
+      'Con la Visa de Estudiante necesitás solicitar primero el permiso de actividad fuera de estatus (Shikakugai Katsudō) en inmigración o en el aeropuerto al llegar. Ese permiso habilita un tope legal estricto de 28 horas semanales durante el período de clases (y hasta 8 horas diarias / 40 semanales solo en vacaciones escolares oficiales). A diferencia de la WHV, pasarse de las 28 horas semanales es causal de no renovación o deportación.',
+  },
+  {
+    question: '¿Qué necesito para acceder a la Visa de Trabajo profesional o Tokutei Ginou (SSW)?',
+    answer:
+      'La visa profesional estándar (como Engineer / Specialist in Humanities / International Services) requiere contrato previo con una empresa en Japón más título universitario o 10 años de experiencia acreditable. En cambio, Specified Skilled Worker (Tokutei Ginou / SSW) no exige título universitario, sino aprobar el examen técnico del sector (hotelería, gastronomía, cuidado, manufactura, etc.) y nivel básico de japonés (JLPT N4 o JFT-Basic).',
+  },
+  {
+    question: '¿Cómo funciona la Visa Nómada Digital de Japón de 6 meses?',
+    answer:
+      'Permite residir en Japón hasta 6 meses trabajando de forma remota para clientes o empleadores fuera de Japón. Exige ingresos anuales iguales o superiores a ¥10.000.000, nacionalidad de un país con exención de visado de corta estancia y convenio fiscal aplicable, más un seguro médico privado internacional con cobertura mínima de ¥10.000.000. No permite trabajar para empresas japonesas ni obtener Zairyu Card.',
+  },
+  {
+    question: '¿Puedo entrar como turista de 90 días y buscar trabajo allá para cambiar de visa?',
+    answer:
+      'Como turista (Temporary Visitor) está terminantemente prohibido trabajar (ni siquiera en delivery o baitos). Si conseguís una oferta formal estando en Japón, la empresa debe tramitar tu Certificate of Eligibility (COE) en Inmigración y, en la enorme mayoría de los casos, tenés que tramitar el visado en tu país de residencia antes de volver a entrar.',
+  },
+  {
+    question: '¿Qué tips de ahorro aplican también si voy con Visa de Estudiante a Tokio?',
+    answer:
+      'Todos los residentes con Zairyu Card (incluidos estudiantes) deben registrarse en el Kuyakusho en 14 días, afiliarse al NHI al 30%, abrir cuenta en Yucho Bank y aprovechar los mismos hacks diarios: comprar en Gyomu Super con stickers Hangaku, equiparse gratis en Jimoty ¥0, decir "TV arimasen" a NHK y usar Himawari para médicos en español o inglés.',
+  },
+];
+---
+
+<BaseLayout
+  title="Visas para Japón sin Convenio Working Holiday (Colombia, México, Perú, Ecuador) | Te Ayudo Japón"
+  description="¿Tu país no tiene Working Holiday con Japón? Alternativas legales reales para Colombia, México, Perú, Ecuador, Bolivia y Venezuela: Visa de Estudiante (tope 28h), Trabajo, Tokutei Ginou y Nómada Digital."
+  keywords="vivir en japon sin working holiday, visa japon colombia mexico peru ecuador, visa estudiante japon 28 horas shikakugai katsudo, tokutei ginou ssw japon, visa nomada digital japon"
+  canonicalPath="/visas-sin-convenio"
+  isGuide={true}
+  articleTitle="Visas para Japón sin Convenio Working Holiday: Alternativas Legales Reales"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Visas sin Convenio WHV', url: 'https://teayudojapon.com/visas-sin-convenio' },
+  ]}
+>
+  <GuideHeader
+    badge="🌎 Colombia, México, Perú, Ecuador, Bolivia y más"
+    title="Alternativas Legales si tu País No Tiene Working Holiday"
+    subtitle="La verdad sin humo sobre por qué estos pasaportes no acceden a la WHV de Japón, cuándo sirve la doble nacionalidad y las 4 visas reales para vivir y trabajar legalmente allá."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Vivir en Japón sin Convenio WHV"
+      badge="TL;DR • Rutas Legales Reales"
+      costoOficial="Varía según visa y COE (escuela / empleador / tasa consular)"
+      fondosDemostrables="Estudiante: ~¥1.5M–¥2M/año · Nómada Digital: ingreso ≥ ¥10.000.000/año"
+      tiempoTramite="COE estudiante/trabajo: 1 a 3 meses antes del viaje"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Immigration Services Agency of Japan (ISA)"
+      fuenteOficialUrl="https://www.moj.go.jp/isa/?hl=en"
+    >
+      <p>
+        <strong>Realidad directa:</strong> Pasaportes de Ecuador, Colombia, México, Perú, Bolivia, Venezuela o Centroamérica (salvo Panamá) <strong>no tienen acuerdo Working Holiday con Japón</strong>. No existe truco para esquivarlo salvo contar con doble ciudadanía de un país con convenio o usar una de las 4 visas regulares de abajo.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection>
+      <h2>1. ¿Por Qué No Existe Working Holiday y Qué Pasa con la Doble Nacionalidad?</h2>
+      <p>
+        La visa Working Holiday depende exclusivamente de tratados bilaterales firmados entre el Ministerio de Asuntos Exteriores de Japón (MOFA) y cada país. En Hispanoamérica, únicamente tienen acuerdo vigente <strong>Argentina, Chile, España, Uruguay y Panamá</strong> (además de <strong>Brasil</strong> en Sudamérica).
+      </p>
+      <ul class="check-list">
+        <li><strong>Pasaportes sin convenio WHV:</strong> Colombia, México, Perú, Ecuador, Bolivia, Paraguay, Venezuela, Costa Rica, República Dominicana, Guatemala, El Salvador, Honduras y Nicaragua no pueden postular a Working Holiday Japón con ese pasaporte.</li>
+        <li><strong>Excepción real — Doble nacionalidad:</strong> Si tenés pasaporte de un país con convenio (por ejemplo español, italiano, francés, alemán, argentino, chileno o uruguayo), podés aplicar usando ese pasaporte siempre que cumplas con el requisito de residencia y demarcación consular que exija esa embajada.</li>
+        <li><strong>Cuidado con agencias que prometen &quot;WHV para cualquier país&quot;:</strong> Es falso. Si alguien te ofrece gestionar una Working Holiday para un pasaporte sin tratado, te está vendiendo información falsa o una inscripción común a escuela de idiomas con sobreprecio.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Comparativa Explícita: Las 4 Vías Legales Reales para Viajar a Japón</h2>
+      <p>
+        Si no contás con doble nacionalidad con convenio, estas son las cuatro rutas migratorias reales y vigentes en Japón, con sus requisitos de documentos, trabajo permitido y tiempos:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Visa / Categoría</th>
+              <th>Documentos Clave (COE / Carpeta)</th>
+              <th>Permiso de Trabajo</th>
+              <th>Requisitos de Ingreso / Perfil</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Estudiante (Ryūgaku)</strong></td>
+              <td>COE tramitado por escuela de japonés/universidad, matrícula, historial académico, certificado bancario (~¥1.5M–¥2M), garante/patrocinador y formulario.</td>
+              <td>Solo con permiso <strong>Shikakugai Katsudō</strong>: tope estricto de <strong>28 horas semanales</strong>.</td>
+              <td>Asistencia mínima obligatoria (normalmente &ge;80%); ideal para aprender idioma y luego saltar a trabajo.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Trabajo Profesional</strong><br /><span class="text-xs">(Engineer / Humanities)</span></td>
+              <td>COE tramitado por la empresa contratante en Japón, contrato laboral, título universitario apostillado/traducido o certificados de 10 años de experiencia, CV y pasaporte.</td>
+              <td>Tiempo completo dentro de la categoría aprobada (IT, ingeniería, traducción, marketing, turismo, comercio).</td>
+              <td>Exige patrocinio de empresa japonesa antes del visado y título universitario afín (o 10 años de experiencia).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Specified Skilled Worker</strong><br /><span class="text-xs">(Tokutei Ginou / SSW)</span></td>
+              <td>COE del empleador o agencia receptora registrada, certificados de aprobación de examen técnico + examen de idioma japonés, pasaporte y revisión médica.</td>
+              <td>Tiempo completo en 16 sectores designados (hotelería, gastronomía, cuidado de mayores, agricultura, industria).</td>
+              <td><strong>No exige título universitario</strong>; exige aprobar examen del rubro + <strong>JLPT N4 o JFT-Basic</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Nómada Digital</strong><br /><span class="text-xs">(Designated Activities · 6 meses)</span></td>
+              <td>Pasaporte de país exento con acuerdo tributario, prueba de ingresos remotos (&ge; ¥10M/año), plan de estadía y seguro médico privado por ¥10M+.</td>
+              <td><strong>Solo trabajo remoto</strong> para fuera de Japón (prohibido trabajar para empresas japonesas).</td>
+              <td>Estadía máx. 6 meses no renovable de inmediato; no emite Zairyu Card ni acceso al NHI.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="trampa" title="Diferencia crítica: 28 horas en Estudiante vs. Working Holiday">
+        <p>
+          A diferencia de la Working Holiday (que no impone un límite fijo de 28 horas semanales mientras el trabajo sea secundario al viaje), la <strong>Visa de Estudiante (Ryūgaku)</strong> con permiso <em>Shikakugai Katsudō</em> tiene un <strong>tope legal estricto de 28 horas por semana</strong> (sumando todos tus trabajos, incluido Uber Eats o <em>baito</em>). Superar ese tope puede provocar la cancelación inmediata de tu visa al intentar renovarla.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Presupuesto, Solvencia Bancaria y Cómo Evitar Estafas de Intermediarios</h2>
+      <p>
+        Al postular por ejemplo a una <strong>Visa de Estudiante (Ryūgaku)</strong> desde Colombia, México, Perú o Ecuador, el filtro económico suele ser más alto que el de una Working Holiday porque debés cubrir matrícula escolar además de tu manutención:
+      </p>
+      <ul class="check-list">
+        <li><strong>Inscripción directa sin comisiones ocultas:</strong> La mayoría de las escuelas de japonés en Tokio, Osaka o Fukuoka tienen departamentos de admisiones en inglés o español que tramitan tu COE <strong>gratis</strong> como parte de tu matrícula. No pagues USD 1.500 extra a un &quot;gestor&quot; por reenviar tus PDFs.</li>
+        <li><strong>Solvencia demostrable (~¥1.5M a ¥2M por año):</strong> Inmigración revisa saldos bancarios estables (tuyos o de un patrocinador familiar directo como padres) y relación de origen de fondos (nóminas, declaraciones fiscales o estados de cuenta de 3 a 6 meses).</li>
+        <li><strong>Regla formal de documentos:</strong> Todas las traducciones al japonés o inglés deben coincidir letra por letra con tu pasaporte; no engrapes documentos originales ni envíes capturas de pantalla móviles sin membrete bancario.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Carta de Propósito (Statement of Purpose) y Plan de Carrera sin Rebotes</h2>
+      <p>
+        En las solicitudes de COE para estudiante o visa de trabajo, Inmigración de Japón evalúa tu <strong>Carta de Propósito (Riyūsho)</strong> con lupa para descartar migración irregular encubierta:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        <div class="bg-emerald-50/70 border border-emerald-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-emerald-900 !text-lg">✅ Qué espera ver Inmigración</h3>
+          <ul class="bullet-list !mb-0 text-sm text-emerald-950">
+            <li>Objetivo académico o profesional claro: por qué necesitás dominar el japonés (ej. pasar de N5 a N2 para ingresar a universidad, instituto técnico <em>Senmon Gakkō</em> o empresa japonesa).</li>
+            <li>Coherencia con tu historial previo (estudios o experiencia laboral actual).</li>
+            <li>Capacidad financiera real de vos o tu patrocinador sin depender del <em>baito</em> de 28 horas para pagar la escuela.</li>
+          </ul>
+        </div>
+
+        <div class="bg-red-50/70 border border-red-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-red-900 !text-lg">❌ Qué genera rechazo del COE</h3>
+          <ul class="bullet-list !mb-0 text-sm text-red-950">
+            <li>Admitir que te anotás en la escuela de idioma &quot;solo para poder trabajar en Tokio&quot;.</li>
+            <li>Huecos de varios años sin estudiar ni trabajar sin justificación escrita.</li>
+            <li>Extractos bancarios inflados de un día para el otro sin explicación ni respaldo salarial.</li>
+          </ul>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Tips de Trinchera al Aterrizar en Japón (Si Vas con Zairyu Card)</h2>
+      <p>
+        Si viajás con Visa de Estudiante, Trabajo o <em>Tokutei Ginou</em> (todas otorgan Zairyu Card de residente), en cuanto aterrizás aplican exactamente los mismos trucos cotidianos para cuidar cada yen:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Kuyakusho en 14 días, NHI y Yucho Bank:</strong> Empadronate en el municipio, anotate en el Seguro Nacional de Salud (NHI al 30%), tramitá la exención de <em>Nenkin</em> si sos estudiante y abrí cuenta en <strong>Yucho Bank</strong>. Ver{' '}
+          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Koban y NHK:</strong> Llevá tu Zairyu Card siempre encima (si se pierde, denunciá en la <strong>Koban</strong>). Si llegan cobradores de NHK a tu puerta, decí <strong>&quot;TV arimasen&quot;</strong> y no firmes nada.
+        </li>
+        <li>
+          <strong>Himawari, Gyomu Super, Hangaku y Jimoty ¥0:</strong> Buscá atención médica en tu idioma en <strong>Himawari</strong> (<a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>), ahorrá comprando en <strong>Gyomu Super</strong> con stickers <strong>Hangaku</strong> (50% off al cierre) y amueblá tu cuarto gratis con <strong>Jimoty</strong> (<a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a>).
+        </li>
+        <li>
+          <strong>Trabajo legal dentro de tus límites:</strong> Con permiso <em>Shikakugai Katsudō</em> (máx. 28 h/semana en estudiante) podés complementar tus estudios haciendo delivery en <strong>Uber Eats</strong> o <strong>Rocket Now</strong> (<a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a>) y revisar tus impuestos anuales en{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: Visas sin Convenio Working Holiday"
+      subtitle="Dudas reales de viajeros de Colombia, México, Perú, Ecuador, Bolivia y Venezuela."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Alternativas de Visa a Japón sin Convenio WHV"
+      title="¿Querés armar tu hoja de ruta realista según tu pasaporte y presupuesto?"
+      description="En una asesoría 1 a 1 analizamos si te conviene aplicar con doble ciudadanía, elegir escuela de idioma sin comisiones infladas, preparar Tokutei Ginou o planificar tu llegada a Tokio."
+      whatsappLabel="Consultar mi caso por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Immigration Services Agency of Japan (ISA) / MOFA"
+      officialSourceUrl="https://www.moj.go.jp/isa/?hl=en"
+      extraNote="Verificá además los requisitos puntuales de la Embajada de Japón en tu país de residencia."
+    />
+  </main>
+</BaseLayout>

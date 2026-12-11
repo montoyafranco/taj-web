@@ -8,6 +8,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
@@ -449,5 +450,11 @@ const faqItems = [
     />
 
     <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="fiscal"
+      officialSourceName="Agencia Tributaria Nacional de Japón (NTA)"
+      officialSourceUrl="https://www.nta.go.jp/english/"
+    />
   </main>
 </BaseLayout>

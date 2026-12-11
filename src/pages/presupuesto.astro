@@ -1,117 +1,295 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
-import AlertBox from '../components/AlertBox.astro';
 import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Cuánto cuesta vivir por mes en Tokio en 2026 sin pasar hambre ni vivir encerrado?',
+    answer:
+      'Con un estilo de vida equilibrado en barrios accesibles como Adachi-ku, Edogawa o Suginami (sharehouse cómoda, cocinando la mayor parte de la semana con compras en Gyomu Super/OK Store, seguro NHI, línea móvil y salidas moderadas) gastás alrededor de ¥155,000 a ¥175,000 por mes. Si aplicás modo ahorro estricto podés bajar a ¥110,000–¥120,000.',
+  },
+  {
+    question: '¿Es mucho más barato vivir en Osaka o Fukuoka que en Tokio?',
+    answer:
+      'El ahorro principal está en la vivienda (un 20% a 35% menos en sharehouses o departamentos 1K bien ubicados) y en salidas/restaurantes. Los precios de supermercado, celular, NHI y electricidad son muy similares en todo Japón. Además, recordá que el salario mínimo por hora en Osaka o Fukuoka también es ligeramente inferior al de Tokio.',
+  },
+  {
+    question: '¿Qué días y horarios ponen los stickers Hangaku (50% OFF) en los supermercados?',
+    answer:
+      'En cadenas como Life, Summit, Aeon, Maruetsu o Seiyu empiezan a pegar etiquetas del 20% al 30% alrededor de las 19:00–19:30 y bajan al 50% OFF (Hangaku, 半額) entre las 20:00 y las 21:00 sobre bentos, sushi, carne fresca y panadería del día. Conviene ir con 20 minutos de margen antes del cierre de las bandejas.',
+  },
+  {
+    question: '¿Conviene Wise o Revolut para traer plata o enviar ahorros desde Japón?',
+    answer:
+      'Ambos son muchísimo más baratos que los bancos tradicionales japoneses (que cobran entre ¥3,500 y ¥7,500 por transferencia SWIFT más spread cambiario oculto). Wise suele ser la opción estándar en Japón por su integración directa con bancos locales y facilidad de verificación con My Number; Revolut es un gran complemento para tarjeta multidivisa y cambios sin comisión los días hábiles dentro del tope del plan.',
+  },
+  {
+    question: '¿Por qué me dicen que ahorre el 10% mensual aunque el primer año no pague Juminzei?',
+    answer:
+      'Porque el Impuesto de Residencia Municipal (Juminzei) se liquida a año vencido: en el Año 1 pagás ¥0, pero si te quedás al Año 2 en junio te llega la factura de aproximadamente el 10% de tu ingreso imponible del Año 1 (junto con el recálculo del seguro de salud NHI). Quien no separa esa reserva queda ahorcado en junio.',
+  },
+  {
+    question: '¿Cuánto capital inicial necesito para sobrevivir mi primer mes en Japón antes de cobrar el sueldo?',
+    answer:
+      'Si entrás a una sharehouse (~¥90,000 con depósito), sumás primer mes de comida/transporte/SIM (~¥65,000) y comprás bici usada o equipo (~¥20,000), necesitás un piso práctico de ¥180,000 a ¥250,000 disponibles en efectivo/Wise para transitar tranquilo hasta cobrar tu primer sueldo o empezar a facturar semanalmente en delivery.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Presupuesto y Ahorro en Japón 2026 | Te Ayudo Japón"
-  description="Costo de vida real en Tokio, ahorro de impuestos (Furusato Nozei), avisos sobre el Juminzei y hacks de supermercado."
+  title="Presupuesto, Costo de Vida y Ahorro en Japón 2026 | Te Ayudo Japón"
+  description="Presupuestos desglosados en 3 perfiles (Ahorro estricto, Equilibrado Tokio, Regional Osaka/Fukuoka), precios reales de supermercado (Gyomu Super, OK Store, Hangaku), apps de ahorro, remesas Wise/Revolut y conexión con impuestos."
+  keywords="costo de vida japon 2026, presupuesto mensual tokio, precios supermercado japon gyomu super ok store, hangaku 50 off, wise revolut japon, ahorrar dinero working holiday japon"
   canonicalPath="/presupuesto"
   isGuide={true}
-  articleTitle="Presupuesto y Ahorro en Japón 2026"
+  articleTitle="Presupuesto, Costo de Vida y Ahorro en Japón 2026"
+  datePublished="2026-02-01"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Presupuesto y Ahorro en Japón', url: 'https://teayudojapon.com/presupuesto' },
+  ]}
 >
   <GuideHeader
-    title="Finanzas y Ahorro"
-    subtitle="Controla tus yenes, optimiza tus impuestos y vive mejor con menos."
+    badge="💴 Finanzas Personales • Costo de Vida Real"
+    title="Presupuesto y Ahorro en Japón"
+    subtitle="Presupuestos reales en 3 perfiles (Ahorro estricto, Equilibrado en Tokio y Ciudades Regionales), tabla de precios de supermercado en Gyomu Super y OK Store, stickers Hangaku, remesas con Wise/Revolut y cómo blindarte contra el Juminzei."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
-    <ContentSection>
-      <h2>1. El Costo de Entrada: Sharehouse vs. Depto</h2>
+    <QuickSummaryCard
+      title="Ficha de Costo de Vida Mensual en Japón (2026)"
+      badge="TL;DR • 3 Perfiles Reales"
+      costoOficial="Ahorro estricto: ~¥115,000 · Equilibrado Tokio: ~¥168,000 · Osaka/Fukuoka: ~¥130,000"
+      fondosDemostrables="Colchón Día 1 (Sharehouse + mes 1): ¥200,000–¥260,000 · +10% reserva Juminzei"
+      tiempoTramite="Supermercados Hangaku: desde 19:30–20:00 · Remesas Wise/Revolut: minutos a 24h"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="e-Stat (Oficina de Estadística de Japón) & Relevamiento Tokio"
+      fuenteOficialUrl="https://www.stat.go.jp/english/"
+    >
       <p>
-        Uno de los errores más comunes es subestimar el costo de &quot;llave en mano&quot;. En Japón, entrar a un departamento vacío es una inversión pesada.
+        <strong>La verdad sobre vivir en Japón:</strong> Alquilar caro te come el sueldo; comer afuera en restaurantes turísticos también. En cambio, viviendo en barrios inteligentes y cocinando con compras de <strong>Gyomu Super / OK Store</strong>, Japón es sorprendentemente accesible y permite ahorrar fuerte.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          Comparativa Mensual por Perfil (JPY)
+        </span>
+        <span class="text-xs text-slate-500">Desglose apilado: Vivienda · Comida · Servicios/Movilidad · Ocio/Otros</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <svg
+          viewBox="0 0 960 285"
+          class="w-full min-w-[680px] h-auto"
+          role="img"
+          aria-label="Comparativa visual de presupuestos mensuales en Japón para tres perfiles: Ahorro estricto en Tokio, Equilibrado en Tokio y Ciudades Regionales como Osaka o Fukuoka"
+        >
+          <defs>
+            <linearGradient id="presupuestoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4A55A2" />
+              <stop offset="100%" stop-color="#2563EB" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="285" rx="18" fill="#F8FAFC" />
+
+          <text x="32" y="34" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#1E293B">
+            GASTO MENSUAL ESTIMADO POR PERFIL DE VIDA (SIN CONTAR RESORT BAITO ¥0)
+          </text>
+
+          <!-- Perfil 1: Ahorro estricto -->
+          <text x="32" y="76" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">1. Ahorro Estricto (Tokio periferia / Saitama)</text>
+          <rect x="32" y="88" width="165" height="26" rx="6" fill="#059669" />
+          <text x="114" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Casa ¥48k</text>
+          <rect x="200" y="88" width="105" height="26" rx="6" fill="#2563EB" />
+          <text x="252" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Comida ¥28k</text>
+          <rect x="308" y="88" width="82" height="26" rx="6" fill="#D97706" />
+          <text x="349" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">NHI+Cel ¥14k</text>
+          <rect x="393" y="88" width="80" height="26" rx="6" fill="#64748B" />
+          <text x="433" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Ocio ¥25k</text>
+          <text x="488" y="106" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#047857">≈ ¥115,000 / mes</text>
+
+          <!-- Perfil 2: Equilibrado Tokio -->
+          <text x="32" y="148" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">2. Equilibrado en Tokio (Adachi / Suginami / Nakano)</text>
+          <rect x="32" y="160" width="235" height="26" rx="6" fill="url(#presupuestoGrad)" />
+          <text x="149" y="178" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Casa + Serv ¥68k</text>
+          <rect x="270" y="160" width="150" height="26" rx="6" fill="#2563EB" />
+          <text x="345" y="178" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Comida ¥42k</text>
+          <rect x="423" y="160" width="110" height="26" rx="6" fill="#D97706" />
+          <text x="478" y="178" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">NHI+Cel+Tren ¥23k</text>
+          <rect x="536" y="160" width="130" height="26" rx="6" fill="#64748B" />
+          <text x="601" y="178" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Ocio/Ropa ¥35k</text>
+          <text x="680" y="178" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#37408A">≈ ¥168,000 / mes</text>
+
+          <!-- Perfil 3: Regional -->
+          <text x="32" y="220" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">3. Vida en Ciudades Regionales (Osaka / Fukuoka / Sapporo)</text>
+          <rect x="32" y="232" width="180" height="26" rx="6" fill="#0D9488" />
+          <text x="122" y="250" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Casa ¥48k–¥52k</text>
+          <rect x="215" y="232" width="130" height="26" rx="6" fill="#2563EB" />
+          <text x="280" y="250" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Comida ¥36k</text>
+          <rect x="348" y="232" width="88" height="26" rx="6" fill="#D97706" />
+          <text x="392" y="250" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Fijos ¥17k</text>
+          <rect x="439" y="232" width="95" height="26" rx="6" fill="#64748B" />
+          <text x="486" y="250" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Ocio ¥27k</text>
+          <text x="548" y="250" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#0F766E">≈ ¥128,000 – ¥135,000 / mes</text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Estimaciones mensuales para una persona en Año 1 con exención Menjo de pensión y cuota inicial de NHI. En Año 2 sumar reserva de Juminzei (~¥12k–¥16k/mes) y recálculo de NHI.
+      </figcaption>
+    </figure>
+
+    <ContentSection>
+      <h2>1. Costo de Entrada y Presupuestos Mensuales en 3 Perfiles Reales</h2>
+      <p>
+        Antes de mirar el gasto mensual, acordate del escalón inicial que analizamos en detalle en la{' '}
+        <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">guía de alojamiento estratégico</a>: entrar a una sharehouse cuesta alrededor de <strong>¥85,000–¥100,000</strong> llave en mano, mientras que un departamento privado tradicional supera los <strong>¥420,000+</strong> entre <em>Shikikin</em>, <em>Reikin</em>, garante y muebles.
       </p>
 
+      <h3>Desglose mensual completo: 3 perfiles reales en Japón</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Concepto</th>
-              <th>Sharehouse (Adachi/Suginami)</th>
-              <th>Depto Privado (1K)</th>
+              <th>Rubro Mensual</th>
+              <th>Perfil 1: Ahorro Estricto (Tokio / Saitama)</th>
+              <th>Perfil 2: Equilibrado en Tokio (Adachi / Nakano)</th>
+              <th>Perfil 3: Regional (Osaka / Fukuoka)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>Alquiler Mes 1</b></td>
-              <td>¥60,000</td>
-              <td>¥75,000</td>
+              <td><strong>Vivienda (servicios incl.)</strong></td>
+              <td>¥45,000 – ¥50,000 (sharehouse chica / Saitama)</td>
+              <td>¥63,000 – ¥72,000 (sharehouse cómoda o 1K económico)</td>
+              <td>¥45,000 – ¥55,000 (1K o sharehouse amplia)</td>
             </tr>
             <tr>
-              <td><b>Depósito / Regalo (Shikikin/Reikin)</b></td>
-              <td>¥20,000</td>
-              <td>¥150,000</td>
+              <td><strong>Supermercado y comida</strong></td>
+              <td>¥25,000 – ¥30,000 (100% casero + Gyomu + Hangaku)</td>
+              <td>¥38,000 – ¥45,000 (casero + salidas puntuales)</td>
+              <td>¥33,000 – ¥40,000 (gastronomía callejera más barata)</td>
             </tr>
             <tr>
-              <td><b>Comisión e Inmobiliaria</b></td>
-              <td>¥0</td>
-              <td>¥80,000</td>
+              <td><strong>Celular e internet</strong></td>
+              <td>¥1,078 – ¥2,178 (Rakuten Mobile &lt;20 GB)</td>
+              <td>¥3,278 (Rakuten Mobile datos ilimitados)</td>
+              <td>¥2,178 – ¥3,278</td>
             </tr>
             <tr>
-              <td><b>Muebles y Electrodomésticos</b></td>
-              <td>¥0 (Todo incluido)</td>
-              <td>¥120,000 (Viene vacío)</td>
+              <td><strong>Transporte urbano</strong></td>
+              <td>¥4,000 – ¥6,000 (bici + trenes puntuales)</td>
+              <td>¥8,000 – ¥12,000 (o ¥0 neto si el trabajo paga Teikiken)</td>
+              <td>¥5,000 – ¥8,000 (ciudades compactas para bici)</td>
+            </tr>
+            <tr>
+              <td><strong>Seguro Salud (NHI) y Pensión</strong></td>
+              <td>~¥2,000 NHI + ¥0 Pensión (con <em>Menjo</em> Año 1)</td>
+              <td>~¥2,000 NHI + ¥0 Pensión (Año 1) / ~¥16k–¥22k Año 2</td>
+              <td>~¥2,000 NHI + ¥0 Pensión (con <em>Menjo</em> Año 1)</td>
+            </tr>
+            <tr>
+              <td><strong>Salidas, ocio y ropa</strong></td>
+              <td>¥20,000 – ¥25,000</td>
+              <td>¥30,000 – ¥40,000</td>
+              <td>¥25,000 – ¥32,000</td>
             </tr>
             <tr class="[&>td]:!bg-[#EEF2FF] [&>td]:!font-extrabold [&>td]:!text-primary-dark">
-              <td><b>TOTAL PARA ENTRAR</b></td>
-              <td><b>¥80,000 - ¥90,000</b></td>
-              <td><b>¥425,000+</b></td>
+              <td><strong>TOTAL MENSUAL ESTIMADO</strong></td>
+              <td><strong>~¥110,000 – ¥120,000</strong><br />(~$730–$800 USD)</td>
+              <td><strong>~¥155,000 – ¥175,000</strong><br />(~$1,030–$1,160 USD)</td>
+              <td><strong>~¥125,000 – ¥138,000</strong><br />(~$830–$920 USD)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p>
-        <strong>Recomendación:</strong> Empezá en una sharehouse (como <b>GG House</b> o <b>Oakhouse</b>) y mudate a un depto privado recién al segundo año cuando ya tengas estabilidad.
+        Con ingresos promedio de <strong>¥220,000 a ¥280,000 mensuales</strong> combinando baito o turno noche (<em>Yakin</em>) y{' '}
+        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">delivery en Uber Eats / Rocket Now</a>, un perfil equilibrado en Tokio puede ahorrar entre <strong>¥60,000 y ¥110,000 por mes</strong> (y todavía más si hacés una temporada en Resort Baito).
       </p>
     </ContentSection>
 
     <ContentSection>
-      <h2>2. Presupuesto Mensual Realista (2026)</h2>
-      <p>Basado en un estilo de vida de soltero en zonas como Adachi-ku o Edogawa (Tokio económico).</p>
+      <h2>2. Supermercados y Tabla de Precios Reales (Gyomu Super, OK Store, Life/Summit y Hangaku)</h2>
+      <p>
+        Comprar comida preparada en 7-Eleven o Lawson todos los días parece barato (¥600 por bento), pero suma ¥55,000+ al mes y es pura comida procesada. El secreto del ahorro en Japón está en saber qué comprar en cada cadena de supermercados:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Gyomu Super (業務スーパー):</strong> El mayorista abierto al público. Imbatible en congelados (pechuga/pata-muslo de 2 kg, verduras congeladas, udon, gyozas, papas), arroz de 5–10 kg, salsas, latas y aceite. Comprando acá bajás tu cuenta mensual de comida a la mitad.
+        </li>
+        <li>
+          <strong>OK Store (オーケー):</strong> El rey de los productos frescos y marca diaria a precio mínimo garantizado (leche, huevos, quesos, carnes frescas, yogur). Dato clave: si sacás su tarjeta de membresía física (¥200 una sola vez) y pagás <strong>en efectivo</strong>, te hacen un <strong>~3% de descuento adicional</strong> en alimentos.
+        </li>
+        <li>
+          <strong>Life / Summit / Aeon / Maruetsu (Stickers <em>Hangaku</em>):</strong> Son supermercados de calidad superior donde conviene caer entre las <strong>19:30 y las 21:00</strong> para cazar las etiquetas amarillas o rojas de <strong>50% OFF (半額 / Hangaku)</strong> en bandejas de sushi, sashimi, carne wagyu/cerdo, pollo frito y ensaladas del día. Cenás como rey por ¥300–¥450.
+        </li>
+      </ul>
+
+      <h3>Tabla de precios reales de supermercado en Tokio</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Ítem</th>
-              <th>Costo Estimado</th>
-              <th>Truco de Ahorro</th>
+              <th>Producto</th>
+              <th>Precio Gyomu / OK Store</th>
+              <th>Precio Konbini / Súper Caro</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>Vivienda (Gastos incl.)</b></td>
-              <td>¥65,000</td>
-              <td>Zonas periféricas pero bien conectadas.</td>
+              <td><strong>Pechuga / muslo de pollo (2 kg congelado o fresco)</strong></td>
+              <td>¥980 – ¥1,380 (¥49–¥69 cada 100g)</td>
+              <td>¥220 – ¥300 cada 100g</td>
             </tr>
             <tr>
-              <td><b>Comida</b></td>
-              <td>¥35,000</td>
-              <td>Comprar en <b>Gyomu Super</b> y cocinar.</td>
+              <td><strong>Arroz japonés (5 kg)</strong></td>
+              <td>¥2,600 – ¥3,400 (según cosecha/zona)</td>
+              <td>¥3,800 – ¥4,500+</td>
             </tr>
             <tr>
-              <td><b>Celular e Internet</b></td>
-              <td>¥3,500</td>
-              <td><b>Rakuten Mobile</b> (Data ilimitada).</td>
+              <td><strong>Maple de 10 huevos</strong></td>
+              <td>¥220 – ¥270</td>
+              <td>¥320 – ¥380</td>
             </tr>
             <tr>
-              <td><b>Seguro de Salud y Pensión</b></td>
-              <td>¥18,000</td>
-              <td>Pedí exención de pensión (Menjo) si ganás poco.</td>
+              <td><strong>Leche entera (1 litro)</strong></td>
+              <td>¥185 – ¥220</td>
+              <td>¥260 – ¥310</td>
             </tr>
             <tr>
-              <td><b>Salidas y Ocio</b></td>
-              <td>¥30,000</td>
-              <td>Aprovechá los <em>Nomihodai</em> (Barra libre).</td>
+              <td><strong>Fideos secos / Pasta (500g)</strong></td>
+              <td>¥120 – ¥170</td>
+              <td>¥280 – ¥360</td>
             </tr>
-            <tr class="[&>td]:!bg-[#EEF2FF] [&>td]:!font-extrabold [&>td]:!text-primary-dark">
-              <td><b>TOTAL ESTIMADO</b></td>
-              <td><b>¥151,500</b></td>
-              <td><b>aprox. $1,050 USD</b></td>
+            <tr>
+              <td><strong>Bananas (racimo 4–5 unidades)</strong></td>
+              <td>¥110 – ¥150</td>
+              <td>¥220 – ¥300</td>
+            </tr>
+            <tr>
+              <td><strong>Pan lactal (Shokupan 6 rebanadas)</strong></td>
+              <td>¥98 – ¥138</td>
+              <td>¥190 – ¥240</td>
+            </tr>
+            <tr>
+              <td><strong>Bento / Bandeja Sushi con 50% Hangaku</strong></td>
+              <td>¥240 – ¥420 (desde las 20:00)</td>
+              <td>¥600 – ¥950 (precio pleno)</td>
             </tr>
           </tbody>
         </table>
@@ -119,73 +297,125 @@ import AuthorCard from '../components/AuthorCard.astro';
     </ContentSection>
 
     <ContentSection>
-      <h2>3. La &quot;Bomba&quot; del Impuesto de Residencia</h2>
-      <AlertBox variant="danger" icon="💣">
+      <h2>3. Apps de Ahorro, Cashback y Muebles Gratis</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-primary !text-lg">📱 PayPay + Campañas Municipales</h3>
+          <p class="!mb-0 text-sm">
+            La billetera QR más usada de Japón (la cargás directo desde Yucho Bank o cajero Seven Bank). Cada mes distintos municipios de Tokio (incluido Adachi-ku o Shinjuku) lanzan campañas de <strong>10% a 20% de cashback</strong> pagando con PayPay en comercios de barrio.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-primary !text-lg">🛒 Tokubai &amp; TABETE</h3>
+          <p class="!mb-0 text-sm">
+            <strong>Tokubai</strong> muestra los folletos digitales con ofertas del día de todos los supermercados alrededor de tu código postal. <strong>TABETE</strong> es el "Too Good To Go" japonés: rescatás excedentes de panaderías y restaurantes por ¥400–¥700.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-primary !text-lg">📊 Money Forward ME</h3>
+          <p class="!mb-0 text-sm">
+            App gratuita para conectar Yucho Bank, Suica, PayPay y tarjetas en un solo tablero de gastos automáticos. Es además una herramienta estándar para llevar ordenados los comprobantes si hacés delivery y declarás en el{' '}
+            <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Kakutei Shinkoku</a>.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-primary !text-lg">🛋️ Jimoty &amp; Mercari</h3>
+          <p class="!mb-0 text-sm">
+            Para equipar tu casa con muebles, bicicletas y electrodomésticos a ¥0 usá{' '}
+            <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">Jimoty (explicado paso a paso en Alojamiento)</a>. Para electrónica chica, ropa de invierno o libros usados, <strong>Mercari</strong> y las tiendas físicas <strong>Hard Off / Book Off</strong> te salvan el presupuesto.
+          </p>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Remesas Internacionales y Cambio de Divisas: Wise vs. Revolut</h2>
+      <p>
+        Durante los primeros 6 meses de residencia, los bancos locales como Yucho Bank limitan o encarecen las transferencias internacionales directas (<em>Kaigai Sokin</em>), y si mandás dólares por banco tradicional perdés entre 3% y 5% en tipo de cambio oculto más ¥4,000+ de comisión SWIFT. La solución estándar de cualquier extranjero en Japón es operar con <strong>Wise</strong> y/o <strong>Revolut</strong>:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Wise (Cuenta Residente Japón)</th>
+              <th>Revolut (Plan Estándar Japón)</th>
+              <th>Banco Japonés Tradicional (SWIFT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tipo de cambio</strong></td>
+              <td>Tipo de cambio medio real del mercado (sin sobreprecio oculto).</td>
+              <td>Interbancario real (sin comisión de lunes a viernes hasta el tope mensual gratuito).</td>
+              <td>Spread bancario malo (+1.5% a +4% oculto).</td>
+            </tr>
+            <tr>
+              <td><strong>Comisión típica por giro</strong></td>
+              <td>Muy baja (~0.4%–0.8% transparente según moneda).</td>
+              <td>¥0 dentro del límite de días hábiles; recargo en fin de semana (+1%) o fuera de tope.</td>
+              <td>¥3,500 – ¥7,500 fijos por envío + bancos intermediarios.</td>
+            </tr>
+            <tr>
+              <td><strong>Requisitos en Japón</strong></td>
+              <td>Zairyu Card + <strong>My Number</strong> (verificable con <em>Juminhyo</em> como explicamos en{' '}
+                <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">/tramites</a>).</td>
+              <td>Zairyu Card + verificación My Number en la app.</td>
+              <td>6 meses de residencia previa en la mayoría de megabancos + formularios presenciales.</td>
+            </tr>
+            <tr>
+              <td><strong>Uso clave</strong></td>
+              <td><strong>Imprescindible:</strong> traer fondos al llegar, mandar ahorros a casa o cargar dólares/euros si luego vas a{' '}
+                <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">Alemania</a>.</td>
+              <td>Excelente tarjeta Mastercard secundaria para Apple Wallet (cargar{' '}
+                <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">Mobile Suica</a>) y pagos multidivisa.</td>
+              <td>Solo para recibir sueldo local y pagar débitos domésticos dentro de Japón.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Impuestos, la Bomba del Juminzei y Furusato Nozei (Conexión Directa)</h2>
+      <p>
+        Ningún presupuesto mensual en Japón es honesto si ignora el desfasaje impositivo entre tu Año 1 y tu Año 2. Muchos recién llegados ven que en Año 1 pagan ¥0 de impuesto municipal y ~¥2,000 de{' '}
+        <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">Seguro Nacional de Salud (NHI)</a>, asumen que ese es su costo de vida permanente y en junio del Año 2 reciben un golpe inesperado.
+      </p>
+
+      <CalloutBox type="trampa" title="Separá el 10% mensual desde tu primer sueldo">
         <p>
-          <strong>Alerta Roja Juminzei:</strong> El primer año en Japón pagás ¥0 porque se calcula sobre el año anterior. En <b>Junio de tu segundo año</b>, te llegará una factura de aprox. el 10% de tus ingresos totales del año 1.<br />
-          <b>Ejemplo:</b> Si ganaste ¥3,000,000, preparate para pagar ¥150,000 de golpe o en 4 cuotas.
+          <strong>La regla de oro fiscal:</strong> Si extendés tu estadía en Japón o cambiás a visa de trabajo después del 1 de enero, en junio del Año 2 llega el <strong>Juminzei (~10% de tu ingreso imponible del Año 1)</strong> más el recálculo del NHI. Además, si estás con Working Holiday revisá por qué suelen retenerte el <strong>20.42%</strong> fijo de renta y cómo pedir la exención total de pensión (<em>Menjo</em>) para no deber ~¥17,000/mes.
         </p>
-      </AlertBox>
-      <CalloutBox type="tip" title="Profundizá en números, exenciones y Furusato Nozei">
+      </CalloutBox>
+
+      <CalloutBox type="hack" title="Todo el sistema fiscal explicado en yenes, paso a paso">
         <p>
-          ¿Querés ver cómo se calcula exactamente el Juminzei, la regla del 1 de enero, cómo pedir exención de pensión (<em>Menjo</em>) y cómo aprovechar <em>Furusato Nozei</em> paso a paso? Leé la{' '}
+          Para calcular exactamente cuánto vas a pagar de <strong>20.42% vs. escala residente</strong>, cómo deducir gastos de bicicleta/celular en el <em>Kakutei Shinkoku</em> si hacés delivery, la regla del <strong>1 de enero</strong> antes de irte y cómo recibir arroz y carne "gratis" con <strong>Furusato Nozei</strong> en el Año 2, leé nuestra{' '}
           <a href="/impuestos" class="font-bold underline hover:text-primary">
-            Mega-Guía de Impuestos, Pensión y Finanzas en Japón (/impuestos) →
+            Guía Completa de Impuestos, Pensión y Finanzas en Japón (/impuestos) →
           </a>
         </p>
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection>
-      <h2>4. Hacks Financieros de &quot;Trinchera&quot;</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
-          <span class="text-4xl block mb-3">🎁</span>
-          <span class="font-extrabold text-xl text-primary block mb-2">Furusato Nozei</span>
-          <p class="!mb-0">
-            Donás tus impuestos a una ciudad rural y ellos te envían comida (Arroz, carne, fruta).<br />
-            <b>Hack:</b> Usá la web <b>Satoful</b>. Pagás lo mismo pero comés gratis.
-          </p>
-        </div>
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Presupuesto y Costo de Vida en Japón"
+      subtitle="Dudas frecuentes sobre gastos mensuales por ciudad, supermercados baratos, Wise/Revolut y reserva fiscal."
+      items={faqItems}
+    />
 
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
-          <span class="text-4xl block mb-3">💸</span>
-          <span class="font-extrabold text-xl text-primary block mb-2">Remesas con Wise</span>
-          <p class="!mb-0">
-            No uses bancos para enviar dinero a Argentina o Latam. Usá <b>Wise</b> o <b>Revolut</b>. Las comisiones son hasta 8 veces más bajas y el cambio es el real.
-          </p>
-        </div>
+    <ContextualCta
+      topic="Presupuesto, Ahorro y Finanzas en Japón"
+      title="¿Querés armar tu presupuesto real antes de viajar o proyectar cuánto podés ahorrar en Tokio?"
+      description="Si querés revisar cuánto capital inicial traer según tu barrio, cómo combinar Wise/Yucho o cómo prepararte para los impuestos del Año 2, escribime directo."
+      whatsappLabel="Consultar mi presupuesto por WhatsApp"
+    />
 
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
-          <span class="text-4xl block mb-3">📝</span>
-          <span class="font-extrabold text-xl text-primary block mb-2">Deducción de Gastos</span>
-          <p class="!mb-0">
-            Si sos Freelancer (Uber, Dev, Profe), podés deducir parte de tu alquiler y luz como &quot;gastos de oficina&quot; en el <b>Kakutei Shinkoku</b> para pagar menos impuestos.
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md">
-          <span class="text-4xl block mb-3">🏷️</span>
-          <span class="font-extrabold text-xl text-primary block mb-2">El Sticker Amarillo</span>
-          <p class="!mb-0">
-            Andá al súper (Life, Summit, Aeon) después de las <b>20:00</b>. Buscá el sticker de <b>50% OFF (Hangaku)</b>. Podés cenar por ¥300.
-          </p>
-        </div>
-      </div>
-    </ContentSection>
-
-    <ContentSection>
-      <h2>5. Jimoty: La Mina de Oro del &quot;Gratis&quot;</h2>
-      <p>
-        En Japón tirar cosas grandes cuesta plata. Por eso, mucha gente regala heladeras, lavarropas y camas.
-      </p>
-      <AlertBox variant="warning" icon="✨">
-        <p>
-          <strong>Tip de Oro:</strong> Descargate la App <b>Jimoty (ジモティー)</b>. Buscá &quot;¥0&quot; en tu zona. Podés amueblar toda tu casa solo pagando el flete (o pidiéndole a un amigo con camioneta).
-        </p>
-      </AlertBox>
-    </ContentSection>
-
-    <AuthorCard />
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
   </main>
 </BaseLayout>

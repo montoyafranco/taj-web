@@ -1,177 +1,403 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
-import AlertBox from '../components/AlertBox.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Cómo funciona exactamente el Seguro Nacional de Salud (NHI) y cuánto cubre?',
+    answer:
+      'El NHI (Kokumin Kenko Hoken) es obligatorio para todos los residentes de Japón (incluido Working Holiday) y se tramita en el Kuyakusho. Cubre el 70% de consultas médicas, estudios, internaciones, cirugías, recetas oficiales y odontología básica; vos solo abonás el 30% restante en la caja de la clínica o farmacia.',
+  },
+  {
+    question: '¿Por qué me cobran una multa (Sentei Ryo) si voy directo a un hospital grande en Tokio?',
+    answer:
+      'En Japón los hospitales grandes de alta complejidad están reservados para derivaciones o emergencias graves. Si entrás sin carta de derivación (Shokaijo) emitida por una clínica de barrio (Kuriniiku), el hospital te cobra un recargo obligatorio de entre ¥7,700 y ¥11,000 que NO cubre el seguro de salud.',
+  },
+  {
+    question: '¿Cómo encuentro médicos que hablen español o inglés cerca de mi casa en Tokio?',
+    answer:
+      'Podés usar el servicio oficial Himawari del Gobierno Metropolitano de Tokio llamando al 03-5285-8181 (atención de 09:00 a 20:00, todos los días, con opción en español/inglés) o buscando en su web por distrito, especialidad e idioma. También podés llamar al Centro Internacional de Información Médica AMDA al 03-6233-9266.',
+  },
+  {
+    question: '¿Cuál es la diferencia entre llamar al 119 y llamar al #7119?',
+    answer:
+      'El 119 es la línea de emergencia real para ambulancia y bomberos (gratuita, solo para cuadros graves, accidentes o riesgo vital). El #7119 es la línea de consulta telefónica de Tokio disponible 24/7 donde enfermeros y médicos evalúan tus síntomas para decirte si necesitás ambulancia, si tenés que ir a una guardia nocturna o si podés esperar a una clínica al día siguiente.',
+  },
+  {
+    question: '¿El seguro japonés cubre dentista, psicología y psiquiatría?',
+    answer:
+      'El NHI cubre el 70% en dentistas para caries, limpiezas (Teiki Kenshin), extracciones y conductos (no cubre ortodoncia ni estética), y también cubre el 70% de las consultas psiquiátricas y medicación recetada en clínicas de salud mental (Seishinka / Shinryonaika). En cambio, la psicoterapia tradicional o counseling en inglés/español suele ser privada y no entra en el seguro.',
+  },
+  {
+    question: '¿Qué pasa si sufro una internación muy cara? ¿Tengo que pagar el 30% sin límite?',
+    answer:
+      'No. Japón cuenta con el sistema Kogaku Ryoyohi Seido (límite mensual por gastos médicos elevados). Si durante un mes calendario tu copago del 30% supera un tope según tus ingresos (alrededor de ¥35,400 para ingresos bajos o ~¥80,100 para ingresos medios), el Estado cubre o reembolsa todo el excedente presentando el certificado Gendo-gaku Tekiyo Ninteisho.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Salud y Hospitales en Japón 2026 | Te Ayudo Japón"
-  description="Guía técnica: Cómo evitar multas en hospitales, clínicas bilingües, dentistas cubiertos por el seguro y farmacia básica."
+  title="Salud, NHI y Hospitales en Japón 2026: Himawari, Farmacias y Emergencias | Te Ayudo Japón"
+  description="Cómo funciona el Seguro Nacional de Salud en Japón (70%/30%), buscar clínicas en español/inglés con Himawari, evitar la multa Sentei Ryo, equivalentes de medicamentos en farmacias, dentista, salud mental y emergencias 119 vs #7119."
+  keywords="salud japon extranjeros, seguro nacional de salud japon nhi, himawari tokio español, hospitales tokio ingles español, equivalentes medicamentos japon loxonin eve, emergencia 119 #7119 japon, dentista salud mental japon"
   canonicalPath="/salud"
   isGuide={true}
-  articleTitle="Salud y Hospitales en Japón 2026"
+  articleTitle="Salud, NHI y Hospitales en Japón 2026: Guía Completa"
+  datePublished="2026-02-01"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Salud y Hospitales en Japón', url: 'https://teayudojapon.com/salud' },
+  ]}
 >
   <GuideHeader
-    title="Salud y Hospitales"
-    subtitle="Navega el sistema médico japonés sin barreras idiomáticas ni gastos sorpresa."
+    badge="🏥 Sistema Médico • NHI 70/30, Himawari & Farmacias"
+    title="Salud y Hospitales en Japón"
+    subtitle="Entendé cómo usar tu Seguro Nacional de Salud (NHI 70%/30%), cómo encontrar médicos en español o inglés con Himawari, equivalentes exactos de medicamentos en farmacias, cobertura dental/mental y cuándo llamar al 119 o al #7119."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
-    <ContentSection>
-      <h2>1. El Sistema: Clínica vs. Hospital</h2>
+    <QuickSummaryCard
+      title="Ficha Médica Rápida en Japón (2026)"
+      badge="TL;DR • Cobertura y Teléfonos Clave"
+      costoOficial="NHI cubre 70% · Pagás 30% (Consulta clínica: ¥1,500–¥3,500 · Cuota Año 1: ~¥2,000/mes)"
+      fondosDemostrables="Tope catastrófico mensual (Kogaku Ryoyohi): ~¥35,400 en ingresos bajos"
+      tiempoTramite="Himawari Tokio: 03-5285-8181 · Orientación 24h: #7119 · Ambulancia: 119"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Tokyo Metropolitan Medical Institution Info (Himawari)"
+      fuenteOficialUrl="https://www.himawari.metro.tokyo.jp/"
+    >
       <p>
-        En Japón, el sistema está diseñado para que primero visites a un médico de cabecera. Ir directo a un hospital grande es un error costoso.
+        <strong>Regla básica al enfermarte:</strong> Nunca vayas directo a un hospital grande sin carta de derivación (<em>Shokaijo</em>), salvo emergencia real, o te cobrarán una multa de ¥7,700–¥11,000. Primero consultá una <strong>clínica local (<em>Kuriniiku</em>)</strong>.
       </p>
+    </QuickSummaryCard>
 
-      <AlertBox variant="danger" icon="⚠️">
+    <TableOfContents defaultOpen={false} />
+
+    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          Árbol de Decisión Médica
+        </span>
+        <span class="text-xs text-slate-500">A dónde ir según la gravedad de tus síntomas para pagar lo justo</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <svg
+          viewBox="0 0 960 280"
+          class="w-full min-w-[680px] h-auto"
+          role="img"
+          aria-label="Árbol de decisión médica en Japón: farmacia para síntomas leves, clínica local para consulta con NHI 30%, consulta #7119 para dudas y 119 para emergencias reales"
+        >
+          <defs>
+            <linearGradient id="saludGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="280" rx="18" fill="#F8FAFC" />
+
+          <!-- Tarjeta 1: Síntoma leve -->
+          <rect x="24" y="24" width="212" height="225" rx="16" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+          <rect x="24" y="24" width="212" height="40" rx="16" fill="#059669" />
+          <rect x="24" y="46" width="212" height="18" fill="#059669" />
+          <text x="130" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">1. SÍNTOMA LEVE</text>
+          <text x="130" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Drugstore / Farmacia</text>
+          <text x="130" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Resfrío, alergia, dolor</text>
+          <text x="130" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">cabeza, acidez leve.</text>
+          <rect x="44" y="156" width="172" height="34" rx="8" fill="#ECFDF5" />
+          <text x="130" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#047857">¥800 – ¥1,800 (sin NHI)</text>
+          <text x="130" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Matsumoto Kiyoshi / Welcia</text>
+
+          <!-- Tarjeta 2: Consulta médica -->
+          <rect x="256" y="24" width="212" height="225" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+          <rect x="256" y="24" width="212" height="40" rx="16" fill="#2563EB" />
+          <rect x="256" y="46" width="212" height="18" fill="#2563EB" />
+          <text x="362" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">2. CONSULTA / RECETA</text>
+          <text x="362" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Clínica Local (Kuriniiku)</text>
+          <text x="362" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Fiebre alta, infección,</text>
+          <text x="362" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">dentista, piel, trauma.</text>
+          <rect x="276" y="156" width="172" height="34" rx="8" fill="#EFF6FF" />
+          <text x="362" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">Pagás 30% (¥1.5k–¥3.5k)</text>
+          <text x="362" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Si es grave te da Shokaijo</text>
+
+          <!-- Tarjeta 3: Duda fuera de hora -->
+          <rect x="488" y="24" width="212" height="225" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+          <rect x="488" y="24" width="212" height="40" rx="16" fill="#D97706" />
+          <rect x="488" y="46" width="212" height="18" fill="#D97706" />
+          <text x="594" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">3. DUDA / NOCHE / FINDE</text>
+          <text x="594" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Llamá al #7119</text>
+          <text x="594" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">¿Voy a guardia o espero</text>
+          <text x="594" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">a mañana? Te orientan.</text>
+          <rect x="508" y="156" width="172" height="34" rx="8" fill="#FEF3C7" />
+          <text x="594" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#B45309">Orientación médica 24/7</text>
+          <text x="594" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Himawari: 03-5285-8181</text>
+
+          <!-- Tarjeta 4: Emergencia -->
+          <rect x="720" y="24" width="216" height="225" rx="16" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8" />
+          <rect x="720" y="24" width="216" height="40" rx="16" fill="#DC2626" />
+          <rect x="720" y="46" width="216" height="18" fill="#DC2626" />
+          <text x="828" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">4. EMERGENCIA VITAL</text>
+          <text x="828" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Ambulancia: 119</text>
+          <text x="828" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Dolor de pecho, desmayo,</text>
+          <text x="828" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">hemorragia o accidente.</text>
+          <rect x="740" y="156" width="176" height="34" rx="8" fill="#FEE2E2" />
+          <text x="828" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">Ambulancia GRATIS (¥0)</text>
+          <text x="828" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Tener Zairyu Card + NHI</text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Flujo recomendado para resolver cualquier problema de salud en Japón pagando solo el copago del 30% y evitando recargos hospitalarios innecesarios.
+      </figcaption>
+    </figure>
+
+    <ContentSection>
+      <h2>1. Cómo Funciona el Seguro Nacional de Salud (NHI: 70% / 30%) y el Tope Mensual</h2>
+      <p>
+        Todo residente con visa mayor a 3 meses queda cubierto por el sistema público japonés: el <strong>Kokumin Kenko Hoken (NHI)</strong> si estás con Working Holiday, estudiante o freelancer (se da de alta en tu{' '}
+        <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">primera mañana en el Kuyakusho</a>), o el <em>Shakai Hoken</em> si trabajás full-time en empresa.
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Regla 70% / 30%:</strong> El Estado paga automáticamente el <strong>70% de la factura</strong> (consultas, análisis de sangre, radiografías, internación, medicamentos con receta y odontología estándar) y vos abonás en ventanilla únicamente el <strong>30% restante</strong> presentando tu credencial de seguro o tu <em>Myna Hokensho</em> (My Number Card vinculada).
+        </li>
+        <li>
+          <strong>Cuota Año 1 vs. Año 2:</strong> Como tu primer año declarás ¥0 de ingresos previos en Japón, pagás la tarifa mínima (~¥1,800–¥2,500/mes). Al año siguiente se recalcula en función de tus ingresos declarados en el{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Kakutei Shinkoku o recibo salarial</a>.
+        </li>
+        <li>
+          <strong>Escudo contra cirugías o internaciones caras (<em>Kogaku Ryoyohi Seido</em>):</strong> Si te operan o internan y el 30% diera, por ejemplo, ¥250,000, el gobierno te aplica un <strong>tope mensual máximo</strong> según tu nivel de ingresos (alrededor de <strong>¥35,400 al mes</strong> en el escalón inicial de bajos ingresos). Pedí el certificado <em>Gendo-gaku Tekiyo Ninteisho</em> en tu municipio o usá la <em>My Number Card</em> para pagar solo hasta el tope en el hospital.
+        </li>
+      </ul>
+
+      <CalloutBox type="trampa" title="La 'Multa' Sentei Ryo: por qué nunca ir directo a un hospital grande">
         <p>
-          <strong>La &quot;Multa&quot; Sentei Ryo:</strong> Si vas a un hospital grande (como el <b>St. Luke&apos;s</b> o el <b>Sanno</b>) sin una carta de derivación, te cobrarán un recargo de entre <b>¥7,700 y ¥11,000</b>. El seguro NO cubre este monto.
+          En Japón la atención primaria ocurre en clínicas de barrio (<em>Kuriniiku</em>). Si vas por tu cuenta sin derivación a un hospital grande de más de 200 camas (como el St. Luke's o Sanno), te cobran un recargo obligatorio llamado <strong>Sentei Ryo de entre ¥7,700 y ¥11,000</strong> que <strong>NO cubre el NHI</strong>. El camino correcto es ir a una clínica local (¥1,500–¥3,500 con seguro); si el médico ve que necesitás tomografía, resonancia o cirugía, te emite la carta de derivación (<strong>Shokaijo</strong>) y ahí sí entrás al hospital grande sin multa.
         </p>
-      </AlertBox>
-
-      <h3>El camino eficiente:</h3>
-      <ol class="list-decimal pl-6 space-y-2 text-ink-muted">
-        <li>
-          Buscá una <b>Clínica Local</b> (Kuriniiku) de la especialidad que necesitás.
-        </li>
-        <li>
-          Si el problema requiere estudios complejos (Resonancias, Cirugías), el médico emitirá una <b>Shokaijo</b> (Carta de referencia).
-        </li>
-        <li>
-          Con esa carta, pedís turno en el hospital grande y ahorrás el recargo.
-        </li>
-      </ol>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection>
-      <h2>2. Hospitales &quot;Foreigner Friendly&quot; en Tokio</h2>
-      <p>Lugares con staff bilingüe y departamentos dedicados a extranjeros.</p>
+      <h2>2. Clínicas y Hospitales en Español / Inglés (Sistema Himawari en Tokio)</h2>
+      <p>
+        Cuando te enfermás por primera vez, el miedo no es el precio: es no saber explicar qué te duele ni en qué clínica entienden tu idioma. En Tokio tenés dos herramientas públicas gratuitas que resuelven ese problema en minutos:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Servicio Himawari (Tokio):</strong> Llamá al <strong>03-5285-8181</strong> (todos los días de 09:00 a 20:00, con atención en español, inglés, chino y coreano) o usá su buscador web oficial filtrando por tu distrito (ej. Adachi-ku, Shinjuku, Shibuya), especialidad médica, horario nocturno/fin de semana e idioma que habla el doctor.
+        </li>
+        <li>
+          <strong>AMDA International Medical Information Center:</strong> Llamá al <strong>03-6233-9266</strong>. Orientan a extranjeros en todo Japón en varios idiomas (tienen días con atención en español) para encontrar clínicas y explicar cómo funciona el sistema médico.
+        </li>
+      </ul>
+
+      <h3>Hospitales y Centros "Foreigner-Friendly" en Tokio</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Hospital</th>
+              <th>Hospital / Centro</th>
               <th>Zona</th>
-              <th>Especialidad / Nota</th>
+              <th>Idiomas y Nota Clave</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>St. Luke&apos;s International</b></td>
-              <td>Tsukiji</td>
-              <td>Considerado el mejor para extranjeros. Casi todo el staff habla inglés.</td>
+              <td><strong>NCGM (National Center for Global Health and Medicine)</strong></td>
+              <td>Shinjuku (Wakamatsu-kawada)</td>
+              <td>Hospital público de referencia con servicio de intérpretes médicos (incluye español bajo coordinación previa).</td>
             </tr>
             <tr>
-              <td><b>NCGM (Center for Global Health)</b></td>
-              <td>Shinjuku</td>
-              <td>Tienen traductores de español disponibles bajo petición.</td>
+              <td><strong>St. Luke&apos;s International Hospital</strong></td>
+              <td>Tsukiji (Chuo-ku)</td>
+              <td>Excelente reputación internacional y gran parte del staff médico habla inglés fluido (llevá <em>Shokaijo</em> para evitar Sentei Ryo).</td>
             </tr>
             <tr>
-              <td><b>Iwai Orthopaedic</b></td>
-              <td>Edogawa / Adachi</td>
-              <td>Especialistas en columna y huesos. Ideal si tenés problemas de espalda.</td>
+              <td><strong>Iwai Orthopaedic Hospital</strong></td>
+              <td>Edogawa / zona este</td>
+              <td>Referente en columna, traumatología y lesiones (muy útil si sufriste caída en bicicleta o dolor lumbar).</td>
             </tr>
             <tr>
-              <td><b>Sanno Hospital</b></td>
-              <td>Roppongi</td>
-              <td>Atención premium, muy utilizado por expatriados.</td>
+              <td><strong>Sanno Hospital / Tokyo Midtown Clinic</strong></td>
+              <td>Minato-ku (Aoyama / Roppongi)</td>
+              <td>Clínicas y hospitales orientados a expatriados con atención ágil en inglés (Midtown Clinic funciona como clínica sin Sentei Ryo).</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <AlertBox variant="tip" icon="📞">
-        <p>
-          <strong>Servicio Himawari:</strong> Si no sabés qué clínica hay abierta cerca de tu casa (ej. en Adachi City), llamá al <b>03-5285-8181</b>. Te buscan médicos por zona e idioma.
-        </p>
-      </AlertBox>
+      <h3>Mini diccionario de especialidades para buscar en Google Maps o Himawari</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-sm">
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Naika (内科):</strong> Clínica médica / gripe.</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Jibiinkoka (耳鼻咽喉科):</strong> Otorrino (oído/garganta).</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Hifuka (皮膚科):</strong> Dermatólogo.</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Seikeigeka (整形外科):</strong> Traumatólogo.</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Ganka (眼科):</strong> Oftalmólogo.</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Shika (歯科):</strong> Dentista.</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Fujinka (婦人科):</strong> Ginecología.</div>
+        <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl"><strong>Ichoka (胃腸科):</strong> Gastroenterólogo.</div>
+      </div>
     </ContentSection>
 
     <ContentSection>
-      <h2>3. Dentistas y el Seguro (NHI)</h2>
+      <h2>3. Farmacias, Okusuri Techo y Tabla de Equivalentes de Medicamentos</h2>
       <p>
-        A diferencia de muchos países, el seguro nacional japonés <b>sí cubre</b> gran parte de la odontología.
-      </p>
-      <ul class="list-none pl-0 space-y-3 my-4 text-ink-muted">
-        <li class="relative pl-8 before:content-['🩺'] before:absolute before:left-0">
-          <strong>Cubierto (Pagás el 30%):</strong> Limpiezas, caries, tratamiento de conducto, extracciones.
-        </li>
-        <li class="relative pl-8 before:content-['🩺'] before:absolute before:left-0">
-          <strong>No Cubierto (Pagás 100%):</strong> Brackets (Ortodoncia), implantes estéticos, blanqueamiento.
-        </li>
-      </ul>
-      <p>
-        <strong>Dato 200%:</strong> Pedí siempre una <b>limpieza dental (Teiki Kenshin)</b> cada 6 meses. Es muy barata con seguro (aprox ¥3,000) y evita problemas graves.
-      </p>
-    </ContentSection>
-
-    <ContentSection>
-      <h2>4. Farmacia y el Okusuri Techo</h2>
-      <p>
-        Cuando el médico te dé una receta, tenés que ir a una <b>Chosetsu Yakkyoku</b> (Farmacia de recetas).
+        En Japón se distinguen dos lugares distintos: los <strong>Drugstores</strong> (<em>Matsumoto Kiyoshi, Welcia, Sundrug, Cocokara Fine</em>), donde comprás analgésicos y remedios de venta libre sin usar el NHI, y las <strong>farmacias de receta (<em>Chozai Yakkyoku</em>)</strong> pegadas a las clínicas, donde entregás la receta del médico y pagás el 30% con tu seguro.
       </p>
 
-      <AlertBox variant="money" icon="📘">
+      <CalloutBox type="hack" title="La libretita azul Okusuri Techo te ahorra plata y errores">
         <p>
-          <strong>Okusuri Techo:</strong> Es una libretita azul donde anotan tus medicinas. <b>Llevala siempre.</b> Si la presentás, el costo de gestión de la farmacia baja unos ¥100-¥200 cada vez. Además, evita que te den drogas incompatibles entre sí.
+          La primera vez que retires un medicamento recetado, pedí tu <strong>Okusuri Techo</strong> (libreta de registro farmacológico) o bajate su app oficial. Cada vez que la presentás en cualquier farmacia de Japón, <strong>te bajan entre ¥100 y ¥200 el cargo de gestión</strong> y el farmacéutico verifica al instante que una nueva droga no choque con otra que estés tomando.
         </p>
-      </AlertBox>
+      </CalloutBox>
 
-      <h3>Botiquín Básico (Matsumoto Kiyoshi / Welcia)</h3>
+      <h3>Equivalentes exactos de medicamentos cotidianos (Venta Libre)</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
               <th>Síntoma</th>
-              <th>Nombre en Japón</th>
-              <th>Equivalente</th>
+              <th>Nombre Comercial en Japón</th>
+              <th>Principio Activo / Equivalente Occidental</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Fiebre / Dolor General</td>
-              <td><b>Loxonin S</b> o <b>EVE Quick</b></td>
-              <td>Ibuprofeno fuerte / rápido.</td>
+              <td>Fiebre / Dolor fuerte / Muelas</td>
+              <td><strong>Loxonin S (ロキソニンS)</strong> o <strong>EVE Quick</strong></td>
+              <td>Loxoprofeno (antiinflamatorio potente) / Ibuprofeno + óxido de magnesio para proteger estómago.</td>
             </tr>
             <tr>
-              <td>Estómago / Resaca</td>
-              <td><b>Ohta Isan</b></td>
-              <td>Antiácido herbal muy efectivo.</td>
+              <td>Dolor suave / Fiebre (apto estómago sensible)</td>
+              <td><strong>Tylenol A (タイレノールA)</strong></td>
+              <td>Acetaminofén / Paracetamol puro (300 mg por comprimido).</td>
             </tr>
             <tr>
-              <td>Alergia</td>
-              <td><b>Allegra FX</b></td>
-              <td>Fexofenadina (No da sueño).</td>
+              <td>Resfrío / Antigripal combinado</td>
+              <td><strong>Pabron Gold A (パブロンゴールドA)</strong></td>
+              <td>Antigripal completo (paracetamol, antitusivo, descongestivo y vitaminas). Ojo: da algo de sueño.</td>
             </tr>
             <tr>
-              <td>Dolor de Garganta</td>
-              <td><b>Nodonu-ru Spray</b></td>
-              <td>Spray antiséptico para garganta.</td>
+              <td>Acidez / Pesadez / Resaca</td>
+              <td><strong>Ohta Isan (太田胃散)</strong> o <strong>Gaster 10</strong></td>
+              <td>Antiácido herbal tradicional (polvo/pastillas) / Famotidina (bloqueador H2 para acidez fuerte).</td>
+            </tr>
+            <tr>
+              <td>Alergia / Rinitis (Polen <em>Kafunsho</em>)</td>
+              <td><strong>Allegra FX (アレグラFX)</strong> o <strong>Claritin EX</strong></td>
+              <td>Fexofenadina / Loratadina (antihistamínicos que no producen somnolencia).</td>
+            </tr>
+            <tr>
+              <td>Dolor de garganta</td>
+              <td><strong>Nodonu-ru Spray (のどぬ～る)</strong></td>
+              <td>Spray antiséptico con yodo de aplicación directa en garganta.</td>
+            </tr>
+            <tr>
+              <td>Diarrea aguda</td>
+              <td><strong>Stoppa (ストッパ)</strong> o <strong>Seirogan</strong></td>
+              <td>Loperamida / Antidiarreico rápido sin necesidad de agua (tabletas masticables).</td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <CalloutBox type="trampa" title="Ojo con qué medicamentos traés en la valija al entrar a Japón">
+        <p>
+          Japón tiene leyes durísimas sobre estupefacientes y estimulantes. Medicamentos comunes en América Latina o Europa como ciertos inhaladores o antigripales con <strong>pseudoefedrina</strong>, fármacos para TDAH (Adderall, etc.) o derivados de codeína están prohibidos o exigen permiso previo <strong>Yakkan Shomei / Yunyu Kakuninsho</strong> antes de embarcar. Verificá siempre tu botiquín antes de volar con tu{' '}
+          <a href="/working-holiday" class="font-bold underline hover:text-primary">visa Working Holiday</a>.
+        </p>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection>
-      <h2>5. ¿Qué hacer en una Emergencia?</h2>
-      <p>Si la situación es crítica, no dudes en pedir ayuda.</p>
-      <AlertBox variant="danger" icon="🚑">
-        <p>
-          <strong>🚑 Ambulancia: Marcá 119</strong><br />
-          Es gratuita, pero solo debe usarse para emergencias reales. Tené tu Zairyu Card y tarjeta de seguro a mano.
-        </p>
-      </AlertBox>
-      <AlertBox variant="tip" icon="☎️">
-        <p>
-          <strong>☎️ Consulta Rápida: Marcá #7119</strong><br />
-          Si no sabés si necesitás una ambulancia o si podés esperar a mañana, llamá acá. Médicos y enfermeros te asesoran sobre la gravedad de tus síntomas.
-        </p>
-      </AlertBox>
+      <h2>4. Emergencias Médicas: 119 (Ambulancia) vs. #7119 (Consulta Médica)</h2>
+      <p>
+        En Japón el traslado en ambulancia estatal es <strong>100% gratuito</strong> (no te llega una factura millonaria como en Estados Unidos), pero no debe saturarse con consultas menores. Guardá estos dos números en favoritos apenas aterrices:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        <div class="bg-red-50 border-l-4 border-red-600 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-red-900 !text-xl">🚑 119 — Emergencia Real / Ambulancia</h3>
+          <p class="text-sm text-red-950 mb-3">
+            Usalo ante pérdida de conocimiento, dolor intenso de pecho, dificultad para respirar, fracturas o accidentes viales graves. Decí: <strong>"Kyukyusha onegaishimasu"</strong> (una ambulancia por favor) y pasá tu dirección exacta (la que figura atrás de tu Zairyu Card).
+          </p>
+          <p class="!mb-0 text-xs font-bold text-red-800">
+            Tené a mano: Zairyu Card, credencial del NHI, Okusuri Techo y calzado fácil de sacar.
+          </p>
+        </div>
+
+        <div class="bg-sky-50 border-l-4 border-blue-600 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-blue-900 !text-xl">☎️ #7119 — Orientación Médica 24/7</h3>
+          <p class="text-sm text-blue-950 mb-3">
+            Si tenés fiebre alta de madrugada, corte profundo o dolor fuerte y no sabés si amerita ambulancia o si hay una guardia nocturna abierta en tu distrito, llamá al <strong>#7119</strong> (en Tokio y grandes áreas urbanas). Enfermeros te evalúan por teléfono y te indican el hospital de guardia exacto.
+          </p>
+          <p class="!mb-0 text-xs font-bold text-blue-800">
+            Si chocaste en bicicleta: llamá primero al 110 (policía) para el parte de seguro y al 119 si hay heridos.
+          </p>
+        </div>
+      </div>
     </ContentSection>
 
-    <AuthorCard />
+    <ContentSection>
+      <h2>5. Salud Dental y Salud Mental en Japón</h2>
+      <p>
+        Dos dudas que casi nadie responde bien antes de emigrar: qué pasa si te duele una muela en Tokio o si atravesás un momento de ansiedad o burnout viviendo lejos de casa.
+      </p>
+
+      <h3>Odontología bajo el NHI (muy accesible)</h3>
+      <ul class="check-list">
+        <li>
+          <strong>Cubierto al 70% (pagás 30%):</strong> Limpieza de sarro y control semestral (<em>Teiki Kenshin</em>, ~¥2,500–¥3,500), arreglo de caries, endodoncias/conductos, placas panorámicas y extracciones (incluidas muelas de juicio). Tip: algunas clínicas dividen limpieza superior e inferior en dos turnos por protocolo del seguro.
+        </li>
+        <li>
+          <strong>No cubierto (pagás 100%):</strong> Ortodoncia/brackets, implantes dentales, coronas estéticas de cerámica pura y blanqueamiento cosmético.
+        </li>
+      </ul>
+
+      <h3>Salud Mental: Psiquiatría vs. Psicoterapia y líneas gratuitas</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>Psiquiatría y Clínicas Psicosomáticas (<em>Seishinka</em> / <em>Shinryonaika</em>):</strong> Están <strong>cubiertas al 70% por el NHI</strong>, incluyendo consultas médicas por insomnio, ansiedad o depresión y la medicación psiquiátrica en farmacia.
+        </li>
+        <li>
+          <strong>Psicoterapia / Terapia hablada:</strong> La psicoterapia privada (counseling en inglés o español dentro de Tokio) <strong>no suele entrar en el seguro nacional</strong> y cuesta ¥8,000–¥18,000 por sesión. Muchos hispanohablantes optan por continuar terapia online con su psicólogo de confianza pagando vía{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Wise o tarjeta internacional</a>.
+        </li>
+        <li>
+          <strong>Líneas gratuitas y confidenciales de contención:</strong> <strong>Yorisoi Hotline (0120-279-338)</strong> atiende 24 horas gratis con opción en idiomas extranjeros (marcando extensión 2 para lenguas no japonesas, incluye español en franjas asignadas) y <strong>TELL Japan Lifeline (03-5774-0992)</strong> ofrece apoyo gratuito en inglés todos los días.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Salud y Hospitales en Japón"
+      subtitle="Respuestas claras sobre cobertura NHI 70/30, Sentei Ryo, farmacias, dentistas y líneas de emergencia."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Salud, NHI y Clínicas en Japón"
+      title="¿Tenés dudas con tu alta en el NHI o cómo manejarte ante una consulta médica?"
+      description="Si querés entender qué seguro te conviene declarar en la visa, cómo tramitar tu NHI sin pagar de más en el Kuyakusho o cómo organizarte en Tokio, escribime directo."
+      whatsappLabel="Consultar por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="salud"
+      officialSourceName="Himawari (Tokio) / Ministerio de Salud de Japón (MHLW)"
+      officialSourceUrl="https://www.himawari.metro.tokyo.jp/"
+    />
   </main>
 </BaseLayout>

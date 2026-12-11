@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ContentSection from '../../components/ContentSection.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Cuántos cupos tiene España en el ciclo 2027 y cuánto tarda el visado?',
+    answer:
+      'España dispone de 700 visas Working Holiday al año distribuidas entre la Embajada de Japón en Madrid y los Consulados Generales (como Barcelona y Las Palmas). La solicitud es presencial con cita previa entre 3 meses y 3 semanas antes de tu viaje, y la tramitación mínima es de 5 días hábiles.',
+  },
+  {
+    question: '¿Cuál es el importe exacto de solvencia bancaria para españoles y qué vigencia debe tener el certificado?',
+    answer:
+      'Debés demostrar €4.000 si no tenés billete de avión, €3.000 si ya compraste el billete de ida, o €2.000 si presentás billetes de ida y vuelta. El certificado de saldo bancario actual debe haber sido expedido dentro de los últimos 15 días y mostrar claramente el nombre del titular, entidad bancaria, fecha y saldo.',
+  },
+  {
+    question: '¿Qué frase exacta debe incluir el certificado médico en España?',
+    answer:
+      'El documento médico debe haberse expedido en las últimas 3 semanas e incluir literalmente la fórmula exigida: "gozar de buena salud sin padecer enfermedad grave ni contagiosa que impida viajar a Japón". Si el médico omite esa frase o la fecha supera las 3 semanas, te pedirán rehacerlo.',
+  },
+  {
+    question: '¿Sirve una foto de fotomatón o tengo que sacar los antecedentes penales apostillados?',
+    answer:
+      'No sirve foto de fotomatón: exigen 1 fotografía a color de 45 × 35 mm profesional impresa en papel fotográfico brillante (últimos 6 meses). Respecto a los antecedentes penales, en el esquema español se presenta la Declaración Jurada oficial sobre antecedentes penales (Anexo D) firmada por el solicitante.',
+  },
+  {
+    question: '¿Si tengo doble nacionalidad (española y argentina/uruguaya/chilena) puedo elegir con cuál aplicar?',
+    answer:
+      'Solo podés aplicar ante la representación japonesa correspondiente al país donde residís legalmente y con el pasaporte de ese convenio. Si residís en España con DNI/pasaporte español aplicás en Madrid/Barcelona/Las Palmas bajo los 700 cupos y certificado de saldo a 15 días; si residís en Argentina aplicás en Buenos Aires bajo sus reglas trimestrales.',
+  },
+  {
+    question: '¿Al llegar a Japón tengo que darme de alta en el NHI aunque lleve seguro privado?',
+    answer:
+      'Sí. Toda persona residente en Japón con visa de más de 3 meses (incluida Working Holiday) debe empadronarse en el Kuyakusho dentro de los 14 días y quedar cubierta por el Seguro Nacional de Salud (NHI), que cubre el 70% de tus gastos médicos en hospitales y clínicas japonesas.',
+  },
+];
+---
+
+<BaseLayout
+  title="Working Holiday Japón para Españoles 2027: 700 Cupos, Anexos A-D y Requisitos | Te Ayudo Japón"
+  description="Guía completa para españoles (Ciclo 2027): 700 cupos en Madrid y Consulados, arancel €0, certificado bancario (15 días), fórmula literal del certificado médico (3 semanas), Anexos A-D y tips al llegar a Japón."
+  keywords="working holiday japon españa 2027, visa working holiday japon españoles, embajada japon madrid working holiday, anexo a b c d japon españa, certificado medico working holiday japon españa"
+  canonicalPath="/working-holiday/espana"
+  isGuide={true}
+  articleTitle="Working Holiday Japón para Españoles (Ciclo 2027): Requisitos, Anexos A–D y Guía"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday' },
+    { name: 'España 2027', url: 'https://teayudojapon.com/working-holiday/espana' },
+  ]}
+>
+  <GuideHeader
+    badge="🇪🇸 España • Madrid y Consulados Generales (Ciclo 2027)"
+    title="Working Holiday Japón para Españoles"
+    subtitle="Todos los detalles del ciclo 2027: 700 plazas anuales, tasa gratuita, certificado bancario emitido en 15 días, texto literal obligatorio del certificado médico y consejos prácticos en Tokio."
+    backHref="/working-holiday?pais=espana"
+    backLabel="← Volver al Selector Working Holiday"
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Working Holiday Japón — España (2027)"
+      badge="TL;DR • Madrid / Barcelona / Las Palmas"
+      costoOficial="Gratuita (€0 de tasa consular)"
+      fondosDemostrables="€4.000 sin billete · €3.000 con ida · €2.000 con ida y vuelta (certificado últimos 15 días)"
+      tiempoTramite="700 cupos/año · Cita previa (3 meses a 3 semanas antes) · Mín. 5 días hábiles"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Embajada de Japón en España"
+      fuenteOficialUrl="https://www.es.emb-japan.go.jp/"
+    >
+      <p>
+        <strong>Dos plazos críticos en España:</strong> El certificado de saldo bancario caduca a los <strong>15 días</strong> y el certificado médico (con su frase literal obligatoria) debe haberse emitido en las últimas <strong>3 semanas</strong> antes de tu cita.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection>
+      <h2>1. Cómo Funciona el Convenio España–Japón (Ciclo 2027)</h2>
+      <p>
+        España cuenta con uno de los cupos más amplios del mundo hispanohablante: <strong>700 visas anuales</strong> para jóvenes españoles de <strong>18 a 30 años inclusive</strong> que residan en España y viajen por un máximo de 12 meses con fines primordialmente vacacionales y culturales.
+      </p>
+      <ul class="check-list">
+        <li><strong>Demarcación consular:</strong> Debés presentar tu carpeta presencialmente con cita previa en la oficina correspondiente a tu empadronamiento (Embajada en Madrid, Consulado General en Barcelona o Consulado en Las Palmas).</li>
+        <li><strong>Ventana de postulación:</strong> Se solicita entre <strong>3 meses y 3 semanas antes</strong> de la fecha prevista de viaje. La resolución demora un mínimo de <strong>5 días hábiles</strong>.</li>
+        <li><strong>Arancel:</strong> Totalmente <strong>gratuita (€0)</strong> por acuerdo recíproco.</li>
+        <li><strong>Vigencia de entrada:</strong> Disponés de 90 días (3 meses) desde la expedición para entrar en Japón; es de entrada única (recordá marcar el Permiso de Reingreso Especial si salís temporalmente durante el año).</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Checklist Documental Explícito (Anexos A, B, C y D)</h2>
+      <p>
+        En las representaciones japonesas en España las fechas de emisión de tus certificados se revisan al milímetro. No engrapes ni corchetees los papeles y respetá estos formatos:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Formato y Requisitos Explícitos</th>
+              <th>Plazo / Regla Crítica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasaporte español válido</strong></td>
+              <td>Original en vigor con al menos <strong>2 páginas en blanco</strong>.</td>
+              <td>Vigencia mínima de <strong>1 año desde tu llegada a Japón</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Formulario de solicitud (Anexo A)</strong></td>
+              <td>Anexo A oficial completo en todos sus campos.</td>
+              <td><strong>Firmado con bolígrafo negro o azul</strong> (firma manuscrita original).</td>
+            </tr>
+            <tr>
+              <td><strong>1 fotografía profesional</strong></td>
+              <td>A color, medida <strong>45 × 35 mm</strong> en papel fotográfico brillante.</td>
+              <td><strong>NO fotomatón</strong>; tomada en los últimos <strong>6 meses</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Currículum Vitae (Anexo B)</strong></td>
+              <td>Anexo B oficial actualizado con formación y experiencia.</td>
+              <td>Sin lagunas temporales sin explicar.</td>
+            </tr>
+            <tr>
+              <td><strong>Resumen de actividades (Anexo C)</strong></td>
+              <td>Anexo C oficial detallando mes a mes el itinerario por Japón.</td>
+              <td>Prioridad cultural y turística (regla 80/20).</td>
+            </tr>
+            <tr>
+              <td><strong>Escrito de motivación</strong></td>
+              <td>Carta explicando por qué elegís Japón y tus planes personales.</td>
+              <td>Extensión mínima obligatoria: <strong>1 página A4</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado de saldo bancario</strong></td>
+              <td>Certificado actual emitido por tu banco con nombre del titular, entidad, fecha y saldo.</td>
+              <td>Expedido en los <strong>últimos 15 días</strong> previos a la cita.</td>
+            </tr>
+            <tr>
+              <td><strong>Documento médico oficial</strong></td>
+              <td>Emitido por médico colegiado acreditando aptitud para viajar.</td>
+              <td>Expedido en las <strong>últimas 3 semanas</strong> con <strong>fórmula literal obligatoria</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Declaración jurada penal (Anexo D)</strong></td>
+              <td>Anexo D oficial declarando carecer de antecedentes penales.</td>
+              <td>Firmado de puño y letra.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="trampa" title="La frase exacta que exige España en tu Certificado Médico">
+        <p>
+          Tu médico debe incluir literalmente en el certificado (emitido hace menos de 3 semanas) la fórmula oficial: <strong>&quot;gozar de buena salud sin padecer enfermedad grave ni contagiosa que impida viajar a Japón&quot;</strong>. Llevá esa frase anotada a tu consulta de cabecera o centro médico para que la transcriban palabra por palabra.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Escala de Fondos en Euros y Errores con Bancos Online</h2>
+      <p>
+        La tabla de solvencia para España depende directamente de qué billetes de avión adjuntes al momento de entregar la carpeta:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Situación de Billetes</th>
+              <th>Saldo Mínimo Exigido</th>
+              <th>Documentación Requerida</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sin billete de avión</strong></td>
+              <td><strong>€4.000</strong></td>
+              <td>Certificado de saldo bancario emitido en los últimos 15 días a tu nombre.</td>
+            </tr>
+            <tr>
+              <td><strong>Con billete de ida únicamente</strong></td>
+              <td><strong>€3.000</strong></td>
+              <td>Confirmación de vuelo de ida + certificado de saldo bancario (últimos 15 días).</td>
+            </tr>
+            <tr>
+              <td><strong>Con billetes de ida y vuelta</strong></td>
+              <td><strong>€2.000</strong></td>
+              <td>Billetes ida y vuelta + certificado de saldo bancario (últimos 15 días).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="hack" title="Cuidado con las capturas de pantalla de neobancos">
+        <p>
+          Si usás bancos digitales o cuentas tipo Revolut, N26, Wise o bancos tradicionales españoles (BBVA, Santander, CaixaBank, ING), descargá o pedí en sucursal el <strong>Certificado Oficial de Titularidad y Saldo</strong> en PDF con sello/membrete, fecha de emisión (&le;15 días), tu nombre completo igual al pasaporte y el saldo en euros. Nunca lleves solo una captura móvil.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Anexo C y Escrito de Motivación: Cómo Evitar el Rechazo Consular</h2>
+      <p>
+        Incluso con €4.000 en el banco y el certificado médico perfecto, podés quedar fuera si tu <strong>Anexo C</strong> o tu <strong>Escrito de Motivación (mín. 1 página A4)</strong> transmiten que vas principalmente a trabajar.
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Regla 80/20 en el Anexo C:</strong> Dedicá la mayor parte de cada mes a rutas culturales, aprendizaje de japonés, festivales estacionales, senderismo o gastronomía (Tokio, Kamakura, Alpes Japoneses, Kioto, Osaka, Hiroshima, Hokkaido) y mencioná trabajos ocasionales solo en tramos puntuales para apoyar gastos de viaje.</li>
+        <li><strong>Coherencia en el Escrito de Motivación:</strong> Explicá tu conexión genuina con Japón, por qué elegís recorrer distintas prefecturas, cómo vas a cubrir los primeros meses con tus ahorros en euros y qué pensás hacer profesional o académicamente cuando regreses a España.</li>
+        <li><strong>Frases prohibidas:</strong> Evitá escribir que vas &quot;a ahorrar dinero trabajando todo el año&quot;, &quot;a buscar patrocinio para quedarme indefinidamente&quot; o &quot;porque en España hay poco empleo&quot;.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Tips de Trinchera al Aterrizar en Japón</h2>
+      <p>
+        Cuando aterrices en Narita, Haneda o Kansai con tu visado español, recordá que la Working Holiday prohíbe estrictamente trabajar en locales de entretenimiento adulto o juegos de azar (<em>Fūzoku Eigyō</em>). Para sobrevivir gastando poco desde el día 1:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Primeros 14 días (Kuyakusho y Yucho Bank):</strong> Empadronate en tu municipio, tramitá el NHI (obligatorio para residentes) y abrí cuenta en <strong>Yucho Bank</strong> para cobrar trabajos locales sin trabas. Ver{' '}
+          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Koban y Zairyu Card:</strong> Llevala siempre en la cartera; ante pérdida o robo, hacé la denuncia en la <strong>Koban</strong> del barrio de inmediato.
+        </li>
+        <li>
+          <strong>NHK y Himawari:</strong> Si un cobrador de NHK toca el timbre, decí <strong>&quot;TV arimasen&quot;</strong> sin firmar nada. Para médicos en inglés o español usá <strong>Himawari</strong> (ver{' '}
+          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>).
+        </li>
+        <li>
+          <strong>Ahorro e ingresos rápidos:</strong> Comprá en <strong>Gyomu Super</strong>, buscá etiquetas <strong>Hangaku</strong> (50% de descuento al final del día) y conseguí muebles gratis en <strong>Jimoty</strong> (¥0). Para flujo de caja semanal combiná <strong>Uber Eats</strong> y <strong>Rocket Now</strong> (ver{' '}
+          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a> y retenciones fiscales del 20,42% en{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>).
+        </li>
+        <li>
+          <strong>Alojamiento sin Key Money:</strong> Mirá cómo conseguir sharehouse o piso sin garantes japoneses en{' '}
+          <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">/alojamiento</a> y armá tu presupuesto real en{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: Working Holiday Japón desde España"
+      subtitle="Todo sobre los 700 cupos, el certificado de saldo de 15 días, el certificado médico de 3 semanas y los Anexos A–D."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Working Holiday Japón desde España"
+      title="¿Querés revisar tus Anexos A–D y tu Escrito de Motivación antes de tu cita en Madrid o Barcelona?"
+      description="Chequeamos juntos tu Anexo C, tu carta de motivación de 1 página A4, fechas de certificados y estrategia de llegada a Tokio para que vayas sobre seguro."
+      whatsappLabel="Revisar mi carpeta España por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada de Japón en España / Consulados Generales"
+      officialSourceUrl="https://www.es.emb-japan.go.jp/"
+    />
+  </main>
+</BaseLayout>

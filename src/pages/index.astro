@@ -59,16 +59,55 @@ const guides = [
   },
 ];
 
+const countryGuides = [
+  {
+    href: '/working-holiday?pais=argentina',
+    flag: '🇦🇷',
+    name: 'Argentina (2027)',
+    summary: '400 cupos (4×100 trimestral), turno CABA y envío >300 km.',
+  },
+  {
+    href: '/working-holiday/chile',
+    flag: '🇨🇱',
+    name: 'Chile (2027)',
+    summary: '200 cupos, CLP 94.000 al retirar, cartolas o aval de padres.',
+  },
+  {
+    href: '/working-holiday/espana',
+    flag: '🇪🇸',
+    name: 'España (2027)',
+    summary: '700 cupos, Anexos A–D, saldo 15 días y médico 3 semanas.',
+  },
+  {
+    href: '/working-holiday/uruguay',
+    flag: '🇺🇾',
+    name: 'Uruguay',
+    summary: '100 cupos/año en Montevideo, Anexo 2 en inglés y Anexo 3 NHI.',
+  },
+  {
+    href: '/working-holiday/panama-brasil',
+    flag: '🇵🇦🇧🇷',
+    name: 'Panamá y Brasil',
+    summary: 'Nuevos convenios fines 2026: Panamá 100/año y Brasil 500/año.',
+  },
+  {
+    href: '/visas-sin-convenio',
+    flag: '🌎',
+    name: 'Países sin convenio',
+    summary: 'Colombia, México, Perú, Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
+  },
+];
+
 const services = [
   {
-    title: 'Revisión de CV/Visa',
-    description: 'Analizo tus documentos antes de que los envíes para evitar errores.',
+    title: 'Revisión de Carpeta / CV / Plan',
+    description: 'Analizo tus anexos, Plan de Viaje (80/20) y extractos antes de tu cita en cualquier embajada o para Alemania desde Tokio.',
     price: '$20 USD',
     href: 'https://wa.me/543513592220?text=Hola%20Franco!%20Estaba%20viendo%20la%20parte%20de%20revisi%C3%B3n%20de%20CV%20en%20la%20web%20y%20quer%C3%ADa%20sacarme%20un%20par%20de%20dudas.%20%C2%BFMe%20cont%C3%A1s%20un%20poco%20m%C3%A1s%3F',
   },
   {
-    title: 'Asesoría 1 a 1',
-    description: 'Charlemos 45 min para planificar tu viaje, finanzas y perfil profesional.',
+    title: 'Asesoría 1 a 1 (45 min)',
+    description: 'Para postulantes de todo el mundo hispanohablante o residentes en Tokio aplicando a Alemania: viaje, finanzas y estrategia.',
     price: '$35 USD',
     href: 'https://wa.me/543513592220?text=Hola%20Franco!%20Vi%20lo%20de%20la%20asesor%C3%ADa%20personalizada%20en%20Te%20Ayudo%20Jap%C3%B3n.%20Me%20gustar%C3%ADa%20charlar%20con%20vos%20para%20ver%20si%20mi%20perfil%20aplica%20bien.',
   },
@@ -82,8 +121,8 @@ const services = [
 ---
 
 <BaseLayout
-  title="Te Ayudo Japón | La Guía Definitiva 2026 para Latinos"
-  description="Vivir en Japón no tiene por qué ser difícil. Guías técnicas sobre visas, trabajo y trámites sin sobreprecios."
+  title="Te Ayudo Japón | La Guía Definitiva 2026–2027 para Hispanohablantes"
+  description="Vivir en Japón no tiene por qué ser difícil. Guías técnicas en español para Argentina, Chile, España, Uruguay, Panamá, Brasil y países sin convenio Working Holiday."
   canonicalPath="/"
 >
   <main>
@@ -93,13 +132,13 @@ const services = [
     >
       <div class="max-w-[1100px] mx-auto">
         <span class="inline-block bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-5 py-2 rounded-full text-sm font-bold mb-6">
-          👋 Creado por latinos para latinos
+          👋 De latinos en Tokio para toda la comunidad hispanohablante
         </span>
         <h1 class="text-4xl sm:text-6xl font-extrabold text-primary leading-tight tracking-tight mb-5">
           Vivir en Japón <br />ahora es simple
         </h1>
-        <p class="text-lg sm:text-xl max-w-[700px] mx-auto mb-9 text-ink-muted">
-          Guías paso a paso, en español y sin vueltas. Desde tu llegada al aeropuerto hasta conseguir tu primer empleo en Tokio.
+        <p class="text-lg sm:text-xl max-w-[760px] mx-auto mb-9 text-ink-muted">
+          Guías paso a paso en español para viajeros de Argentina, Chile, España, Uruguay, Panamá, Brasil y toda Hispanoamérica. Sin vueltas ni sobreprecios.
         </p>
         <a
           href="#guias"
@@ -133,6 +172,41 @@ const services = [
               <p class="text-ink-muted text-sm sm:text-base">{guide.description}</p>
             </a>
           ))}
+        </div>
+        <div class="mt-12 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
+                🌎 Guías por País y Embajada
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-ink">
+                Requisitos explícitos según tu pasaporte
+              </h3>
+            </div>
+            <a
+              href="/working-holiday"
+              class="text-sm font-bold text-primary hover:text-primary-dark underline underline-offset-4"
+            >
+              Abrir selector comparativo →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {countryGuides.map((cg) => (
+              <a
+                href={cg.href}
+                class="group bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-primary/40 rounded-2xl p-4 transition-all flex items-start gap-3"
+              >
+                <span class="text-2xl shrink-0 leading-none mt-0.5" aria-hidden="true">{cg.flag}</span>
+                <div class="min-w-0">
+                  <div class="font-extrabold text-sm sm:text-base text-ink group-hover:text-primary">
+                    {cg.name}
+                  </div>
+                  <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">{cg.summary}</p>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -200,8 +274,8 @@ const services = [
             🙌
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-4">Unite a la Comunidad</h2>
-          <p class="max-w-[600px] mx-auto mb-8 text-ink-muted text-base sm:text-lg">
-            No estás solo en esto. Somos una red de latinos en Japón compartiendo data real, ofertas de trabajo y ayuda mutua.
+          <p class="max-w-[660px] mx-auto mb-8 text-ink-muted text-base sm:text-lg">
+            No estás solo en esto. Somos una red de argentinos, chilenos, españoles, uruguayos, panameños y viajeros de toda Hispanoamérica compartiendo data real, ofertas de trabajo y ayuda mutua en Japón.
           </p>
           <div class="flex justify-center flex-wrap gap-4">
             <a

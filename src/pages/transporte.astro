@@ -1,192 +1,417 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
-import AlertBox from '../components/AlertBox.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Me conviene usar Suica/Pasmo en Apple Wallet o buscar una tarjeta física?',
+    answer:
+      'Si tenés iPhone (iPhone 8 o posterior), Apple Wallet es infinitamente superior: se crea en 30 segundos gratis (sin depósito de ¥500), se recarga con Apple Pay desde el sillón, permite cargar tu abono Teikiken y no se pierde. Si usás Android comprado fuera de Japón (sin chip FeliCa Osaifu-Keitai), no podés usar Mobile Suica y necesitás conseguir tarjeta física en ventanillas JR/Metro o máquinas autorizadas.',
+  },
+  {
+    question: '¿Por qué me rechaza Apple Wallet mi tarjeta Visa extranjera al recargar Suica?',
+    answer:
+      'Los sistemas japoneses de recarga IC suelen bloquear muchas tarjetas Visa emitidas fuera de Japón por filtros de seguridad 3D Secure. Para recargar Mobile Suica o Pasmo sin errores, usá Mastercard (por ejemplo Wise, Revolut o banco local) o American Express vinculada a Apple Pay.',
+  },
+  {
+    question: '¿Cómo funciona el abono mensual Teikiken para ahorrar dinero todos los meses?',
+    answer:
+      'El Teikiken es un abono de 1, 3 o 6 meses entre dos estaciones exactas (tu casa y tu trabajo/escuela). Te da viajes ilimitados entre ambas estaciones y te permite bajar y subir gratis en cualquier estación intermedia del recorrido. Si trabajás en un baito que te reintegra el transporte (Kotsuhi), prácticamente te financia el traslado urbano de tus días libres también.',
+  },
+  {
+    question: 'Si estoy con visa Working Holiday en Japón, ¿puedo comprar el JR Pass nacional?',
+    answer:
+      'No. El Japan Rail Pass nacional (y la mayoría de los pases turísticos exclusivos de JR) exige ingresar con sello de Temporary Visitor (turista). Quienes residen en Japón con Zairyu Card (Working Holiday, estudiante o trabajo) tienen prohibido usarlo. En su lugar, aprovechá pases que sí aceptan pasaporte extranjero residente como el JR Tokyo Wide Pass, el Seishun 18 Kippu en temporada, buses nocturnos Willer Express o vuelos low-cost.',
+  },
+  {
+    question: '¿Es obligatorio registrar la bicicleta y contratar seguro en Tokio?',
+    answer:
+      'Sí, ambos son obligatorios. Al comprar o recibir una bici usada debés hacer el registro anti-robo Bohan Toroku (~¥600–¥800, pidiendo certificado de cesión Joto Shomeisho si es usada) y contratar un seguro de responsabilidad civil por accidentes (~¥1,500–¥4,000 al año en 7-Eleven, Lawson o incluido en algunos seguros).',
+  },
+  {
+    question: '¿Cuáles son las multas reales por andar en bicicleta usando el celular, auriculares o alcohol?',
+    answer:
+      'Desde la reforma de la Ley de Tránsito Vial japonesa, usar el celular en la mano mientras pedaleás (Nagara Sumaho) conlleva multas severas y hasta pena penal en caso de peligro; manejar bajo efectos del alcohol implica sanciones graves de hasta 3 años de prisión o ¥500,000 de multa; circular con paraguas, sin luz de noche, a contramano o ignorar carteles de Stop (Tomare) puede derivar en tickets azules/multas y cursos obligatorios.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Guía de Transporte en Japón 2026 | Te Ayudo Japón"
-  description="Domina los trenes, Mobile Suica, reglas de bicicletas y cómo viajar barato por Japón (Willer Bus, Seishun 18)."
+  title="Transporte en Japón 2026: Suica Apple Wallet, Teikiken, Pases, Buses y Bicicletas | Te Ayudo Japón"
+  description="Guía maestra de movilidad en Japón: Suica/Pasmo física vs Apple Wallet, abono Teikiken, por qué no aplica el JR Pass con Working Holiday y qué pases regionales sí sirven, Willer Express, Peach/Jetstar y reglas/multas de bicicleta."
+  keywords="transporte japon, mobile suica apple wallet visa mastercard, teikiken japon ahorrar, jr pass working holiday, willer express bus nocturno, peach jetstar japon, multas bicicleta japon bohan toroku"
   canonicalPath="/transporte"
   isGuide={true}
-  articleTitle="Guía de Transporte y Movilidad en Japón 2026"
+  articleTitle="Guía Maestra de Transporte y Movilidad en Japón 2026"
+  datePublished="2026-02-01"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Transporte y Movilidad en Japón', url: 'https://teayudojapon.com/transporte' },
+  ]}
 >
   <GuideHeader
-    title="Transporte y Movilidad"
-    subtitle="Domina el sistema de trenes más eficiente del mundo y ahorra dinero cada día."
+    badge="🚆 Movilidad Inteligente • Trenes, Buses y Bicicletas"
+    title="Transporte y Movilidad en Japón"
+    subtitle="De activar Suica/Pasmo en Apple Wallet sin errores de tarjeta a exprimir tu abono mensual Teikiken, viajar barato entre ciudades con Willer Express o Peach/Jetstar y evitar multas costosas andando en bicicleta."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha de Movilidad en Japón (2026)"
+      badge="TL;DR • Costos y Reglas"
+      costoOficial="Trayecto urbano: ¥178–¥330 · Depósito IC física: ¥500 · Apple Wallet: ¥0"
+      fondosDemostrables="Bici usada + registro Bohan Toroku (¥600–¥800) + seguro civil obligatorio (~¥2,000/año)"
+      tiempoTramite="Suica en iPhone: 1 minuto · Teikiken en máquina o app: 3 minutos"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="JR East (Suica & Pases Regionales)"
+      fuenteOficialUrl="https://www.jreast.co.jp/multi/en/"
+    >
+      <p>
+        <strong>Dato clave para residentes:</strong> Con visa Working Holiday y Zairyu Card <strong>no podés usar el JR Pass nacional</strong>, pero sí podés aprovechar abonos <strong>Teikiken</strong>, el <strong>JR Tokyo Wide Pass</strong>, <strong>Seishun 18 Kippu</strong>, <strong>Willer Express</strong> y vuelos internos low-cost.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          Comparativa Tokio → Osaka / Kioto (Solo Ida)
+        </span>
+        <span class="text-xs text-slate-500">Cómo ahorrar hasta ¥10,000+ por tramo evitando el Shinkansen impulsivo</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <svg
+          viewBox="0 0 960 280"
+          class="w-full min-w-[680px] h-auto"
+          role="img"
+          aria-label="Comparativa de costo y ventaja entre Shinkansen, Vuelo Low-Cost Peach o Jetstar, Bus Nocturno Willer Express y Seishun 18 Kippu para viajar por Japón"
+        >
+          <defs>
+            <linearGradient id="transporteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="280" rx="18" fill="#F8FAFC" />
+
+          <text x="32" y="34" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#1E293B">
+            OPCIONES REALES PARA CRUZAR JAPÓN (EJEMPLO TOKIO → OSAKA / KIOTO)
+          </text>
+
+          <!-- Shinkansen -->
+          <text x="32" y="76" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Shinkansen Nozomi (2h 30m)</text>
+          <rect x="290" y="58" width="440" height="24" rx="12" fill="#E2E8F0" />
+          <rect x="290" y="58" width="415" height="24" rx="12" fill="#DC2626" />
+          <text x="745" y="75" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#DC2626">~¥14,500 (caro pero rápido)</text>
+
+          <!-- Low-cost -->
+          <text x="32" y="122" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Peach / Jetstar (1h 20m vuelo)</text>
+          <rect x="290" y="104" width="440" height="24" rx="12" fill="#E2E8F0" />
+          <rect x="290" y="104" width="185" height="24" rx="12" fill="#2563EB" />
+          <text x="745" y="121" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#1D4ED8">¥4,800 – ¥8,500 (+ tren a Narita)</text>
+
+          <!-- Bus Nocturno -->
+          <text x="32" y="168" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Willer Express Nocturno (8h)</text>
+          <rect x="290" y="150" width="440" height="24" rx="12" fill="#E2E8F0" />
+          <rect x="290" y="150" width="135" height="24" rx="12" fill="url(#transporteGrad)" />
+          <text x="745" y="167" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#047857">¥3,500 – ¥6,000 (+ ahorrás 1 noche hotel)</text>
+
+          <!-- Seishun 18 -->
+          <text x="32" y="214" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Trenes Locales / Seishun 18 (9h)</text>
+          <rect x="290" y="196" width="440" height="24" rx="12" fill="#E2E8F0" />
+          <rect x="290" y="196" width="90" height="24" rx="12" fill="#D97706" />
+          <text x="745" y="213" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#B45309">~¥2,400/día (solo en temporadas habilitadas)</text>
+
+          <!-- Teikiken note -->
+          <rect x="32" y="236" width="896" height="30" rx="10" fill="#EEF2FF" />
+          <text x="480" y="255" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#37408A">
+            TIP URBANO: Con tu abono mensual Teikiken entre Casa ↔ Trabajo bajás y subís GRATIS en todas las paradas intermedias
+          </text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Precios de referencia promedio comprando con anticipación en temporada media. El bus nocturno y los vuelos low-cost ganan por goleada frente al Shinkansen.
+      </figcaption>
+    </figure>
+
     <ContentSection>
-      <h2>1. Tarjetas IC (Suica y Pasmo)</h2>
+      <h2>1. Tarjetas IC: Suica / Pasmo Física vs. Apple Wallet en iPhone (y Android)</h2>
       <p>
-        En Japón ya no se usan tickets de papel. Todo funciona con tarjetas de contacto que también sirven para pagar en Konbinis y máquinas de vending.
+        En Japón nadie saca boletos de papel para moverse en ciudad. Todo pasa por las <strong>tarjetas IC recargables</strong> (<em>Suica</em> y <em>Pasmo</em> en Tokio, <em>ICOCA</em> en Osaka/Kioto, <em>Kitaca</em> en Sapporo), que son 100% interoperables entre sí en prácticamente todo el país para subtes, trenes, colectivos urbanos, máquinas expendedoras y compras rápidas en konbinis.
       </p>
 
-      <AlertBox variant="danger" icon="⚠️">
-        <p>
-          <strong>⚠️ Crisis de Chips 2026:</strong><br />
-          Sigue siendo difícil conseguir tarjetas físicas (plástico). Si no tienes una, la solución es 100% digital.
-        </p>
-      </AlertBox>
-
-      <h3>📱 Mobile Suica (El Hack Definitivo)</h3>
-      <p>Si tienes iPhone 8 o superior, no necesitas tarjeta física:</p>
-      <ol class="space-y-3 my-4 list-none pl-0">
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
-            1
-          </span>
-          <div>Abre <b>Apple Wallet</b> y pulsa el botón &quot;+&quot;.</div>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
-            2
-          </span>
-          <div>Elige &quot;Tarjeta de tránsito&quot; y busca &quot;Suica&quot; o &quot;Pasmo&quot;.</div>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
-            3
-          </span>
-          <div>
-            <strong>TIP 200%:</strong> Las tarjetas <b>VISA extranjeras</b> suelen fallar al cargar saldo. Usa <b>Mastercard o AMEX</b> para evitar errores de pago.
-          </div>
-        </li>
-      </ol>
-      <p>
-        Si eres Android, solo funcionará si tu teléfono fue comprado en Japón (tecnología <em>FeliCa</em>).
-      </p>
-    </ContentSection>
-
-    <ContentSection>
-      <h2>2. Tipos de Trenes (No te equivoques)</h2>
-      <p>
-        En el mismo andén pueden pasar trenes que paran en todas las estaciones y otros que se saltan la tuya. Fijate en los carteles:
-      </p>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Tipo</th>
-              <th>En Japonés</th>
-              <th>Detalle</th>
+              <th>Aspecto</th>
+              <th>Suica / Pasmo en Apple Wallet (iPhone)</th>
+              <th>Tarjeta Física (Plástico)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Disponibilidad y costo</strong></td>
+              <td>Inmediata, <strong>¥0 de depósito</strong>, desde iPhone 8 o Apple Watch Series 3+.</td>
+              <td>Requiere ir a estación JR / Metro (depósito ¥500). Stock recuperándose en aeropuertos y estaciones centrales.</td>
+            </tr>
+            <tr>
+              <td><strong>Recarga de saldo</strong></td>
+              <td>Instantánea desde la cama vía Apple Pay (en yenes, sin hacer fila en máquinas).</td>
+              <td>Con efectivo en máquinas de estaciones o cajas de Konbini (7-Eleven, Lawson).</td>
+            </tr>
+            <tr>
+              <td><strong>Abono Teikiken</strong></td>
+              <td>Compatible directo desde la app oficial de Suica/Pasmo en el teléfono.</td>
+              <td>Se carga en máquinas multifunción de estaciones (color violeta/negro).</td>
+            </tr>
+            <tr>
+              <td><strong>Compatibilidad Android</strong></td>
+              <td>❌ No disponible en Android extranjeros sin chip japonés <strong>FeliCa (Osaifu-Keitai)</strong>.</td>
+              <td>✅ Funciona para todo el mundo (incluido Welcome Suica de 28 días si llegás recién sin plástico común).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cómo activar Suica o Pasmo en Apple Wallet en 60 segundos</h3>
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">1</span>
+          <div>Abrí <strong>Apple Wallet</strong>, tocá el botón <strong>"+"</strong> y seleccioná <strong>"Tarjeta de tránsito" (Transit Card)</strong>.</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">2</span>
+          <div>Buscá <strong>Japan → Suica</strong> (o Pasmo), elegí un monto inicial (ej. ¥2,000) y pagá con Apple Pay.</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">3</span>
+          <div>Activá <strong>"Tarjeta exprés" (Express Transit)</strong>: así apoyás el iPhone en el molinete sin Face ID ni desbloquear la pantalla.</div>
+        </li>
+      </ol>
+
+      <CalloutBox type="trampa" title="Error clásico al cargar Mobile Suica con tarjetas Visa extranjeras">
+        <p>
+          Muchas tarjetas <strong>Visa emitidas fuera de Japón</strong> fallan al intentar cargar saldo en Mobile Suica o Pasmo desde Apple Pay (especialmente de noche hora de Japón por mantenimiento bancario de 02:00 a 04:00 JST o bloqueos 3D Secure). La solución probada: cargá con una tarjeta <strong>Mastercard</strong> (por ejemplo{' '}
+          <a href="/presupuesto" class="font-bold underline hover:text-primary">Wise o Revolut</a>) o <strong>American Express</strong>, o recargá con efectivo apoyando tu iPhone en la bandeja NFC del cajero de <strong>7-Eleven</strong>.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Tipos de Trenes y Abonos Mensuales (Teikiken) para Ahorrar en Commuting</h2>
+      <p>
+        Apenas salgas de Narita o Haneda o empieces a moverte entre barrios como{' '}
+        <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">Adachi-ku, Nakano o Shinjuku</a>, vas a notar que por la misma vía pasan distintos servicios. No te subas al primero que frena sin mirar el cartel luminoso:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Tipo de Tren</th>
+              <th>Kanji en Pantallas</th>
+              <th>Qué Hace y Cuánto Cuesta</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Local</strong></td>
-              <td>各駅停車 (Kakueki)</td>
-              <td>Para en ABSOLUTAMENTE todas las estaciones. Es el más lento.</td>
+              <td>各駅停車 (<em>Kakueki</em>) / 普通</td>
+              <td>Para en todas las estaciones. Tarifa base normal con Suica.</td>
             </tr>
             <tr>
               <td><strong>Rapid / Express</strong></td>
-              <td>快速 / 急行</td>
-              <td>Se salta las estaciones pequeñas. Cuesta lo mismo que el local.</td>
+              <td>快速 / 急行 / 通勤快速</td>
+              <td>Se salta estaciones chicas y ahorra 15–25 min. <strong>Cuesta exactamente lo mismo que el Local</strong> (no requiere ticket extra).</td>
             </tr>
             <tr>
-              <td><strong>Limited Express</strong></td>
-              <td>特急 (Tokkyu)</td>
-              <td>
-                Es muy rápido, pero <b>requiere un ticket extra</b>. Si te subes solo con la Suica, el guarda te cobrará multa.
-              </td>
+              <td><strong>Limited Express / Liner</strong></td>
+              <td>特急 (<em>Tokkyu</em>) / ライナー</td>
+              <td>Asiento reservado rápido (ej. Skyliner, Narita Express, Tobu Spacia). <strong>Requiere ticket suplementario</strong> además de tu Suica o te cobran recargo a bordo.</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </ContentSection>
 
-    <ContentSection>
-      <h2>3. El Hack del &quot;Teiki-ken&quot; (Pase Mensual)</h2>
+      <h3>El Hack Maestro del Teikiken (Commuter Pass)</h3>
       <p>
-        Si tienes un trabajo fijo, la empresa por ley te paga el transporte. Ellos te darán el dinero para comprar el <b>Commuter Pass</b>.
+        Si viajás todos los días entre tu casa y un trabajo estable o escuela de idiomas, sacá un <strong>Teikiken</strong> (abono de 1, 3 o 6 meses entre tu estación de origen A y tu estación destino B). Además de que casi todos los empleadores japoneses te reintegran el 100% de ese abono (<em>Kotsuhi</em>) en tu recibo de sueldo como explicamos en la{' '}
+        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">guía de trabajo</a>, el truco oculto es el siguiente:
       </p>
 
-      <AlertBox variant="tip" icon="💡">
+      <CalloutBox type="hack" title="Viajes gratis ilimitados los fines de semana por el centro">
         <p>
-          <strong>💡 El Truco del Viajero Inteligente:</strong><br />
-          El pase mensual te da viajes <b>ILIMITADOS</b> entre tu estación A y B. Puedes bajar y subir en cualquier estación intermedia sin pagar un yen extra.<br />
-          <em>Tip:</em> Si vives en Adachi y trabajas en Shinjuku, busca una ruta que pase por Akihabara para poder ir de paseo gratis los findes.
+          El Teikiken te permite <strong>subir y bajar gratis de forma ilimitada en cualquier estación intermedia</strong> de la ruta exacta que elegiste. Por ejemplo: si vivís en Takenotsuka / Kita-Senju y trabajás en Shinjuku, en lugar de comprar el tramo corto por Yamanote norte, elegí la ruta que pasa por <strong>Ueno – Akihabara – Ochanomizu – Shinjuku</strong> (si la diferencia de precio es mínima o la paga la empresa). Así, tus paseos de sábado y domingo a Akihabara, Ueno o Shinjuku te salen <strong>¥0</strong>, y si seguís de largo más allá de B, el molinete solo te descuenta la diferencia desde B.
         </p>
-      </AlertBox>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection>
-      <h2>4. Bicicletas: Ahorro y Reglas</h2>
+      <h2>3. JR Pass Nacional vs. Pases Regionales (La Matemática Real)</h2>
       <p>
-        Es el transporte más barato. Puedes conseguir una &quot;Mamachari&quot; (bici de ciudad) usada en grupos de Facebook o <em>Jimoty</em> por ¥5,000.
+        Desde la suba histórica del 70% en el precio del <strong>Japan Rail Pass nacional</strong> (¥50,000 por 7 días, ¥80,000 por 14 días), este pase dejó de rendir incluso para turistas, salvo maratones extremas en Shinkansen. Pero hay un detalle todavía más importante para vos:
       </p>
 
-      <h3>Registro y Seguro (Obligatorios)</h3>
-      <ol class="space-y-3 my-4 list-none pl-0">
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
-            1
-          </span>
-          <div>
-            <strong>Bo-han Toroku:</strong> Registro contra robos (¥600). Debe estar a tu nombre.
-          </div>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">
-            2
-          </span>
-          <div>
-            <strong>Seguro Civil:</strong> Es obligatorio en Tokio. Si causas un accidente, el seguro cubre los daños. Se compra en el 7-Eleven o Lawson.
-          </div>
-        </li>
-      </ol>
-
-      <AlertBox variant="danger" icon="🚫">
+      <CalloutBox type="trampa" title="Con Working Holiday / Zairyu Card NO podés usar el JR Pass nacional">
         <p>
-          <strong>🚫 El &quot;Camión de la Basura&quot;:</strong><br />
-          Si dejas la bici mal estacionada en la calle, el ayuntamiento se la lleva. La multa de rescate suele ser de <b>¥5,000</b>. Busca siempre los <em>Churinjo</em> (estacionamientos) de ¥100 por día.
+          El JR Pass nacional (y los pases exclusivos de <em>Temporary Visitor</em>) exige pasaporte extranjero con sello de turista de corta estadía. Si estás residiendo en Japón con <strong>Zairyu Card</strong>, en boletería no te lo canjean. Ignorá los videos de turismo que te dicen "comprate el JR Pass" porque legalmente no aplica para residentes.
         </p>
-      </AlertBox>
-    </ContentSection>
+      </CalloutBox>
 
-    <ContentSection>
-      <h2>5. Viajar por Japón sin quedar en quiebra</h2>
-      <p>Olvidate del Shinkansen (Tren Bala) si estás cuidando el mango. Estas son las opciones reales:</p>
-
+      <h3>Alternativas legales que SÍ pueden usar los residentes con Zairyu Card</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Medio</th>
-              <th>Costo Medio</th>
-              <th>Hack</th>
+              <th>Pase / Tarifa</th>
+              <th>Costo Aprox.</th>
+              <th>Quién Puede Usarlo</th>
+              <th>Cuándo Conviene</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Bus Nocturno</strong></td>
-              <td>¥3,000 - ¥6,000</td>
-              <td>
-                Usa <b>Willer Express</b>. Ahorras una noche de hotel y llegas a destino a las 7 AM.
-              </td>
+              <td><strong>JR Tokyo Wide Pass</strong> (3 días)</td>
+              <td>¥15,000</td>
+              <td><strong>Cualquier pasaporte no japonés</strong> (incluye residentes con Zairyu Card).</td>
+              <td>Ida y vuelta en Shinkansen a Gala Yuzawa (esquí), Karuizawa, Nikko, Kawaguchiko e Izu en un finde largo.</td>
+            </tr>
+            <tr>
+              <td><strong>JR East Tohoku / Nagano-Niigata Pass</strong></td>
+              <td>¥27,000 – ¥30,000 (5 días)</td>
+              <td><strong>Pasaporte extranjero</strong> (también residentes).</td>
+              <td>Recorrer Sendai, Aomori o los Alpes Japoneses en Shinkansen en 5 días consecutivos.</td>
             </tr>
             <tr>
               <td><strong>Seishun 18 Kippu</strong></td>
-              <td>¥2,410 por día</td>
-              <td>
-                Solo disponible en vacaciones. Viajes ilimitados en trenes locales por todo Japón.
-              </td>
+              <td>¥10,000 (3 días) / ¥12,050 (5 días)</td>
+              <td><strong>Todo público</strong> (residentes y locales) en primavera, verano e invierno.</td>
+              <td>Trenes locales y rápidos JR ilimitados por todo Japón (~¥2,410/día en versión 5 días). Ojo: las reglas actuales exigen uso en días consecutivos.</td>
             </tr>
             <tr>
-              <td><strong>Vuelos Low Cost</strong></td>
-              <td>¥4,500+</td>
-              <td>
-                <b>Peach o Jetstar</b>. A veces es más barato que el bus si compras con un mes de antelación.
-              </td>
+              <td><strong>SmartEX (Hayatoku)</strong></td>
+              <td>Descuento 10%–25%</td>
+              <td>Cualquier usuario con app SmartEX (Tokaido-Sanyo Shinkansen).</td>
+              <td>Comprar Shinkansen Tokio–Kioto–Osaka con 21 o 28 días de anticipación sin pagar pases caros.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </ContentSection>
 
-    <AuthorCard />
+    <ContentSection>
+      <h2>4. Buses Nocturnos (Willer Express) y Vuelos Low-Cost (Peach / Jetstar)</h2>
+      <p>
+        Cuando querés recorrer Japón cuidando tus ahorros, combinar buses nocturnos con aerolíneas de bajo costo es la estrategia estándar de residentes y estudiantes:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Willer Express (Buses Nocturnos):</strong> La flota rosa más confiable con web y reservas en inglés. Salís a las 23:00 desde Shinjuku (Busta Shinjuku) o Tokio Station y amanecés a las 07:00 en Osaka, Kioto, Nagoya o Sendai por <strong>¥3,500–¥6,500</strong>, ahorrándote además una noche de hotel. Tip: pagá ¥1,000 extra por los asientos <em>Relax</em> (con capucha de privacidad) o <em>ReBorn</em> si medís más de 1.75 m.
+        </li>
+        <li>
+          <strong>Vuelos Low-Cost (Peach Aviation y Jetstar Japan):</strong> Para destinos largos como <strong>Sapporo (Hokkaido), Fukuoka (Kyushu) u Okinawa</strong>, volar cuesta entre <strong>¥4,500 y ¥9,500</strong> comprando 3–4 semanas antes. Tené en cuenta que salen desde <strong>Narita Terminal 3</strong> (llegás barato desde Tokio Station en el bus <em>TYO-NRT</em> por ~¥1,500) y son estrictísimos con los <strong>7 kg totales</strong> de equipaje de mano (pesan mochila + carry-on juntos antes de embarcar).
+        </li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Bicicletas en Japón: Registro, Seguro y Reglas/Multas Estrictas</h2>
+      <p>
+        Ya sea para ir al supermercado, ahorrar trenes cortos o trabajar en{' '}
+        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats, Rocket Now o Wolt</a>, la bicicleta es tu mejor inversión en Japón. Conseguís una <em>Mamachari</em> usada por ¥5,000–¥12,000 en{' '}
+        <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">Jimoty</a> o tiendas de barrio, o una eléctrica desde ¥45,000. Pero ojo: la policía japonesa fiscaliza muchísimo a los ciclistas.
+      </p>
+
+      <h3>Los 2 trámites obligatorios antes de pedalear</h3>
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">1</span>
+          <div>
+            <strong>Registro contra robos (<em>Bohan Toroku</em>, ¥600–¥800):</strong> Si comprás usada por Jimoty o a un amigo, exigile el certificado de transferencia firmado (<em>Joto Shomeisho</em>) y la tarjeta vieja del registro; luego llevá la bici y tu Zairyu Card a cualquier bicicletería local para ponerla a tu nombre. Si la policía te frena y la bici figura a nombre de otra persona sin papel de cesión, te retienen por sospecha de robo.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">2</span>
+          <div>
+            <strong>Seguro de Responsabilidad Civil (<em>Jitensha Hoken</em>):</strong> Es obligatorio por ordenanza en Tokio y casi todo Japón. Cubre daños millonarios si chocás a un peatón. Se contrata en minutos en las máquinas de <strong>7-Eleven, Lawson o FamilyMart</strong> (~¥1,500–¥4,000 anuales) o mediante operadores móviles.
+          </div>
+        </li>
+      </ol>
+
+      <h3>Tabla de Reglas y Multas de Bicicleta en Japón</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Infracción en Bicicleta</th>
+              <th>Sanción / Multa Legal Vigente</th>
+              <th>Nota Práctica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alcohol al pedalear</strong> (<em>Inshu Unten</em>)</td>
+              <td>Hasta <strong>3 años de prisión o ¥500,000</strong> (y hasta 5 años / ¥1M si hay ebriedad manifiesta).</td>
+              <td>Cero tolerancia: si tomaste cerveza en una izakaya, volvé caminando llevando la bici de la mano o en tren.</td>
+            </tr>
+            <tr>
+              <td><strong>Usar celular en la mano</strong> (<em>Nagara Sumaho</em>)</td>
+              <td>Multa penal hasta ¥100,000 (o hasta ¥300,000 / 1 año si generás peligro vial) y sistema de multas directas <em>Ao-kippu</em>.</td>
+              <td>Poné siempre el celular en un <strong>soporte fijo en el manubrio</strong> y frena en la vereda para tocar la pantalla.</td>
+            </tr>
+            <tr>
+              <td><strong>Auriculares / Paraguas en mano</strong></td>
+              <td>Multas administrativas (hasta ¥50,000 según ordenanza / <em>Ao-kippu</em> ~¥5,000–¥6,000).</td>
+              <td>Usá piloto impermeable (poncho) en días de lluvia y escuchá el entorno sin auriculares que aíslen el ruido.</td>
+            </tr>
+            <tr>
+              <td><strong>Sin luz de noche, contramano o ignorar STOP (止まれ)</strong></td>
+              <td>Multas de tráfico (<em>Ao-kippu</em> ~¥5,000–¥6,000) y curso obligatorio si acumulás 2 infracciones en 3 años.</td>
+              <td>Respetá los triángulos rojos invertidos de <strong>止まれ (Tomare)</strong> poniendo al menos un pie en el suelo.</td>
+            </tr>
+            <tr>
+              <td><strong>Mal estacionada en la calle</strong></td>
+              <td>Acarreo municipal y <strong>¥3,000–¥5,000 de rescate</strong> en el depósito.</td>
+              <td>Usá siempre los estacionamientos oficiales <strong>Churinjo</strong> (¥100–¥150 por día, primeras 2 horas gratis en muchos).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="tip" title="Casco en bicicleta y accidentes viales">
+        <p>
+          Desde 2023 rige la obligación de esfuerzo (<em>Doryoku Gimu</em>) de usar casco para todo ciclista en Japón: no te multan por no llevarlo, pero usar casco reduce lesiones graves y es clave si hacés delivery muchas horas. En caso de choque en bicicleta, nunca arregles "de palabra" y te vayas: llamá al <strong>110</strong> (policía) para el parte de seguro, y si hay heridos al <strong>119</strong> como detallamos en nuestra{' '}
+          <a href="/salud" class="font-bold underline hover:text-primary">guía de salud y emergencias</a>.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Transporte en Japón"
+      subtitle="Todo sobre Apple Wallet Suica, abonos Teikiken, pases regionales para residentes y multas en bicicleta."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Transporte, Suica y Bicicletas en Japón"
+      title="¿Tenés dudas sobre qué abono sacar o cómo moverte barato desde tu barrio?"
+      description="Si querés optimizar tu ruta de Teikiken en Tokio, armar un itinerario económico con Willer Express y Peach, o resolver el registro de tu bicicleta para delivery, escribime directo."
+      whatsappLabel="Consultar sobre transporte en WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
   </main>
 </BaseLayout>

@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ContentSection from '../../components/ContentSection.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Cuántos cupos anuales hay para Uruguay y cuánto cuesta la visa?',
+    answer:
+      'El convenio Uruguay–Japón dispone de un cupo anual de 100 visas Working Holiday y el trámite es completamente gratuito ante la Embajada del Japón en Montevideo (con turno previo y presentación presencial).',
+  },
+  {
+    question: '¿En qué idioma debe redactarse el Plan de Viaje (Anexo 2) en Uruguay?',
+    answer:
+      'A diferencia de otras sedes que aceptan español, la Embajada del Japón en Montevideo exige el Plan de Viaje detallado mes por mes (Anexo 2) redactado en inglés, explicando actividades, destinos y motivos del recorrido por Japón.',
+  },
+  {
+    question: '¿Qué monto de solvencia económica exigen en Montevideo?',
+    answer:
+      'Debés acreditar USD 2.000 para tu manutención inicial más el pasaje de ida y vuelta comprado, o aproximadamente USD 2.200 adicionales para cubrir los pasajes (totalizando ~USD 4.200 si aún no emitiste vuelos), mediante extracto bancario a tu nombre de los últimos 3 meses.',
+  },
+  {
+    question: '¿Necesito pagar un seguro médico internacional caro antes de aplicar en Uruguay?',
+    answer:
+      'No necesariamente por adelantado: la embajada en Montevideo admite presentar la Declaración Jurada de inscripción al Seguro Nacional de Salud japonés (NHI — Anexo 3) comprometiéndote a darte de alta al llegar, o bien adjuntar un contrato de seguro médico internacional.',
+  },
+  {
+    question: '¿Cuánto tiempo tengo para viajar a Japón después de que me aprueban la visa?',
+    answer:
+      'Tenés 90 días (3 meses) desde la fecha de emisión para ingresar a territorio japonés. Recién cuando pasás por migraciones en Japón empieza a correr tu año completo (12 meses) de estadía legal.',
+  },
+  {
+    question: '¿Puedo salir de Japón de vacaciones y luego aplicar a Alemania desde Tokio?',
+    answer:
+      'Sí. Aunque la visa es de entrada única, si durante tu año en Japón querés viajar a otro país de Asia unos días podés pedir el Permiso de Reingreso Especial en el aeropuerto al salir. Además, los ciudadanos uruguayos con Zairyu Card vigente en Tokio pueden evaluar acuerdos Working Holiday vigentes desde Japón.',
+  },
+];
+---
+
+<BaseLayout
+  title="Working Holiday Japón para Uruguayos: 100 Cupos, Anexo 2 en Inglés y Guía | Te Ayudo Japón"
+  description="Guía completa para uruguayos: 100 cupos/año en Montevideo, trámite gratuito, USD 2.000 + pasaje (o ~USD 2.200 extra), Plan de Viaje en inglés (Anexo 2), Anexo 3 NHI y tips reales en Tokio."
+  keywords="working holiday japon uruguay, visa working holiday japon uruguayos, embajada japon montevideo working holiday, anexo 2 ingles uruguay japon, anexo 3 nhi uruguay"
+  canonicalPath="/working-holiday/uruguay"
+  isGuide={true}
+  articleTitle="Working Holiday Japón para Uruguayos: Requisitos en Montevideo y Guía Práctica"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday' },
+    { name: 'Uruguay', url: 'https://teayudojapon.com/working-holiday/uruguay' },
+  ]}
+>
+  <GuideHeader
+    badge="🇺🇾 Uruguay • Embajada del Japón en Montevideo"
+    title="Working Holiday Japón para Uruguayos"
+    subtitle="Todos los requisitos de la Embajada en Montevideo: 100 cupos al año, arancel gratuito, solvencia bancaria, Anexo 2 en inglés, Anexo 3 de salud y tips de llegada a Tokio."
+    backHref="/working-holiday?pais=uruguay"
+    backLabel="← Volver al Selector Working Holiday"
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Working Holiday Japón — Uruguay"
+      badge="TL;DR • Embajada en Montevideo"
+      costoOficial="Gratuita (¥0 / UYU 0)"
+      fondosDemostrables="USD 2.000 manutención + pasaje ida y vuelta o ~USD 2.200 adicionales (extracto 3 meses)"
+      tiempoTramite="100 cupos/año · Solicitud presencial con turno en Montevideo"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Embajada del Japón en Uruguay"
+      fuenteOficialUrl="https://www.uy.emb-japan.go.jp/"
+    >
+      <p>
+        <strong>Detalle clave de Uruguay:</strong> El <strong>Plan de Viaje (Anexo 2)</strong> debe presentarse redactado <strong>en inglés</strong> mes por mes, y podés usar el <strong>Anexo 3</strong> (compromiso de alta en NHI) en lugar de comprar un seguro privado costoso por adelantado.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection>
+      <h2>1. Cómo Funciona el Convenio Uruguay–Japón</h2>
+      <p>
+        El acuerdo entre Uruguay y Japón habilita <strong>100 visas Working Holiday al año</strong> para ciudadanos uruguayos de <strong>18 a 30 años inclusive</strong> que residan en Uruguay y busquen vivir una experiencia cultural y turística de hasta 12 meses en Japón.
+      </p>
+      <ul class="check-list">
+        <li><strong>Sede y modalidad:</strong> Solicitud presencial con turno previo ante la Embajada del Japón en Montevideo.</li>
+        <li><strong>Costo:</strong> Totalmente <strong>gratuita</strong>.</li>
+        <li><strong>Edad y condiciones:</strong> Tener entre 18 y 30 años al momento de presentar la carpeta, no viajar con dependientes, no haber tenido antes esta visa y demostrar fondos suficientes.</li>
+        <li><strong>Plazo de ingreso:</strong> Tenés 90 días (3 meses) tras la emisión para aterrizar en Japón; al entrar por aeropuerto comienza tu año de estadía.</li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Tabla de Requisitos Documentales Explícitos (Montevideo)</h2>
+      <p>
+        Prepará tu carpeta sin abrochar/engrapear hojas, verificando que todas las firmas sean manuscritas y que tus documentos estén vigentes al día del turno:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Formato y Detalles Explícitos</th>
+              <th>Regla Formal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasaporte uruguayo vigente</strong></td>
+              <td>Original en buen estado con páginas libres disponibles.</td>
+              <td>Ideal vigencia superior a la estadía completa.</td>
+            </tr>
+            <tr>
+              <td><strong>Cédula de Identidad (CI) vigente</strong></td>
+              <td>Original y fotocopia legible frente y dorso.</td>
+              <td>Debe acreditar residencia actual en Uruguay.</td>
+            </tr>
+            <tr>
+              <td><strong>Formulario de solicitud completo</strong></td>
+              <td>Formulario oficial de visa completo sin espacios ambiguos.</td>
+              <td>Firmado de puño y letra.</td>
+            </tr>
+            <tr>
+              <td><strong>1 foto carnet</strong></td>
+              <td>Medida <strong>4,5 × 3,5 cm</strong> con fondo blanco liso.</td>
+              <td>Impresa en papel fotográfico de buena calidad.</td>
+            </tr>
+            <tr>
+              <td><strong>Currículum Vitae (Anexo 1)</strong></td>
+              <td>Anexo 1 oficial completo con trayectoria académica y laboral.</td>
+              <td>Orden cronológico claro y prolijo.</td>
+            </tr>
+            <tr>
+              <td><strong>Plan de Viaje (Anexo 2)</strong></td>
+              <td>Itinerario detallado mes por mes explicando actividades, destinos y motivos.</td>
+              <td><strong>Redactado obligatoriamente en inglés</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Nota de motivación</strong></td>
+              <td>Carta en formato libre exponiendo tus motivos para viajar a Japón.</td>
+              <td>Enfoque cultural/turístico (no laboral).</td>
+            </tr>
+            <tr>
+              <td><strong>Seguro médico / Anexo 3</strong></td>
+              <td>Declaración jurada de inscripción al NHI (<strong>Anexo 3</strong>) o contrato de seguro médico internacional.</td>
+              <td>Si usás Anexo 3, te comprometés a darte de alta al llegar.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado médico</strong></td>
+              <td>Apto físico general emitido por médico habilitado.</td>
+              <td>Con firma, sello y fecha reciente.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado de antecedentes penales</strong></td>
+              <td>Emitido por la autoridad uruguaya competente dentro de su validez.</td>
+              <td>Sin antecedentes penales.</td>
+            </tr>
+            <tr>
+              <td><strong>Extracto bancario (3 meses)</strong></td>
+              <td>A nombre del solicitante cubriendo manutención + pasaje o monto adicional.</td>
+              <td>Con titularidad y movimientos legibles.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Solvencia Económica: Cómo Cubrir Manutención y Pasajes</h2>
+      <p>
+        La Embajada en Montevideo exige comprobar fondos líquidos en cuenta bancaria a tu nombre mediante extractos de los últimos <strong>3 meses</strong>:
+      </p>
+      <ul class="check-list">
+        <li><strong>Con pasaje de ida y vuelta ya emitido:</strong> Demostrar al menos <strong>USD 2.000</strong> para manutención inicial.</li>
+        <li><strong>Sin pasaje comprado:</strong> Demostrar los <strong>USD 2.000</strong> de manutención inicial más aproximadamente <strong>USD 2.200 adicionales</strong> para cubrir el pasaje de ida y vuelta (~USD 4.200 en total).</li>
+      </ul>
+
+      <CalloutBox type="hack" title="Consejo con cuentas en dólares y bancos uruguayos">
+        <p>
+          Usá los estados de cuenta mensuales oficiales en PDF (ej. BROU, Itaú, Santander, Scotia, BBVA) de los últimos 3 meses donde figure tu nombre completo y saldo en USD o su equivalente. Si recibiste una transferencia familiar grande sobre la fecha, acompañala con respaldo claro de origen para evitar dudas en ventanilla.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Cómo Redactar el Anexo 2 en Inglés y la Nota de Motivación</h2>
+      <p>
+        Al igual que en Buenos Aires, el filtro principal de aprobación está en tu <strong>Plan de Viaje (Anexo 2 en inglés)</strong> y tu <strong>Nota de Motivación</strong>. La regla de oro es mantener un equilibrio <strong>80% turismo/cultura y 20% trabajo ocasional</strong>:
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Anexo 2 en inglés claro y concreto:</strong> No pongas frases genéricas como &quot;Visit Tokyo&quot; en los 12 meses. Detallá ciudades reales según la estación (Tokio/Kamakura, Nagano/Takayama, Kioto/Osaka/Nara, Fukuoka/Sapporo), qué querés conocer (templos, gastronomía, idioma, festivales) y por qué elegiste esa ruta.</li>
+        <li><strong>Nota de motivación en 4 bloques:</strong> 1) Quién sos y tu interés genuino en Japón; 2) Qué experiencias culturales buscás vivir en las regiones de tu Anexo 2; 3) Aclaración explícita de que llevás tus ahorros en dólares y que cualquier trabajo temporal será secundario para apoyar gastos; 4) Qué proyectos tenés al volver a Uruguay.</li>
+      </ul>
+
+      <CalloutBox type="trampa" title="Lo que nunca tenés que poner en el Anexo 2">
+        <p>
+          Evitá declarar que vas a trabajar jornada completa todo el año para juntar plata o que buscás radicarte definitivamente en Japón. Ese perfil choca directo con la esencia vacacional de la visa y motiva rechazos con bloqueo de 6 meses para volver a aplicar.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Tips de Trinchera al Aterrizar en Japón</h2>
+      <p>
+        Una vez con tu pasaporte visado rumbo a Narita o Haneda, aplicá el mismo manual de supervivencia que usamos en Takenotsuka (Adachi-ku):
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Primeros 14 días (Kuyakusho, NHI y Yucho Bank):</strong> Registrá tu domicilio en la municipalidad, tramitá el NHI (obligatorio y más aún si entraste con el Anexo 3), pedí la exención de pensión <em>Nenkin</em> si tus ingresos iniciales son bajos y abrí cuenta en <strong>Yucho Bank</strong>. Ver{' '}
+          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Koban y Zairyu Card:</strong> Llevá tu tarjeta de residencia siempre encima; si la extravías, denunciá en la <strong>Koban</strong> más cercana para tramitar el duplicado.
+        </li>
+        <li>
+          <strong>NHK y Himawari:</strong> Ante cobradores de NHK en la puerta, decí <strong>&quot;TV arimasen&quot;</strong> y no firmes nada. Para encontrar médicos que hablen español o inglés, usá <strong>Himawari</strong> (ver{' '}
+          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>).
+        </li>
+        <li>
+          <strong>Ahorro e ingresos semanales:</strong> Comprá en <strong>Gyomu Super</strong>, aprovechá stickers <strong>Hangaku</strong> (50% de descuento nocturno) y amueblá tu cuarto gratis en <strong>Jimoty</strong> (¥0). Para generar cash flow rápido mientras te acomodás, combiná <strong>Uber Eats</strong> y <strong>Rocket Now</strong> (ver{' '}
+          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a>,{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a> e{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>).
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: Working Holiday Japón desde Uruguay"
+      subtitle="Respuestas sobre los 100 cupos anuales, Anexo 2 en inglés, Anexo 3 NHI y fondos en dólares."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Working Holiday Japón desde Uruguay"
+      title="¿Querés que revisemos tu Anexo 2 en inglés y tu carpeta antes de ir a la Embajada en Montevideo?"
+      description="Controlamos juntos la redacción en inglés de tu Plan de Viaje, tu Nota de Motivación y tus extractos bancarios de 3 meses para minimizar cualquier observación consular."
+      whatsappLabel="Revisar mi carpeta Uruguay por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada del Japón en Uruguay"
+      officialSourceUrl="https://www.uy.emb-japan.go.jp/"
+    />
+  </main>
+</BaseLayout>

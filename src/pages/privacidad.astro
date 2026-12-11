@@ -6,71 +6,91 @@ import ContentSection from '../components/ContentSection.astro';
 
 <BaseLayout
   title="Política de Privacidad | Te Ayudo Japón"
-  description="Información sobre el tratamiento de datos, cookies y transparencia publicitaria en Te Ayudo Japón."
+  description="Política de privacidad de Te Ayudo Japón: analítica con Google Analytics 4 (G-C0P26WTETJ), uso funcional de localStorage y confidencialidad de consultas por email y WhatsApp."
   canonicalPath="/privacidad"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Política de Privacidad', url: 'https://teayudojapon.com/privacidad' },
+  ]}
 >
   <GuideHeader
-    badge="Actualizado: Febrero 2026"
+    badge="Actualizado: Diciembre 2026"
     title="Política de Privacidad"
-    subtitle="Transparencia total sobre cómo cuidamos tu información."
+    subtitle="Transparencia total sobre qué datos técnicos se miden, cómo funciona el almacenamiento local en tu navegador y cómo cuidamos tus consultas."
   />
 
   <main class="max-w-[900px] mx-auto px-6">
-    <ContentSection class="[&>h2]:!text-ink [&>h2]:!text-2xl [&>h2]:!mt-7 [&>h2]:!border-b-2">
+    <ContentSection class="[&>h2]:!text-ink [&>h2]:!text-2xl [&>h2]:!mt-7 [&>h2]:!border-b-2 [&>p]:leading-relaxed">
       <p>
         En <strong>Te Ayudo Japón</strong>, accesible desde{' '}
         <a href="https://teayudojapon.com" class="text-primary underline hover:text-primary-dark">
           https://teayudojapon.com
         </a>
-        , una de nuestras principales prioridades es la privacidad de nuestros visitantes. Este documento de política de privacidad contiene tipos de información que son recolectados y registrados por nosotros y cómo los utilizamos.
+        , respetamos tu privacidad y recopilamos únicamente la información mínima indispensable para medir el rendimiento editorial del portal y responder tus consultas directas.
       </p>
 
-      <h2>1. Archivos de registro (Log Files)</h2>
+      <h2>1. Analítica web (Google Analytics 4 — G-C0P26WTETJ)</h2>
       <p>
-        Seguimos un procedimiento estándar de uso de archivos de registro. Estos archivos registran a los visitantes cuando visitan sitios web. La información recogida incluye direcciones IP, tipo de navegador, proveedor de servicios de Internet (ISP), fecha y hora, páginas de referencia/salida y, posiblemente, el número de clics. El objetivo de esta información es analizar tendencias, administrar el sitio y recopilar información demográfica.
+        Utilizamos <strong>Google Analytics 4</strong> (ID de medición <code>G-C0P26WTETJ</code>) con el único objetivo estadístico de entender qué guías resultan más útiles, desde qué países hispanohablantes nos visitan y cómo mejorar la navegación móvil y de escritorio.
       </p>
-
-      <h2>2. Cookies y Web Beacons</h2>
       <p>
-        Al igual que cualquier otro sitio web, utilizamos &quot;cookies&quot;. Estas cookies se utilizan para almacenar información, incluidas las preferencias de los visitantes y las páginas del sitio web a las que el visitante accedió o visitó. La información se utiliza para optimizar la experiencia de los usuarios mediante la personalización del contenido de nuestra página web.
-      </p>
-
-      <h2>3. Google DoubleClick DART Cookie</h2>
-      <p>
-        Google es uno de los proveedores externos en nuestro sitio. También utiliza cookies, conocidas como cookies de DART, para servir anuncios a los visitantes de nuestro sitio basados en su visita a nuestro sitio y otros sitios en internet. Los visitantes pueden optar por rechazar el uso de cookies de DART visitando la Política de Privacidad de la red de anuncios y contenido de Google en la siguiente URL:{' '}
+        Google Analytics puede utilizar cookies o identificadores técnicos para registrar métricas agregadas (páginas visitadas, duración aproximada, tipo de dispositivo, navegador, país/ciudad aproximada e idioma). No combinamos estas métricas estadísticas con tu nombre, pasaporte ni datos enviados en asesorías privadas. Podés desactivar las cookies desde la configuración de tu navegador o utilizar el{' '}
         <a
-          href="https://policies.google.com/technologies/ads"
+          href="https://tools.google.com/dlpage/gaoptout"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:text-primary-dark break-all"
+          class="text-primary underline hover:text-primary-dark"
         >
-          https://policies.google.com/technologies/ads
+          complemento oficial de inhabilitación de Google Analytics
         </a>
+        .
       </p>
 
-      <h2>4. Socios Publicitarios y Afiliados</h2>
+      <h2>2. Almacenamiento local en tu navegador (localStorage)</h2>
       <p>
-        Algunos de los anunciantes en nuestro sitio pueden utilizar cookies y web beacons. Nuestros socios publicitarios y de afiliados (como <b>Uber, Rocket Now</b>, entre otros) tienen su propia Política de Privacidad para sus políticas sobre los datos de los usuarios. Para un acceso más fácil, hemos hipervinculado sus políticas de privacidad arriba.
+        Para mejorar tu experiencia sin pedirte registro ni contraseñas, algunas herramientas interactivas del sitio —como el <strong>selector de país de Working Holiday</strong> (<code>taj_selected_country</code>) y el estado de las <strong>checklists documentales por embajada</strong> (<code>taj_wh_checklist_v1</code>)— guardan tus preferencias únicamente en el almacenamiento local (<code>localStorage</code>) de tu propio navegador.
+      </p>
+      <p>
+        Esa información permanece exclusivamente en tu dispositivo, <strong>no se transmite a servidores propios ni se comparte con terceros</strong>, y podés borrarla en cualquier momento desde las opciones de limpieza de datos de tu navegador o usando el botón de reinicio dentro de cada checklist.
       </p>
 
-      <h2>5. Derechos de Protección de Datos (GDPR/CCPA)</h2>
+      <h2>3. Datos enviados voluntariamente por email o WhatsApp</h2>
       <p>
-        Nos gustaría asegurarnos de que usted conoce plenamente todos sus derechos de protección de datos. Cada usuario tiene derecho a lo siguiente:
+        El sitio no cuenta con formularios de captura masiva ni bases de datos de usuarios. Cuando decidís escribirnos voluntariamente por correo electrónico a{' '}
+        <a href="mailto:fmontoya.pro@gmail.com" class="text-primary underline hover:text-primary-dark">
+          fmontoya.pro@gmail.com
+        </a>{' '}
+        o mediante WhatsApp directo para realizar una consulta gratuita o contratar una revisión de carpeta/CV o asesoría 1 a 1, tratamos los datos o borradores que nos envíes bajo estricta <strong>confidencialidad</strong>.
       </p>
       <ul class="bullet-list">
-        <li>El derecho de acceso a sus datos personales.</li>
-        <li>El derecho de rectificación de información inexacta.</li>
-        <li>El derecho a solicitar el borrado de sus datos bajo ciertas condiciones.</li>
+        <li><strong>Finalidad exclusiva:</strong> Usamos tu información únicamente para responder tu consulta, revisar tus documentos o coordinar la asesoría solicitada.</li>
+        <li><strong>No cesión a terceros:</strong> Nunca vendemos, alquilamos ni cedemos tus datos personales, CVs, extractos o planes de viaje a agencias, empresas de marketing ni terceros.</li>
+        <li><strong>Eliminación bajo pedido:</strong> Podés pedir en cualquier momento que eliminemos los archivos o mensajes intercambiados en una revisión o consulta.</li>
       </ul>
 
-      <h2>6. Información para Niños</h2>
+      <h2>4. Enlaces externos, redes y afiliados</h2>
       <p>
-        Otra de nuestras prioridades es añadir protección para los niños mientras usan internet. Te Ayudo Japón no recoge conscientemente ninguna información personal identificable de niños menores de 13 años.
+        Nuestras guías enlazan a organismos oficiales (embajadas, municipios, NTA) y a servicios de terceros (seguros de viaje, transferencias internacionales como Wise, plataformas de reparto o alojamientos). Algunos de estos enlaces comerciales utilizan parámetros de referido/afiliado (marcados con <code>rel="sponsored noopener noreferrer"</code>). Una vez que salís de <code>teayudojapon.com</code>, rigen las políticas de privacidad de esos sitios externos. Más detalles en{' '}
+        <a href="/terminos" class="text-primary underline hover:text-primary-dark">
+          Términos y Condiciones
+        </a>
+        .
+      </p>
+
+      <h2>5. Tus derechos de protección de datos</h2>
+      <p>
+        Podés ejercer en cualquier momento tus derechos de acceso, rectificación, actualización o supresión respecto de cualquier dato personal que nos hayas compartido voluntariamente por correo o mensajería, escribiéndonos de forma directa sin trámites burocráticos.
+      </p>
+
+      <h2>6. Privacidad de menores</h2>
+      <p>
+        <strong>Te Ayudo Japón</strong> está dirigido a mayores de 18 años que planifican viajes, estudios o estadías bajo programas Working Holiday y similares. No recopilamos conscientemente datos personales de menores de 13 años.
       </p>
 
       <h2>7. Contacto</h2>
       <p>
-        Si tiene preguntas adicionales o requiere más información sobre nuestra Política de Privacidad, no dude en contactarnos a través de{' '}
+        Ante cualquier duda sobre privacidad o para solicitar la eliminación de conversaciones o archivos de revisión, escribinos a:{' '}
         <a href="mailto:fmontoya.pro@gmail.com" class="font-bold text-primary underline">
           fmontoya.pro@gmail.com
         </a>

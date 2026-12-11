@@ -1,0 +1,731 @@
+---
+interface CountryTab {
+  slug: string;
+  flag: string;
+  name: string;
+  embassy: string;
+  embassyUrl: string;
+  badge: string;
+  cupos: string;
+  arancel: string;
+  modalidad: string;
+  solvencia: string;
+  reglaFormal: string;
+  guideUrl: string;
+  guideLabel: string;
+  extraNotes?: string[];
+  checklist: { id: string; label: string; detail: string }[];
+  retirementItems?: string[];
+}
+
+const countries: CountryTab[] = [
+  {
+    slug: 'argentina',
+    flag: '🇦🇷',
+    name: 'Argentina',
+    embassy: 'Embajada del Japón en Buenos Aires (Reglas 2027)',
+    embassyUrl: 'https://www.ar.emb-japan.go.jp/',
+    badge: '400 cupos/año (4 × 100 trimestrales) · Gratuita',
+    cupos: '400 visas/año en 4 períodos trimestrales de 100 cupos (ene-mar, abr-jun, jul-sep, oct-dic). Turnos habilitados para presentarse desde el 1er día hábil de cada trimestre.',
+    arancel: 'Gratuita (¥0 / ARS 0).',
+    modalidad:
+      'Turno previo obligatorio para trámites presenciales en CABA (no se reciben carpetas sin turno). Residentes a >300 km de CABA pueden enviar por correo postal (bajo responsabilidad del solicitante) o presentar mediante apoderado con poder en formato libre firmado a mano y copia de DNI. En todos los casos el retiro del pasaporte con visa es personal y presencial.',
+    solvencia:
+      'Cuenta propia (titular o cotitular) con extractos de los últimos 3 meses: USD 4.000 sin pasajes, USD 3.000 con pasaje de ida, o USD 2.000 con pasajes de ida y vuelta (o equivalente en ARS al tipo de cambio oficial).',
+    reglaFormal:
+      'NO abrochar ni engrapar ningún documento. Firmas siempre de puño y letra (sin firmas digitales o escaneadas). Campos vacíos del formulario se completan con "N/A".',
+    guideUrl: '#reglas-argentina-2027',
+    guideLabel: 'Ver detalle completo de Argentina 2027 ↓',
+    checklist: [
+      {
+        id: 'ar-pasaporte',
+        label: 'Pasaporte argentino vigente',
+        detail: 'Mínimo 1 año de vigencia y páginas libres disponibles.',
+      },
+      {
+        id: 'ar-dni',
+        label: 'DNI físico vigente',
+        detail: 'Original y fotocopia legible.',
+      },
+      {
+        id: 'ar-form',
+        label: 'Formulario de solicitud completo y firmado',
+        detail: 'Escribir "N/A" donde no corresponda y firmar de puño y letra (no firmas digitales/escaneadas).',
+      },
+      {
+        id: 'ar-foto',
+        label: '1 foto 4,5 × 3,5 cm fondo blanco',
+        detail: 'Impresa en papel fotográfico real y pegada en el formulario (no impresa digitalmente sobre la hoja).',
+      },
+      {
+        id: 'ar-cv',
+        label: 'Currículum Vitae (Anexo 1)',
+        detail: 'Formato oficial de la embajada completo sin huecos.',
+      },
+      {
+        id: 'ar-plan',
+        label: 'Plan de viaje estimado (Anexo 2)',
+        detail: 'Itinerario mes a mes priorizando turismo e intercambio cultural (80/20).',
+      },
+      {
+        id: 'ar-motivacion',
+        label: 'Nota de motivación',
+        detail: 'Formato libre explicando interés cultural y planes al regresar.',
+      },
+      {
+        id: 'ar-nhi',
+        label: 'Declaración jurada de inscripción al NHI (Anexo 5) o seguro médico',
+        detail: 'Anexo 5 firmado a mano o póliza de seguro médico internacional.',
+      },
+      {
+        id: 'ar-medico',
+        label: 'Certificado médico',
+        detail: 'Apto físico general emitido por médico matriculado.',
+      },
+      {
+        id: 'ar-penales',
+        label: 'Certificado nacional de antecedentes penales',
+        detail: 'Emitido por el Registro Nacional de Reincidencia dentro de su vigencia.',
+      },
+      {
+        id: 'ar-domicilio',
+        label: 'Certificado de domicilio (comisaría o Registro Civil)',
+        detail: 'NO se aceptan firmas digitales; si tu jurisdicción solo emite certificado digital, acompañalo con una factura de servicio a tu nombre, domicilio y fecha.',
+      },
+      {
+        id: 'ar-fondos',
+        label: 'Extractos bancarios (últimos 3 meses) + pasajes (si aplica)',
+        detail: 'Titular o cotitular: USD 4.000 s/ pasajes, USD 3.000 c/ ida o USD 2.000 c/ ida y vuelta (o equivalente ARS oficial).',
+      },
+    ],
+  },
+  {
+    slug: 'chile',
+    flag: '🇨🇱',
+    name: 'Chile',
+    embassy: 'Embajada de Japón en Santiago (Ciclo 2027)',
+    embassyUrl: 'https://www.cl.emb-japan.go.jp/',
+    badge: '200 cupos/año · Arancel CLP 94.000 al retirar',
+    cupos: '200 visas/año. Agendamiento exclusivamente mediante formulario online de cita previa de la Sección Consular.',
+    arancel: 'CLP 94.000 pagados únicamente en efectivo al momento de retirar el visado aprobado.',
+    modalidad:
+      'Presentación y retiro estrictamente personal en la Embajada de Japón en Santiago con cita previa online.',
+    solvencia:
+      'Cartolas o extractos bancarios de los últimos 3 meses (cuenta corriente, ahorro, Vista, RUT o depósito a plazo, con nombre y dirección; no se aceptan tarjetas de crédito ni préstamos). Admite aval económico de los padres adjuntando certificado de nacimiento, carta de garante notarial original y cartolas de los últimos 3 meses de los padres.',
+    reglaFormal:
+      'No engrapar ni corchetear los documentos. Firma manuscrita en tinta negra o azul ("N/A" o "Ninguno" en campos sin datos).',
+    guideUrl: '/working-holiday/chile',
+    guideLabel: 'Abrir Guía Completa Chile 2027 →',
+    checklist: [
+      {
+        id: 'cl-pasaporte',
+        label: 'Pasaporte chileno original',
+        detail: 'Mínimo 6 meses de vigencia y al menos 3 páginas en blanco.',
+      },
+      {
+        id: 'cl-form',
+        label: 'Formulario de solicitud en español',
+        detail: 'Con firma manuscrita en tinta negra o azul; escribir "N/A" o "Ninguno" donde corresponda.',
+      },
+      {
+        id: 'cl-foto',
+        label: '1 foto color 35 × 45 mm de estudio fotográfico',
+        detail: 'Impresa en papel fotográfico de calidad, tomada en los últimos 6 meses.',
+      },
+      {
+        id: 'cl-pasaje',
+        label: 'Comprobante de reserva de pasaje de ida',
+        detail: 'Con fechas de tránsito y llegada a Japón visibles.',
+      },
+      {
+        id: 'cl-cv',
+        label: 'Currículum Vitae actualizado',
+        detail: 'Formato oficial de la embajada redactado en español.',
+      },
+      {
+        id: 'cl-plan',
+        label: 'Resumen de actividades previstas mes a mes',
+        detail: 'Formato oficial de la embajada.',
+      },
+      {
+        id: 'cl-motivacion',
+        label: 'Declaración de intenciones / carta de motivación',
+        detail: 'Mínimo 1 página A4 redactada a computador.',
+      },
+      {
+        id: 'cl-penales',
+        label: 'Certificado de antecedentes penales',
+        detail: 'Para fines especiales o particulares (sin apostilla).',
+      },
+      {
+        id: 'cl-medico',
+        label: 'Certificado médico de aptitud física',
+        detail: 'Acreditando buena salud física general.',
+      },
+      {
+        id: 'cl-fondos',
+        label: 'Cartolas / extractos bancarios de los últimos 3 meses',
+        detail: 'Cuenta corriente, ahorro, Vista, RUT o depósito a plazo (o aval de padres con certificado de nacimiento + carta notarial original + cartolas 3 meses).',
+      },
+    ],
+    retirementItems: [
+      'Comprobante de retiro emitido al presentar la carpeta.',
+      'CLP 94.000 exactos en efectivo (único medio de pago aceptado).',
+      'Certificado de Seguro Internacional de Viaje contratado por 1 año completo.',
+    ],
+  },
+  {
+    slug: 'espana',
+    flag: '🇪🇸',
+    name: 'España',
+    embassy: 'Embajada en Madrid / Consulados Generales (Ciclo 2027)',
+    embassyUrl: 'https://www.es.emb-japan.go.jp/',
+    badge: '700 cupos/año · Gratuita',
+    cupos: '700 visas/año distribuidas por demarcación consular (Madrid, Barcelona, Las Palmas).',
+    arancel: 'Gratuita (€0).',
+    modalidad:
+      'Solicitud presencial con cita previa según demarcación, entre 3 meses y 3 semanas antes del viaje. Tramitación mínima de 5 días hábiles.',
+    solvencia:
+      '€4.000 sin billete de avión, €3.000 con billete de ida, o €2.000 con billete de ida y vuelta, mediante certificado de saldo bancario actual expedido en los últimos 15 días (con nombre del titular, banco, fecha y saldo).',
+    reglaFormal:
+      'El certificado médico debe haber sido emitido en las últimas 3 semanas e incluir literalmente la fórmula exigida. Foto profesional en papel brillante (no fotomatón).',
+    guideUrl: '/working-holiday/espana',
+    guideLabel: 'Abrir Guía Completa España 2027 →',
+    checklist: [
+      {
+        id: 'es-pasaporte',
+        label: 'Pasaporte español válido',
+        detail: 'Mínimo 2 páginas en blanco y vigencia mínima de 1 año desde la llegada a Japón.',
+      },
+      {
+        id: 'es-form',
+        label: 'Formulario de solicitud (Anexo A)',
+        detail: 'Firmado a mano con bolígrafo negro o azul.',
+      },
+      {
+        id: 'es-foto',
+        label: '1 foto color 45 × 35 mm profesional',
+        detail: 'En papel fotográfico brillante (no fotomatón), tomada en los últimos 6 meses.',
+      },
+      {
+        id: 'es-cv',
+        label: 'Currículum Vitae actualizado (Anexo B)',
+        detail: 'Formato oficial de la embajada/consulado.',
+      },
+      {
+        id: 'es-plan',
+        label: 'Resumen de actividades previstas mes a mes (Anexo C)',
+        detail: 'Plan detallado con enfoque cultural y turístico.',
+      },
+      {
+        id: 'es-motivacion',
+        label: 'Escrito de motivación',
+        detail: 'Mínimo 1 página A4 explicando objetivos culturales en Japón.',
+      },
+      {
+        id: 'es-medico',
+        label: 'Documento médico expedido en las últimas 3 semanas',
+        detail: 'Debe incluir literalmente: "gozar de buena salud sin padecer enfermedad grave ni contagiosa que impida viajar a Japón".',
+      },
+      {
+        id: 'es-penales',
+        label: 'Declaración jurada sobre antecedentes penales (Anexo D)',
+        detail: 'Formulario oficial firmado por el solicitante.',
+      },
+      {
+        id: 'es-fondos',
+        label: 'Certificado de saldo bancario (expedido últimos 15 días)',
+        detail: 'Con nombre del titular, banco, fecha y saldo: €4.000 s/ billete, €3.000 c/ ida o €2.000 c/ ida y vuelta.',
+      },
+    ],
+  },
+  {
+    slug: 'uruguay',
+    flag: '🇺🇾',
+    name: 'Uruguay',
+    embassy: 'Embajada del Japón en Montevideo',
+    embassyUrl: 'https://www.uy.emb-japan.go.jp/',
+    badge: '100 cupos/año · Gratuita',
+    cupos: '100 visas/año.',
+    arancel: 'Gratuita.',
+    modalidad:
+      'Solicitud presencial con turno previo ante la Embajada del Japón en Montevideo (con residencia vigente).',
+    solvencia:
+      'USD 2.000 para manutención inicial + pasaje de ida y vuelta comprado, o ~USD 2.200 adicionales para cubrir el pasaje, acreditado con extracto bancario a nombre del solicitante de los últimos 3 meses.',
+    reglaFormal:
+      'El Plan de Viaje (Anexo 2) debe redactarse en inglés detallando mes a mes actividades, destinos y motivos. No engrapar hojas.',
+    guideUrl: '/working-holiday/uruguay',
+    guideLabel: 'Abrir Guía Completa Uruguay →',
+    checklist: [
+      {
+        id: 'uy-pasaporte',
+        label: 'Pasaporte uruguayo vigente',
+        detail: 'Con páginas libres disponibles.',
+      },
+      {
+        id: 'uy-ci',
+        label: 'Cédula de Identidad (CI) vigente',
+        detail: 'Original y fotocopia.',
+      },
+      {
+        id: 'uy-form',
+        label: 'Formulario de solicitud completo',
+        detail: 'Firmado de puño y letra.',
+      },
+      {
+        id: 'uy-foto',
+        label: '1 foto carnet 4,5 × 3,5 cm fondo blanco',
+        detail: 'Impresa en papel fotográfico de calidad.',
+      },
+      {
+        id: 'uy-cv',
+        label: 'Currículum Vitae (Anexo 1)',
+        detail: 'En formato oficial completo.',
+      },
+      {
+        id: 'uy-plan',
+        label: 'Plan de viaje detallado mes por mes en inglés (Anexo 2)',
+        detail: 'Explicando actividades, destinos y motivos de viaje.',
+      },
+      {
+        id: 'uy-motivacion',
+        label: 'Nota de motivación',
+        detail: 'Formato libre exponiendo interés cultural.',
+      },
+      {
+        id: 'uy-nhi',
+        label: 'Declaración jurada de inscripción al NHI (Anexo 3) o seguro internacional',
+        detail: 'Compromiso firmado de afiliación al NHI o póliza médica internacional.',
+      },
+      {
+        id: 'uy-medico',
+        label: 'Certificado médico',
+        detail: 'Apto físico general reciente.',
+      },
+      {
+        id: 'uy-penales',
+        label: 'Certificado de antecedentes penales',
+        detail: 'Emitido por autoridad uruguaya competente.',
+      },
+      {
+        id: 'uy-fondos',
+        label: 'Extracto bancario últimos 3 meses + pasajes (o fondos extra)',
+        detail: 'USD 2.000 manutención + pasaje ida y vuelta o ~USD 2.200 adicionales.',
+      },
+    ],
+  },
+  {
+    slug: 'panama-brasil',
+    flag: '🇵🇦🇧🇷',
+    name: 'Panamá y Brasil',
+    embassy: 'Embajada en Ciudad de Panamá y Misiones en Brasil (Convenios fines 2026)',
+    embassyUrl: 'https://www.panama.emb-japan.go.jp/',
+    badge: 'Panamá: 100/año · Brasil: 500/año',
+    cupos: 'Panamá: 100 cupos/año (vigente desde noviembre de 2026, por orden de llegada). Brasil: 500 cupos/año (iniciado en diciembre de 2026, apertura inicial de 100 cupos).',
+    arancel: 'Solicitud gratuita en Brasil; en Panamá verificar arancel consular vigente en la sede al presentar.',
+    modalidad:
+      'Panamá: asignación por orden de llegada en la Embajada en Ciudad de Panamá. Brasil: solicitud gratuita ante representaciones diplomáticas de Japón en Brasil según jurisdicción consular.',
+    solvencia:
+      'Panamá: B/. 4.200 sin pasaje o B/. 2.200 con pasaje ida y vuelta comprado + manutención inicial (~B/. 2.000), extracto bancario últimos 3 meses. Brasil: solvencia bancaria oficial según instructivo de tu consulado japonés en Brasil.',
+    reglaFormal:
+      'En Panamá las fechas del Plan de Viaje deben coincidir exactamente con las de los pasajes/reservas. En Brasil revisar la jurisdicción exacta (Brasilia, São Paulo, Río, Curitiba, etc.).',
+    guideUrl: '/working-holiday/panama-brasil',
+    guideLabel: 'Abrir Guía Completa Panamá y Brasil →',
+    extraNotes: [
+      '🇧🇷 Brasil: Convenio iniciado en diciembre de 2026 con cupo anual de 500 visas (apertura inicial de 100 cupos), solicitud gratuita ante la Embajada en Brasilia o Consulados Generales bajo requisitos bilaterales oficiales.',
+    ],
+    checklist: [
+      {
+        id: 'pb-pasaporte',
+        label: 'Pasaporte panameño vigente (o brasileño si aplicás en Brasil)',
+        detail: 'Con vigencia mínima y páginas libres.',
+      },
+      {
+        id: 'pb-id',
+        label: 'Cédula de identidad vigente',
+        detail: 'Original y copia (Panamá) / RG o documento equivalente (Brasil).',
+      },
+      {
+        id: 'pb-form',
+        label: 'Formulario de solicitud + foto carnet',
+        detail: 'Firmado a mano con foto reciente fondo blanco en papel fotográfico.',
+      },
+      {
+        id: 'pb-cv',
+        label: 'Currículum Vitae y Nota de motivación',
+        detail: 'Trayectoria académica/laboral y razones culturales del viaje.',
+      },
+      {
+        id: 'pb-plan',
+        label: 'Plan de viaje coincidente con las fechas del pasaje',
+        detail: 'Itinerario mes a mes coherente con tus tickets o reservas.',
+      },
+      {
+        id: 'pb-nhi',
+        label: 'Declaración jurada NHI firmada a mano o seguro internacional',
+        detail: 'Cobertura sanitaria desde el ingreso a Japón.',
+      },
+      {
+        id: 'pb-medico',
+        label: 'Certificado médico + Certificado de antecedentes penales nacional',
+        detail: 'Récord policivo vigente (Panamá) y certificado de aptitud física.',
+      },
+      {
+        id: 'pb-fondos',
+        label: 'Extracto bancario últimos 3 meses (Panamá: B/. 4.200 ó B/. 2.200 c/ pasaje + ~B/. 2.000)',
+        detail: 'A nombre del solicitante con movimientos recientes.',
+      },
+    ],
+  },
+  {
+    slug: 'sin-convenio',
+    flag: '🌎',
+    name: 'Sin convenio WHV',
+    embassy: 'Ecuador, Colombia, México, Perú, Bolivia y resto de Latinoamérica',
+    embassyUrl: 'https://www.mofa.go.jp/j_info/visit/visa/index.html',
+    badge: 'Sin acuerdo WHV · 4 vías legales reales',
+    cupos: 'No existe cupo Working Holiday para estos pasaportes.',
+    arancel: 'Depende del visado alternativo (Estudiante, Trabajo, Tokutei Ginou o Nómada Digital).',
+    modalidad:
+      'Si tenés doble nacionalidad de un país con convenio (ej. pasaporte español, italiano, argentino, chileno o uruguayo), podés aplicar con ese pasaporte cumpliendo la regla de residencia que exija su embajada. Si no, debés tramitar una de las visas regulares de Japón.',
+    solvencia:
+      'Varía según visa: Escuela de idioma exige solvencia para matrícula + manutención (~¥1.5M–¥2M/año); Nómada Digital exige ingresos anuales de ¥10.000.000+ y seguro privado.',
+    reglaFormal:
+      'Cuidado con el tope de 28 horas: la Visa de Estudiante (Ryūgaku) permite trabajar solo con permiso Shikakugai Katsudō y hasta 28 horas semanales estrictas (a diferencia de la WHV que no tiene límite fijo de 28 h).',
+    guideUrl: '/visas-sin-convenio',
+    guideLabel: 'Ver Alternativas Legales sin Convenio →',
+    checklist: [
+      {
+        id: 'sc-doble',
+        label: 'Verificar si calificás por doble ciudadanía con convenio WHV',
+        detail: 'España, Italia, Francia, Alemania, Argentina, Chile, Uruguay, Panamá o Brasil permiten aplicar si cumplís sus reglas de residencia.',
+      },
+      {
+        id: 'sc-ryugaku',
+        label: 'Opción 1: Visa de Estudiante (Ryūgaku) + permiso Shikakugai Katsudō',
+        detail: 'Requiere COE tramitado por escuela de japonés o universidad. Tope legal estricto de 28 h/semana.',
+      },
+      {
+        id: 'sc-trabajo',
+        label: 'Opción 2: Visa de Trabajo Profesional (Engineer / Specialist in Humanities)',
+        detail: 'Exige título universitario o 10 años de experiencia acreditable + contrato con empresa japonesa.',
+      },
+      {
+        id: 'sc-ssw',
+        label: 'Opción 3: Specified Skilled Worker (Tokutei Ginou)',
+        detail: 'Sectores específicos (hotelería, gastronomía, cuidado, industria) aprobando examen técnico + idioma japonés (JLPT N4 / JFT-Basic).',
+      },
+      {
+        id: 'sc-nomada',
+        label: 'Opción 4: Visa Nómada Digital (hasta 6 meses)',
+        detail: 'Para trabajadores remotos con ingresos anuales ≥ ¥10 millones, país con acuerdo fiscal/exención y seguro médico internacional de ¥10 millones.',
+      },
+    ],
+  },
+];
+---
+
+<section
+  id="selector-pais"
+  aria-label="Selector interactivo de requisitos Working Holiday por país"
+  data-toc-ignore
+  class="bg-white rounded-[24px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/90"
+>
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+    <div>
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
+        🌎 Selector Consular Interactivo 2026–2027
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
+        Elegí tu pasaporte para ver requisitos explícitos de tu Embajada
+      </h3>
+      <p class="text-xs sm:text-sm text-ink-muted mt-1">
+        Tu elección y el progreso de tu checklist quedan guardados automáticamente en este navegador (y sincronizados en la URL <code>?pais=</code>).
+      </p>
+    </div>
+  </div>
+
+  <!-- Barra de pestañas horizontal deslizable mobile-first -->
+  <div
+    role="tablist"
+    aria-label="Países y acuerdos Working Holiday Japón"
+    class="flex overflow-x-auto gap-2 pb-3 mb-6 border-b border-slate-200 snap-x"
+  >
+    {countries.map((c, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${c.slug}`}
+        data-country-tab={c.slug}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-controls={`panel-${c.slug}`}
+        class:list={[
+          'snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer',
+          idx === 0
+            ? 'bg-primary text-white border-primary shadow-xs'
+            : 'bg-slate-50 text-ink-muted border-slate-200 hover:border-primary/40 hover:text-primary',
+        ]}
+      >
+        <span aria-hidden="true">{c.flag}</span>
+        <span>{c.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Paneles por país -->
+  {countries.map((c, idx) => (
+    <div
+      id={`panel-${c.slug}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${c.slug}`}
+      data-country-panel={c.slug}
+      class={idx === 0 ? 'block space-y-5' : 'hidden space-y-5'}
+    >
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-indigo-50/70 border border-primary/15 rounded-2xl p-4 sm:p-5">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
+            {c.flag} {c.embassy}
+          </p>
+          <p class="text-sm sm:text-base font-extrabold text-ink">{c.badge}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a
+            href={c.embassyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl"
+          >
+            Web oficial de Embajada ↗
+          </a>
+          <a
+            href={c.guideUrl}
+            class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl"
+          >
+            {c.guideLabel}
+          </a>
+        </div>
+      </div>
+
+      <!-- Datos rápidos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">🎟️ Cupos</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.cupos}</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">💴 Arancel Consular</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.arancel}</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">🗓️ Modalidad y Plazos</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.modalidad}</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">🏦 Solvencia Económica</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.solvencia}</p>
+        </div>
+      </div>
+
+      {c.extraNotes && c.extraNotes.length > 0 && (
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-xs sm:text-sm text-emerald-950 space-y-1.5">
+          {c.extraNotes.map((note) => (
+            <p class="font-medium">{note}</p>
+          ))}
+        </div>
+      )}
+
+      <!-- Checklist interactiva -->
+      <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p class="text-sm sm:text-base font-extrabold text-ink">
+            📋 Checklist de Carpeta ({c.name})
+          </p>
+          <div class="flex items-center gap-3">
+            <span
+              data-checklist-counter={c.slug}
+              class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-primary tabular-nums"
+            >
+              0 / {c.checklist.length} listos
+            </span>
+            <button
+              type="button"
+              data-checklist-reset={c.slug}
+              class="text-xs font-semibold text-slate-500 hover:text-red-600 underline cursor-pointer"
+            >
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <ul class="space-y-2.5">
+          {c.checklist.map((item) => (
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50/70 hover:bg-indigo-50/40 border border-slate-200/70 transition-colors">
+              <input
+                type="checkbox"
+                id={`chk-${item.id}`}
+                data-check-country={c.slug}
+                data-check-id={item.id}
+                class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary shrink-0 cursor-pointer"
+              />
+              <label for={`chk-${item.id}`} class="text-xs sm:text-sm cursor-pointer leading-snug">
+                <span class="font-bold text-ink block">{item.label}</span>
+                <span class="text-ink-muted">{item.detail}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+
+        {c.retirementItems && c.retirementItems.length > 0 && (
+          <div class="mt-4 bg-amber-50/90 border border-amber-200 rounded-xl p-4">
+            <p class="text-xs sm:text-sm font-extrabold text-amber-950 mb-1.5">
+              🎫 Obligatorio al retirar el pasaporte visado:
+            </p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm text-amber-950 space-y-1">
+              {c.retirementItems.map((ret) => (
+                <li>{ret}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <!-- Regla formal -->
+      <div class="bg-red-50/80 border-l-4 border-red-600 rounded-r-xl p-4 text-xs sm:text-sm text-red-950">
+        <strong>⚠️ Regla formal en ventanilla:</strong> {c.reglaFormal}
+      </div>
+    </div>
+  ))}
+</section>
+
+<script is:inline>
+  (() => {
+    const STORAGE_COUNTRY_KEY = 'taj_selected_country';
+    const STORAGE_CHECKLIST_KEY = 'taj_wh_checklist_v1';
+    const validSlugs = ['argentina', 'chile', 'espana', 'uruguay', 'panama-brasil', 'sin-convenio'];
+
+    const root = document.getElementById('selector-pais');
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('[data-country-tab]'));
+    const panels = Array.from(root.querySelectorAll('[data-country-panel]'));
+    const checkboxes = Array.from(root.querySelectorAll('[data-check-id]'));
+
+    const loadChecklistState = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CHECKLIST_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    };
+
+    const saveChecklistState = (state) => {
+      try {
+        localStorage.setItem(STORAGE_CHECKLIST_KEY, JSON.stringify(state));
+      } catch {}
+    };
+
+    const updateCounter = (slug) => {
+      const counter = root.querySelector(`[data-checklist-counter="${slug}"]`);
+      if (!counter) return;
+      const items = checkboxes.filter((cb) => cb.getAttribute('data-check-country') === slug);
+      const checked = items.filter((cb) => cb.checked).length;
+      counter.textContent = `${checked} / ${items.length} listos`;
+    };
+
+    const activateCountry = (slug, updateUrl) => {
+      const target = validSlugs.includes(slug) ? slug : 'argentina';
+
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-country-tab') === target;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.classList.toggle('bg-primary', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-primary', isActive);
+        tab.classList.toggle('shadow-xs', isActive);
+        tab.classList.toggle('bg-slate-50', !isActive);
+        tab.classList.toggle('text-ink-muted', !isActive);
+        tab.classList.toggle('border-slate-200', !isActive);
+
+        if (isActive && typeof tab.scrollIntoView === 'function' && updateUrl) {
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.getAttribute('data-country-panel') === target;
+        panel.classList.toggle('block', isMatch);
+        panel.classList.toggle('hidden', !isMatch);
+      });
+
+      try {
+        localStorage.setItem(STORAGE_COUNTRY_KEY, target);
+      } catch {}
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('pais', target);
+        window.history.replaceState(null, '', url.toString());
+      }
+    };
+
+    // Estado inicial desde ?pais= o localStorage
+    const params = new URLSearchParams(window.location.search);
+    const paramSlug = params.get('pais');
+    let savedSlug = '';
+    try {
+      savedSlug = localStorage.getItem(STORAGE_COUNTRY_KEY) || '';
+    } catch {}
+
+    const initialSlug = validSlugs.includes(paramSlug || '')
+      ? paramSlug
+      : validSlugs.includes(savedSlug)
+        ? savedSlug
+        : 'argentina';
+
+    activateCountry(initialSlug, false);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const slug = tab.getAttribute('data-country-tab') || 'argentina';
+        activateCountry(slug, true);
+      });
+    });
+
+    // Restaurar checkboxes
+    const checklistState = loadChecklistState();
+    checkboxes.forEach((cb) => {
+      const id = cb.getAttribute('data-check-id');
+      if (id && checklistState[id]) {
+        cb.checked = true;
+      }
+      cb.addEventListener('change', () => {
+        const state = loadChecklistState();
+        if (id) {
+          state[id] = cb.checked;
+          saveChecklistState(state);
+        }
+        const countrySlug = cb.getAttribute('data-check-country');
+        if (countrySlug) updateCounter(countrySlug);
+      });
+    });
+
+    validSlugs.forEach(updateCounter);
+
+    root.querySelectorAll('[data-checklist-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.getAttribute('data-checklist-reset');
+        if (!slug) return;
+        const state = loadChecklistState();
+        checkboxes
+          .filter((cb) => cb.getAttribute('data-check-country') === slug)
+          .forEach((cb) => {
+            cb.checked = false;
+            const id = cb.getAttribute('data-check-id');
+            if (id) delete state[id];
+          });
+        saveChecklistState(state);
+        updateCounter(slug);
+      });
+    });
+  })();
+</script>

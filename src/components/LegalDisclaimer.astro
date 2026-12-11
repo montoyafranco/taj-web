@@ -1,0 +1,70 @@
+---
+export type DisclaimerCategory = 'migratoria' | 'fiscal' | 'salud';
+
+export interface Props {
+  officialSourceName: string;
+  officialSourceUrl: string;
+  category?: DisclaimerCategory;
+  extraNote?: string;
+  class?: string;
+}
+
+const {
+  officialSourceName,
+  officialSourceUrl,
+  category = 'migratoria',
+  extraNote,
+  class: className = '',
+} = Astro.props;
+
+const categoryText: Record<DisclaimerCategory, string> = {
+  migratoria:
+    'Esta guía es exclusivamente informativa y orientativa, basada en experiencia práctica y documentación consular pública. No somos una embajada, consulado, organismo del gobierno japonés ni estudio jurídico migratorio. Los cupos, aranceles, formularios y criterios pueden cambiar sin previo aviso.',
+  fiscal:
+    'Esta guía es exclusivamente informativa y educativa. No constituye asesoramiento contable, tributario ni legal regulado, ni reemplaza la consulta con un contador público matriculado / Zeirishi en Japón. Las tasas, exenciones y plazos fiscales pueden actualizarse anualmente.',
+  salud:
+    'Esta guía tiene carácter exclusivamente orientativo sobre el funcionamiento práctico del sistema de salud y emergencias en Japón. No sustituye diagnóstico, indicación ni atención médica profesional.',
+};
+---
+
+<aside
+  aria-label="Aviso legal y verificación oficial"
+  data-toc-ignore
+  class:list={[
+    'bg-slate-50/90 border border-slate-200/90 rounded-2xl p-5 sm:p-6 mb-8 text-xs sm:text-sm text-slate-600 leading-relaxed',
+    className,
+  ]}
+>
+  <div class="flex items-start gap-3">
+    <span class="text-lg sm:text-xl shrink-0 leading-none mt-0.5" aria-hidden="true">⚖️</span>
+    <div class="min-w-0 space-y-2">
+      <p class="font-bold text-slate-800">
+        Aviso de responsabilidad y verificación oficial
+      </p>
+      <p>
+        {categoryText[category]}
+        {extraNote ? ` ${extraNote}` : ''}
+      </p>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
+        <span>
+          Confirmá siempre las reglas vigentes en la fuente oficial:{' '}
+          <a
+            href={officialSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-primary hover:text-primary-dark underline underline-offset-2"
+          >
+            {officialSourceName} ↗
+          </a>
+        </span>
+        <span class="text-slate-300 hidden sm:inline" aria-hidden="true">|</span>
+        <a
+          href="/terminos"
+          class="font-semibold text-slate-700 hover:text-primary underline underline-offset-2"
+        >
+          Ver Términos de Uso y Transparencia Comercial →
+        </a>
+      </p>
+    </div>
+  </div>
+</aside>
