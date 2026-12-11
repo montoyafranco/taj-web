@@ -3,6 +3,7 @@ import FlagIcon from './FlagIcon.astro';
 
 const currentPath = Astro.url.pathname;
 const navItems = [
+  { label: 'Inicio', href: '/' },
   { label: '🚴 Trabajo y Uber', href: '/trabajo', featured: true },
   { label: 'Guías', href: '/#guias' },
   { label: 'Impuestos', href: '/impuestos' },
@@ -12,12 +13,14 @@ const navItems = [
 ];
 
 const isRouteActive = (href: string) =>
-  href.startsWith('/') && !href.startsWith('/#') && (currentPath === href || currentPath === `${href}.html`);
+  href === '/'
+    ? currentPath === '/' || currentPath === '/index.html'
+    : href.startsWith('/') && !href.startsWith('/#') && (currentPath === href || currentPath === `${href}.html`);
 ---
 
-<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 h-[70px] flex items-center">
-  <div class="w-full max-w-[1100px] mx-auto px-6 flex items-center justify-between">
-    <a href="/" class="inline-flex items-center gap-2.5 text-xl font-extrabold text-primary tracking-tight whitespace-nowrap hover:text-primary-dark">
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200/80">
+  <div class="flex items-center justify-between w-full max-w-6xl mx-auto px-4 sm:px-6 h-16">
+    <a href="/" class="inline-flex items-center gap-2.5 text-xl font-extrabold text-primary tracking-tight whitespace-nowrap shrink-0 hover:text-primary-dark">
       <FlagIcon code="jp" size="md" />
       <span>Te Ayudo Japón</span>
     </a>
@@ -37,7 +40,7 @@ const isRouteActive = (href: string) =>
 
     <div
       id="navLinks"
-      class="hidden md:flex md:items-center md:gap-5 lg:gap-6 fixed md:static top-[70px] left-0 w-full md:w-auto bg-white md:bg-transparent flex-col md:flex-row p-6 md:p-0 gap-4 shadow-xl md:shadow-none border-b md:border-b-0 border-slate-200"
+      class="hidden md:flex md:items-center md:ml-8 md:gap-5 lg:gap-6 fixed md:static top-16 left-0 w-full md:w-auto bg-white md:bg-transparent flex-col md:flex-row p-6 md:p-0 gap-4 shadow-xl md:shadow-none border-b md:border-b-0 border-slate-200"
     >
       {navItems.map((item) => (
         <a
@@ -46,8 +49,8 @@ const isRouteActive = (href: string) =>
             'nav-drawer-link text-base md:text-sm text-center w-full md:w-auto whitespace-nowrap',
             item.featured
               ? isRouteActive(item.href)
-                ? 'bg-emerald-600 text-white px-3.5 py-2 md:py-1.5 rounded-full font-extrabold shadow-xs'
-                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300/90 px-3.5 py-2 md:py-1.5 rounded-full font-extrabold'
+                ? 'bg-emerald-600 text-white px-3.5 py-1.5 rounded-full font-extrabold shadow-xs'
+                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300/90 px-3.5 py-1.5 rounded-full font-extrabold'
               : isRouteActive(item.href)
                 ? 'font-extrabold text-primary py-2 md:py-0'
                 : 'font-semibold text-ink hover:text-primary py-2 md:py-0',
@@ -56,15 +59,6 @@ const isRouteActive = (href: string) =>
           {item.label}
         </a>
       ))}
-      <a
-        href="/"
-        class:list={[
-          'nav-drawer-link text-base md:text-sm font-extrabold py-2 md:py-0 text-center w-full md:w-auto whitespace-nowrap',
-          currentPath === '/' ? 'text-primary' : 'text-primary hover:text-primary-dark',
-        ]}
-      >
-        Inicio
-      </a>
     </div>
   </div>
 </nav>
