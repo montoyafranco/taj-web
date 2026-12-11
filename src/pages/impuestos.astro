@@ -1,0 +1,453 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Por qué me descuentan el 20.42% fijo si recién llego con Working Holiday?',
+    answer:
+      'Porque la Agencia Tributaria japonesa (NTA) considera No Residente Fiscal (Hikyojusha) a quien tiene estadía prevista menor a un año (como la visa Working Holiday de 1 año, salvo que cambies a otra visa o contrato de más de 1 año). A los no residentes se les retiene una tasa fija del 20.42% sobre el sueldo bruto generado en Japón sin deducciones personales.',
+  },
+  {
+    question: '¿El primer año pago Impuesto de Residencia (Juminzei)?',
+    answer:
+      'No. El Juminzei se calcula en base a los ingresos netos que tuviste en Japón durante el año calendario anterior (1 de enero al 31 de diciembre) y siempre que figuraras empadronado al 1 de enero. Por eso en tu Año 1 pagás ¥0 y la primera factura llega recién en junio del Año 2.',
+  },
+  {
+    question: 'Hago Uber Eats o Rocket Now en Japón, ¿tengo que presentar el Kakutei Shinkoku?',
+    answer:
+      'Sí, en la mayoría de los casos. Al trabajar como repartidor independiente (Kojin Jigyonushi) nadie te retiene impuestos automáticamente. Si tu ganancia neta (ingresos menos gastos deducibles como bici, celular y mochila) supera ¥480,000 anuales como única actividad, o ¥200,000 anuales si además tenés un empleo principal con salario, debés declarar entre el 16 de febrero y el 15 de marzo.',
+  },
+  {
+    question: '¿Qué pasa si no pido la exención de pensión (Menjo) y simplemente no pago las boletas?',
+    answer:
+      'Es un error grave. Si dejás acumular boletas impagas de Kokumin Nenkin (~¥17,000/mes) sin tramitar la exención legal (Menjo), figurás como moroso en el sistema. Eso puede derivar en intimaciones, embargo de cuentas bancarias japonesas y complicaciones serias si en el futuro querés renovar visa o pedir residencia permanente.',
+  },
+  {
+    question: '¿Puedo recuperar lo que aporté a la pensión cuando me voy de Japón?',
+    answer:
+      'Sí, mediante el Lump-sum Withdrawal (Dattai Ichijikin), siempre que hayas aportado al menos 6 meses (sin contar meses exentos por Menjo), ya no tengas domicilio en Japón (con Tenshutsu hecho) y presentes la solicitud dentro de los 2 años posteriores a tu salida.',
+  },
+  {
+    question: '¿Conviene usar Furusato Nozei durante mi primer año Working Holiday?',
+    answer:
+      'En general no. Furusato Nozei funciona como un adelanto inteligente del Juminzei y del impuesto a la renta de residente del año siguiente. Si estás con tasa fija de No Residente (20.42%) o te vas antes del 1 de enero sin generar Juminzei, no podés aprovechar la deducción y terminarías pagando de tu bolsillo.',
+  },
+  {
+    question: '¿Si hago el Tenshutsu y me voy antes del 31 de diciembre pago Juminzei del año siguiente?',
+    answer:
+      'No. El Juminzei de un año fiscal se determina según dónde tenías domicilio registrado exactamente el 1 de enero. Si tramitaste tu baja de domicilio (Tenshutsu) y saliste de Japón antes del 31 de diciembre, no quedás alcanzado por la facturación de junio siguiente.',
+  },
+];
+---
+
+<BaseLayout
+  title="Impuestos, Pensión y Finanzas Reales en Japón 2026 | Te Ayudo Japón"
+  description="Guía fiscal completa en español para extranjeros en Japón: retención 20.42% (No Residente vs Residente), la bomba del Juminzei, Kakutei Shinkoku para Uber Eats y freelancers, exención de pensión (Menjo), Lump-sum Withdrawal y Furusato Nozei."
+  keywords="impuestos japon extranjeros, retencion 20.42 japon, juminzei japon, kakutei shinkoku uber eats, exencion pension japon menjo, lump sum withdrawal japon, furusato nozei español"
+  canonicalPath="/impuestos"
+  isGuide={true}
+  articleTitle="Impuestos, Pensión y Finanzas Reales en Japón 2026"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Impuestos y Finanzas en Japón', url: 'https://teayudojapon.com/impuestos' },
+  ]}
+>
+  <GuideHeader
+    badge="🧾 Finanzas Reales • NTA & Nenkin 2026"
+    title="Impuestos, Pensión y Finanzas en Japón"
+    subtitle="Entendé la retención del 20.42%, la bomba del Juminzei en el Año 2, cómo deducir gastos si hacés Uber Eats, la exención de pensión (Menjo) y el hack del Furusato Nozei con números reales en yenes."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Fiscal Rápida en Japón (2026)"
+      badge="TL;DR • Mapa Impositivo"
+      costoOficial="Renta: 20.42% (No Residente) / 5%–45% (Residente) · Juminzei: ¥0 Año 1 → ~10% Año 2"
+      fondosDemostrables="Ahorrá 10% mensual para Juminzei Año 2 · Pensión: ~¥17,000/mes (¥0 con Menjo)"
+      tiempoTramite="Kakutei Shinkoku: 16 Feb – 15 Mar · Menjo: en el día en Kuyakusho"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="National Tax Agency (NTA) & Nenkin"
+      fuenteOficialUrl="https://www.nta.go.jp/english/"
+    >
+      <p>
+        <strong>Nota de transparencia:</strong> Esta guía resume reglas vigentes de la NTA y municipalidades japonesas con fines educativos. Si manejás ingresos altos o estructuras societarias, validá siempre con un contador certificado (<em>Zeirishi</em>) o la oficina fiscal de tu distrito (<em>Zeimusho</em>).
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          Comparativa Visual (Ejemplo sueldo ~¥250,000/mes)
+        </span>
+        <span class="text-xs text-slate-500">Por qué tu bolsillo cambia radicalmente entre el Año 1 y el Año 2</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <svg
+          viewBox="0 0 960 330"
+          class="w-full min-w-[680px] h-auto"
+          role="img"
+          aria-label="Diagrama comparativo de impuestos y aportes entre Año 1 No Residente y Año 2 Residente Fiscal en Japón"
+        >
+          <rect x="0" y="0" width="960" height="330" rx="18" fill="#F8FAFC" />
+
+          <!-- Panel Izquierdo: Año 1 -->
+          <rect x="24" y="20" width="440" height="290" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+          <rect x="24" y="20" width="440" height="52" rx="16" fill="#4A55A2" />
+          <rect x="24" y="54" width="440" height="18" fill="#4A55A2" />
+          <text x="46" y="52" font-family="Poppins, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">
+            AÑO 1 · No Residente / Working Holiday
+          </text>
+
+          <!-- Barras Año 1 -->
+          <text x="46" y="102" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Impuesto a la Renta (Tasa fija 20.42%)</text>
+          <rect x="46" y="110" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="46" y="110" width="275" height="16" rx="8" fill="#DC2626" />
+          <text x="330" y="122" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#DC2626">~¥51,050 / mes</text>
+
+          <text x="46" y="154" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Juminzei (Impuesto Municipal)</text>
+          <rect x="46" y="162" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="46" y="162" width="10" height="16" rx="5" fill="#16A34A" />
+          <text x="66" y="174" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#15803D">¥0 (sin historial previo)</text>
+
+          <text x="46" y="206" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Seguro Médico (NHI / Kokumin Kenko Hoken)</text>
+          <rect x="46" y="214" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="46" y="214" width="34" height="16" rx="8" fill="#2563EB" />
+          <text x="90" y="226" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">~¥2,000 / mes (mínimo)</text>
+
+          <text x="46" y="258" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Pensión Nacional (Kokumin Nenkin)</text>
+          <rect x="46" y="266" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="46" y="266" width="120" height="16" rx="8" fill="#059669" />
+          <text x="176" y="278" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">¥0 con Menjo (o ~¥17,000)</text>
+
+          <!-- Panel Derecho: Año 2 -->
+          <rect x="496" y="20" width="440" height="290" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+          <rect x="496" y="20" width="440" height="52" rx="16" fill="#1E293B" />
+          <rect x="496" y="54" width="440" height="18" fill="#1E293B" />
+          <text x="518" y="52" font-family="Poppins, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">
+            AÑO 2 · Residente Fiscal (&gt;1 año en Japón)
+          </text>
+
+          <!-- Barras Año 2 -->
+          <text x="518" y="102" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Impuesto a la Renta (Escala 5%+ con deducciones)</text>
+          <rect x="518" y="110" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="518" y="110" width="68" height="16" rx="8" fill="#059669" />
+          <text x="596" y="122" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">~¥5,500–¥8,000 / mes</text>
+
+          <text x="518" y="154" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Juminzei (~10% ingreso neto Año 1 desde Junio)</text>
+          <rect x="518" y="162" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="518" y="162" width="160" height="16" rx="8" fill="#D97706" />
+          <text x="688" y="174" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B45309">~¥13,000–¥16,000 / mes</text>
+
+          <text x="518" y="206" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Seguro Médico NHI (Recalculado sobre Año 1)</text>
+          <rect x="518" y="214" width="380" height="16" rx="8" fill="#E2E8F0" />
+          <rect x="518" y="214" width="145" height="16" rx="8" fill="#2563EB" />
+          <text x="673" y="226" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">~¥14,000–¥22,000 / mes</text>
+
+          <text x="518" y="258" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Hack habilitado: Furusato Nozei</text>
+          <rect x="518" y="266" width="380" height="16" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1" />
+          <text x="530" y="278" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">Redirigís impuestos y recibís comida pagando ¥2,000</text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Valores orientativos sobre un ingreso bruto anual de ¥3,000,000 (¥250,000/mes) en Tokio para ilustrar el salto entre Año 1 y Año 2.
+      </figcaption>
+    </figure>
+
+    <ContentSection>
+      <h2>1. Residente vs. No Residente Fiscal (Por qué te retienen el 20.42%)</h2>
+      <p>
+        El primer shock al cobrar tu primer sueldo en Japón suele ser ver el recibo (<em>Kyuyo Meisai</em>) y notar que te descontaron exactamente un <strong>20.42%</strong> de impuesto a la renta (<em>Shotokuzei</em> + recargo de reconstrucción), incluso ganando el salario mínimo. No es un error de tu jefe: es la clasificación fiscal que hace la ley japonesa según cuánto tiempo vas a quedarte en el país.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Categoría NTA</th>
+              <th>¿Cuándo aplica?</th>
+              <th>Cómo tributás sobre tu sueldo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>No Residente Fiscal</strong> (<em>Hikyojusha</em>)</td>
+              <td>Estadía prevista <strong>menor a 1 año</strong> (típico caso de visa Working Holiday de 1 año sin extensión ni contrato de largo plazo).</td>
+              <td>Tasa plana del <strong>20.42% sobre el sueldo bruto</strong> ganado en Japón. No aplican deducciones personales ni devolución por ajuste anual.</td>
+            </tr>
+            <tr>
+              <td><strong>Residente Fiscal</strong> (<em>Kyojusha</em>)</td>
+              <td>Vivís en Japón hace <strong>más de 1 año</strong> o tenés visa/contrato que demuestra residencia continua superior a 1 año (ej. visa de trabajo, estudiante 2 años).</td>
+              <td>Escala progresiva (arranca en <strong>5.105%</strong>) después de restar deducción básica (¥480,000), deducción salarial y aportes de seguro/pensión.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Ejemplo numérico real: Sueldo de ¥220,000/mes (¥2,640,000/año)</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>Como No Residente (20.42% plano):</strong> Te retienen <strong>¥44,924 todos los meses</strong> (¥539,088 en el año). No importa que hayas ganado poco ni que pagues seguro de salud: esa retención es definitiva sobre salarios.
+        </li>
+        <li>
+          <strong>Como Residente Fiscal:</strong> Al restar deducción salarial (~¥872,000), deducción básica (¥480,000) y seguro/pensión (~¥350,000), la base imponible baja a ~¥938,000, sobre la cual pagás 5.105% = <strong>~¥47,885 en todo el año (~¥3,990/mes)</strong>. La diferencia es gigante.
+        </li>
+      </ul>
+
+      <CalloutBox type="trampa" title="Cuidado con empleadores que retienen mal por desconocimiento">
+        <p>
+          <strong>Dos errores frecuentes en baitos y fábricas:</strong> (1) Si tenés visa Working Holiday, algunos locales chicos te retienen como residente (3%–5%) y después tienen problemas con la NTA; (2) al revés, si ya pasaste a visa de trabajo de 1 o 3 años y te siguen reteniendo 20.42%, pediles que te pasen a la tabla de residente (<em>Kou-ran</em>) presentando tu nueva Zairyu Card y completando el formulario <em>Fuyo Kojyo-to Shinkokusho</em>.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. La "Bomba" del Juminzei (Impuesto de Residencia Municipal)</h2>
+      <p>
+        El <strong>Juminzei</strong> es el impuesto que cobra tu municipio (por ejemplo, Adachi-ku) y tu prefectura (Tokio). Es la sorpresa número uno de quienes extienden su estadía en Japón porque tiene un desfasaje de un año y pega todo junto en el segundo año.
+      </p>
+
+      <h3>¿Cómo funciona el reloj del Juminzei?</h3>
+      <ul class="check-list">
+        <li>
+          <strong>Año 1 = ¥0:</strong> Como el impuesto se calcula sobre tus ingresos del año calendario anterior (1 de enero al 31 de diciembre), recién llegado pagás cero yenes.
+        </li>
+        <li>
+          <strong>La foto del 1 de enero:</strong> El municipio que te cobra es aquel donde estabas empadronado (<em>Juminhyo</em>) el <strong>1 de enero</strong> del año en curso.
+        </li>
+        <li>
+          <strong>Junio del Año 2:</strong> En junio llegan a tu buzón las <strong>4 boletas de pago</strong> (<em>Futsu Choshu</em>) para abonar en <strong>junio, agosto, octubre y enero</strong>, o bien tu empresa empieza a descontártelo en 12 cuotas del recibo de sueldo (<em>Tokubetsu Choshu</em>).
+        </li>
+      </ul>
+
+      <h3>Cálculo real en yenes (Ejemplo con ¥3,000,000 anuales)</h3>
+      <p>
+        La alícuota estándar es aproximadamente el <strong>10% de tu ingreso imponible</strong> del año previo (6% municipio + 4% prefectura) más una cuota fija de ~¥5,000. Si en el Año 1 facturaste <strong>¥3,000,000 brutos</strong> y, tras deducciones legales, tu base imponible quedó en <strong>¥1,500,000</strong>:
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Cálculo</th>
+              <th>Monto a Pagar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Total anual Juminzei</strong></td>
+              <td>10% de ¥1,500,000 + ¥5,000 fijo</td>
+              <td><strong>~¥155,000 al año</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Si pagás por boletas (4 cuotas)</strong></td>
+              <td>Junio, Agosto, Octubre, Enero</td>
+              <td><strong>~¥38,750 por boleta</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Si descuenta tu empresa (12 cuotas)</strong></td>
+              <td>De junio a mayo siguiente</td>
+              <td><strong>~¥12,900 por mes</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="trampa" title="La regla de oro del 1 de enero si te vas de Japón">
+        <p>
+          <strong>Ahorrá el 10% mensual desde el día 1:</strong> No te gastes todo pensando que en Japón "casi no hay impuestos". Además, tené presente la fecha límite del <strong>1 de enero</strong>: si ya estás por terminar tu estadía definitiva y hacés el aviso de salida (<em>Tenshutsu</em>) <strong>antes del 31 de diciembre</strong>, no quedás obligado al Juminzei del período siguiente; si seguís empadronado el 1 de enero y te vas en febrero o marzo, el municipio igualmente te liquida el año completo (y tenés que dejar designado un representante o pagarlo antes de irte).
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Impuestos para Uber Eats, Delivery y Freelancers (Kakutei Shinkoku)</h2>
+      <p>
+        Si hacés <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats, Rocket Now</a> o trabajos freelance de diseño/programación/clases, para la NTA sos un trabajador autónomo (<em>Kojin Jigyonushi</em>). Nadie te descuenta impuestos de cada viaje: <strong>tenés que presentar tu declaración anual (<em>Kakutei Shinkoku</em>) entre el 16 de febrero y el 15 de marzo</strong> de cada año por los ingresos del año anterior.
+      </p>
+
+      <h3>¿Quiénes están obligados a declarar?</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>Solo hacés delivery / freelance:</strong> Si tu ganancia neta (ingresos brutos menos gastos deducibles) supera los <strong>¥480,000</strong> en el año calendario.
+        </li>
+        <li>
+          <strong>Tenés empleo fijo (baito/empresa) + Uber Eats:</strong> Si la ganancia neta de tus ingresos extra supera los <strong>¥200,000</strong> en el año.
+        </li>
+        <li>
+          <strong>Incluso si ganaste poco:</strong> Si en otro trabajo te retuvieron de más como residente, presentar el <em>Kakutei Shinkoku</em> sirve para pedir devolución.
+        </li>
+      </ul>
+
+      <h3>Declaración Blanca (Shiroiro) vs. Declaración Azul (Aoiro)</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Requisitos</th>
+              <th>Beneficio Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Blanca (<em>Shiroiro Shinkoku</em>)</strong></td>
+              <td>No requiere trámite previo complejo. Registro simple de ingresos y gastos en Excel o app.</td>
+              <td>Simple y rápida para empezar o para tu único año de Working Holiday. Deducís tus gastos reales (<em>Keihi</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Azul (<em>Aoiro Shinkoku</em>)</strong></td>
+              <td>Presentar aviso de apertura de negocio (<em>Kaigyo Todoke</em>) y solicitud azul (<em>Aoiro Shinkoku Shonin Shinseisho</em>) antes del 15 de marzo (o dentro de los 2 meses de iniciar actividad) + llevar contabilidad por partida doble (ej. con <em>Freee</em> o <em>Money Forward</em>).</td>
+              <td>Deducción especial extra de hasta <strong>¥650,000</strong> (presentando online vía e-Tax) sobre tu ganancia neta. Baja fuertemente Renta, Juminzei y cuota del NHI.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>¿Qué gastos podés deducir legalmente (Keihi)?</h3>
+      <ul class="check-list">
+        <li><strong>Bicicleta o moto de reparto:</strong> Compra (si supera ¥100,000 se amortiza o usa regla pyme), batería extra, cubiertas, frenos, cadena, luces y talleres.</li>
+        <li><strong>Equipamiento de delivery:</strong> Mochila térmica, soporte de celular, powerbank, casco, guantes y equipo impermeable de lluvia.</li>
+        <li><strong>Celular e internet móvil:</strong> Proporción de uso laboral de tu línea (ej. Rakuten Mobile) y parte del costo del teléfono si lo usás para repartir o trabajar remoto.</li>
+        <li><strong>Alquiler y electricidad (<em>Kaji Anbun</em>):</strong> Si sos freelancer desde casa (IT, clases, diseño), podés deducir el porcentaje de metros cuadrados y horas dedicadas a tu oficina en casa.</li>
+      </ul>
+
+      <CalloutBox type="hack" title="Guardá todos los tickets (Ryoshusho) y bajá también tu NHI">
+        <p>
+          <strong>Doble ahorro automático:</strong> Cada yen que justificás como gasto laboral (<em>Keihi</em>) con recibo o factura no solo reduce tu impuesto a la renta: como el <strong>Juminzei</strong> y la cuota del <strong>Seguro Nacional de Salud (NHI)</strong> se calculan sobre tu ganancia neta declarada, deducir bien tus gastos de Uber/freelance te ahorra decenas de miles de yenes en cuotas municipales del año siguiente.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Pensión Nacional (Kokumin Nenkin), Exención (Menjo) y Reembolso</h2>
+      <p>
+        Todo residente en Japón de 20 a 59 años (incluido Working Holiday) queda inscripto en el sistema público de pensiones: <strong>Kokumin Nenkin</strong> (si sos autónomo, estudiante o part-time sin seguro empresarial) o <strong>Kosei Nenkin</strong> (si trabajás full-time en empresa que aporta 50/50).
+      </p>
+
+      <h3>Cómo evitar deuda de ~¥17,000/mes con el Menjo</h3>
+      <p>
+        Apenas registrás tu dirección en el <em>Kuyakusho</em>, te van a llegar boletas mensuales de pensión de alrededor de <strong>¥16,980 – ¥17,510 al mes</strong> (según año fiscal). Si recién llegaste y no tuviste ingresos en Japón el año previo, o ganás poco, <strong>no las dejes sin pagar</strong>:
+      </p>
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">1</span>
+          <div>
+            Andá a la ventanilla de <strong>Nenkin</strong> de tu municipalidad con tu Zairyu Card, pasaporte y las boletas (o el sobre azul de aviso).
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">2</span>
+          <div>
+            Pedí el formulario de <strong>Exención por Bajos Ingresos (<em>Kokumin Nenkin Hokenryo Menjo Shinseisho</em>)</strong>.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">3</span>
+          <div>
+            Al haber ganado ¥0 en Japón el año anterior, te aprueban la <strong>Exención Total (<em>Zengaku Menjo</em>)</strong>. No pagás nada y quedás 100% al día ante inmigración. (Recordá renovarlo en julio si seguís en Japón).
+          </div>
+        </li>
+      </ol>
+
+      <h3>Reembolso al irte de Japón: Lump-sum Withdrawal (Dattai Ichijikin)</h3>
+      <p>
+        Si aportaste efectivamente (pagando boletas de Kokumin Nenkin o mediante descuentos de Kosei Nenkin en empresa) durante <strong>6 meses o más</strong> y te vas definitivamente de Japón, podés recuperar gran parte de lo aportado (hasta 5 años de aportes):
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Paso 1:</strong> Hacer el aviso de salida (<em>Tenshutsu Todoke</em>) en tu municipio antes de viajar.</li>
+        <li><strong>Paso 2:</strong> Desde tu nuevo país (o Alemania), enviar por correo al <em>Japan Pension Service</em> el formulario de Lump-sum, copia del pasaporte con sello de salida, tu libreta/número de pensión (<em>Kiso Nenkin Bango</em>) y datos de tu cuenta bancaria receptora (Wise o banco local).</li>
+        <li><strong>Paso 3 (El hack de Kosei Nenkin):</strong> Al reembolso de pensión de empleado (<em>Kosei Nenkin</em>) le retienen un <strong>20.42% de impuesto</strong>. Si antes de irte designás a un residente de confianza en Japón como tu <strong>Tax Representative (<em>Nozei Kanrinin</em>)</strong> en la oficina fiscal, podés pedir también la devolución de ese 20.42% retenido.</li>
+      </ul>
+
+      <CalloutBox type="tip" title="¿Conviene pedir Menjo o pagar para luego pedir Lump-sum?">
+        <p>
+          <strong>Para Working Holiday (1 año o menos):</strong> Lo más práctico es pedir <strong>Menjo</strong> desde el día 1. El Lump-sum nunca devuelve el 100% de lo aportado en Kokumin Nenkin cuando estás menos de un año y el trámite lleva meses de espera tras salir del país. Si en cambio trabajás en relación de dependencia con <em>Kosei Nenkin</em> (donde la empresa paga la mitad), ahí sí te conviene tramitar el Lump-sum al finalizar tu etapa en Japón.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>5. Furusato Nozei Explicado Fácil (Comida "Gratis" con tus Impuestos)</h2>
+      <p>
+        Si ya sos residente fiscal en Japón con salario en blanco y te toca pagar Juminzei e impuesto a la renta, tenés a mano el mejor hack legal del sistema tributario japonés: el <strong>Furusato Nozei</strong> ("donación a tu pueblo natal").
+      </p>
+      <p>
+        La mecánica es brillante: en lugar de dejar que el 100% de tus impuestos municipales queden en tu distrito de Tokio, elegís redirigir una parte (hasta tu tope calculado según salario anual) hacia municipios rurales de Japón a través de plataformas como <strong>Satoful</strong>, <strong>Rakuten Furusato Nozei</strong> o <strong>Furunavi</strong>.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Ejemplo (Ingreso anual ¥3,500,000, soltero)</th>
+              <th>Sin Furusato Nozei</th>
+              <th>Usando Furusato Nozei</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Aporte / Donación dirigida</strong></td>
+              <td>¥0</td>
+              <td>¥34,000 (tope orientativo)</td>
+            </tr>
+            <tr>
+              <td><strong>Costo real extra de tu bolsillo</strong></td>
+              <td>¥0</td>
+              <td><strong>¥2,000</strong> (deducible fijo único)</td>
+            </tr>
+            <tr>
+              <td><strong>Descuento en impuestos del año siguiente</strong></td>
+              <td>¥0</td>
+              <td>-¥32,000 en Juminzei / Renta</td>
+            </tr>
+            <tr>
+              <td><strong>Regalo que recibís en tu casa</strong></td>
+              <td>Nada</td>
+              <td><strong>~¥10,000+ en productos</strong> (20 kg de arroz, carne wagyu, salmón, fruta o papel higiénico)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>¿Cómo hacerlo sin presentar Kakutei Shinkoku?</h3>
+      <p>
+        Si trabajás en relación de dependencia y no estás obligado a hacer declaración anual, usá el sistema <strong>One-Stop Exception</strong>: podés donar hasta a <strong>5 municipios diferentes</strong> en el año calendario (antes del 31 de diciembre) y confirmar tu My Number online o por correo con cada municipio para que el descuento se aplique automático en tu Juminzei de junio siguiente.
+      </p>
+
+      <CalloutBox type="hack" title="Verificá tu simulador antes de donar">
+        <p>
+          <strong>No te pases del tope:</strong> Tanto Satoful como Rakuten tienen calculadoras gratuitas donde cargás tu sueldo bruto anual y estado civil. Donar por encima de tu límite sí sale de tu bolsillo. Y recordá: solo conviene cuando ya sos <strong>residente fiscal</strong> y vas a tener Juminzei en Japón al año siguiente.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Impuestos y Pensión"
+      subtitle="Dudas reales sobre la retención del 20.42%, Uber Eats, Juminzei y devolución de aportes."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Impuestos, Pensión y Finanzas en Japón"
+      title="¿Tenés dudas con tus boletas de Juminzei, Menjo o Kakutei Shinkoku?"
+      description="Si querés revisar cómo organizarte en tu primer o segundo año en Japón, qué hacer antes de irte definitivo o cómo planificar tus finanzas en Tokio sin multas ni sorpresas, escribime directo."
+      whatsappLabel="Consultar mi caso por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+  </main>
+</BaseLayout>

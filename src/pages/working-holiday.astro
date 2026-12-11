@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
 import AlertBox from '../components/AlertBox.astro';
+import AuthorCard from '../components/AuthorCard.astro';
 ---
 
 <BaseLayout
   title="Working Holiday Japón 2026: Guía Completa de Aplicación"
   description="Requisitos, fondos y el hack del seguro médico para la Visa Working Holiday Japón. Información real para Argentina y Latam."
   canonicalPath="/working-holiday"
+  isGuide={true}
+  articleTitle="Working Holiday Japón 2026: Guía Completa de Aplicación"
 >
   <GuideHeader
     title="Working Holiday Japón"
@@ -119,5 +122,7 @@ import AlertBox from '../components/AlertBox.astro';
         </div>
       </div>
     </ContentSection>
+
+    <AuthorCard />
   </main>
 </BaseLayout>

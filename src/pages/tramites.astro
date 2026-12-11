@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
 import AlertBox from '../components/AlertBox.astro';
+import AuthorCard from '../components/AuthorCard.astro';
 ---
 
 <BaseLayout
   title="Trámites y Burocracia Japón 2026 | Te Ayudo Japón"
   description="Guía completa: Zairyu Card, My Number, Reembolso de Pensión, Impuestos para Uber y trámites de salida."
   canonicalPath="/tramites"
+  isGuide={true}
+  articleTitle="Trámites y Burocracia en Japón 2026"
 >
   <GuideHeader
     title="Burocracia y Trámites 2026"
@@ -125,5 +128,7 @@ import AlertBox from '../components/AlertBox.astro';
         </div>
       </div>
     </ContentSection>
+
+    <AuthorCard />
   </main>
 </BaseLayout>

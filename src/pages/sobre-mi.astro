@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+
+const faqItems = [
+  {
+    question: '¿Las guías de Te Ayudo Japón son 100% gratuitas?',
+    answer:
+      'Sí. Toda la información técnica sobre Working Holiday, trámites en el Kuyakusho, alojamiento en sharehouse, trabajo y salud está abierta y gratis para que puedas hacerlo por tu cuenta sin pagar intermediarios.',
+  },
+  {
+    question: '¿Por qué no conviene pagarle a una agencia para venir a Japón?',
+    answer:
+      'Muchas agencias cobran cientos o miles de dólares por llenar formularios simples, armar un plan de viaje genérico o conseguirte una habitación en una sharehouse que podés reservar online vos mismo en 10 minutos. Nuestro enfoque es DIY: te damos el mapa exacto para que esa plata quede en tu bolsillo.',
+  },
+  {
+    question: '¿Qué incluyen las asesorías 1 a 1 y cuándo conviene pedir una?',
+    answer:
+      'La asesoría 1 a 1 es una videollamada de 45 minutos pensada para casos puntuales: revisar tu perfil, ordenar tu presupuesto inicial, definir zona de llegada en Tokio o destrabar dudas específicas antes de presentar tu carpeta o mudarte.',
+  },
+  {
+    question: '¿Son abogados migratorios o gestores oficiales?',
+    answer:
+      'No. No somos abogados de inmigración ni agentes oficiales del gobierno japonés. Compartimos guías y acompañamiento basados en experiencia real viviendo y haciendo trámites en Tokio, y siempre recomendamos contrastar requisitos finales con tu Embajada o Municipalidad.',
+  },
+];
+
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  dateCreated: '2026-02-01',
+  dateModified: '2026-12-11',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Franco Montoya',
+    alternateName: 'Te Ayudo Japón',
+    description:
+      'Fundador de Te Ayudo Japón. Argentino viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio), creando guías técnicas DIY en español sin sobreprecios.',
+    url: 'https://teayudojapon.com/sobre-mi',
+    email: 'mailto:fmontoya.pro@gmail.com',
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Takenotsuka, Adachi-ku, Tokio, Japón',
+    },
+    knowsAbout: [
+      'Working Holiday Japón',
+      'Trámites de residencia en Japón',
+      'Alojamiento en Tokio',
+      'Costo de vida en Japón',
+      'Trabajo en Japón para extranjeros',
+    ],
+    sameAs: ['https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC'],
+  },
+};
+---
+
+<BaseLayout
+  title="Sobre mí: Franco Montoya en Tokio | Te Ayudo Japón"
+  description="Conocé la historia detrás de Te Ayudo Japón. Experiencia real viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio), enfoque DIY sin sobreprecios de agencias y cómo funcionan las asesorías 1 a 1."
+  canonicalPath="/sobre-mi"
+  showReadingProgress={true}
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Sobre mí', url: 'https://teayudojapon.com/sobre-mi' },
+  ]}
+  extraJsonLd={profileJsonLd}
+>
+  <GuideHeader
+    badge="🇯🇵 Tokio • Takenotsuka, Adachi-ku"
+    title="Hola, soy Franco Montoya"
+    subtitle="La persona detrás de Te Ayudo Japón: experiencia real en Tokio, cero humo y guías abiertas para que llegues sin pagar de más."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection>
+      <h2>1. La historia detrás de Te Ayudo Japón</h2>
+      <p>
+        Cuando armé las valijas desde Argentina rumbo a Japón, me choqué con el mismo muro que casi todos los hispanohablantes: información desactualizada, mitos repetidos en redes y paquetes de agencias que te venden como &quot;imposible&quot; lo que en realidad podés tramitar por tu cuenta.
+      </p>
+      <p>
+        Hoy vivo y trabajo en <strong>Takenotsuka, en el distrito de Adachi-ku (al norte de Tokio)</strong>. Lejos de la postal turística de Shibuya, acá se vive el Tokio cotidiano de barrio: ir temprano al <em>Kuyakusho</em> (municipalidad) a registrar el domicilio, abrir cuenta en <em>Yucho Bank</em>, hacer fila en la oficina de inmigración, comparar precios en <em>Gyomu Super</em> y salir a pedalear para generar cash flow semanal con delivery o buscar laburo en fábricas y baitos.
+      </p>
+      <p>
+        <strong>Te Ayudo Japón</strong> nació exactamente de anotar cada paso que tuve que resolver a los golpes para que el próximo latino que aterrice en Narita o Haneda no pierda plata ni tiempo en los mismos errores.
+      </p>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. ¿Por qué el enfoque DIY y sin sobreprecios de agencias?</h2>
+      <p>
+        Muchas agencias te cobran fortunas por &quot;paquetes de bienvenida&quot; que incluyen una SIM cara, una reserva en una sharehouse con comisión inflada o la traducción básica de un formulario que lleva 15 minutos completar.
+      </p>
+      <p>
+        Nuestra postura es simple: <strong>si algo lo podés hacer vos con una buena guía paso a paso, tenés que hacerlo vos y quedarte con esos yenes</strong>. El primer mes en Tokio es caro si no sabés por dónde moverte (un departamento tradicional puede pedirte más de ¥400,000 de entrada); ahorrar cada dólar antes y después de aterrizar hace toda la diferencia.
+      </p>
+
+      <CalloutBox type="hack" title="Nuestra regla de oro">
+        <p>
+          <strong>Todo el conocimiento base es 100% público y gratuito.</strong> Si tenés tiempo para leer las guías y preguntar en la comunidad de WhatsApp, no necesitás pagar un centavo para organizar tu visa, tu llegada y tus primeros trámites en Japón.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Experiencia real en el terreno (sin verso)</h2>
+      <p>
+        No escribimos resúmenes armados desde otro continente: cada guía sale de trámites hechos en persona en Tokio y de datos contrastados todos los meses con la comunidad.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
+          <div class="text-2xl mb-2" aria-hidden="true">📍</div>
+          <h3 class="!mt-0 !mb-2 !text-lg">Base real en Adachi-ku</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Vivimos en Takenotsuka, una de las zonas con mejor relación precio-conexión del norte de Tokio. Conocemos qué barrios rinden para ahorrar sin quedar aislado.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
+          <div class="text-2xl mb-2" aria-hidden="true">🏦</div>
+          <h3 class="!mt-0 !mb-2 !text-lg">Burocracia probada en ventanilla</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Zairyu Card, Juminhyo, My Number, exención de Nenkin, NHI y hasta cómo encadenar la Working Holiday Alemania directo desde Tokio.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
+          <div class="text-2xl mb-2" aria-hidden="true">🚴</div>
+          <h3 class="!mt-0 !mb-2 !text-lg">Trabajo y cash flow en la calle</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Sabemos lo que es llegar y esperar el primer sueldo a mes vencido: por eso documentamos estrategias reales con Uber Eats, Rocket Now, baitos y Resort Baito.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
+          <div class="text-2xl mb-2" aria-hidden="true">🙌</div>
+          <h3 class="!mt-0 !mb-2 !text-lg">Comunidad activa de latinos</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Mantenemos un grupo abierto de WhatsApp donde compartimos vacantes, avisos de alojamiento y respuestas rápidas entre quienes ya estamos acá.
+          </p>
+        </div>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. ¿Cómo funcionan las asesorías 1 a 1?</h2>
+      <p>
+        Si bien todas las guías son abiertas, hay gente que prefiere sentarse mano a mano a revisar su caso puntual antes de sacar pasajes, mandar una carpeta consular o mudarse. Para eso existen los acompañamientos directos, con precios transparentes y sin paquetes ocultos:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-2.5 py-1 rounded-full">
+              Documentos
+            </span>
+            <h3 class="!mt-3 !mb-2 !text-xl">Revisión de CV / Visa</h3>
+            <p class="text-sm !mb-4">
+              Reviso tu carpeta, carta de motivación o plan de viaje antes de tu cita para detectar errores frecuentes que causan rechazos.
+            </p>
+          </div>
+          <div class="text-2xl font-extrabold text-primary">$20 USD</div>
+        </div>
+
+        <div class="bg-indigo-50/60 border-2 border-primary/30 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white bg-primary px-2.5 py-1 rounded-full">
+              Más elegida
+            </span>
+            <h3 class="!mt-3 !mb-2 !text-xl">Asesoría 1 a 1 (45 min)</h3>
+            <p class="text-sm !mb-4">
+              Videollamada enfocada en tu perfil: presupuesto realista, estrategia de llegada, barrio, opciones laborales y plan de acción paso a paso.
+            </p>
+          </div>
+          <div class="text-2xl font-extrabold text-primary">$35 USD</div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+              En Tokio
+            </span>
+            <h3 class="!mt-3 !mb-2 !text-xl">Apoyo Logístico</h3>
+            <p class="text-sm !mb-4">
+              Ayuda puntual con mudanzas en Tokio o llamadas y trámites telefónicos en japonés cuando necesitás destrabar algo urgente.
+            </p>
+          </div>
+          <div class="text-2xl font-extrabold text-primary">A cotizar</div>
+        </div>
+      </div>
+
+      <CalloutBox type="tip" title="Transparencia ante todo">
+        <p>
+          Si estás justo con el presupuesto y algún valor no te cierra, escribime igual. La prioridad es darte una mano honesta para que llegues bien parado, y siempre podés empezar por la consulta inicial sin cargo o sumarte al grupo de WhatsApp.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre el proyecto"
+      subtitle="Todo lo que suelen consultarme antes de escribir o agendar una charla."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="tu viaje o asesoría 1 a 1 en Japón"
+      title="¿Querés charlar tu caso directo conmigo?"
+      description="Contame en qué etapa estás (armando la Working Holiday, por aterrizar en Tokio o buscando cómo encadenar tu próxima visa) y lo vemos por WhatsApp o email."
+      whatsappLabel="Escribirle a Franco por WhatsApp"
+    />
+  </main>
+</BaseLayout>

@@ -1,94 +1,540 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
-import AlertBox from '../components/AlertBox.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Puedo aplicar a la Working Holiday Alemania desde Tokio si estoy en Japón como turista?',
+    answer:
+      'No. La Embajada de Alemania en Tokio y el Consulado General en Osaka solo aceptan solicitudes de extranjeros que residen legalmente en Japón con Zairyu Card vigente (por ejemplo, con visa Working Holiday Japón, estudiante o visa de trabajo). Si entraste con sello de turista (Temporary Visitor), tenés que volver a tu país de origen para tramitarla.',
+  },
+  {
+    question: '¿Cuánto tiempo de vigencia tiene que tener mi Zairyu Card el día de la cita?',
+    answer:
+      'Tu Zairyu Card debe estar vigente el día de la entrevista consular y es muy recomendable que siga vigente durante las 1 a 2 semanas que tarda la emisión del visado para poder recibir el pasaporte sin problemas en tu domicilio japonés antes de salir del país.',
+  },
+  {
+    question: '¿Sirve el Seguro Nacional de Salud japonés (NHI) para pedir la visa alemana?',
+    answer:
+      'No. El NHI cubre solo atención dentro de Japón (y reembolsos limitados de emergencia). Alemania exige un seguro médico internacional válido por toda la estadía en territorio alemán/Schengen que incluya hospitalización, embarazo/maternidad y repatriación médica y de restos, como Mawista o HanseMerkur.',
+  },
+  {
+    question: '¿A qué hora exacta se liberan los turnos en RK-Termin desde Japón?',
+    answer:
+      'El sistema de citas de las misiones alemanas libera nuevos cupos a las 00:00 hora de Berlín. Como Japón no cambia de huso horario (siempre UTC+9) y Alemania sí, eso equivale a las 08:00 AM JST durante el invierno alemán (fines de octubre a fines de marzo) y a las 07:00 AM JST durante el verano alemán (fines de marzo a fines de octubre).',
+  },
+  {
+    question: '¿Aceptan extractos de Yucho Bank o necesito una cuenta en MUFG / SMBC?',
+    answer:
+      'Aceptan sin problemas cuentas de Yucho Bank (JP Post Bank), MUFG, SMBC, Mizuho y bancos japoneses tradicionales. Lo importante es llevar tu libreta Tsūchō actualizada en el cajero automático el día anterior junto con fotocopias de la portada (donde figura tu nombre) y las páginas con los últimos 3 meses de movimientos.',
+  },
+  {
+    question: '¿Qué pasa si quiero aplicar usando dólares o euros en un banco de mi país o Wise?',
+    answer:
+      'Podés complementarlo, pero si estás residiendo y trabajando en Japón lo más práctico y rápido para el cónsul es ver saldo líquido en yenes en tu cuenta japonesa. Si presentás Wise o una cuenta extranjera, llevá el certificado oficial de saldo en PDF impreso (no capturas de pantalla sueltas) con tu nombre idéntico al pasaporte.',
+  },
+  {
+    question: '¿Cuál es el costo oficial de la visa y cómo se paga en la embajada?',
+    answer:
+      'El arancel consular de la visa Working Holiday Alemania es de €75, pero en Tokio y Osaka se abona en yenes japoneses en efectivo al tipo de cambio oficial del día en la ventanilla (aprox. ¥12,000 a ¥13,500 según la cotización). Llevá billetes de más por las dudas.',
+  },
+  {
+    question: '¿Con cuánta anticipación respecto a mi viaje a Alemania puedo pedir la visa?',
+    answer:
+      'Generalmente podés solicitar el visado hasta 3 meses antes de la fecha prevista de ingreso a Alemania. Tené en cuenta que conseguir turno en RK-Termin suele llevar entre 4 y 8 semanas, por lo que conviene empezar a cazar cita unos 2 a 3 meses antes de que venza tu estadía en Japón.',
+  },
+  {
+    question: 'Si me aprueban la visa alemana, ¿tengo que hacer trámites de salida en Japón antes de viajar?',
+    answer:
+      'Sí. Antes de volar a Alemania tenés que presentar el aviso de mudanza al extranjero (Tenshutsu Todoke) en tu municipalidad, dar de baja el NHI, resolver tu situación de pensión o impuestos y entregar tu Zairyu Card en migraciones del aeropuerto si te vas definitivamente.',
+  },
+];
 ---
 
 <BaseLayout
-  title="De Japón a Alemania: Guía Working Holiday 2026 | Te Ayudo Japón"
-  description="Cómo aplicar a la Visa Working Holiday Alemania desde Tokio. El secreto de encadenar visas que nadie te cuenta."
+  title="Working Holiday Alemania desde Japón 2026: La Biblia Completa | Te Ayudo Japón"
+  description="Guía definitiva en español para aplicar a la Visa Working Holiday Alemania desde Tokio u Osaka con Zairyu Card: turnos RK-Termin, fondos en bancos japoneses (Tsūchō), seguro Mawista/HanseMerkur, Letterpack Plus y primeros pasos en Alemania."
+  keywords="working holiday alemania desde japon, visa alemania desde tokio, rk-termin alemania japon, mawista hansemerkur wh alemania, yucho bank fondos visa alemania, encadenar working holiday"
   canonicalPath="/wh-alemania"
+  isGuide={true}
+  articleTitle="Working Holiday Alemania desde Japón 2026: La Biblia Completa"
+  datePublished="2026-02-01"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Alemania desde Japón', url: 'https://teayudojapon.com/wh-alemania' },
+  ]}
 >
   <GuideHeader
-    badge="🇯🇵 ✈️ 🇩🇪"
-    title="Japón → Alemania"
-    subtitle="Aplica a tu siguiente aventura sin escalas. Todo lo que necesitás saber para aplicar desde Tokio."
+    badge="🇯🇵 ✈️ 🇩🇪 • La Biblia del Encadenamiento 2026"
+    title="Working Holiday Alemania desde Japón"
+    subtitle="La guía técnica más completa en español para ciudadanos elegibles (Argentina, Chile, Uruguay y más) que residen legalmente en Japón con Zairyu Card y quieren encadenar su próximo año en Europa sin volver a su país."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Visa WH Alemania desde Japón"
+      badge="TL;DR • Encadenamiento Tokio → Berlín"
+      costoOficial="€75 en efectivo (pagaderos en ¥ en ventanilla, ~¥12,000–¥13,500) + ¥600 Letterpack Plus"
+      fondosDemostrables="€2,000 con pasaje de salida (~¥370,000+ recomendados) o ~€3,000–€3,500 sin pasaje"
+      tiempoTramite="1 a 2 semanas tras la cita (caza de turno 4–8 semanas antes)"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Embajada de Alemania en Japón"
+      fuenteOficialUrl="https://japan.diplo.de/ja-en"
+    >
+      <p>
+        <strong>Requisito excluyente:</strong> Tenés que contar con <strong>Zairyu Card vigente</strong> y domicilio registrado en Japón. No aplica para ingresos con visa de turista.
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          Hoja de Ruta Visual
+        </span>
+        <span class="text-xs text-slate-500">De Tokio / Osaka a tu Anmeldung en Alemania</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <svg
+          viewBox="0 0 960 250"
+          class="w-full min-w-[680px] h-auto"
+          role="img"
+          aria-label="Línea de tiempo de 5 pasos para tramitar la visa Working Holiday Alemania desde Japón"
+        >
+          <defs>
+            <linearGradient id="deTimelineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4A55A2" />
+              <stop offset="55%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#DD0000" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="250" rx="18" fill="#F8FAFC" />
+
+          <!-- Línea conectora -->
+          <rect x="96" y="84" width="768" height="6" rx="3" fill="url(#deTimelineGrad)" opacity="0.85" />
+
+          <!-- Paso 1 -->
+          <g>
+            <rect x="46" y="24" width="100" height="26" rx="13" fill="#EEF2FF" />
+            <text x="96" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#4A55A2">MES -2 / -3</text>
+            <circle cx="96" cy="87" r="22" fill="#4A55A2" />
+            <text x="96" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">1</text>
+            <text x="96" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Fondos y Tsūchō</text>
+            <text x="96" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">¥370,000+ (€2,000)</text>
+            <text x="96" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">en banco japonés</text>
+            <text x="96" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">3 meses de historial</text>
+          </g>
+
+          <!-- Paso 2 -->
+          <g>
+            <rect x="238" y="24" width="100" height="26" rx="13" fill="#EEF2FF" />
+            <text x="288" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#4A55A2">SEM. -6 / -8</text>
+            <circle cx="288" cy="87" r="22" fill="#37408A" />
+            <text x="288" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">2</text>
+            <text x="288" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Caza RK-Termin</text>
+            <text x="288" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">07:00 verano JST</text>
+            <text x="288" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">08:00 invierno JST</text>
+            <text x="288" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Wi-Fi + 4G listos</text>
+          </g>
+
+          <!-- Paso 3 -->
+          <g>
+            <rect x="430" y="24" width="100" height="26" rx="13" fill="#F1F5F9" />
+            <text x="480" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÍA 0 (CITA)</text>
+            <circle cx="480" cy="87" r="22" fill="#1E293B" />
+            <text x="480" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">3</text>
+            <text x="480" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Cita Consular</text>
+            <text x="480" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Tokio u Osaka + VIDEX</text>
+            <text x="480" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Mawista / HanseMerkur</text>
+            <text x="480" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">+ Letterpack Plus ¥600</text>
+          </g>
+
+          <!-- Paso 4 -->
+          <g>
+            <rect x="622" y="24" width="100" height="26" rx="13" fill="#FEF2F2" />
+            <text x="672" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">DÍA +7 / +14</text>
+            <circle cx="672" cy="87" r="22" fill="#B91C1C" />
+            <text x="672" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">4</text>
+            <text x="672" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Visa en Tu Buzón</text>
+            <text x="672" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Llega tu pasaporte</text>
+            <text x="672" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">estampado + Tenshutsu</text>
+            <text x="672" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">y cierre en Japón</text>
+          </g>
+
+          <!-- Paso 5 -->
+          <g>
+            <rect x="809" y="24" width="110" height="26" rx="13" fill="#FFFBEB" />
+            <text x="864" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B45309">PRIMEROS 14 DÍAS</text>
+            <circle cx="864" cy="87" r="22" fill="#D97706" />
+            <text x="864" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">5</text>
+            <text x="864" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Llegada a Alemania</text>
+            <text x="864" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Anmeldung en 14 días</text>
+            <text x="864" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Steuer-ID por correo</text>
+            <text x="864" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Cuenta N26 / Sparkasse</text>
+          </g>
+
+          <text x="480" y="232" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#64748B">
+            Flujo completo de encadenamiento sin volver a Latinoamérica · Te Ayudo Japón
+          </text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Línea de tiempo real para planificar el salto de Japón a Alemania sin huecos legales ni gastos de pasaje extra.
+      </figcaption>
+    </figure>
+
     <div class="bg-[#F0F4FF] rounded-2xl p-6 sm:p-7 mb-9 border-l-[6px] border-primary flex flex-col sm:flex-row gap-4 sm:gap-5 items-center text-center sm:text-left">
       <span class="text-4xl leading-none" aria-hidden="true">🧭</span>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-        <strong>¿Sabías que podés encadenar visas?</strong><br />
-        Existen muchas otras Working Holiday (como Francia, Austria o Australia) que podés tramitar después de Japón. Sin embargo, la de <b>Alemania</b> era la que menos información clara tenía para argentinos y chilenos aplicando desde Tokio. Por eso creamos esta guía técnica: para llenar ese vacío y darte el paso a paso real.
+        <strong>¿Por qué Alemania es el mejor segundo paso después de Japón?</strong><br />
+        A diferencia de otras Working Holiday que exigen aplicar sí o sí desde tu país de origen, Alemania permite solicitar la visa ante su Embajada o Consulado en Japón si contás con residencia legal vigente. Además, la cita en Tokio u Osaka es ágil, aceptan cuentas bancarias japonesas y podés seguir viajando y ahorrando en euros sin pisar Ezeiza o Santiago en el medio.
       </p>
     </div>
 
     <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>1. ¿Es posible aplicar desde Japón?</h2>
+      <h2>1. Elegibilidad y la Trampa de la Jurisdicción Consular</h2>
       <p>
-        <b>SÍ, ABSOLUTAMENTE.</b> Como residente legal en Japón (con Zairyu Card), tenés el derecho de aplicar a la Working Holiday Alemania en la Embajada de Alemania en Tokio.
+        La regla general de la ley migratoria alemana es que las visas nacionales (categoría D, como la Working Holiday) se solicitan en la misión diplomática correspondiente a tu <strong>lugar de residencia habitual</strong>. Como residente legal en Japón con <strong>Zairyu Card</strong>, Japón es tu domicilio legal y tenés derecho a tramitarla acá.
       </p>
-      <AlertBox variant="warning" icon="⚠️">
-        <p>
-          <strong>Requisito Crítico:</strong> Debés tener una visa de residencia vigente. No podés aplicar si estás en Japón con status de turista. Tu Zairyu Card debe ser válida al menos hasta el día de tu cita consular en <b>Minami-Azabu</b>.
-        </p>
-      </AlertBox>
-    </ContentSection>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>2. Demostración de Fondos</h2>
-      <p>
-        La embajada en Tokio es muy práctica. Aceptan extractos de bancos japoneses (Yucho, Mitsubishi, etc.).
-      </p>
-      <ul class="list-none pl-0 space-y-3 my-4 text-ink-muted">
-        <li class="relative pl-8 before:content-['🇩🇪'] before:absolute before:left-0">
-          <strong>Monto:</strong> € 2,000 (aprox. ¥320,000) si ya tenés pasaje de salida de Alemania.
+      <h3>¿Quiénes pueden aplicar desde Japón?</h3>
+      <ul class="check-list">
+        <li>
+          <strong>Pasaporte elegible con convenio WH Alemania:</strong> Argentina, Chile, Uruguay, Australia, Nueva Zelanda, Canadá, Corea del Sur, Taiwán, Hong Kong, Israel y Brasil (para quienes aplican bajo acuerdos bilaterales vigentes).
         </li>
-        <li class="relative pl-8 before:content-['🇩🇪'] before:absolute before:left-0">
-          <strong>Margen de seguridad:</strong> Recomendamos tener unos ¥50,000 extra por si el tipo de cambio Yen/Euro fluctúa justo el día de tu cita.
+        <li>
+          <strong>Edad:</strong> 18 a 30 años inclusive al momento de presentar la solicitud (podés aplicar hasta el día previo a cumplir 31).
         </li>
-        <li class="relative pl-8 before:content-['🇩🇪'] before:absolute before:left-0">
-          <strong>Formato:</strong> Fotocopia de las páginas del <em>Tsu-cho</em> (libreta) de los últimos 3 meses es suficiente.
+        <li>
+          <strong>Sin dependientes:</strong> Viajás solo/a, sin hijos ni familiares a cargo incluidos en el programa.
+        </li>
+        <li>
+          <strong>Residencia legal en Japón:</strong> Visa japonesa vigente (Working Holiday Japón, estudiante, trabajo, cónyuge, etc.) con dirección oficial asentada en el dorso de la Zairyu Card.
         </li>
       </ul>
-    </ContentSection>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>3. El Seguro Médico (Mawista)</h2>
+      <h3>La trampa de la jurisdicción: ¿Tokio u Osaka?</h3>
       <p>
-        Los alemanes son estrictos: el seguro debe cubrir <b>embarazo y enfermedades preexistentes</b>.
+        Un error clásico es sacar turno en Tokio viviendo en Kansai (o al revés). La misión donde te corresponde presentarte depende estrictamente de la <strong>prefectura donde tenés registrado tu domicilio (Juminhyo / Zairyu Card)</strong>:
       </p>
-      <AlertBox variant="tip" icon="💡">
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Misión Consular</th>
+              <th>Ubicación</th>
+              <th>Jurisdicción (Prefecturas)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Embajada de Alemania en Tokio</strong></td>
+              <td>Minami-Azabu 4-5-10, Minato-ku, Tokio (cerca de estación Hiroo)</td>
+              <td>Tokio, Kanagawa, Saitama, Chiba, Ibaraki, Tochigi, Gunma, Yamanashi, Nagano, Niigata, Shizuoka y todo Tohoku + Hokkaido.</td>
+            </tr>
+            <tr>
+              <td><strong>Consulado General en Osaka-Kobe</strong></td>
+              <td>Umeda Sky Building East Tower 35F, Kita-ku, Osaka</td>
+              <td>Osaka, Kioto, Hyogo, Nara, Wakayama, Shiga, Aichi (Nagoya), Gifu, Mie, Hokuriku, Chugoku, Shikoku, Kyushu y Okinawa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="trampa" title="No podés aplicar como turista ni desde terceros países">
         <p>
-          <strong>Recomendación:</strong> No pierdas tiempo buscando. Contratá <b>Mawista</b> o <b>HanseMerkur</b> online. Son los que la embajada acepta sin preguntar y cuestan alrededor de €35 al mes.
+          <strong>Cuidado con el estatus de turista:</strong> Si entraste a Japón con sello <em>Temporary Visitor</em> (90 días), <strong>te van a rechazar la entrada o el trámite en ventanilla</strong>. Tampoco podés usar un domicilio de hotel o Airbnb. Tu Zairyu Card debe estar vigente al día de la cita y es clave que siga válida durante las 2 semanas posteriores para recibir tu pasaporte estampado.
         </p>
-      </AlertBox>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>4. El Secreto del Letterpack 📮</h2>
-      <p>No pierdas un día de trabajo volviendo a la embajada a buscar tu pasaporte.</p>
+      <h2>2. Estrategia Táctica de Turnos en RK-Termin</h2>
       <p>
-        Comprá un <b>Letterpack Plus (Rojo - ¥600)</b> en el Lawson antes de ir. Escribí tu dirección y dáselo al cónsul. En una o dos semanas, tu pasaporte con la visa estampada llegará al buzón de tu casa en Japón.
+        El cuello de botella real del trámite no es la entrevista: es conseguir el turno en la plataforma oficial <strong>RK-Termin</strong> del Ministerio de Relaciones Exteriores alemán. Los cupos vuelan en minutos porque compiten tanto aplicantes de Working Holiday como visas de estudio y trabajo.
       </p>
+
+      <h3>El horario exacto en Japón (00:00 hora de Berlín)</h3>
+      <p>
+        El sistema abre automáticamente nuevos días disponibles a la <strong>medianoche de Alemania (00:00 CET/CEST)</strong>. Como Japón no aplica horario de verano y siempre está en UTC+9, la hora exacta frente a la pantalla cambia dos veces al año:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Época en Alemania</th>
+              <th>Huso Alemán</th>
+              <th>Hora Exacta en Japón (JST)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Invierno alemán</strong> (último domingo de octubre → último domingo de marzo)</td>
+              <td>CET (UTC+1)</td>
+              <td><strong>08:00 AM JST</strong> (conectate 07:55 AM)</td>
+            </tr>
+            <tr>
+              <td><strong>Verano alemán</strong> (último domingo de marzo → último domingo de octubre)</td>
+              <td>CEST (UTC+2)</td>
+              <td><strong>07:00 AM JST</strong> (conectate 06:55 AM)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Protocolo de caza de turno (paso a paso)</h3>
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">1</span>
+          <div>
+            <strong>Prepará un bloc de notas para copiar y pegar:</strong> Nombre completo tal cual el pasaporte, número de pasaporte, email (preferentemente Gmail, nunca correos que filtren confirmación), teléfono japonés y fecha deseada.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">2</span>
+          <div>
+            <strong>Doble conexión simultánea:</strong> Abrí RK-Termin en tu notebook por Wi-Fi y en paralelo en el celular usando datos 4G/5G (si una IP se satura o tarda en cargar el CAPTCHA, seguís por la otra).
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">3</span>
+          <div>
+            <strong>Sincronizá con <code>time.is</code>:</strong> Refrescá a las <code>06:59:58</code> o <code>07:59:58</code> JST según la época del año. No hagas spam de F5 cada medio segundo porque podés disparar un bloqueo temporal de sesión.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">4</span>
+          <div>
+            <strong>Guardá el correo de confirmación:</strong> Sin el email de confirmación de RK-Termin impreso no te dejan pasar por seguridad en la puerta de Minami-Azabu ni en Osaka.
+          </div>
+        </li>
+      </ol>
+
+      <CalloutBox type="hack" title="¿No quedaban turnos? Aplicá la regla de los rebotes y cancelaciones">
+        <p>
+          <strong>No cierres la pestaña a las 07:03 / 08:03:</strong> Muchas reservas quedan a medio completar por errores en el CAPTCHA y el sistema vuelve a liberar esos cupos a los <strong>15–30 minutos</strong> (07:15–07:30 o 08:15–08:30 JST). Además, revisá temprano entre lunes y miércoles por cancelaciones de gente que reprograma.
+        </p>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>5. El Juego de los Turnos (08:00 AM)</h2>
-      <p>Los turnos vuelan. Se habilitan a las 00:00 hora de Alemania, lo que en Japón significa:</p>
-      <ul class="list-none pl-0 space-y-3 my-4 text-ink-muted">
-        <li class="relative pl-8 before:content-['🇩🇪'] before:absolute before:left-0">
-          <b>08:00 AM</b> (Horario de verano).
+      <h2>3. Demostración de Fondos con Bancos Japoneses (Tsūchō)</h2>
+      <p>
+        La Embajada en Tokio y el Consulado en Osaka están completamente acostumbrados a ver cuentas japonesas en yenes. No necesitás mandar la plata a Europa ni abrir una cuenta en Alemania antes de la entrevista.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Escenario de Viaje</th>
+              <th>Mínimo Exigido (EUR)</th>
+              <th>Margen Seguro en Yenes (2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Con pasaje de salida / regreso</strong> (fuera de Schengen)</td>
+              <td><strong>€2,000</strong></td>
+              <td><strong>¥370,000 – ¥400,000+</strong> (cubre fluctuación EUR/JPY)</td>
+            </tr>
+            <tr>
+              <td><strong>Sin pasaje de salida comprado</strong> (solo ida)</td>
+              <td><strong>~€3,000 – €3,500</strong></td>
+              <td><strong>¥560,000 – ¥650,000+</strong> (suman el ticket estimado de vuelta)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cómo presentar la libreta Tsūchō o extracto según tu banco</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>JP Post Bank (Yucho), MUFG, SMBC o Mizuho:</strong> Andá al ATM de tu banco el día anterior a la cita y actualizá tu libreta física (<em>Tsūchō Kinyū</em>). Llevá la libreta original y fotocopias de la <strong>primera página interna</strong> (donde figura tu nombre en katakana/romaji y número de cuenta) más las páginas con los <strong>últimos 3 meses de movimientos</strong>.
         </li>
-        <li class="relative pl-8 before:content-['🇩🇪'] before:absolute before:left-0">
-          <b>07:00 AM</b> (Horario de invierno).
+        <li>
+          <strong>Bancos digitales sin libreta (Rakuten Bank, Sony Bank, SBI Shinsei, Wise):</strong> Pedí el <em>Zandaka Shomeisho</em> (certificado oficial de saldo en inglés o japonés) o descargá los resúmenes mensuales oficiales en PDF donde figure tu nombre completo, banco y saldo final, e imprimilos en el Konbini.
+        </li>
+        <li>
+          <strong>Margen por tipo de cambio:</strong> No vayas justo con el equivalente exacto del día en Google. Si el euro sube o el yen se deprecia esa semana, quedar €40 abajo puede trabar tu carpeta. Dejá siempre al menos <strong>¥50,000 de colchón</strong> por encima del mínimo.
         </li>
       </ul>
-      <p>
-        Tené el formulario cargado y el dedo listo en el mouse, porque en 3 minutos no queda nada para el mes siguiente.
-      </p>
+
+      <CalloutBox type="trampa" title="Evitá rechazos por formato bancario">
+        <p>
+          <strong>Nunca lleves solo capturas de pantalla del celular:</strong> Los screenshots de la app de Yucho o Wise no tienen validez oficial por sí solos. Llevá siempre la libreta física original + copias o el certificado PDF emitido por la entidad con tu nombre exactamente igual al del pasaporte.
+        </p>
+      </CalloutBox>
     </ContentSection>
+
+    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>4. Seguro Médico Internacional Obligatorio: Mawista vs. HanseMerkur</h2>
+      <p>
+        Este punto es eliminatorio. Alemania exige un seguro de viaje/salud internacional específico que cubra todo el período de la visa (12 meses) en Alemania y el espacio Schengen. Tu seguro nacional japonés (<strong>NHI</strong>) <strong>no sirve</strong>.
+      </p>
+
+      <h3>Requisitos obligatorios que verifica el cónsul</h3>
+      <ul class="check-list">
+        <li><strong>Vigencia exacta:</strong> Desde tu fecha de ingreso declarada hasta completar los 12 meses (365 días).</li>
+        <li><strong>Cobertura médica y hospitalaria integral:</strong> Consultas, internación y medicación sin topes bajos ni franquicias excesivas.</li>
+        <li><strong>Repatriación médica y funeraria:</strong> Debe constar explícitamente en el certificado de la póliza.</li>
+        <li><strong>Cobertura de embarazo / maternidad:</strong> Incluso si sos hombre, Alemania exige que el plan incluya este ítem dentro de sus condiciones generales (cuidado con seguros de viajero genéricos que lo excluyen).</li>
+      </ul>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Mawista (Visum / Incoming)</th>
+              <th>HanseMerkur (Travel / Incoming)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Costo referencial</strong></td>
+              <td>Desde ~€33 – €40 / mes</td>
+              <td>Desde ~€35 – €45 / mes</td>
+            </tr>
+            <tr>
+              <td><strong>Emisión del certificado</strong></td>
+              <td>Inmediata por email en inglés y alemán (acepta embajada sin preguntas)</td>
+              <td>Inmediata en PDF oficial listo para imprimir</td>
+            </tr>
+            <tr>
+              <td><strong>Cobertura embarazo + repatriación</strong></td>
+              <td>Incluida en los planes compatibles con visa</td>
+              <td>Incluida en la tarifa estándar para visas WH</td>
+            </tr>
+            <tr>
+              <td><strong>Baja al conseguir trabajo</strong></td>
+              <td>Cancelable si pasás a seguro público alemán (GKV)</td>
+              <td>Permite cancelación anticipada acreditando seguro alemán o salida</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="tip" title="Llevá el resumen de condiciones impreso en inglés o alemán">
+        <p>
+          Imprimí tanto el <strong>certificado nominal</strong> (con tu nombre, pasaporte y fechas) como la hoja de <strong>resumen de beneficios</strong> donde se leen los montos de cobertura, repatriación y maternidad. Si la visa empieza el día que pediste, asegurate de que la póliza arranque ese mismo día.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>5. Checklist Documental Completo y el Truco del Letterpack Plus</h2>
+      <p>
+        Presentate 15 minutos antes de tu turno con todo ordenado en una carpeta transparente (sin abrochar los originales) y en el orden que pide la embajada.
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Confirmación de turno RK-Termin:</strong> Impresa (se muestra al guardia en la entrada).
+        </li>
+        <li>
+          <strong>Pasaporte original + 2 fotocopias</strong> de la hoja de datos biométricos y de tu visa/sellos de Japón. Debe tener validez superior a la estadía prevista en Alemania (al menos 3 meses después de finalizar la WH) y hojas libres.
+        </li>
+        <li>
+          <strong>Zairyu Card original + copia frente y dorso</strong> (donde figure tu domicilio actual en Japón).
+        </li>
+        <li>
+          <strong>Formulario VIDEX completo e impreso:</strong> Se llena online en el portal VIDEX de Alemania; imprimí todas las hojas incluyendo el <strong>código QR</strong> de la última página y firmalo a mano.
+        </li>
+        <li>
+          <strong>2 fotos biométricas 35×45 mm:</strong> Fondo blanco/claro, expresión neutra, recientes. Podés sacarlas en cualquier cabina <em>Shomeishashin</em> (ej. Ki-Re-i en estaciones o Don Quijote) eligiendo el formato "Passport / 35×45 mm".
+        </li>
+        <li>
+          <strong>Carta de motivación (en inglés o alemán):</strong> 1 carilla explicando por qué querés conocer la cultura alemana, mejorar el idioma y recorrer el país (enfoque 80% intercambio cultural/viaje, aclarando que los trabajos serán ocasionales para financiar tu estadía).
+        </li>
+        <li>
+          <strong>Currículum Vitae (CV):</strong> En inglés o alemán, actualizado con tu experiencia y estudios.
+        </li>
+        <li>
+          <strong>Plan de viaje / Itinerario mes a mes + Reserva de alojamiento inicial:</strong> Podés usar una reserva cancelable de hostel/Booking en tu primera ciudad alemana para los primeros 7–14 días.
+        </li>
+        <li>
+          <strong>Comprobante de fondos y pasaje:</strong> Tsūchō + copias (o certificado bancario) y reserva/ticket de vuelo si aplicás con el piso de €2,000.
+        </li>
+        <li>
+          <strong>Póliza de seguro médico internacional:</strong> Certificado + tabla de coberturas.
+        </li>
+        <li>
+          <strong>Tasa consular en efectivo:</strong> Equivalente a <strong>€75 en yenes japoneses</strong> (llevá billetes chicos y cambio).
+        </li>
+      </ul>
+
+      <CalloutBox type="hack" title="El Truco del Letterpack Plus Rojo (¥600)">
+        <p>
+          <strong>No pierdas otro día de trabajo volviendo a la embajada:</strong> Antes de ir a tu cita, pasá por un Lawson, FamilyMart o sucursal de JP Post y comprá un sobre <strong>Letterpack Plus (rojo, ¥600)</strong>. Completá el destinatario con tu nombre, código postal y dirección exacta en Japón (en romaji o japonés), sacale foto al número de seguimiento (<em>Tracking Number</em>) y entregáselo al oficial en la ventanilla. En 1 a 2 semanas el cartero te entrega el pasaporte con la visa estampada en mano en tu casa.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>6. Primeros Pasos al Llegar a Alemania (Primeros 14 Días)</h2>
+      <p>
+        Una vez que cerrás tus cosas en Japón (<a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">recordá hacer el Tenshutsu en tu municipio</a> y revisar tu <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">cierre fiscal y pensión en /impuestos</a>) y aterrizás en Berlín, Múnich, Hamburgo o Frankfurt, estas son las 4 prioridades de tus primeras dos semanas:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-lg">1. Anmeldung (Empadronamiento en 14 días)</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Es el equivalente al registro en el <em>Kuyakusho</em> japonés. Tenés que sacar turno en el <strong>Bürgeramt</strong> local dentro de los 14 días de mudarte a un domicilio estable, llevando tu pasaporte y la carta firmada del propietario (<em>Wohnungsgeberbestätigung</em>). Sin Anmeldung no podés avanzar con trabajo formal ni bancos tradicionales.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-lg">2. Steuer-ID (Tu número fiscal)</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Apenas hacés el Anmeldung, el Ministerio de Finanzas emite tu <strong>Steuerliche Identifikationsnummer</strong> (11 dígitos) y te la envía por correo postal en 1 a 3 semanas. <strong>Tip clave:</strong> Pegá tu apellido en el buzón y en el timbre el día 1 o el correo alemán devuelve la carta y caés en categoría fiscal VI (retención máxima).
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-lg">3. Cuenta bancaria en euros (IBAN)</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Para arrancar rápido desde la semana 1 usá <strong>N26</strong>, <strong>Revolut</strong> o <strong>Wise</strong> (te dan IBAN europeo al instante para cobrar sueldos o transferir desde Japón). Si querés banca tradicional física, una vez que tengas el papel del Anmeldung podés abrir cuenta en <strong>Sparkasse</strong> o <strong>DKB</strong>.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-lg">4. Cambio al seguro público alemán (GKV)</h3>
+          <p class="!mb-0 text-sm sm:text-base">
+            Si conseguís un empleo registrado por encima del umbral de <em>Minijob</em>, tu empleador te da de alta obligatoria en el seguro público alemán (como <strong>TK — Techniker Krankenkasse</strong> o <strong>AOK</strong>), descontado del sueldo junto con el empleador. Con esa constancia podés dar de baja tu seguro Mawista/HanseMerkur y frenar la cuota privada.
+          </p>
+        </div>
+      </div>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: WH Alemania desde Japón"
+      subtitle="Las dudas reales que aparecen antes de sacar turno en RK-Termin y presentar tu carpeta en Tokio u Osaka."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Working Holiday Alemania desde Japón"
+      title="¿Querés que revisemos tu carpeta y Tsūchō antes de la cita?"
+      description="Si ya estás en Japón preparando tu salto a Alemania y querés evitar rechazos por el formulario VIDEX, la carta de motivación, el seguro o el formato de tu libreta bancaria japonesa, lo revisamos 1 a 1 antes de que entres a la embajada."
+      whatsappLabel="Revisar mi carpeta por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
   </main>
 </BaseLayout>

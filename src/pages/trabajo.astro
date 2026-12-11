@@ -3,12 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
 import AlertBox from '../components/AlertBox.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AuthorCard from '../components/AuthorCard.astro';
 ---
 
 <BaseLayout
   title="Guía Maestra de Trabajo Japón 2026 | Te Ayudo Japón"
   description="Estrategias de cash flow semanal, Uber Eats, Resort Baito, Fábricas y comunidad de apoyo."
   canonicalPath="/trabajo"
+  isGuide={true}
+  articleTitle="Guía Maestra de Trabajo en Japón 2026"
 >
   <GuideHeader
     title="Trabajar en Japón 2026"
@@ -101,6 +105,15 @@ import AlertBox from '../components/AlertBox.astro';
           <strong>Hack Profesional:</strong> No compres papeles. Andá a un Konbini (Lawson/7-Eleven), usá la máquina multifunción y buscá &quot;Print Services &gt; Rirekisho&quot;. Te imprime el formato oficial por monedas.
         </p>
       </AlertBox>
+
+      <CalloutBox type="tip" title="Impuestos en Uber Eats y retención del 20.42%">
+        <p>
+          Si repartís en Uber Eats / Rocket Now sos trabajador independiente y te toca presentar el <strong>Kakutei Shinkoku</strong> entre febrero y marzo (deduciendo bici, celular y mochila). Y si tenés baito con Working Holiday, revisá por qué te retienen <strong>20.42%</strong> en nuestra{' '}
+          <a href="/impuestos" class="font-bold underline hover:text-primary">
+            Guía Completa de Impuestos y Pensión (/impuestos) →
+          </a>
+        </p>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection>
@@ -192,5 +205,7 @@ import AlertBox from '../components/AlertBox.astro';
         <div class="bg-slate-100 p-4 rounded-xl"><b>Mensetsu:</b> Entrevista.</div>
       </div>
     </ContentSection>
+
+    <AuthorCard />
   </main>
 </BaseLayout>

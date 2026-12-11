@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
 import AlertBox from '../components/AlertBox.astro';
+import AuthorCard from '../components/AuthorCard.astro';
 ---
 
 <BaseLayout
   title="Guía de Transporte en Japón 2026 | Te Ayudo Japón"
   description="Domina los trenes, Mobile Suica, reglas de bicicletas y cómo viajar barato por Japón (Willer Bus, Seishun 18)."
   canonicalPath="/transporte"
+  isGuide={true}
+  articleTitle="Guía de Transporte y Movilidad en Japón 2026"
 >
   <GuideHeader
     title="Transporte y Movilidad"
@@ -183,5 +186,7 @@ import AlertBox from '../components/AlertBox.astro';
         </table>
       </div>
     </ContentSection>
+
+    <AuthorCard />
   </main>
 </BaseLayout>

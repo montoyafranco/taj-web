@@ -1,0 +1,82 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  items: FaqItem[];
+  title?: string;
+  subtitle?: string;
+  id?: string;
+  includeSchema?: boolean;
+  class?: string;
+}
+
+const {
+  items = [],
+  title = 'Preguntas Frecuentes',
+  subtitle,
+  id = 'preguntas-frecuentes',
+  includeSchema = true,
+  class: className = '',
+} = Astro.props;
+
+const stripHtml = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const faqSchema =
+  includeSchema && items.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: stripHtml(item.answer),
+          },
+        })),
+      }
+    : null;
+
+const safeJson = faqSchema ? JSON.stringify(faqSchema).replace(/</g, '\\u003c') : '';
+---
+
+{items.length > 0 && (
+  <section
+    id={id}
+    class:list={[
+      'bg-white rounded-[20px] p-6 sm:p-10 mb-8 shadow-sm border border-slate-200/80',
+      className,
+    ]}
+  >
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-primary mb-2">{title}</h2>
+    {subtitle && <p class="text-ink-muted text-sm sm:text-base mb-6">{subtitle}</p>}
+
+    <div class="space-y-3 mt-5">
+      {items.map((item) => (
+        <details class="group bg-slate-50/70 border border-slate-200/90 rounded-2xl overflow-hidden transition-colors open:bg-white open:border-primary/40 open:shadow-xs">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none select-none font-bold text-ink group-hover:text-primary [&::-webkit-details-marker]:hidden">
+            <span class="text-sm sm:text-base leading-snug">{item.question}</span>
+            <svg
+              class="w-5 h-5 text-slate-400 group-hover:text-primary shrink-0 transition-transform duration-200 group-open:rotate-180"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-5 pb-5 pt-1 text-sm sm:text-base text-ink-muted leading-relaxed border-t border-slate-100">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    {safeJson && <script type="application/ld+json" set:html={safeJson} />}
+  </section>
+)}

@@ -1,0 +1,197 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface Props {
+  items?: TocItem[];
+  title?: string;
+  defaultOpen?: boolean;
+  class?: string;
+}
+
+const {
+  items = [],
+  title = 'En esta guía vas a ver...',
+  defaultOpen = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<nav aria-label="Índice de la guía" class:list={['mb-8', className]} data-toc-root>
+  <details
+    open={defaultOpen}
+    class="group bg-white border border-slate-200/90 rounded-[20px] shadow-xs overflow-hidden"
+  >
+    <summary
+      class="flex items-center justify-between gap-3 px-6 py-4 sm:py-5 cursor-pointer list-none select-none font-bold text-ink hover:text-primary [&::-webkit-details-marker]:hidden"
+    >
+      <span class="flex items-center gap-3 text-base sm:text-lg">
+        <span
+          class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 text-primary shrink-0"
+          aria-hidden="true"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </span>
+        <span>{title}</span>
+      </span>
+
+      <span class="flex items-center gap-2.5 shrink-0">
+        <span
+          data-toc-count
+          class:list={[
+            'text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-primary',
+            items.length === 0 ? 'hidden' : '',
+          ]}
+        >
+          {items.length} secciones
+        </span>
+        <svg
+          class="w-5 h-5 text-slate-400 group-hover:text-primary transition-transform duration-200 group-open:rotate-180"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </span>
+    </summary>
+
+    <ol data-toc-list class="px-6 pb-5 pt-3 space-y-2 border-t border-slate-100 text-sm sm:text-base list-none">
+      {items.map((item, idx) => (
+        <li>
+          <a
+            href={`#${item.id}`}
+            data-toc-link={item.id}
+            class="flex items-baseline gap-2.5 py-1.5 px-2.5 -mx-2.5 rounded-xl text-ink-muted hover:text-primary hover:bg-indigo-50/60 font-medium transition-colors"
+          >
+            <span class="text-xs font-bold text-primary/70 tabular-nums shrink-0">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <span>{item.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </details>
+</nav>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-toc-root]');
+    if (!roots.length) return;
+
+    const slugify = (text) => {
+      const cleaned = text
+        .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+      return cleaned || 'seccion';
+    };
+
+    roots.forEach((root) => {
+      const list = root.querySelector('[data-toc-list]');
+      const countEl = root.querySelector('[data-toc-count]');
+      if (!list) return;
+
+      const headings = Array.from(document.querySelectorAll('main h2')).filter(
+        (h2) => !h2.closest('[data-toc-ignore]') && h2.textContent && h2.textContent.trim().length > 0,
+      );
+
+      if (list.children.length === 0) {
+        if (headings.length === 0) {
+          root.classList.add('hidden');
+          return;
+        }
+
+        const usedIds = new Set(
+          Array.from(document.querySelectorAll('[id]')).map((el) => el.id),
+        );
+
+        headings.forEach((h2, idx) => {
+          const rawText = h2.textContent ? h2.textContent.trim() : `Sección ${idx + 1}`;
+          if (!h2.id) {
+            const base = slugify(rawText);
+            let candidate = base;
+            let n = 2;
+            while (usedIds.has(candidate)) {
+              candidate = `${base}-${n}`;
+              n += 1;
+            }
+            h2.id = candidate;
+            usedIds.add(candidate);
+          }
+
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${h2.id}`;
+          link.setAttribute('data-toc-link', h2.id);
+          link.className =
+            'flex items-baseline gap-2.5 py-1.5 px-2.5 -mx-2.5 rounded-xl text-ink-muted hover:text-primary hover:bg-indigo-50/60 font-medium transition-colors';
+
+          const num = document.createElement('span');
+          num.className = 'text-xs font-bold text-primary/70 tabular-nums shrink-0';
+          num.textContent = String(idx + 1).padStart(2, '0');
+
+          const label = document.createElement('span');
+          label.textContent = rawText;
+
+          link.appendChild(num);
+          link.appendChild(label);
+          li.appendChild(link);
+          list.appendChild(li);
+        });
+
+        if (countEl) {
+          countEl.textContent = `${headings.length} ${headings.length === 1 ? 'sección' : 'secciones'}`;
+          countEl.classList.remove('hidden');
+        }
+      }
+
+      const links = Array.from(list.querySelectorAll('[data-toc-link]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+
+      const linkMap = new Map(links.map((a) => [a.getAttribute('data-toc-link'), a]));
+      const targets = Array.from(linkMap.keys())
+        .map((id) => (id ? document.getElementById(id) : null))
+        .filter(Boolean);
+
+      if (!targets.length) return;
+
+      const setActive = (activeId) => {
+        links.forEach((a) => {
+          const isMatch = a.getAttribute('data-toc-link') === activeId;
+          a.classList.toggle('text-primary', isMatch);
+          a.classList.toggle('font-bold', isMatch);
+          a.classList.toggle('bg-indigo-50/70', isMatch);
+          a.classList.toggle('text-ink-muted', !isMatch);
+          a.classList.toggle('font-medium', !isMatch);
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting);
+          if (visible.length > 0) {
+            visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-90px 0px -65% 0px', threshold: 0.1 },
+      );
+
+      targets.forEach((el) => observer.observe(el));
+    });
+  })();
+</script>

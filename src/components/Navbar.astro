@@ -2,9 +2,14 @@
 const currentPath = Astro.url.pathname;
 const navItems = [
   { label: 'Guías', href: '/#guias' },
+  { label: 'Impuestos', href: '/impuestos' },
   { label: 'Servicios', href: '/#servicios' },
   { label: 'Comunidad', href: '/#comunidad' },
+  { label: 'Sobre mí', href: '/sobre-mi' },
 ];
+
+const isRouteActive = (href: string) =>
+  href.startsWith('/') && !href.startsWith('/#') && (currentPath === href || currentPath === `${href}.html`);
 ---
 
 <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 h-[70px] flex items-center">
@@ -33,7 +38,12 @@ const navItems = [
       {navItems.map((item) => (
         <a
           href={item.href}
-          class="nav-drawer-link text-base md:text-sm font-semibold text-ink hover:text-primary py-2 md:py-0 text-center w-full md:w-auto"
+          class:list={[
+            'nav-drawer-link text-base md:text-sm py-2 md:py-0 text-center w-full md:w-auto',
+            isRouteActive(item.href)
+              ? 'font-extrabold text-primary'
+              : 'font-semibold text-ink hover:text-primary',
+          ]}
         >
           {item.label}
         </a>

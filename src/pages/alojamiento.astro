@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
 import AlertBox from '../components/AlertBox.astro';
+import AuthorCard from '../components/AuthorCard.astro';
 ---
 
 <BaseLayout
@@ -11,6 +12,8 @@ import AlertBox from '../components/AlertBox.astro';
   ogTitle="Te Ayudo Japón | Alojamiento Estratégico"
   ogDescription="Visas, Trabajo, Alojamiento y Vida en Japón."
   canonicalPath="/alojamiento"
+  isGuide={true}
+  articleTitle="Alojamiento Estratégico en Japón 2026"
 >
   <GuideHeader
     title="Alojamiento Estratégico"
@@ -172,5 +175,7 @@ import AlertBox from '../components/AlertBox.astro';
         </li>
       </ul>
     </ContentSection>
+
+    <AuthorCard />
   </main>
 </BaseLayout>

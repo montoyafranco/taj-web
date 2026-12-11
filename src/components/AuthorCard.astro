@@ -1,0 +1,71 @@
+---
+export interface Props {
+  updatedDate?: string;
+  note?: string;
+  class?: string;
+}
+
+const {
+  updatedDate = 'Verificado en Tokio · 2026',
+  note = 'Escrito desde la experiencia real viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio). Todo lo publicado es abierto y gratuito para que puedas hacer tus trámites por tu cuenta, sin comisiones ocultas de agencias.',
+  class: className = '',
+} = Astro.props;
+---
+
+<aside
+  aria-label="Sobre el autor"
+  data-toc-ignore
+  class:list={[
+    'bg-white border border-slate-200/90 rounded-[20px] p-6 sm:p-8 mb-8 shadow-sm',
+    className,
+  ]}
+>
+  <div class="flex flex-col sm:flex-row items-start gap-5">
+    <a
+      href="/sobre-mi"
+      class="shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-dark text-white font-extrabold text-xl flex items-center justify-center shadow-xs hover:scale-[1.03] transition-transform"
+      aria-label="Perfil de Franco Montoya"
+    >
+      FM
+    </a>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-primary">
+          🇯🇵 Adachi-ku, Tokio
+        </span>
+        <span class="text-xs font-medium text-slate-500">{updatedDate}</span>
+      </div>
+
+      <p class="text-lg sm:text-xl font-extrabold text-ink mb-0.5">
+        <a href="/sobre-mi" class="hover:text-primary transition-colors">
+          Franco Montoya
+        </a>
+      </p>
+      <p class="text-xs sm:text-sm font-semibold text-primary-dark mb-3">
+        Fundador de Te Ayudo Japón · Viviendo en Takenotsuka, Adachi-ku (Tokio)
+      </p>
+
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-4">
+        {note}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm font-bold">
+        <a
+          href="/sobre-mi"
+          class="inline-flex items-center gap-1.5 text-primary hover:text-primary-dark underline-offset-4 hover:underline"
+        >
+          Conocé mi historia y cómo trabajo →
+        </a>
+        <a
+          href="https://wa.me/543513592220"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 underline-offset-4 hover:underline"
+        >
+          Escribir por WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>

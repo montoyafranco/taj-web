@@ -48,6 +48,7 @@
   border-bottom: 3px solid #F0F2F5;
   padding-bottom: 0.75rem;
   margin-bottom: 1.25rem;
+  scroll-margin-top: 90px;
 }
 
 .guide-prose h3 {
@@ -56,6 +57,11 @@
   color: var(--color-primary-dark);
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
+  scroll-margin-top: 90px;
+}
+
+main [id] {
+  scroll-margin-top: 90px;
 }
 
 .guide-prose ul.check-list {

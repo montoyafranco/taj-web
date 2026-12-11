@@ -2,6 +2,12 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import ReadingProgress from '../components/ReadingProgress.astro';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
 
 export interface Props {
   title: string;
@@ -9,9 +15,21 @@ export interface Props {
   keywords?: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
   canonicalPath?: string;
   noindex?: boolean;
+  isGuide?: boolean;
+  articleTitle?: string;
+  datePublished?: string;
+  dateModified?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  showReadingProgress?: boolean;
+  extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
+
+const SITE_URL = 'https://teayudojapon.com';
 
 const {
   title,
@@ -19,12 +37,89 @@ const {
   keywords = 'vivir en japón, working holiday japón, latinos en japón, guía japón español, alquiler tokio, uber eats japón, adachi-ku',
   ogTitle = title,
   ogDescription = description,
+  ogImage = '/og-image.png',
+  ogImageAlt = 'Te Ayudo Japón — Guías prácticas sobre visas, trabajo y vida en Japón',
+  isGuide = false,
+  ogType = isGuide ? 'article' : 'website',
   canonicalPath = Astro.url.pathname,
   noindex = false,
+  articleTitle = title,
+  datePublished = '2026-02-01',
+  dateModified = '2026-12-11',
+  breadcrumbs,
+  showReadingProgress = isGuide,
+  extraJsonLd,
 } = Astro.props;
 
 const cleanPath = canonicalPath === '/index.html' ? '/' : canonicalPath.replace(/\.html$/, '') || '/';
-const canonicalUrl = new URL(cleanPath, 'https://teayudojapon.com').toString();
+const canonicalUrl = new URL(cleanPath, SITE_URL).toString();
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
+
+const resolvedBreadcrumbs: BreadcrumbItem[] | null =
+  breadcrumbs && breadcrumbs.length > 0
+    ? breadcrumbs
+    : isGuide
+      ? [
+          { name: 'Inicio', url: `${SITE_URL}/` },
+          { name: articleTitle, url: canonicalUrl },
+        ]
+      : null;
+
+const jsonLdEntries: Record<string, unknown>[] = [];
+
+if (isGuide) {
+  jsonLdEntries.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: articleTitle,
+    description,
+    image: [resolvedOgImage],
+    inLanguage: 'es',
+    datePublished,
+    dateModified,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: 'Franco Montoya',
+      url: `${SITE_URL}/sobre-mi`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Te Ayudo Japón',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/og-image.png`,
+      },
+    },
+  });
+}
+
+if (resolvedBreadcrumbs) {
+  jsonLdEntries.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: resolvedBreadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url.startsWith('http') ? item.url : new URL(item.url, SITE_URL).toString(),
+    })),
+  });
+}
+
+if (extraJsonLd) {
+  if (Array.isArray(extraJsonLd)) {
+    jsonLdEntries.push(...extraJsonLd);
+  } else {
+    jsonLdEntries.push(extraJsonLd);
+  }
+}
+
+const serializeJsonLd = (data: Record<string, unknown>) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
 <!DOCTYPE html>
@@ -36,15 +131,37 @@ const canonicalUrl = new URL(cleanPath, 'https://teayudojapon.com').toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content="Te Ayudo Japón" />
+    <meta name="author" content="Franco Montoya — Te Ayudo Japón" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
 
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Te Ayudo Japón" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
-    <meta property="og:image" content="https://teayudojapon.com/favicon.svg" />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:secure_url" content={resolvedOgImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogType === 'article' && (
+      <>
+        <meta property="article:author" content={`${SITE_URL}/sobre-mi`} />
+        <meta property="article:published_time" content={datePublished} />
+        <meta property="article:modified_time" content={dateModified} />
+      </>
+    )}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -63,6 +180,10 @@ const canonicalUrl = new URL(cleanPath, 'https://teayudojapon.com').toString();
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
     />
 
+    {jsonLdEntries.map((entry) => (
+      <script type="application/ld+json" set:html={serializeJsonLd(entry)} />
+    ))}
+
     <!-- Google tag (gtag.js) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-C0P26WTETJ"></script>
     <script is:inline>
@@ -74,6 +195,7 @@ const canonicalUrl = new URL(cleanPath, 'https://teayudojapon.com').toString();
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-surface text-ink">
+    {showReadingProgress && <ReadingProgress />}
     <Navbar />
     <div class="flex-1">
       <slot />

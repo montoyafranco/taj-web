@@ -3,12 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
 import AlertBox from '../components/AlertBox.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AuthorCard from '../components/AuthorCard.astro';
 ---
 
 <BaseLayout
   title="Presupuesto y Ahorro en Japón 2026 | Te Ayudo Japón"
   description="Costo de vida real en Tokio, ahorro de impuestos (Furusato Nozei), avisos sobre el Juminzei y hacks de supermercado."
   canonicalPath="/presupuesto"
+  isGuide={true}
+  articleTitle="Presupuesto y Ahorro en Japón 2026"
 >
   <GuideHeader
     title="Finanzas y Ahorro"
@@ -122,6 +126,14 @@ import AlertBox from '../components/AlertBox.astro';
           <b>Ejemplo:</b> Si ganaste ¥3,000,000, preparate para pagar ¥150,000 de golpe o en 4 cuotas.
         </p>
       </AlertBox>
+      <CalloutBox type="tip" title="Profundizá en números, exenciones y Furusato Nozei">
+        <p>
+          ¿Querés ver cómo se calcula exactamente el Juminzei, la regla del 1 de enero, cómo pedir exención de pensión (<em>Menjo</em>) y cómo aprovechar <em>Furusato Nozei</em> paso a paso? Leé la{' '}
+          <a href="/impuestos" class="font-bold underline hover:text-primary">
+            Mega-Guía de Impuestos, Pensión y Finanzas en Japón (/impuestos) →
+          </a>
+        </p>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection>
@@ -173,5 +185,7 @@ import AlertBox from '../components/AlertBox.astro';
         </p>
       </AlertBox>
     </ContentSection>
+
+    <AuthorCard />
   </main>
 </BaseLayout>

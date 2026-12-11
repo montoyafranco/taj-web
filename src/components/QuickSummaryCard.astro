@@ -1,0 +1,130 @@
+---
+export interface Props {
+  title?: string;
+  badge?: string;
+  costoOficial?: string;
+  fondosDemostrables?: string;
+  tiempoTramite?: string;
+  ultimaVerificacion?: string;
+  fuenteOficial?: string;
+  fuenteOficialUrl?: string;
+  class?: string;
+}
+
+const {
+  title = 'Ficha Técnica Rápida (TL;DR)',
+  badge = 'TL;DR • Datos Clave',
+  costoOficial,
+  fondosDemostrables,
+  tiempoTramite,
+  ultimaVerificacion,
+  fuenteOficial,
+  fuenteOficialUrl,
+  class: className = '',
+} = Astro.props;
+
+const hasCosto = Boolean(costoOficial) || Astro.slots.has('costo');
+const hasFondos = Boolean(fondosDemostrables) || Astro.slots.has('fondos');
+const hasTiempo = Boolean(tiempoTramite) || Astro.slots.has('tiempo');
+const hasVerificacion = Boolean(ultimaVerificacion) || Astro.slots.has('verificacion');
+const hasFuente = Boolean(fuenteOficial) || Astro.slots.has('fuente');
+const hasDefault = Astro.slots.has('default');
+---
+
+<aside
+  aria-label={title}
+  data-toc-ignore
+  class:list={[
+    'bg-white rounded-[20px] border border-slate-200/90 border-t-4 border-t-primary shadow-sm p-6 sm:p-8 mb-8',
+    className,
+  ]}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+    <div>
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
+        {badge}
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">{title}</h3>
+    </div>
+  </div>
+
+  {(hasCosto || hasFondos || hasTiempo) && (
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {hasCosto && (
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
+            <span aria-hidden="true">💴</span>
+            <span>Costo Oficial</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-ink leading-snug">
+            <slot name="costo">{costoOficial}</slot>
+          </div>
+        </div>
+      )}
+
+      {hasFondos && (
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
+            <span aria-hidden="true">🏦</span>
+            <span>Fondos Demostrables</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-ink leading-snug">
+            <slot name="fondos">{fondosDemostrables}</slot>
+          </div>
+        </div>
+      )}
+
+      {hasTiempo && (
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
+            <span aria-hidden="true">⏱️</span>
+            <span>Tiempo de Trámite</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-ink leading-snug">
+            <slot name="tiempo">{tiempoTramite}</slot>
+          </div>
+        </div>
+      )}
+    </div>
+  )}
+
+  {hasDefault && (
+    <div class="mt-4 text-sm text-ink-muted">
+      <slot />
+    </div>
+  )}
+
+  {(hasVerificacion || hasFuente) && (
+    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-ink-muted">
+      {hasVerificacion && (
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+          <span>
+            <strong class="text-ink">Última verificación:</strong>{' '}
+            <slot name="verificacion">{ultimaVerificacion}</slot>
+          </span>
+        </div>
+      )}
+
+      {hasFuente && (
+        <div class="flex items-center gap-1.5">
+          <strong class="text-ink">Fuente oficial:</strong>
+          {Astro.slots.has('fuente') ? (
+            <slot name="fuente" />
+          ) : fuenteOficialUrl ? (
+            <a
+              href={fuenteOficialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:text-primary-dark font-semibold underline underline-offset-2"
+            >
+              {fuenteOficial} ↗
+            </a>
+          ) : (
+            <span>{fuenteOficial}</span>
+          )}
+        </div>
+      )}
+    </div>
+  )}
+</aside>

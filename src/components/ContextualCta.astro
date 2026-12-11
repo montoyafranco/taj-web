@@ -1,0 +1,69 @@
+---
+export interface Props {
+  topic: string;
+  title?: string;
+  description?: string;
+  whatsappMessage?: string;
+  whatsappLabel?: string;
+  emailSubject?: string;
+  emailLabel?: string;
+  badge?: string;
+  class?: string;
+}
+
+const {
+  topic,
+  title = `¿Te quedaron dudas sobre ${topic}?`,
+  description = 'Si preferís revisar tu caso puntual mano a mano antes de mandar papeles o tomar una decisión, escribime directo desde Tokio. Sin agencias ni sobreprecios.',
+  whatsappMessage = `Hola Franco! Estaba leyendo la guía sobre ${topic} en Te Ayudo Japón y quería hacerte una consulta.`,
+  whatsappLabel = 'Consultar por WhatsApp',
+  emailSubject = `Consulta sobre ${topic} — Te Ayudo Japón`,
+  emailLabel = 'Consultar por Email',
+  badge = '💬 Asesoramiento Directo desde Tokio',
+  class: className = '',
+} = Astro.props;
+
+const whatsappHref = `https://wa.me/543513592220?text=${encodeURIComponent(whatsappMessage)}`;
+const emailHref = `mailto:fmontoya.pro@gmail.com?subject=${encodeURIComponent(emailSubject)}`;
+---
+
+<aside
+  aria-label={title}
+  data-toc-ignore
+  class:list={[
+    'bg-gradient-to-br from-[#EEF2FF] via-white to-[#F0FDF4] border border-primary/20 rounded-[24px] p-6 sm:p-8 my-8 shadow-sm',
+    className,
+  ]}
+>
+  <div class="max-w-3xl">
+    <span class="inline-block bg-white/90 text-primary border border-primary/20 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3">
+      {badge}
+    </span>
+    <h3 class="text-xl sm:text-2xl font-extrabold text-ink mb-2 leading-snug">{title}</h3>
+    <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">{description}</p>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base"
+      >
+        <span aria-hidden="true">💬</span>
+        <span>{whatsappLabel}</span>
+      </a>
+
+      <a
+        href={emailHref}
+        class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-indigo-50 text-primary border border-primary/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
+      >
+        <span aria-hidden="true">✉️</span>
+        <span>{emailLabel}</span>
+      </a>
+    </div>
+
+    <p class="text-xs text-slate-500 mt-4">
+      Respuesta directa de Franco Montoya · Consulta inicial sin cargo · <a href="/sobre-mi" class="text-primary font-semibold hover:underline">Cómo funcionan las asesorías</a>
+    </p>
+  </div>
+</aside>
