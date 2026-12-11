@@ -1,0 +1,399 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Con cuántos días de anticipación puedo hacer el Tenshutsu Todoke en el Kuyakusho?',
+    answer:
+      'Podés presentar el aviso de salida al extranjero (Kaigai Tenshutsu Todoke) desde 14 días antes de la fecha de tu vuelo hasta el día previo a viajar. Conviene hacerlo entre 10 y 5 días antes para cerrar NHI en la misma mañana y no andar corriendo a último momento.',
+  },
+  {
+    question: '¿Qué pasa si me voy de Japón sin hacer el Tenshutsu Todoke ni devolver la credencial del NHI?',
+    answer:
+      'Para el municipio seguís figurando como residente activo: el Seguro Nacional de Salud (NHI) y eventualmente el Juminzei siguen acumulando boletas mensuales impagas a tu nombre. Si en el futuro querés volver a Japón con visa de trabajo, estudiante o residencia, esas deudas municipales pueden trabar tu trámite migratorio.',
+  },
+  {
+    question: '¿Cierro primero mi cuenta de Yucho Bank o espero al último sueldo / Uber Eats?',
+    answer:
+      'Esperá siempre a cobrar tu último sueldo de baito, los depósitos semanales finales de Uber Eats / Rocket Now y la devolución del depósito de tu sharehouse o departamento. Antes de cerrar el banco en sucursal, transferí tus yenes sobrantes mediante Wise para no perder en comisiones.',
+  },
+  {
+    question: '¿Me devuelven mi Zairyu Card en el aeropuerto al salir definitivamente de Japón?',
+    answer:
+      'Sí: en el control de salida de migraciones entregás tu Zairyu Card indicando que te vas definitivamente (sin Permiso de Reingreso Especial). El oficial le perfora un agujero para invalidarla y te la devuelve como recuerdo o comprobante de salida. Guardala porque sirve de respaldo si luego gestionás devolución de pensión o visas en terceros países.',
+  },
+  {
+    question: '¿Puedo pedir el reembolso de pensión (Dattai Ichijikin) si tuve exención Menjo todo el año?',
+    answer:
+      'No. El Lump-sum Withdrawal (Dattai Ichijikin) únicamente devuelve aportes efectivamente pagados (Kokumin Nenkin pago o Kosei Nenkin descontado en empresa) durante 6 meses o más. Los meses cubiertos por exención total (Menjo) en los que pagaste ¥0 no generan saldo reembolsable.',
+  },
+  {
+    question: '¿Cómo funciona la regla del 1 de enero con el Juminzei si me voy a fin de año?',
+    answer:
+      'El impuesto municipal (Juminzei) de un año se cobra únicamente a quienes figuran empadronados (Juminhyo) en Japón el 1 de enero. Si hacés el Tenshutsu Todoke y salís de Japón antes del 31 de diciembre, no quedás obligado al Juminzei del período siguiente; si salís después del 1 de enero, deberás cancelarlo o dejar designado un representante fiscal (Nozei Kanrinin).',
+  },
+];
+---
+
+<BaseLayout
+  title="Irse de Japón 2026: Checklist de Salida Definitiva, Tenshutsu, Bancos y Pensión | Te Ayudo Japón"
+  description="Guía paso a paso para irte de Japón sin deudas ni problemas migratorios: cronograma 30/14/7 días y aeropuerto, baja municipal Tenshutsu Todoke, cierre de NHI y My Number, Yucho Bank, línea móvil, Zairyu Card y reembolso de pensión Dattai Ichijikin."
+  keywords="irse de japon tramites, tenshutsu todoke salida japon, cerrar yucho bank japon, baja seguro salud nhi japon, devolver zairyu card aeropuerto, dattai ichijikin lump sum withdrawal japon"
+  canonicalPath="/irse-de-japon"
+  isGuide={true}
+  articleTitle="Irse de Japón 2026: Checklist Definitiva de Salida, Tenshutsu y Pensión"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Irse de Japón', url: 'https://teayudojapon.com/irse-de-japon' },
+  ]}
+>
+  <GuideHeader
+    badge="🧳 Cierre Limpio • Salida Definitiva de Japón"
+    title="Guía Completa para Irse de Japón"
+    subtitle="Cronograma exacto de 30 días antes al aeropuerto para cerrar tu etapa en Japón sin deudas de NHI/Juminzei, dar de baja banco y celular en orden, entregar tu Zairyu Card correctamente y recuperar aportes de pensión."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha de Salida Definitiva de Japón (TL;DR)"
+      badge="TL;DR • Cierre sin Deudas"
+      costoOficial="Tenshutsu Todoke / Baja NHI / Cierre Yucho: ¥0 (salvo saldo pendiente de NHI o Juminzei)"
+      fondosDemostrables="Dejá margen para última cuota de NHI, cierre de celular y Sodai Gomi (~¥400–¥2,000/bulto)"
+      tiempoTramite="Ventana Tenshutsu: desde 14 días antes del vuelo · Lump-sum Pensión: hasta 2 años post-salida"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Japan Pension Service & ISA"
+      fuenteOficialUrl="https://www.nenkin.go.jp/international/japanese-system/withdrawalpayment/payment.html"
+    >
+      <p>
+        <strong>Regla de oro antes de subir al avión:</strong> No te vayas "desapareciendo". Cerrar tu domicilio (<em>Tenshutsu</em>), tu seguro médico (NHI), tu celular y entregar la Zairyu Card en migraciones te deja el historial impecable si algún día volvés a Japón (o encadenás{' '}
+        <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday en Alemania</a>).
+      </p>
+    </QuickSummaryCard>
+
+    <TableOfContents defaultOpen={false} />
+
+    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          Cronograma Visual de Cierre (T-30 días al Vuelo)
+        </span>
+        <span class="text-xs text-slate-500">El orden exacto para evitar cuentas colgadas o cobros fantasmas</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <svg
+          viewBox="0 0 960 270"
+          class="w-full min-w-[680px] h-auto"
+          role="img"
+          aria-label="Línea de tiempo de salida definitiva de Japón: 30 días antes, 14 días antes en el ayuntamiento, última semana bancos y móvil, y aeropuerto"
+        >
+          <defs>
+            <linearGradient id="salidaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4A55A2" />
+              <stop offset="50%" stop-color="#0284C7" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="270" rx="18" fill="#F8FAFC" />
+          <rect x="115" y="92" width="730" height="6" rx="3" fill="url(#salidaGrad)" opacity="0.85" />
+
+          <!-- Etapa 1 -->
+          <g>
+            <rect x="50" y="24" width="140" height="26" rx="13" fill="#EEF2FF" />
+            <text x="120" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#4A55A2">30 DÍAS ANTES</text>
+            <circle cx="120" cy="95" r="22" fill="#4A55A2" />
+            <text x="120" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">1</text>
+            <text x="120" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Vivienda y Objetos</text>
+            <text x="120" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Aviso a sharehouse/dueño</text>
+            <text x="120" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Vender e-bike en Jimoty</text>
+            <text x="120" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">y turno Sodai Gomi</text>
+          </g>
+
+          <!-- Etapa 2 -->
+          <g>
+            <rect x="285" y="24" width="150" height="26" rx="13" fill="#DBEAFE" />
+            <text x="360" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">14 DÍAS ANTES</text>
+            <circle cx="360" cy="95" r="22" fill="#2563EB" />
+            <text x="360" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">2</text>
+            <text x="360" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Kuyakusho (Baja)</text>
+            <text x="360" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Tenshutsu Todoke</text>
+            <text x="360" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Cierre NHI + My Number</text>
+            <text x="360" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">+ Gensen Choshuhyo</text>
+          </g>
+
+          <!-- Etapa 3 -->
+          <g>
+            <rect x="525" y="24" width="150" height="26" rx="13" fill="#FEF3C7" />
+            <text x="600" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B45309">ÚLTIMA SEMANA</text>
+            <circle cx="600" cy="95" r="22" fill="#D97706" />
+            <text x="600" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">3</text>
+            <text x="600" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Bancos y Celular</text>
+            <text x="600" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Pasar yenes por Wise</text>
+            <text x="600" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Cerrar Yucho / Sony</text>
+            <text x="600" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Baja SIM + servicios</text>
+          </g>
+
+          <!-- Etapa 4 -->
+          <g>
+            <rect x="765" y="24" width="150" height="26" rx="13" fill="#DCFCE7" />
+            <text x="840" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">AEROPUERTO</text>
+            <circle cx="840" cy="95" r="22" fill="#059669" />
+            <text x="840" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">4</text>
+            <text x="840" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Migración Salida</text>
+            <text x="840" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Perforan Zairyu Card</text>
+            <text x="840" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">(o Re-entry si volvés)</text>
+            <text x="840" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Lump-sum desde afuera</text>
+          </g>
+
+          <rect x="32" y="220" width="896" height="34" rx="10" fill="#EEF2FF" />
+          <text x="480" y="242" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#37408A">
+            CLAVE FISCAL: Si salís con Tenshutsu antes del 31 de diciembre, evitás el Juminzei del año siguiente
+          </text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Secuencia recomendada para cerrar tu estadía en Japón sin multas, deudas municipales ni cuentas bloqueadas.
+      </figcaption>
+    </figure>
+
+    <ContentSection>
+      <h2>1. Cronograma de Cierre: 30 Días Antes, 14 Días Antes, Última Semana y Aeropuerto</h2>
+      <p>
+        El error más común al terminar una Working Holiday o estadía en Japón es dejar todo para los últimos dos días: los municipios cierran los fines de semana, el turno de basura pesada (<em>Sodai Gomi</em>) tarda entre 1 y 3 semanas y las sucursales de Yucho Bank atienden hasta las 16:00. Seguí esta hoja de ruta:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Ventana</th>
+              <th>Qué Hacer Exactamente</th>
+              <th>Por Qué en Ese Momento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>30 días antes</strong></td>
+              <td>
+                <ul class="bullet-list !my-0 text-sm">
+                  <li>Dar el preaviso formal de salida a tu sharehouse o inmobiliaria (muchos contratos exigen 30 días de aviso).</li>
+                  <li>Publicar tu bicicleta eléctrica, muebles o electrodomésticos en <strong>Jimoty / Mercari</strong> o reservar turno de <strong>Sodai Gomi</strong>.</li>
+                  <li>Pedir a tus empleadores el certificado anual de ingresos y retenciones (<em>Gensen Choshuhyo</em>) y tu número base de pensión (<em>Kiso Nenkin Bango</em>).</li>
+                </ul>
+              </td>
+              <td>Evitás penalidades de contrato por aviso tardío y no te quedás con una bici o colchón imposible de tirar el último día.</td>
+            </tr>
+            <tr>
+              <td><strong>14 días antes (al día previo)</strong></td>
+              <td>
+                <ul class="bullet-list !my-0 text-sm">
+                  <li>Ir al <em>Kuyakusho</em> a tramitar el <strong>Tenshutsu Todoke</strong> (aviso de mudanza al extranjero).</li>
+                  <li>Cerrar el <strong>Seguro Nacional de Salud (NHI)</strong> y abonar la cuota prorrateada hasta la fecha de viaje.</li>
+                  <li>Entregar / invalidar tu <strong>My Number Card</strong> (si tramitaste el plástico) y consultar si corresponde <em>Juminzei</em> o <em>Nozei Kanrinin</em>.</li>
+                </ul>
+              </td>
+              <td>La ventana legal del ayuntamiento para registrar salida al exterior abre exactamente 14 días antes de tu vuelo.</td>
+            </tr>
+            <tr>
+              <td><strong>Última semana</strong></td>
+              <td>
+                <ul class="bullet-list !my-0 text-sm">
+                  <li>Verificar que cobraste tu último sueldo, los pagos semanales de Uber Eats / Rocket Now y la devolución de depósito de vivienda.</li>
+                  <li>Transferir tus yenes a USD/EUR mediante <strong>Wise</strong> y cerrar tu cuenta de <strong>Yucho Bank / Sony Bank</strong>.</li>
+                  <li>Dar de baja tu línea móvil japonesa (Rakuten Mobile / Mobal / GTN) y servicios de luz/gas/agua/internet si tenías depto propio.</li>
+                </ul>
+              </td>
+              <td>Necesitás el banco abierto para cobrar tus últimos pagos y el celular japonés activo para recibir códigos SMS de confirmación de Wise/bancos.</td>
+            </tr>
+            <tr>
+              <td><strong>Día del vuelo (Aeropuerto)</strong></td>
+              <td>
+                <ul class="bullet-list !my-0 text-sm">
+                  <li>En migraciones de salida, entregar tu <strong>Zairyu Card</strong> si te vas definitivo (te la devuelven perforada).</li>
+                  <li>Guardar el pasaporte con sello de salida y la Zairyu Card perforada (sirven como prueba si pedís reembolso de pensión).</li>
+                </ul>
+              </td>
+              <td>Marcar por error el Permiso de Reingreso Especial cuando te vas definitivo puede dejar abierta tu residencia fiscal/municipal en ciertos registros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>2. Baja Municipal (Tenshutsu Todoke), Cierre de NHI y My Number en el Kuyakusho</h2>
+      <p>
+        Igual que al llegar fuiste una mañana al ayuntamiento de tu barrio (<em>Kuyakusho</em> o <em>Shiyakusho</em>), antes de irte tenés que pasar por el mismo edificio para cerrar tu empadronamiento. Llevá tu <strong>Zairyu Card, pasaporte, tarjeta del NHI y My Number Card</strong> (si sacaste la plástica).
+      </p>
+
+      <ol class="space-y-4 my-5 list-none pl-0">
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">1</span>
+          <div>
+            <strong>Aviso de Mudanza al Extranjero (<em>Kaigai Tenshutsu Todoke</em>):</strong> Completás el formulario indicando como destino el país al que viajás y la fecha exacta de tu vuelo de salida. El empleado sella la baja programada en el padrón municipal (<em>Juminhyo</em>).
+          </div>
+        </li>
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">2</span>
+          <div>
+            <strong>Devolución y cierre del Seguro Nacional de Salud (NHI / <em>Kokumin Kenko Hoken</em>):</strong> Pasás al mostrador de salud en el mismo edificio con tu credencial de papel/plástico (o si usabas Myna Hokensho, avisás el cierre). Te recalculan la cuota hasta el día anterior a tu partida y pagás el saldo final ahí mismo o en el konbini para quedar en ¥0.
+          </div>
+        </li>
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">3</span>
+          <div>
+            <strong>My Number Card y nota de número:</strong> Si tramitaste la tarjeta plástica de My Number, la entregás en ventanilla para su baja oficial (muchos municipios te la devuelven perforada con un sello de invalidación; si algún día volvés a vivir en Japón, te reasignan exactamente el mismo número de 12 dígitos).
+          </div>
+        </li>
+      </ol>
+
+      <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-6 my-6 border-2 border-slate-800">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+          📱 Frase rápida para mostrar en el mostrador del Kuyakusho
+        </div>
+        <p lang="ja" class="!text-white text-xl sm:text-2xl font-extrabold !mb-1">
+          海外へ転出届を出したいです。国民健康保険も脱退手続きをお願いします。
+        </p>
+        <p class="!text-amber-300 text-xs sm:text-sm font-bold !mb-1">
+          🗣️ Kaigai e tenshutsu todoke o dashitai desu. Kokumin Kenkō Hoken mo dattai tetsuzuki o onegaishimasu.
+        </p>
+        <p class="!text-slate-300 text-xs !mb-0">
+          “Quiero presentar el aviso de mudanza al extranjero (Tenshutsu Todoke) y tramitar también la baja del Seguro Nacional de Salud.”
+        </p>
+      </div>
+
+      <CalloutBox type="trampa" title="La fecha clave del 1 de enero y el Representante Fiscal (Nozei Kanrinin)">
+        <p>
+          Como explicamos en nuestra{' '}
+          <a href="/impuestos" class="font-bold underline hover:text-red-900">guía de impuestos en Japón</a>, el <strong>Juminzei</strong> se liquida a quien figure empadronado el <strong>1 de enero</strong>. Si presentás el <em>Tenshutsu Todoke</em> y viajás <strong>antes del 31 de diciembre</strong>, evitás que se genere la factura de junio del año siguiente. Si ya estuviste en Japón el 1 de enero (por ejemplo, terminás tu visa en marzo o mayo) o te queda pendiente presentar el <em>Kakutei Shinkoku</em> de Uber Eats, consultá en ventanilla para pagar por adelantado o designar un representante fiscal (<em>Nozei Kanrinin</em>) antes de subir al avión.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>3. Bancos (Yucho / Sony Bank), Línea Móvil y Entrega de Zairyu Card en Migración</h2>
+      <p>
+        El orden entre banco, celular y aeropuerto importa: si cerrás el teléfono antes de mover tu plata por Wise, te podés quedar sin recibir un SMS de verificación; si cerrás el banco antes de tu último pago de Uber Eats o baito, la transferencia rebota.
+      </p>
+
+      <h3>A. Cierre de Yucho Bank y Sony Bank (en el orden correcto)</h3>
+      <ul class="check-list">
+        <li>
+          <strong>1. Esperá los últimos depósitos:</strong> Confirmá que entraron tu último sueldo de baito/fábrica, los pagos semanales de Uber Eats / Rocket Now y la devolución del depósito de vivienda.
+        </li>
+        <li>
+          <strong>2. Transferí tus ahorros vía Wise:</strong> Mové tus yenes desde Yucho/Sony hacia Wise (o convertilos a USD/EUR antes de viajar). Recordá que para verificar cualquier movimiento final podés necesitar tu My Number y teléfono japonés activos.
+        </li>
+        <li>
+          <strong>3. Cerrá la cuenta formalmente:</strong> En <strong>Yucho Bank</strong> vas a cualquier sucursal presencial (hasta las 16:00) con tu libreta (<em>Tsucho</em>), Cash Card, Zairyu Card, pasaporte y Hanko (si usaste sello) y pedís <em>Kōza kaiyaku</em> (cierre de cuenta); te entregan el saldo residual en efectivo al instante. En <strong>Sony Bank</strong> podés gestionar el cierre desde su banca web/soporte en inglés una vez que el saldo quede en ¥0 y no tengas débitos pendientes.
+        </li>
+      </ul>
+
+      <h3>B. Baja de línea móvil japonesa (Rakuten Mobile / Mobal / GTN)</h3>
+      <p>
+        No dejes la SIM activa pagando cuotas mensuales en una tarjeta extranjera: cuando ya no necesites códigos SMS de bancos o apps japonesas (por lo general 2–3 días antes de volar o el mismo día usando Wi-Fi), iniciá la baja online desde <strong>my Rakuten Mobile</strong> (o en el portal de Mobal/GTN). En Rakuten Mobile la cancelación se procesa al instante sin multa de permanencia y te cobran únicamente el ciclo corrido.
+      </p>
+
+      <h3>C. Aeropuerto: Salida Definitiva vs. Permiso de Reingreso Especial</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Tu Situación al Pasar Migraciones</th>
+              <th>Qué Tenés que Hacer en el Control</th>
+              <th>Qué Pasa con tu Zairyu Card y Visa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Salida Definitiva (terminaste tu etapa)</strong></td>
+              <td>NO marques el Permiso de Reingreso Especial en la tarjeta de embarque. Avisale al oficial: <em>"Final departure / Not coming back"</em> y entregá tu Zairyu Card.</td>
+              <td>El oficial <strong>perfora un agujero en la Zairyu Card</strong>, cancela tu estatus de residencia en el sistema y te devuelve la tarjeta perforada como comprobante.</td>
+            </tr>
+            <tr>
+              <td><strong>Viajás y volvés con la MISMA visa vigente</strong></td>
+              <td>Completá el formulario <strong>Special Re-entry Permit (<em>Minashi Sainyukoku Kyoka</em>)</strong> en el aeropuerto antes de migraciones y conservá tu Zairyu Card contigo.</td>
+              <td>Tu visa y domicilio siguen activos siempre que regreses dentro de 1 año (y antes de que venza tu Zairyu Card).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="tip" title="Conservá tu pasaporte sellado y la Zairyu Card perforada">
+        <p>
+          Si en algún momento querés tramitar el reembolso de pensión o demostrar en otra embajada que saliste legalmente de Japón en fecha, esa Zairyu Card perforada junto al sello de salida de tu pasaporte son tu respaldo oficial.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection>
+      <h2>4. Reembolso Parcial de Pensión (Dattai Ichijikin / Lump-sum Withdrawal)</h2>
+      <p>
+        Si durante tu estadía en Japón trabajaste con aportes efectivos a la pensión pública (ya sea pagando boletas de <strong>Kokumin Nenkin</strong> o mediante descuentos en recibo de sueldo de <strong>Kosei Nenkin</strong>) durante <strong>6 meses o más</strong>, al irte definitivamente podés reclamar un reembolso parcial llamado <strong>Dattai Ichijikin (Lump-sum Withdrawal Payment)</strong>.
+      </p>
+
+      <CalloutBox type="trampa" title="Atención: los meses con exención Menjo NO suman para el reembolso">
+        <p>
+          Si tramitaste la exención total por bajos ingresos (<em>Zengaku Menjo</em>) y pagaste ¥0 por mes, no hay aportes para devolver. El reembolso aplica únicamente cuando aportaste efectivamente <strong>6 meses o más</strong> (hasta un máximo de 60 meses / 5 años).
+        </p>
+      </CalloutBox>
+
+      <h3>Requisitos y paso a paso para cobrarlo desde el exterior</h3>
+      <ul class="check-list">
+        <li><strong>Plazo máximo:</strong> Tenés hasta <strong>2 años después de tu salida de Japón</strong> (fecha en que dejaste de tener domicilio registrado) para presentar la solicitud ante el <em>Japan Pension Service</em>.</li>
+        <li><strong>Condición previa obligatoria:</strong> Haber realizado el <strong>Tenshutsu Todoke</strong> en tu municipio y no tener domicilio vigente en Japón al momento de enviar el trámite.</li>
+        <li>
+          <strong>Documentación a enviar por correo postal al Japan Pension Service (en Tokio):</strong>
+          <ul class="bullet-list !my-2">
+            <li>Formulario oficial de <em>Claim for the Lump-sum Withdrawal Payments</em> (descargable en PDF bilingüe inglés/japonés).</li>
+            <li>Copia de las páginas del pasaporte con tus datos, foto y el <strong>sello oficial de salida de Japón</strong> (si pasaste por puertas automáticas sin sello, pedile siempre el sello físico al oficial detrás de las puertas en el aeropuerto).</li>
+            <li>Tu libreta o aviso con el número básico de pensión (<em>Kiso Nenkin Bango</em>).</li>
+            <li>Certificado o comprobante bancario de tu cuenta receptora fuera de Japón (o cuenta multidivisa compatible como Wise según las instrucciones vigentes del formulario, con sello/certificado del banco si aplica).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Recuperar el 20.42% retenido en Kosei Nenkin:</strong> Si aportaste en empresa privada (<em>Kosei Nenkin</em>), al reembolso le retienen automáticamente un <strong>20.42%</strong> de impuesto a la renta. Si antes de irte designaste un residente de confianza en Japón como tu <strong>Tax Representative (<em>Nozei Kanrinin</em>)</strong> ante la oficina fiscal, ese representante puede pedir la devolución de ese 20.42% cuando te llegue la carta de liquidación del pago.
+        </li>
+      </ul>
+
+      <p>
+        Podés ver la comparativa completa entre pedir <em>Menjo</em> vs. aportar para <em>Lump-sum Withdrawal</em> en nuestra{' '}
+        <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de impuestos y pensión en Japón (/impuestos)</a>.
+      </p>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Irse de Japón"
+      subtitle="Dudas reales sobre el Tenshutsu Todoke, el cierre de Yucho Bank, la Zairyu Card en el aeropuerto y el reembolso de pensión."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Salida Definitiva de Japón (Tenshutsu, Bancos y Pensión)"
+      title="¿Estás por irte de Japón o encadenar otra Working Holiday como Alemania?"
+      description="Si querés revisar tu cronograma de cierre para no dejar deudas en el Kuyakusho, preparar tu carpeta para Alemania desde Tokio o revisar qué hacer con tu banco y pensión, escribime directo."
+      whatsappLabel="Consultar mi salida de Japón por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Japan Pension Service & Immigration Services Agency"
+      officialSourceUrl="https://www.nenkin.go.jp/international/japanese-system/withdrawalpayment/payment.html"
+    />
+  </main>
+</BaseLayout>

@@ -1,0 +1,491 @@
+---
+const WHATSAPP_NUMBER = '543513592220';
+const COMMUNITY_GROUP_URL = 'https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC';
+const UBER_REFERRAL_URL = 'https://www.uber.com/signup/drive/deliver/?invite_code=feb9dev7fcyx';
+const ROCKET_REFERRAL_URL = 'https://rocketnowdriver.app.link/kwKqEa2Lt0b';
+---
+
+<section
+  id="activar-uber"
+  data-toc-ignore
+  class="bg-white rounded-[24px] border-2 border-emerald-500 shadow-[0_14px_40px_rgba(5,150,105,0.12)] overflow-hidden mb-8"
+>
+  <div
+    class="px-6 py-6 sm:px-9 sm:py-7 text-white"
+    style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
+        🔥 Activación 1 a 1 Gratis · Sin compromiso
+      </span>
+      <span
+        id="uberProgressPill"
+        class="inline-flex items-center bg-emerald-950/60 border border-emerald-300/40 text-emerald-100 px-3 py-1 rounded-full text-xs font-extrabold tabular-nums"
+      >
+        0 / 4 respondidos
+      </span>
+    </div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
+      Activá tu cuenta de Uber Eats en Japón con acompañamiento 1 a 1 gratuito — sin compromiso
+    </h2>
+    <p class="text-sm sm:text-base text-emerald-50/95 max-w-3xl leading-relaxed">
+      Respondé estos 4 pasos rápidos para validar tu punto de partida. Si ya estás en Japón o aterrizás pronto, se desbloquea el acceso directo por WhatsApp con Agus para revisar tus documentos antes de subirlos y evitar rechazos.
+    </p>
+  </div>
+
+  <div class="p-6 sm:p-9 space-y-7" id="uberQualifierRoot">
+    <!-- Paso 1 -->
+    <fieldset class="space-y-3 border-0 p-0 m-0" data-step-group="situacion">
+      <legend class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2.5 mb-2">
+        <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+          1
+        </span>
+        <span>¿Cuál es tu situación actual?</span>
+      </legend>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button
+          type="button"
+          data-step="situacion"
+          data-value="Ya estoy en Japón con Zairyu Card"
+          data-qualified="true"
+          aria-pressed="false"
+          class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+        >
+          <span class="block font-extrabold text-ink mb-0.5">Ya estoy en Japón con Zairyu Card</span>
+          <span class="block text-xs text-slate-500 font-medium">Listo para tramitar o activar esta semana</span>
+        </button>
+
+        <button
+          type="button"
+          data-step="situacion"
+          data-value="Aterrizo en menos de 30 días"
+          data-qualified="true"
+          aria-pressed="false"
+          class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+        >
+          <span class="block font-extrabold text-ink mb-0.5">Aterrizo en menos de 30 días</span>
+          <span class="block text-xs text-slate-500 font-medium">Con pasaje confirmado y visa lista</span>
+        </button>
+
+        <button
+          type="button"
+          data-step="situacion"
+          data-value="Todavía estoy planificando / averiguando"
+          data-qualified="false"
+          aria-pressed="false"
+          class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-amber-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+        >
+          <span class="block font-extrabold text-ink mb-0.5">Todavía estoy planificando / averiguando</span>
+          <span class="block text-xs text-slate-500 font-medium">Aún no tengo fecha de llegada próxima</span>
+        </button>
+      </div>
+    </fieldset>
+
+    <!-- Panel para curiosos / planificación temprana -->
+    <div
+      id="uberNotQualifiedBox"
+      class="hidden rounded-2xl bg-indigo-50/80 border-2 border-indigo-200 p-6 sm:p-7"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="flex items-start gap-3.5 mb-4">
+        <span class="text-2xl leading-none shrink-0" aria-hidden="true">🧭</span>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-primary-dark mb-1.5">
+            ¡Qué bueno que estés planificando tu viaje con tiempo!
+          </h3>
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+            El acompañamiento <strong>1 a 1 por WhatsApp</strong> está reservado exclusivamente para quienes <strong>ya están en Japón o aterrizan en menos de 30 días</strong>, así podemos dedicarle foco real a revisar Zairyu Card, banco, teléfono y alta sin trabas. Mientras preparás tu viaje, tenés todo gratis en estas guías y en el grupo general:
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a
+          href="/working-holiday"
+          class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-4 py-3.5 rounded-xl text-sm text-center"
+        >
+          ✈️ Guía Working Holiday
+        </a>
+        <a
+          href="/tramites"
+          class="inline-flex items-center justify-center gap-2 bg-white hover:bg-indigo-100/70 text-primary border border-primary/30 font-bold px-4 py-3.5 rounded-xl text-sm text-center"
+        >
+          🏦 Revisar Trámites Día 1
+        </a>
+        <a
+          href={COMMUNITY_GROUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-4 py-3.5 rounded-xl text-sm text-center"
+        >
+          💬 Grupo WhatsApp Comunidad
+        </a>
+      </div>
+    </div>
+
+    <!-- Pasos 2, 3 y 4 -->
+    <div id="uberRemainingSteps" class="space-y-7 transition-opacity duration-200">
+      <!-- Paso 2 -->
+      <fieldset class="space-y-3 border-0 p-0 m-0" data-step-group="requisitos">
+        <legend class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2.5 mb-2">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+            2
+          </span>
+          <span>¿Cómo venís con los requisitos base?</span>
+        </legend>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            type="button"
+            data-step="requisitos"
+            data-value="Ya tengo Zairyu Card + cuenta bancaria (Yucho/Sony)"
+            aria-pressed="false"
+            class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+          >
+            Ya tengo Zairyu Card + cuenta bancaria (Yucho/Sony)
+          </button>
+
+          <button
+            type="button"
+            data-step="requisitos"
+            data-value="Me falta la cuenta bancaria o teléfono"
+            aria-pressed="false"
+            class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+          >
+            Me falta la cuenta bancaria o teléfono
+          </button>
+
+          <button
+            type="button"
+            data-step="requisitos"
+            data-value="Todavía no hice trámites"
+            aria-pressed="false"
+            class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+          >
+            Todavía no hice trámites
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Paso 3 -->
+      <fieldset class="space-y-3 border-0 p-0 m-0" data-step-group="ciudad">
+        <legend class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2.5 mb-2">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+            3
+          </span>
+          <span>¿En qué ciudad vas a repartir?</span>
+        </legend>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button
+            type="button"
+            data-step="ciudad"
+            data-value="Tokio"
+            aria-pressed="false"
+            class="uber-opt-btn text-center rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-bold text-sm text-ink"
+          >
+            Tokio
+          </button>
+          <button
+            type="button"
+            data-step="ciudad"
+            data-value="Osaka"
+            aria-pressed="false"
+            class="uber-opt-btn text-center rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-bold text-sm text-ink"
+          >
+            Osaka
+          </button>
+          <button
+            type="button"
+            data-step="ciudad"
+            data-value="Nagoya / Fukuoka"
+            aria-pressed="false"
+            class="uber-opt-btn text-center rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-bold text-sm text-ink"
+          >
+            Nagoya / Fukuoka
+          </button>
+          <button
+            type="button"
+            data-step="ciudad"
+            data-value="Otra ciudad"
+            aria-pressed="false"
+            class="uber-opt-btn text-center rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-bold text-sm text-ink"
+          >
+            Otra ciudad
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Paso 4 -->
+      <fieldset class="space-y-3 border-0 p-0 m-0" data-step-group="movilidad">
+        <legend class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2.5 mb-2">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+            4
+          </span>
+          <span>¿Qué movilidad tenés pensada?</span>
+        </legend>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            type="button"
+            data-step="movilidad"
+            data-value="Bicicleta eléctrica (alquiler mensual)"
+            aria-pressed="false"
+            class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+          >
+            Bicicleta eléctrica (alquiler mensual)
+          </button>
+          <button
+            type="button"
+            data-step="movilidad"
+            data-value="Bicicleta eléctrica (comprar usada)"
+            aria-pressed="false"
+            class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+          >
+            Bicicleta eléctrica (comprar usada)
+          </button>
+          <button
+            type="button"
+            data-step="movilidad"
+            data-value="Bicicleta común / Moto"
+            aria-pressed="false"
+            class="uber-opt-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all cursor-pointer font-semibold text-sm text-ink leading-snug"
+          >
+            Bicicleta común / Moto
+          </button>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Aviso de pasos pendientes -->
+    <div
+      id="uberPendingHint"
+      class="rounded-2xl bg-slate-50 border border-slate-200 px-5 py-4 text-sm text-ink-muted flex items-center gap-3"
+    >
+      <span class="text-lg shrink-0" aria-hidden="true">👇</span>
+      <span id="uberPendingText">
+        Elegí las 4 opciones arriba para habilitar el WhatsApp directo 1 a 1 con Agus y los accesos de registro.
+      </span>
+    </div>
+
+    <!-- Panel calificado -->
+    <div
+      id="uberQualifiedBox"
+      class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-6 sm:p-7 space-y-5"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 bg-emerald-600 text-white px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+          ✅ ¡Perfil listo para activar!
+        </div>
+        <span class="text-xs font-bold text-emerald-800">Acompañamiento 1 a 1 sin costo</span>
+      </div>
+
+      <p class="text-sm sm:text-base text-emerald-950 leading-relaxed">
+        Tu perfil califica para el acompañamiento gratuito. Tocá el botón de WhatsApp para mandarle tus 4 datos a Agus y coordinar el orden exacto de alta para que no te rechacen la verificación.
+      </p>
+
+      <div id="uberSummaryChips" class="flex flex-wrap gap-2"></div>
+
+      <div id="uberPrepNote" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed">
+        <strong>Tip clave antes de abrir las apps:</strong> Como todavía te faltan trámites base, <strong>no subas documentos incompletos todavía</strong>. Escribile primero a Agus así ordenamos Zairyu Card + teléfono 070/080/090 + Yucho Bank siguiendo{' '}
+        <a href="/tramites" class="font-bold underline text-amber-900">la ruta Día 1–14</a>.
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          id="uberWhatsappBtn"
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-6 py-4 rounded-xl shadow-md text-sm sm:text-base text-center"
+        >
+          <span aria-hidden="true">💬</span>
+          <span>Hablar 1 a 1 con Agus por WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="bg-white/95 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+          <strong class="text-emerald-900">Transparencia total — ¿Por qué este acompañamiento es 100% gratis?</strong>{' '}
+          Si te registrás usando nuestros links oficiales de referido (sin ningún costo extra para vos), las plataformas nos reconocen un bono por activación cuando completás tus primeros pedidos. Eso financia nuestro tiempo de soporte 1 a 1 en español para que arranques sin bloqueos.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a
+            href={UBER_REFERRAL_URL}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-[#06C167] hover:bg-[#05a858] text-white font-extrabold px-4 py-3 rounded-xl text-sm text-center"
+          >
+            🚴 Alta oficial Uber Eats (Referido) ↗
+          </a>
+          <a
+            href={ROCKET_REFERRAL_URL}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-[#FF4B2B] hover:bg-[#e03d1f] text-white font-extrabold px-4 py-3 rounded-xl text-sm text-center"
+          >
+            🚀 Alta oficial Rocket Now (Referido) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('uberQualifierRoot');
+    if (!root) return;
+
+    const progressPill = document.getElementById('uberProgressPill');
+    const notQualifiedBox = document.getElementById('uberNotQualifiedBox');
+    const remainingSteps = document.getElementById('uberRemainingSteps');
+    const pendingHint = document.getElementById('uberPendingHint');
+    const pendingText = document.getElementById('uberPendingText');
+    const qualifiedBox = document.getElementById('uberQualifiedBox');
+    const summaryChips = document.getElementById('uberSummaryChips');
+    const prepNote = document.getElementById('uberPrepNote');
+    const whatsappBtn = document.getElementById('uberWhatsappBtn');
+
+    const state = {
+      situacion: null,
+      qualified: null,
+      requisitos: null,
+      ciudad: null,
+      movilidad: null,
+    };
+
+    const buttons = Array.from(root.querySelectorAll('.uber-opt-btn'));
+
+    const applyButtonStyles = (btn, isSelected, isNegativeOption) => {
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      btn.classList.remove(
+        'border-slate-200',
+        'bg-slate-50/70',
+        'border-emerald-600',
+        'bg-emerald-50',
+        'ring-2',
+        'ring-emerald-200',
+        'border-amber-500',
+        'bg-amber-50',
+        'ring-amber-200'
+      );
+
+      if (!isSelected) {
+        btn.classList.add('border-slate-200', 'bg-slate-50/70');
+        return;
+      }
+
+      if (isNegativeOption) {
+        btn.classList.add('border-amber-500', 'bg-amber-50', 'ring-2', 'ring-amber-200');
+      } else {
+        btn.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+      }
+    };
+
+    const updateUI = () => {
+      const answeredCount = ['situacion', 'requisitos', 'ciudad', 'movilidad'].filter(
+        (key) => Boolean(state[key])
+      ).length;
+
+      if (progressPill) {
+        progressPill.textContent = `${answeredCount} / 4 respondidos`;
+      }
+
+      if (state.situacion && state.qualified === false) {
+        if (notQualifiedBox) notQualifiedBox.classList.remove('hidden');
+        if (qualifiedBox) qualifiedBox.classList.add('hidden');
+        if (pendingHint) pendingHint.classList.add('hidden');
+        if (remainingSteps) remainingSteps.classList.add('opacity-50');
+        return;
+      }
+
+      if (notQualifiedBox) notQualifiedBox.classList.add('hidden');
+      if (remainingSteps) remainingSteps.classList.remove('opacity-50');
+
+      const allComplete =
+        state.qualified === true &&
+        Boolean(state.situacion) &&
+        Boolean(state.requisitos) &&
+        Boolean(state.ciudad) &&
+        Boolean(state.movilidad);
+
+      if (!allComplete) {
+        if (qualifiedBox) qualifiedBox.classList.add('hidden');
+        if (pendingHint) pendingHint.classList.remove('hidden');
+        if (pendingText) {
+          pendingText.textContent =
+            answeredCount === 0
+              ? 'Elegí las 4 opciones arriba para habilitar el WhatsApp directo 1 a 1 con Agus y los accesos de registro.'
+              : `Completaste ${answeredCount} de 4 pasos. Respondé los restantes para desbloquear el contacto directo 1 a 1 con Agus.`;
+        }
+        return;
+      }
+
+      if (pendingHint) pendingHint.classList.add('hidden');
+      if (qualifiedBox) qualifiedBox.classList.remove('hidden');
+
+      if (prepNote) {
+        const needsPrep = state.requisitos !== 'Ya tengo Zairyu Card + cuenta bancaria (Yucho/Sony)';
+        prepNote.classList.toggle('hidden', !needsPrep);
+      }
+
+      if (summaryChips) {
+        summaryChips.innerHTML = '';
+        const items = [
+          `📍 ${state.ciudad}`,
+          `🪪 ${state.situacion}`,
+          `🏦 ${state.requisitos}`,
+          `🚲 ${state.movilidad}`,
+        ];
+        items.forEach((label) => {
+          const span = document.createElement('span');
+          span.className =
+            'inline-flex items-center bg-white border border-emerald-300 text-emerald-950 px-3 py-1 rounded-full text-xs font-bold';
+          span.textContent = label;
+          summaryChips.appendChild(span);
+        });
+      }
+
+      if (whatsappBtn) {
+        const message = [
+          'Hola Agus! Completé el calificador en Te Ayudo Japón y quiero activar mi cuenta de Uber Eats con el acompañamiento 1 a 1 gratuito:',
+          `• Situación: ${state.situacion}`,
+          `• Requisitos: ${state.requisitos}`,
+          `• Ciudad: ${state.ciudad}`,
+          `• Movilidad: ${state.movilidad}`,
+          '¿Cómo coordinamos los pasos?',
+        ].join('\n');
+        whatsappBtn.setAttribute(
+          'href',
+          `https://wa.me/543513592220?text=${encodeURIComponent(message)}`
+        );
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const step = btn.getAttribute('data-step');
+        const value = btn.getAttribute('data-value');
+        if (!step || !value) return;
+
+        state[step] = value;
+        if (step === 'situacion') {
+          state.qualified = btn.getAttribute('data-qualified') === 'true';
+        }
+
+        buttons
+          .filter((b) => b.getAttribute('data-step') === step)
+          .forEach((b) => {
+            const isSelected = b === btn;
+            const isNegative = step === 'situacion' && b.getAttribute('data-qualified') === 'false';
+            applyButtonStyles(b, isSelected, isNegative);
+          });
+
+        updateUI();
+      });
+    });
+
+    updateUI();
+  })();
+</script>

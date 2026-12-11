@@ -4,10 +4,24 @@ import FlagIcon, { type FlagCode } from '../components/FlagIcon.astro';
 
 const guides = [
   {
+    href: '/trabajo',
+    icon: '🚴',
+    title: 'Trabajo y Uber Eats',
+    description: 'Activá Uber Eats, Rocket Now y Wolt con acompañamiento 1 a 1 gratis + baitos, fábricas Yakin y Resort Baito.',
+    featured: true,
+    badge: '🔥 Activación 1 a 1 Gratis',
+  },
+  {
     href: '/working-holiday',
     icon: '✈️',
     title: 'Working Holiday',
     description: 'Requisitos 2026, formularios traducidos y cómo aplicar sin errores.',
+  },
+  {
+    href: '/tramites',
+    icon: '🏦',
+    title: 'Trámites Día 1',
+    description: 'Zairyu, My Number, Modo Ventanilla en japonés y cuenta en Yucho Bank.',
   },
   {
     href: '/alojamiento',
@@ -16,16 +30,16 @@ const guides = [
     description: 'Alquileres sin garante ni "Key Money". Inmobiliarias para extranjeros.',
   },
   {
-    href: '/trabajo',
-    icon: '🚴',
-    title: 'Trabajo y Uber',
-    description: 'Estrategia de ingresos semanales y empleos en fábricas (Yakin).',
+    href: '/presupuesto',
+    icon: '💰',
+    title: 'Costo de Vida',
+    description: 'Calculadora interactiva de presupuesto, súper Hangaku y ahorro en Japón.',
   },
   {
-    href: '/tramites',
-    icon: '🏦',
-    title: 'Trámites Día 1',
-    description: 'Zairyu, My Number y cuenta en Yucho Bank. El paso a paso.',
+    href: '/impuestos',
+    icon: '🧾',
+    title: 'Impuestos y Pensión',
+    description: 'Retención 20.42%, Juminzei Año 2, Uber Eats (Kakutei Shinkoku) y Furusato Nozei.',
   },
   {
     href: '/transporte',
@@ -40,16 +54,10 @@ const guides = [
     description: 'Hospitales con staff en español y seguro nacional (NHI).',
   },
   {
-    href: '/presupuesto',
-    icon: '💰',
-    title: 'Costo de Vida',
-    description: 'Presupuesto real para Tokio y Osaka. Precios del súper y ahorro.',
-  },
-  {
-    href: '/impuestos',
-    icon: '🧾',
-    title: 'Impuestos y Pensión',
-    description: 'Retención 20.42%, Juminzei Año 2, Uber Eats (Kakutei Shinkoku) y Furusato Nozei.',
+    href: '/irse-de-japon',
+    icon: '🧳',
+    title: 'Irse de Japón',
+    description: 'Checklist de salida definitiva: Tenshutsu, bancos, Zairyu Card y reembolso de pensión.',
   },
   {
     href: '/wh-alemania',
@@ -150,6 +158,44 @@ const services = [
       </div>
     </header>
 
+    <section class="px-6 -mt-4 pb-8">
+      <div class="max-w-[1100px] mx-auto">
+        <div
+          class="rounded-[26px] p-7 sm:p-10 text-white shadow-[0_18px_45px_rgba(6,78,59,0.18)] border border-emerald-400/40 relative overflow-hidden"
+          style="background: linear-gradient(135deg, #064E3B 0%, #047857 52%, #0F766E 100%);"
+        >
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-emerald-50 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+                🔥 Acompañamiento 1 a 1 Gratis · Sin compromiso
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3 text-white">
+                ¿Recién llegaste a Japón y querés empezar a facturar esta semana?
+              </h2>
+              <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed">
+                Te guiamos paso a paso y sin costo para activar tu cuenta de <strong>Uber Eats, Rocket Now y Wolt</strong> sin rechazos de verificación, elegir la bicicleta eléctrica correcta y generar ingresos semanales desde los primeros días sin necesitar japonés avanzado.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <a
+                href="/trabajo#activar-uber"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-7 py-4 rounded-xl shadow-lg text-sm sm:text-base text-center hover:-translate-y-0.5"
+              >
+                <span>Activar Uber Eats 1 a 1 Gratis →</span>
+              </a>
+              <a
+                href="/tramites"
+                class="inline-flex items-center justify-center gap-2 bg-emerald-950/45 hover:bg-emerald-950/65 text-white border border-white/30 font-bold px-6 py-3 rounded-xl text-xs sm:text-sm text-center"
+              >
+                ¿Todavía sin banco o SIM? Ver Trámites Día 1
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="guias" class="py-16 sm:py-20 px-6">
       <div class="max-w-[1100px] mx-auto">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-12">
@@ -160,13 +206,25 @@ const services = [
             <a
               href={guide.href}
               class:list={[
-                'rounded-[20px] p-8 flex flex-col text-inherit transition-all duration-300 hover:-translate-y-2 hover:shadow-xl',
-                guide.highlight
-                  ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
-                  : 'bg-white border border-slate-200/80 hover:border-primary',
+                'rounded-[20px] p-8 flex flex-col text-inherit transition-all duration-300 hover:-translate-y-2 hover:shadow-xl relative',
+                guide.featured
+                  ? 'border-2 border-emerald-500 bg-gradient-to-br from-emerald-50/80 via-white to-white shadow-md hover:border-emerald-600'
+                  : guide.highlight
+                    ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
+                    : 'bg-white border border-slate-200/80 hover:border-primary',
               ]}
             >
-              <div class="text-4xl mb-5 bg-[#EEF2FF] w-16 h-16 flex items-center justify-center rounded-2xl">
+              {guide.badge && (
+                <span class="self-start inline-flex items-center gap-1 bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-4 shadow-xs">
+                  {guide.badge}
+                </span>
+              )}
+              <div
+                class:list={[
+                  'text-4xl mb-5 w-16 h-16 flex items-center justify-center rounded-2xl',
+                  guide.featured ? 'bg-emerald-100' : 'bg-[#EEF2FF]',
+                ]}
+              >
                 {guide.icon}
               </div>
               <h3 class="text-xl font-bold text-ink mb-2">{guide.title}</h3>

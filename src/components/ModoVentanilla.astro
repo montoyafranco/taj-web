@@ -1,0 +1,189 @@
+---
+interface VentanillaCard {
+  id: string;
+  tag: string;
+  title: string;
+  japaneseMain: string;
+  romaji: string;
+  japaneseExtra?: string;
+  spanishMeaning: string;
+  copyText: string;
+  variant?: 'default' | 'alert';
+}
+
+const cards: VentanillaCard[] = [
+  {
+    id: 'jumin-toroku',
+    tag: 'Kuyakusho · Ventanilla 1',
+    title: 'Registro de domicilio (住民登録 / Jūmin tōroku)',
+    japaneseMain: '住民登録（転入届）をお願いします。',
+    romaji: 'Jūmin tōroku (Tennyū todoke) o onegaishimasu.',
+    japaneseExtra: 'マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
+    spanishMeaning:
+      '“Quiero registrar mi domicilio (Tennyu Todoke). Por favor, deme 2 Juminhyo con My Number impreso y 1 sin My Number.”',
+    copyText:
+      '住民登録（転入届）をお願いします。マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
+  },
+  {
+    id: 'nhi',
+    tag: 'Kuyakusho · Ventanilla Salud',
+    title: 'Inscripción al Seguro Nacional de Salud (国民健康保険)',
+    japaneseMain: '国民健康保険に加入したいです。',
+    romaji: 'Kokumin Kenkō Hoken ni kanyū shitai desu.',
+    japaneseExtra: '去年は日本に住んでいなかったので、日本での収入はありません。',
+    spanishMeaning:
+      '“Quiero inscribirme en el Seguro Nacional de Salud (NHI). El año pasado no vivía en Japón, así que no tuve ingresos en Japón.”',
+    copyText:
+      '国民健康保険に加入したいです。去年は日本に住んでいなかったので、日本での収入はありません。',
+  },
+  {
+    id: 'nenkin-menjo',
+    tag: 'Kuyakusho · Ventanilla Pensión',
+    title: 'Exención de pensión por bajos ingresos (国民年金免除申請)',
+    japaneseMain: '国民年金の免除申請をお願いします。',
+    romaji: 'Kokumin Nenkin no Menjo shinsei o onegaishimasu.',
+    japaneseExtra: '来日したばかりで、昨年の日本での所得がありません。',
+    spanishMeaning:
+      '“Solicito la exención de la Pensión Nacional (Menjo). Acabo de llegar y no tuve ingresos en Japón el año pasado.”',
+    copyText:
+      '国民年金の免除申請をお願いします。来日したばかりで、昨年の日本での所得がありません。',
+  },
+  {
+    id: 'yucho-bank',
+    tag: 'Sucursal Yucho Bank (JP Post)',
+    title: 'Apertura de cuenta bancaria en Yucho Bank (新規口座開設)',
+    japaneseMain: '新規口座開設をお願いします。',
+    romaji: 'Shinki kōza kaisetsu o onegaishimasu.',
+    japaneseExtra: 'ワーキングホリデーで、アルバイトや配達の給料受取用です。',
+    spanishMeaning:
+      '“Quiero abrir una cuenta bancaria nueva. Tengo Working Holiday y es para recibir pagos de baito o delivery.”',
+    copyText:
+      '新規口座開設をお願いします。ワーキングホリデーで、アルバイトや配達の給料受取用です。',
+  },
+  {
+    id: 'nhk',
+    tag: 'Puerta de tu casa · Cobrador NHK',
+    title: 'Respuesta ante cobradores de NHK (テレビはありません)',
+    japaneseMain: 'テレビはありません。契約しません。',
+    romaji: 'Terebi wa arimasen. Keiyaku shimasen.',
+    japaneseExtra: 'ワンセグ付きの機器もありません。失礼します。',
+    spanishMeaning:
+      '“No tengo televisor. No voy a firmar contrato. Tampoco tengo dispositivos con sintonizador 1Seg. Con permiso.”',
+    copyText: 'テレビはありません。契約しません。',
+    variant: 'alert',
+  },
+];
+---
+
+<div id="modo-ventanilla-cards" class="space-y-4 mt-5">
+  {cards.map((card) => (
+    <article
+      class:list={[
+        'rounded-2xl p-5 sm:p-7 border-2 shadow-xs transition-colors',
+        card.variant === 'alert'
+          ? 'bg-slate-950 text-white border-amber-400'
+          : 'bg-slate-950 text-white border-slate-800',
+      ]}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class:list={[
+              'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full',
+              card.variant === 'alert'
+                ? 'bg-amber-400 text-slate-950'
+                : 'bg-indigo-500/30 border border-indigo-300/40 text-indigo-100',
+            ]}
+          >
+            {card.tag}
+          </span>
+          <h3 class="!text-white !mt-0 !mb-0 !text-base sm:!text-lg font-bold">
+            {card.title}
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          data-copy-jp={card.copyText}
+          class="ventanilla-copy-btn inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl cursor-pointer transition-colors shrink-0"
+        >
+          📋 Copiar japonés
+        </button>
+      </div>
+
+      <p
+        lang="ja"
+        class="!text-white text-2xl sm:text-3xl font-extrabold leading-snug tracking-tight !mb-2 select-all"
+      >
+        {card.japaneseMain}
+      </p>
+
+      <p class="!text-amber-300 text-sm sm:text-base font-bold !mb-3">
+        🗣️ Fonética: <span class="italic">{card.romaji}</span>
+      </p>
+
+      {card.japaneseExtra && (
+        <p
+          lang="ja"
+          class="!text-emerald-200 text-base sm:text-lg font-bold !mb-3 bg-white/10 rounded-xl px-4 py-2.5 select-all"
+        >
+          {card.japaneseExtra}
+        </p>
+      )}
+
+      <p class="!text-slate-300 text-xs sm:text-sm !mb-0 leading-relaxed">
+        {card.spanishMeaning}
+      </p>
+    </article>
+  ))}
+</div>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('.ventanilla-copy-btn'));
+    if (!buttons.length) return;
+
+    const fallbackCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-jp') || '';
+        if (!text) return;
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            fallbackCopy(text);
+          }
+        } catch {
+          fallbackCopy(text);
+        }
+
+        const original = btn.textContent;
+        btn.textContent = '✅ ¡Copiado!';
+        btn.classList.remove('bg-white', 'text-slate-950');
+        btn.classList.add('bg-emerald-500', 'text-white');
+
+        setTimeout(() => {
+          btn.textContent = original || '📋 Copiar japonés';
+          btn.classList.remove('bg-emerald-500', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-950');
+        }, 2000);
+      });
+    });
+  })();
+</script>

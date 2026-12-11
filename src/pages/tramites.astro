@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import ModoVentanilla from '../components/ModoVentanilla.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -43,7 +44,7 @@ const faqItems = [
   {
     question: '¿Qué trámites tengo que hacer sí o sí antes de irme definitivamente de Japón?',
     answer:
-      'Entre 14 días antes y el día previo a tu vuelo debés ir al Kuyakusho a hacer el Tenshutsu Todoke (aviso de mudanza al extranjero), dar de baja tu seguro médico (NHI) devolviendo la credencial o liquidando las cuotas pendientes, resolver Juminzei si aplicara, cerrar tus servicios/celular y entregar tu Zairyu Card en migraciones del aeropuerto al salir.',
+      'Entre 14 días antes y el día previo a tu vuelo debés ir al Kuyakusho a hacer el Tenshutsu Todoke (aviso de mudanza al extranjero), dar de baja tu seguro médico (NHI) devolviendo la credencial o liquidando las cuotas pendientes, resolver Juminzei si aplicara, cerrar tus servicios/celular y entregar tu Zairyu Card en migraciones del aeropuerto al salir. Tenés la checklist completa en /irse-de-japon.',
   },
 ];
 ---
@@ -86,6 +87,14 @@ const faqItems = [
     </QuickSummaryCard>
 
     <TableOfContents defaultOpen={false} />
+
+    <ContentSection id="modo-ventanilla">
+      <h2>Modo Ventanilla: Tarjetas en Japonés para Mostrar en el Celular</h2>
+      <p>
+        ¿Estás parado frente al mostrador del <em>Kuyakusho</em>, en la sucursal de Yucho Bank o te golpeó la puerta un cobrador de NHK? Subí el brillo del celular y mostrá la tarjeta que necesites: tienen contraste alto, kanji exacto, lectura fonética para pronunciarlo y botón de copia rápida.
+      </p>
+      <ModoVentanilla />
+    </ContentSection>
 
     <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -427,7 +436,8 @@ const faqItems = [
           <p class="!mb-0 text-sm">
             Si te mudás a otro distrito dentro de Japón o te volvés definitivamente (o{' '}
             <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">saltás a Alemania con otra Working Holiday</a>), tenés que tramitar el <strong>Tenshutsu Todoke</strong> en tu Kuyakusho actual antes de irte. En salida definitiva del país, este paso cierra tu NHI, corta el cálculo futuro del{' '}
-            <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Juminzei antes del 1 de enero</a> y habilita el retiro de aportes de pensión.
+            <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Juminzei antes del 1 de enero</a> y habilita el retiro de aportes de pensión.{' '}
+            <a href="/irse-de-japon" class="text-primary font-bold underline hover:text-primary-dark">Ver guía completa de salida de Japón (/irse-de-japon) →</a>
           </p>
         </div>
       </div>

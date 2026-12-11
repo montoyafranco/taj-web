@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import BudgetCalculator from '../components/BudgetCalculator.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -80,6 +81,8 @@ const faqItems = [
     </QuickSummaryCard>
 
     <TableOfContents defaultOpen={false} />
+
+    <BudgetCalculator />
 
     <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
