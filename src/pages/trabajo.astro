@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import TableOfContents from '../components/TableOfContents.astro';
-import UberOnboardingQualifier from '../components/UberOnboardingQualifier.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -12,90 +11,109 @@ import AuthorCard from '../components/AuthorCard.astro';
 
 const faqItems = [
   {
-    question: '¿Cuánto se tarda en empezar a facturar con Uber Eats en Japón vs. conseguir un baito?',
+    question: '¿Cuánto se tarda en empezar a trabajar en Japón según el rubro?',
     answer:
-      'Si ya tenés Zairyu Card con dirección al dorso, teléfono japonés 070/080/090 y cuenta en Yucho Bank o Sony Bank, podés activar Uber Eats, Rocket Now o Wolt en pocos días y cobrar todas las semanas. Conseguir un baito en konbini, fábrica o restaurante suele llevar de 1 a 3 semanas y el primer sueldo recién se cobra el 15 o 25 del mes siguiente.',
-  },
-  {
-    question: '¿Qué necesito exactamente antes de registrarme en Uber Eats, Rocket Now o Wolt?',
-    answer:
-      'Necesitás obligatoriamente tu Zairyu Card vigente con el domicilio estampado al dorso, pasaporte, cuenta bancaria japonesa habilitada a tu nombre (Yucho Bank o Sony Bank), número telefónico japonés 070/080/090 activo, mochila térmica y vehículo registrado (bici eléctrica o común con Bohan Toroku y seguro de responsabilidad civil Jitensha Hoken). No subas documentos incompletos porque pueden bloquear tu cuenta.',
-  },
-  {
-    question: '¿Conviene alquilar o comprar una bicicleta eléctrica (e-bike) para repartir en Tokio?',
-    answer:
-      'En ciudades con muchas subidas como Tokio (Shibuya, Minato, Shinjuku, Bunkyo), la bicicleta eléctrica hace toda la diferencia para aguantar turnos de almuerzo y cena. Si venís pocos meses o querés arrancar sin desembolso fuerte, te conviene alquiler mensual (¥8,000–¥14,000/mes); si te quedás 6–12 meses o más, comprar una usada en Jimoty o bicicletería local (¥45,000–¥75,000) se amortiza rápido.',
+      'Si ya tenés Zairyu Card con domicilio al dorso, teléfono japonés 070/080/090 y cuenta bancaria (Yucho Bank o Sony Bank), el delivery independiente (Uber Eats) te permite empezar a facturar en pocos días con pagos semanales. Un baito en konbini, restaurante o fábrica suele tardar entre 1 y 3 semanas desde la entrevista y el primer sueldo se cobra recién el 15 o 25 del mes siguiente.',
   },
   {
     question: '¿Puedo trabajar sin saber japonés o solo con español e inglés?',
     answer:
-      'Sí. En delivery (Uber Eats, Rocket Now, Wolt) todo el flujo funciona por app y GPS, sin entrevistas ni japonés avanzado. También hay opciones sin japonés fluido en fábricas o depósitos logísticos (Haken), limpieza de hoteles, cocina en restaurantes internacionales, clases particulares de español/inglés y Resort Baito para turismo extranjero.',
+      'Sí. Hay rubros concretos sin exigencia de japonés fluido: reparto independiente por app (Uber Eats), fábricas y depósitos logísticos mediante agencias Haken, limpieza de hoteles, cocina/bacha en restaurantes internacionales, clases particulares de español/inglés y Resort Baito en centros turísticos o de esquí orientados al turismo extranjero.',
   },
   {
     question: '¿Hay límite de horas semanales para trabajar con visa Working Holiday?',
     answer:
-      'No existe el límite de 28 horas semanales que sí tienen las visas de estudiante en Japón. Con Working Holiday podés combinar delivery y baito o trabajar jornada completa, siempre que el trabajo financie tu estadía y viajes y que no trabajes en rubros prohibidos de entretenimiento nocturno adulto (Fuzoku, bares de host/hostess o pachinko sin permiso).',
-  },
-  {
-    question: '¿Cómo funcionan los impuestos si hago Uber Eats y también un baito?',
-    answer:
-      'Uber Eats no retiene impuestos en cada viaje porque operás como trabajador independiente (Kojin Jigyonushi). Debés guardar los tickets de gastos deducibles (bici, batería, mochila, soporte, teléfono e internet) para el Kakutei Shinkoku entre febrero y marzo. En baito o fábrica, con Working Holiday la regla formal marca 20.42% de retención de No Residente, aunque en varios casos bajo Columna Kō y bajo ¥88,000/mes la retención mensual resulta ¥0.',
+      'No existe el límite de 28 horas semanales que sí tienen las visas de estudiante en Japón. Con Working Holiday podés trabajar jornada completa o combinar rubros, siempre que el trabajo financie tu estadía y viajes y evitando rubros prohibidos de entretenimiento nocturno adulto (Fuzoku, bares de host/hostess o pachinko sin permiso).',
   },
   {
     question: '¿Conviene el Resort Baito frente a vivir y trabajar en Tokio?',
     answer:
       'Para ahorrar al máximo, sí: aunque el sueldo por hora en zonas rurales o de montaña (¥1,150–¥1,450) es menor que el pico de delivery en Tokio, las agencias incluyen habitación y 2 a 3 comidas diarias sin costo, permitiéndote ahorrar entre ¥150,000 y ¥220,000 limpios por mes.',
   },
+  {
+    question: '¿Cómo funcionan los impuestos en baito vs. trabajo independiente?',
+    answer:
+      'En baito o fábrica, con Working Holiday la regla formal marca 20.42% de retención de No Residente, aunque en varios casos bajo Columna Kō y bajo ¥88,000/mes la retención mensual resulta ¥0. En reparto independiente (Uber Eats) no te retienen por viaje porque sos autónomo (Kojin Jigyonushi) y declarás tus ingresos netos deduciendo gastos en el Kakutei Shinkoku.',
+  },
 ];
 ---
 
 <BaseLayout
-  title="Uber Eats y Trabajar en Japón 2026: Delivery 1 a 1 Gratis, Baito, Yakin y Rirekisho | Te Ayudo Japón"
-  description="Activá Uber Eats, Rocket Now y Wolt en Japón con acompañamiento 1 a 1 gratis: requisitos exactos, e-bike (alquiler vs compra), normas viales, ingresos reales e impuestos. Además: baito, fábricas turno noche (Yakin), Resort Baito y Rirekisho."
-  keywords="uber eats japon requisitos, activar uber eats japon, rocket now japon, wolt japon, trabajar en japon 2026, ebike delivery tokio, resort baito japon, turno noche yakin japon, rirekisho formato"
+  title="Trabajar en Japón 2026: Rubros sin Japonés, Sueldos, Resort Baito y Rirekisho | Te Ayudo Japón"
+  description="Panorama completo para trabajar en Japón: rubros principales sin japonés avanzado, rangos salariales por hora en Tokio y provincias, Resort Baito y temporada de esquí, fábricas turno noche (Yakin), Rirekisho, portales de empleo y acceso a nuestra guía de Uber Eats."
+  keywords="trabajar en japon 2026, trabajos sin japones en japon, sueldos japon por hora, resort baito japon, temporada esqui japon trabajo, turno noche yakin japon, rirekisho formato, portales empleo japon extranjeros"
   canonicalPath="/trabajo"
   isGuide={true}
-  articleTitle="Delivery (Uber Eats / Rocket Now / Wolt) y Trabajar en Japón 2026"
+  articleTitle="Trabajar en Japón 2026: Rubros, Sueldos, Resort Baito y Búsqueda de Empleo"
   datePublished="2026-02-01"
   dateModified="2026-12-11"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
-    { name: 'Trabajo y Delivery en Japón', url: 'https://teayudojapon.com/trabajo' },
+    { name: 'Trabajo en Japón', url: 'https://teayudojapon.com/trabajo' },
   ]}
 >
   <GuideHeader
-    badge="🚴 Opción #1: Delivery con Activación 1 a 1 Gratis + Empleos Reales"
-    title="Trabajo y Uber Eats en Japón 2026"
-    subtitle="Empezá a generar ingresos semanales en tu primera semana con Uber Eats, Rocket Now y Wolt (sin japonés avanzado), o combiná con baito en konbini, fábricas turno noche (Yakin +25%), Resort Baito y clases de idiomas."
+    badge="💼 Guía Pilar de Empleo en Japón · 2026"
+    title="Trabajar en Japón: Rubros, Sueldos y Cómo Conseguir Empleo"
+    subtitle="Mapa real de oportunidades para hispanohablantes: trabajos sin japonés avanzado, rangos por hora en Tokio y provincias, temporada de esquí y hotelería (Resort Baito), fábricas turno noche (Yakin) y plataformas para conseguir tu primer puesto."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Laboral y Delivery Rápida en Japón (2026)"
-      badge="TL;DR • Cash Flow Semana 1"
-      costoOficial="Delivery: ~¥1,200–¥2,200+/h · Baito Tokio: ~¥1,163–¥1,450/h · Provincias: ~¥980–¥1,300/h"
-      fondosDemostrables="Delivery deposita semanalmente · Baito/Fábrica pagan día 15 o 25 a mes vencido"
-      tiempoTramite="Uber/Rocket: días tras tener banco y SIM · Baito/Fábrica: 1–3 semanas · Resort: 1 semana"
+      title="Panorama Laboral Rápido en Japón (2026)"
+      badge="TL;DR • Rubros y Pagos"
+      costoOficial="Baito Tokio: ~¥1,163–¥1,450/h · Yakin (+25%): ~¥1,560–¥1,900/h · Provincias: ~¥980–¥1,300/h"
+      fondosDemostrables="Baito/Fábrica pagan día 15 o 25 a mes vencido · Delivery independiente paga semanal"
+      tiempoTramite="Delivery: días tras tener banco y SIM · Baito/Fábrica: 1–3 semanas · Resort Baito: ~1 semana"
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Ministry of Health, Labour and Welfare (MHLW)"
       fuenteOficialUrl="https://www.mhlw.go.jp/english/"
     >
       <p>
-        <strong>Requisito previo innegociable:</strong> Antes de abrir apps de delivery o enviar tu CV, completá tus{' '}
+        <strong>Requisito previo innegociable:</strong> Antes de postularte a cualquier empleo o app, completá tus{' '}
         <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">trámites iniciales (Zairyu Card con dirección al dorso, SIM 070/080/090 y cuenta en Yucho Bank o Sony Bank)</a>.
       </p>
     </QuickSummaryCard>
 
     <TableOfContents defaultOpen={false} />
 
-    <UberOnboardingQualifier />
+    <!-- Tarjeta destacada de alto impacto hacia /uber-eats-japon -->
+    <aside
+      aria-label="Guía dedicada de Uber Eats en Japón"
+      data-toc-ignore
+      class="rounded-[24px] p-6 sm:p-9 mb-8 text-white shadow-[0_14px_40px_rgba(6,78,59,0.16)] border border-emerald-400/40"
+      style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-emerald-50 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+            🚴 Alternativa #1 de Cash Flow Semanal
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2.5">
+            ¿Querés facturar desde tu primera semana sin depender de entrevistas?
+          </h2>
+          <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed mb-0">
+            Mientras los <em>baitos</em> tradicionales pagan a mes vencido (15 o 25 del mes siguiente), el reparto independiente en <strong>Uber Eats</strong> te paga todas las semanas, no exige japonés avanzado y se adapta a tus horarios. Armamos una guía dedicada para aprobar el alta sin bloqueos (incluyendo Yucho Bank y bici eléctrica) con acompañamiento gratuito 1 a 1 de Agus.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a
+            href="/uber-eats-japon"
+            class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-6 py-4 rounded-xl shadow-md text-sm sm:text-base text-center hover:-translate-y-0.5"
+          >
+            <span>Ver Guía Real de Uber Eats en Japón →</span>
+          </a>
+        </div>
+      </div>
+    </aside>
 
     <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
-          Mapa de Ingresos por Hora (Delivery vs. Opciones Tradicionales)
+          Mapa de Ingresos por Hora en Japón
         </span>
-        <span class="text-xs text-slate-500">Rangos orientativos + velocidad de cobro y ahorro neto</span>
+        <span class="text-xs text-slate-500">Rangos orientativos + modalidad de cobro y ahorro neto</span>
       </div>
 
       <div class="overflow-x-auto">
@@ -103,7 +121,7 @@ const faqItems = [
           viewBox="0 0 960 320"
           class="w-full min-w-[680px] h-auto"
           role="img"
-          aria-label="Comparativa visual de ingresos por hora en Japón: Delivery Uber Eats Rocket Now Wolt como opción #1, konbini, fábrica día, fábrica turno noche Yakin, resort baito y enseñanza de idiomas"
+          aria-label="Comparativa visual de ingresos por hora en Japón: konbini, fábrica día, fábrica turno noche Yakin, resort baito, enseñanza de idiomas y reparto independiente"
         >
           <defs>
             <linearGradient id="trabajoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -119,11 +137,11 @@ const faqItems = [
           <rect x="0" y="0" width="960" height="320" rx="18" fill="#F8FAFC" />
 
           <text x="32" y="34" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#1E293B">
-            INGRESO BRUTO ORIENTATIVO POR HORA (JPY) — #1 EN VELOCIDAD DE COBRO: DELIVERY
+            INGRESO BRUTO ORIENTATIVO POR HORA EN JAPÓN (JPY) — COMPARATIVA POR RUBRO
           </text>
 
-          <!-- Fila 1: Delivery (#1) -->
-          <text x="32" y="72" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#047857">#1 Delivery (Uber / Rocket / Wolt)</text>
+          <!-- Fila 1: Reparto Independiente -->
+          <text x="32" y="72" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#047857">Reparto Independiente (Uber Eats)</text>
           <rect x="290" y="56" width="440" height="22" rx="11" fill="#E2E8F0" />
           <rect x="290" y="56" width="285" height="22" rx="11" fill="url(#deliveryGrad)" />
           <text x="745" y="72" font-family="Poppins, sans-serif" font-size="11.5" font-weight="800" fill="#047857">¥1,200 – ¥2,200+/h (pago semanal)</text>
@@ -161,190 +179,19 @@ const faqItems = [
       </div>
 
       <figcaption class="text-xs text-slate-500 mt-3 text-center">
-        Uber Eats + Rocket Now / Wolt lideran en flujo semanal inmediato sin japonés, mientras que el Resort Baito maximiza el ahorro neto al eliminar alquiler y comida.
+        El Resort Baito maximiza el ahorro neto al eliminar alquiler y comida; el turno noche (Yakin) y la enseñanza lideran en valor hora tradicional, mientras que el reparto en <a href="/uber-eats-japon" class="text-primary underline font-semibold">Uber Eats</a> destaca por su cobro semanal inmediato.
       </figcaption>
     </figure>
 
     <ContentSection>
-      <h2>1. Uber Eats, Rocket Now y Wolt: La Opción #1 para Facturar en tu Primera Semana</h2>
+      <h2>1. Rubros Principales para Trabajar en Japón (Incluyendo Opciones sin Japonés Avanzado)</h2>
       <p>
-        En Japón los sueldos de empleos tradicionales (<em>baito</em> o fábrica) casi siempre se liquidan a <strong>mes vencido el día 15 o el día 25 del mes siguiente</strong>. Si empezás un baito el 2 de abril, recién ves tu primer yen el <strong>25 de mayo</strong>: casi 50 días quemando tus ahorros iniciales.
-      </p>
-      <p>
-        Por eso <strong>Uber Eats</strong> (combinado con <strong>Rocket Now</strong> o <strong>Wolt</strong> en modo multi-apping) es la vía #1 para recién llegados: <strong>no exige nivel avanzado de japonés</strong> (retirás con número de pedido en pantalla y entregás siguiendo el GPS), no dependés de entrevistas ni de armar un <em>Rirekisho</em> perfecto, y <strong>te depositan semanalmente en tu cuenta bancaria japonesa</strong> para pagar tu alquiler y supermercado desde la semana 1 o 2.
+        Muchos viajeros llegan pensando que sin JLPT N2 es imposible conseguir empleo formal o <em>baito</em>. La realidad es que Japón tiene escasez de mano de obra y existen cuatro grandes caminos donde trabajan la mayoría de los hispanohablantes, desde puestos sin japonés hasta trabajos en hotelería, montaña o enseñanza:
       </p>
 
-      <CalloutBox type="hack" title="La estrategia inteligente de arranque">
-        <p>
-          <strong>Usá el delivery como motor inmediato:</strong> Activá primero tu cuenta con{' '}
-          <a href="#activar-uber" class="font-bold underline hover:text-primary">nuestro acompañamiento 1 a 1 gratuito</a>, generá caja semanal en los picos de almuerzo (11:30–14:00) y cena (18:00–21:30), y usá las horas valle de la mañana o tarde si además querés buscar un baito fijo, turno noche o Resort Baito sin desesperación financiera.
-        </p>
-      </CalloutBox>
-
-      <h3>Requisitos exactos de alta para evitar rechazos en verificación</h3>
+      <h3>A. Baito en Konbini, Restaurantes, Cocina y Limpieza Hotelera</h3>
       <p>
-        Las verificaciones automáticas en Japón son estrictas. Antes de abrir la app de repartidor y subir fotos, asegurate de tener estos <strong>5 requisitos completos</strong> en el mismo orden de nuestros{' '}
-        <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">trámites iniciales</a>:
-      </p>
-      <ul class="check-list">
-        <li>
-          <strong>Zairyu Card vigente con domicilio registrado al dorso:</strong> Si el reverso sigue en blanco porque todavía no fuiste al <em>Kuyakusho</em>, el sistema rechaza el alta. Además, tu permiso de residencia debe habilitar trabajo (la visa Working Holiday lo habilita por defecto).
-        </li>
-        <li>
-          <strong>Pasaporte vigente:</strong> En buen estado, sin reflejos al fotografiar la hoja de datos junto con tu Zairyu Card.
-        </li>
-        <li>
-          <strong>Cuenta bancaria japonesa habilitada a tu nombre:</strong> <strong>Yucho Bank</strong> o <strong>Sony Bank</strong> son las más prácticas desde las primeras semanas. Prestá máxima atención al cargar tu nombre en <strong>Katakana exactamente igual</strong> al de tu libreta bancaria para que los depósitos semanales no reboten.
-        </li>
-        <li>
-          <strong>Número japonés de voz y SMS (070 / 080 / 090):</strong> Una eSIM solo de datos no sirve. Operadoras como Rakuten Mobile, Mobal o GTN Mobile te dan número local activo desde el inicio.
-        </li>
-        <li>
-          <strong>Mochila térmica homologada y vehículo registrado:</strong> Conseguís mochilas térmicas tipo delivery en Amazon JP o Mercari (~¥3,500–¥5,500) y necesitás definir si repartís con bicicleta eléctrica, bicicleta común o moto (con seguro y registro al día).
-        </li>
-      </ul>
-
-      <CalloutBox type="trampa" title="Advertencia Crítica: no subas documentos provisorios o borrosos">
-        <p>
-          <strong>Evitá bloqueos permanentes de identidad:</strong> Si subís una Zairyu Card sin dirección estampada, un comprobante bancario con el Katakana distinto o fotos cortadas por apuro, el algoritmo puede marcar la cuenta por revisión manual o suspenderla. Si todavía te falta algún papel,{' '}
-          <a href="#activar-uber" class="font-bold underline hover:text-red-900">completá el calificador arriba</a> y revisamos tus documentos por WhatsApp antes de enviarlos.
-        </p>
-      </CalloutBox>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-7">
-        <div
-          class="rounded-[20px] p-7 text-center text-white flex flex-col justify-between"
-          style="background: linear-gradient(135deg, #06C167 0%, #044a28 100%);"
-        >
-          <div>
-            <h3 class="!text-white !mt-0 !mb-2 !text-2xl">Uber Eats</h3>
-            <p class="!text-white/95 text-sm !mb-6">
-              El volumen masivo del mercado japonés. Misiones por cantidad de viajes, cobertura en todo Tokio, Osaka y grandes ciudades (70–80% de tus horas).
-            </p>
-          </div>
-          <a
-            href="https://www.uber.com/signup/drive/deliver/?invite_code=feb9dev7fcyx"
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            class="inline-block bg-white hover:bg-slate-100 text-ink px-6 py-3 rounded-full font-extrabold text-sm"
-          >
-            REGISTRARSE EN UBER ↗
-          </a>
-        </div>
-
-        <div
-          class="rounded-[20px] p-7 text-center text-white flex flex-col justify-between"
-          style="background: linear-gradient(135deg, #FF4B2B 0%, #8b1200 100%);"
-        >
-          <div>
-            <h3 class="!text-white !mt-0 !mb-2 !text-2xl">Rocket Now</h3>
-            <p class="!text-white/95 text-sm !mb-6">
-              Plataforma complementaria fuerte en Tokio con incentivos atractivos por pedido y menos tiempos muertos en horas valle.
-            </p>
-          </div>
-          <a
-            href="https://rocketnowdriver.app.link/kwKqEa2Lt0b"
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            class="inline-block bg-white hover:bg-slate-100 text-ink px-6 py-3 rounded-full font-extrabold text-sm"
-          >
-            REGISTRARSE EN ROCKET ↗
-          </a>
-        </div>
-
-        <div
-          class="rounded-[20px] p-7 text-center text-white flex flex-col justify-between"
-          style="background: linear-gradient(135deg, #009DE0 0%, #005885 100%);"
-        >
-          <div>
-            <h3 class="!text-white !mt-0 !mb-2 !text-2xl">Wolt</h3>
-            <p class="!text-white/95 text-sm !mb-6">
-              Muy fuerte en zonas céntricas de Tokio, Sapporo, Sendai, Hiroshima y Fukuoka. Tarifas base claras y soporte ágil para repartidores.
-            </p>
-          </div>
-          <span class="inline-block bg-white/15 border border-white/40 text-white px-5 py-3 rounded-full font-bold text-xs">
-            Alta desde app Wolt Partner
-          </span>
-        </div>
-      </div>
-
-      <p class="text-xs text-slate-500 -mt-3 mb-6">
-        Transparencia: los enlaces de Uber Eats y Rocket Now son links oficiales de referido (etiquetados con <code>rel="sponsored"</code>). No tienen costo adicional para vos y ayudan a financiar el acompañamiento 1 a 1 gratuito.
-      </p>
-
-      <h3>Logística de bicicleta eléctrica (e-bike): alquiler vs. compra, batería y normas viales</h3>
-      <p>
-        En ciudades planas como Osaka una bicicleta común puede alcanzar al inicio, pero en <strong>Tokio</strong> (Shibuya, Minato, Shinjuku, Bunkyo, Meguro) las subidas son constantes. Con una bicicleta común te agotás a las 3 horas; con una <strong>bicicleta eléctrica asistida (<em>Dendo Jitensha</em>)</strong> sostenés turnos largos de almuerzo y cena y hacés más pedidos por hora.
-      </p>
-
-      <div class="guide-table-wrap">
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Modalidad</th>
-              <th>Opciones Reales</th>
-              <th>Costo Estimado</th>
-              <th>Cuándo Conviene</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Alquiler mensual de e-bike</strong></td>
-              <td><strong>CycleTrip</strong>, planes mensuales de e-bike para delivery, o redes compartidas como <strong>Docomo Bike Share / Luup</strong> (las compartidas sirven para probar 1–2 semanas, pero por hora salen caras para jornada completa).</td>
-              <td>¥8,000 – ¥14,000 / mes (alquiler fijo)</td>
-              <td>Ideal si venís por <strong>1 a 4 meses</strong>, querés salir a repartir en 48h sin gastar ¥60,000 de golpe o todavía estás definiendo barrio.</td>
-            </tr>
-            <tr>
-              <td><strong>Compra de e-bike usada</strong></td>
-              <td><strong>Jimoty</strong> (clasificados de barrio), <strong>Mercari</strong> o bicicleterías locales de segunda mano (Yamaha PAS, Panasonic Vivi, Bridgestone).</td>
-              <td>¥40,000 – ¥75,000 (pago único + reventa al irte)</td>
-              <td>La opción más rentable si te quedás <strong>5 a 12+ meses</strong>: la amortizás en ~4 meses y al irte podés revenderla por el 50–70% del valor.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <ul class="bullet-list">
-        <li>
-          <strong>Autonomía de batería (Ah) para turnos largos:</strong> Si comprás o alquilás, mirá los amperios-hora (Ah). Una batería de <strong>8Ah</strong> rinde unos 25–35 km reales (un turno de almuerzo o cena); para doble turno (almuerzo + cena) buscá <strong>12Ah a 16Ah</strong> (~50–70 km) o combiná cargando 2–3 horas en casa entre las 14:30 y las 17:30.
-        </li>
-        <li>
-          <strong>Registro antirrobo (<em>Bohan Toroku</em>) y seguro civil (<em>Jitensha Hoken</em>):</strong> Al comprar bici nueva o usada en Japón es obligatorio hacer el cambio de titularidad <em>Bohan Toroku</em> (~¥600–¥700) con tu documento y carta de cesión (<em>Joto Shomeisho</em>), y en Tokio, Osaka y la mayoría de prefecturas es obligatorio tener seguro de responsabilidad civil para bicicletas (desde ~¥150–¥300/mes o incluido en planes de tarjeta/PayPay/7-Eleven). Más detalles en la{' '}
-          <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">guía de transporte y bicicletas</a>.
-        </li>
-        <li>
-          <strong>Normas viales estrictas (cero tolerancia policial):</strong> Desde las últimas reformas viales en Japón, usar el celular en la mano mientras pedaleás tiene multas severas e incluso riesgo penal: usá siempre un <strong>soporte firme en el manubrio</strong> y frená por completo en la vereda para aceptar pedidos o mirar el mapa. También está prohibido usar auriculares que te aíslen del sonido exterior, es obligatorio circular por la izquierda y encender luz delantera blanca + reflector trasero rojo de noche.
-        </li>
-      </ul>
-
-      <h3>Expectativa realista de ingresos e impuestos en delivery</h3>
-      <ul class="bullet-list">
-        <li>
-          <strong>Ingresos reales por hora:</strong> En condiciones normales, repartiendo en Tokio u otras grandes ciudades podés esperar entre <strong>¥1,200 y ¥2,200/hora brutos</strong> (con picos superiores en días de lluvia, fines de semana, zonas de alta demanda de almuerzo 11:30–14:00 / cena 18:00–21:30 y cumpliendo misiones semanales de Uber Eats). Un repartidor constante de 30–35h semanales suele moverse entre <strong>¥160,000 y ¥280,000 al mes</strong>.
-        </li>
-        <li>
-          <strong>Impuestos y deducciones en <em>Kakutei Shinkoku</em>:</strong> Uber Eats, Rocket Now y Wolt <strong>no retienen impuestos en origen</strong> en tus pagos semanales: ante la agencia tributaria (NTA) sos trabajador autónomo (<em>Kojin Jigyonushi</em>). Guardá cada ticket (<em>Ryoshusho</em>) o factura digital de compra/alquiler de bicicleta, baterías, taller, mochila térmica, soporte de celular, casco, equipo de lluvia y la proporción laboral de tu plan móvil e internet: todo eso se deduce legalmente en la declaración anual entre el 16 de febrero y el 15 de marzo, como explicamos paso a paso en nuestra{' '}
-          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de impuestos en Japón (/impuestos)</a>.
-        </li>
-      </ul>
-
-      <CalloutBox type="tip" title="Realidad fiscal en la calle (WHV): cuándo muchos terminan pagando ¥0">
-        <p>
-          Aunque la norma teórica de no residente habla de <strong>20.42%</strong> sobre salarios, en la práctica muchos WHV con ingresos anuales moderados (por debajo de <strong>¥1.5M–¥2M</strong>) terminan pagando <strong>¥0</strong>: en <em>baitos</em> donde te cargan en la <strong>Columna Kō</strong> del <em>Fuyō Kōjo-tō Shinkokusho</em> y tu sueldo mensual imponible no llega a <strong>¥88,000</strong>, la retención mensual es ¥0; en <strong>Uber Eats</strong> no te retienen por viaje y solo tributás si la ganancia neta (restando bici, internet, celular y gastos de trabajo) supera <strong>¥200,000/año</strong> adicionales a un empleo principal y excede tus deducciones personales (<em>kyūyo shotoku kōjo</em> + <em>kiso kōjo</em>); y el <strong>Juminzei</strong> solo se liquida si seguís empadronado el <strong>1 de enero</strong> del año siguiente y superaste el mínimo exento municipal.{' '}
-          <a href="/impuestos" class="font-bold underline hover:text-primary">Ver el desglose completo en /impuestos →</a>
-        </p>
-      </CalloutBox>
-    </ContentSection>
-
-    <ContentSection>
-      <h2>2. Otras Opciones Reales de Empleo: Baito, Fábricas (Yakin), Resorts e Idiomas</h2>
-      <p>
-        Si querés complementar el delivery con horas estables bajo techo, mejorar tu japonés o irte una temporada a la montaña con gastos de vivienda en ¥0, estas son las cuatro vías reales donde trabajan la mayoría de hispanohablantes en Japón:
-      </p>
-
-      <h3>A. Baito en Konbini, Restaurantes y Cafeterías</h3>
-      <p>
-        Trabajar en 7-Eleven, Lawson, FamilyMart o cadenas como Matsuya, Saizeriya, Coco Ichibanya e Izakayas es el clásico <em>baito</em> urbano. Para atención al cliente en caja (<em>Reji</em>) o salón (<em>Hall</em>) suelen pedir japonés básico-intermedio (JLPT N4–N3), pero en <strong>cocina (<em>Kitchen</em>), bacha o preparación</strong> de restaurantes y cadenas internacionales entran perfiles con japonés muy básico. Punto a favor: muchos locales incluyen <em>Makanai</em> (comida gratis o a ¥200 por turno) y te reintegran el pasaje diario o abono{' '}
+        Trabajar en 7-Eleven, Lawson, FamilyMart o cadenas como Matsuya, Saizeriya, Coco Ichibanya e Izakayas es el clásico <em>baito</em> urbano. Para atención al cliente en caja (<em>Reji</em>) o salón (<em>Hall</em>) suelen pedir japonés básico-intermedio (JLPT N4–N3), pero en <strong>cocina (<em>Kitchen</em>), bacha, preparación o limpieza de hoteles (<em>Bed Making</em>)</strong> entran perfiles con japonés muy básico o nulo. Punto a favor: muchos locales gastronómicos incluyen <em>Makanai</em> (comida gratis o a ¥200 por turno) y reintegran el pasaje diario o abono{' '}
         <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">Teikiken en tren</a>.
       </p>
 
@@ -356,9 +203,9 @@ const faqItems = [
         El gran atractivo económico es el <strong>turno noche (<em>Yakin</em>)</strong>: por ley japonesa, toda hora trabajada entre las <strong>22:00 y las 05:00</strong> tiene un recargo obligatorio mínimo del <strong>+25%</strong>. Si el básico del puesto es ¥1,300/h, de noche cobrás ¥1,625/h (y si hacés horas extra nocturnas, sube al +50%).
       </p>
 
-      <h3>C. Hotelería y Resort Baito (Ahorro Agresivo ¥0 Gastos Fijos)</h3>
+      <h3>C. Temporada Alta / Esquí y Hotelería (Resort Baito con Gastos ¥0)</h3>
       <p>
-        El <em>Resort Baito</em> consiste en irte entre 1 y 3 meses a trabajar a hoteles, <em>ryokans</em> (posadas termales con onsen), centros de esquí (Hokkaido, Nagano, Niigata) o playas (Okinawa) en puestos de limpieza de habitaciones, cocina, botones, recepción o alquiler de equipos de nieve.
+        El <em>Resort Baito</em> consiste en irte entre 1 y 3 meses a trabajar a hoteles, <em>ryokans</em> (posadas termales con onsen), centros de esquí en temporada alta de invierno (Hokkaido, Nagano, Niigata —con zonas como Niseko o Hakuba donde se trabaja muchísimo en inglés) o playas en verano (Okinawa) en puestos de limpieza, cocina, botones, recepción o alquiler de equipos de nieve.
       </p>
       <ul class="check-list">
         <li><strong>Por qué es el rey del ahorro:</strong> La agencia y el hotel te dan habitación individual o compartida y 2 a 3 comidas diarias <strong>totalmente gratis</strong> (o por montos simbólicos), además de reintegrar el pasaje de ida y vuelta si cumplís el contrato. Podés ahorrar el 85% del sueldo.</li>
@@ -369,10 +216,17 @@ const faqItems = [
       <p>
         Si hablás inglés fluido (C1/nativo o certificaciones TEFL) o querés enseñar español, podés trabajar en escuelas de conversación (<em>Eikaiwa</em>), academias infantiles o como profesor particular independiente mediante plataformas de match con alumnos japoneses como <strong>Hello Sensei</strong>, <strong>Flamingo</strong> o <strong>CafeTalk</strong>. Las clases particulares en cafeterías de Tokio se cobran entre <strong>¥2,500 y ¥4,000 por hora</strong> (más tu café), aunque cuesta construir una agenda llena desde cero.
       </p>
+
+      <CalloutBox type="hack" title="Combinación inteligente para tus primeros meses">
+        <p>
+          Como los sueldos de <em>baito</em> y fábrica se pagan a <strong>mes vencido el día 15 o 25 del mes siguiente</strong>, si empezás el día 2 recién ves tu primer yen casi 50 días después. Muchos viajeros combinan un <em>baito</em> fijo o temporada de Resort con{' '}
+          <a href="/uber-eats-japon" class="font-bold underline hover:text-primary">reparto semanal en Uber Eats</a> para tener liquidez inmediata desde la semana 1 y no quemar ahorros.
+        </p>
+      </CalloutBox>
     </ContentSection>
 
     <ContentSection>
-      <h2>3. Rangos de Sueldo por Hora: Tokio vs. Provincias</h2>
+      <h2>2. Rangos Salariales por Hora: Tokio vs. Provincias</h2>
       <p>
         El salario mínimo legal se actualiza cada octubre por prefectura. Tokio y Kanagawa encabezan el país, mientras que en prefecturas del norte o sur el sueldo nominal baja, aunque también cae muchísimo el costo de alquiler (podés simular tu ahorro real en la{' '}
         <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de presupuesto por ciudad</a>).
@@ -390,13 +244,6 @@ const faqItems = [
             </tr>
           </thead>
           <tbody>
-            <tr class="[&>td]:!bg-emerald-50/70">
-              <td><strong>#1 Delivery (Uber / Rocket / Wolt)</strong></td>
-              <td><strong>¥1,200 – ¥2,200+/h</strong></td>
-              <td><strong>¥1,100 – ¥1,850/h</strong></td>
-              <td>¥1,000 – ¥1,500/h</td>
-              <td>Nulo (solo app)</td>
-            </tr>
             <tr>
               <td><strong>Konbini / Supermercado</strong></td>
               <td>¥1,200 – ¥1,450/h</td>
@@ -439,13 +286,23 @@ const faqItems = [
               <td>¥1,500 – ¥3,000/h</td>
               <td>Inglés fluido / Español</td>
             </tr>
+            <tr class="[&>td]:!bg-emerald-50/70">
+              <td>
+                <strong>Reparto Independiente</strong><br />
+                <a href="/uber-eats-japon" class="text-xs font-bold text-emerald-700 underline hover:text-emerald-900">Ver guía Uber Eats →</a>
+              </td>
+              <td><strong>¥1,200 – ¥2,200+/h</strong></td>
+              <td><strong>¥1,100 – ¥1,850/h</strong></td>
+              <td>¥1,000 – ¥1,500/h</td>
+              <td>Nulo (solo app)</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </ContentSection>
 
     <ContentSection>
-      <h2>4. Cómo Armar un Rirekisho (CV Japonés) y Portales de Empleo</h2>
+      <h2>3. Cómo Armar un Rirekisho (CV Japonés) y Plataformas de Búsqueda</h2>
       <p>
         En Japón un currículum occidental con diseño colorido de Canva suele jugar en contra para puestos de baito o empresa tradicional. Los empleadores esperan el formato estandarizado <strong>Rirekisho (履歴書)</strong> en tamaño B4/A3 doblado o A4, con estructura fija y foto tipo carnet.
       </p>
@@ -497,6 +354,11 @@ const faqItems = [
               <td>Enseñanza de idiomas, turismo, hotelería y roles corporativos foreigner-friendly.</td>
             </tr>
             <tr>
+              <td><strong>Resort Baito Dive / Rizoba</strong></td>
+              <td>N5 – N3 / Inglés</td>
+              <td>Ofertas de temporada en centros de esquí, hoteles y onsen con alojamiento y comidas incluidas.</td>
+            </tr>
+            <tr>
               <td><strong>JapanDev / TokyoDev</strong></td>
               <td>Inglés</td>
               <td>Ofertas tech (desarrollo, producto, diseño, QA) que no exigen japonés fluido.</td>
@@ -512,7 +374,7 @@ const faqItems = [
     </ContentSection>
 
     <ContentSection>
-      <h2>5. Derechos Laborales Básicos y Vocabulario de Supervivencia</h2>
+      <h2>4. Derechos Laborales Básicos y Vocabulario de Supervivencia</h2>
       <p>
         La <strong>Ley de Normas Laborales de Japón (<em>Rodo Kijunho</em>)</strong> protege por igual a ciudadanos japoneses y a extranjeros con Working Holiday. No aceptes condiciones ilegales por miedo a perder el puesto:
       </p>
@@ -540,15 +402,15 @@ const faqItems = [
     </ContentSection>
 
     <FaqAccordion
-      title="Preguntas Frecuentes sobre Delivery y Trabajar en Japón"
-      subtitle="Dudas reales sobre Uber Eats, Rocket Now, e-bikes, sueldos, Rirekisho y derechos laborales para extranjeros."
+      title="Preguntas Frecuentes sobre Trabajar en Japón"
+      subtitle="Dudas reales sobre sueldos, trabajos sin japonés, Resort Baito, Rirekisho y derechos laborales para extranjeros."
       items={faqItems}
     />
 
     <ContextualCta
-      topic="Delivery y Trabajo en Japón"
-      title="¿Querés activar Uber Eats / Rocket Now o revisar tus opciones laborales en Japón?"
-      description="Si ya estás en Japón o aterrizás en menos de 30 días, usá el calificador de arriba para coordinar tu alta gratuita 1 a 1; o escribime directo si tenés dudas sobre Resort Baito, fábricas o Rirekisho."
+      topic="Trabajo en Japón"
+      title="¿Tenés dudas sobre cómo buscar trabajo, Resort Baito o tu Rirekisho?"
+      description="Si querés arrancar por reparto independiente en Uber Eats con alta 1 a 1 gratuita, pasate directo por nuestra guía dedicada en /uber-eats-japon; o escribime por WhatsApp si tenés consultas sobre baito, fábricas o Rirekisho."
       whatsappLabel="Consultar sobre trabajo por WhatsApp"
     />
 

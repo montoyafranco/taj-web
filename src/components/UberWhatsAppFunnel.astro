@@ -1,0 +1,237 @@
+---
+const WHATSAPP_NUMBER = '543513592220';
+
+const stageOptions = [
+  {
+    id: 'no-cuenta',
+    label: 'Todavía no creé la cuenta (quiero el link)',
+  },
+  {
+    id: 'trabado',
+    label: 'Me trabé o me rechazaron un documento',
+  },
+  {
+    id: 'mejorar',
+    label: 'Ya tengo cuenta pero quiero mejorar mis ganancias',
+  },
+];
+
+const goalOptions = [
+  {
+    id: 'juntar-plata',
+    label: 'Juntar plata fuerte (pasajes / ahorros)',
+  },
+  {
+    id: 'fines-semana',
+    label: 'Ingreso extra los fines de semana',
+  },
+  {
+    id: 'arrancar-rapido',
+    label: 'Arrancar rápido apenas llego a Japón',
+  },
+];
+
+const defaultMessage =
+  'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta, me gustaría usar tu link de referido para evitar rechazos y armar estrategia para juntar plata fuerte. ¿Cómo arrancamos?';
+---
+
+<section
+  id="whatsapp-selector"
+  data-toc-ignore
+  class="bg-white rounded-[24px] border-2 border-emerald-500 shadow-[0_14px_40px_rgba(5,150,105,0.12)] overflow-hidden mb-8"
+>
+  <div
+    class="px-6 py-6 sm:px-9 sm:py-8 text-white"
+    style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
+        💬 Acompañamiento 1 a 1 Gratis · Sin compromiso
+      </span>
+      <span class="text-xs font-bold text-emerald-100">
+        2 clics y te armamos el mensaje
+      </span>
+    </div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
+      Armá tu mensaje y arrancá con el pie derecho por WhatsApp
+    </h2>
+    <p class="text-sm sm:text-base text-emerald-50/95 max-w-3xl leading-relaxed">
+      Elegí en qué punto estás y cuál es tu objetivo para que podamos ir directo al grano sin vueltas: revisamos tu Zairyu Card, datos bancarios en katakana y estrategia de calle.
+    </p>
+  </div>
+
+  <div class="p-6 sm:p-9 space-y-7" id="uberFunnelRoot">
+    <!-- Paso 1 -->
+    <fieldset class="space-y-3 border-0 p-0 m-0">
+      <legend class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2.5 mb-2">
+        <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+          1
+        </span>
+        <span>¿En qué etapa estás?</span>
+      </legend>
+      <div class="flex flex-wrap gap-2.5">
+        {stageOptions.map((opt, idx) => (
+          <button
+            type="button"
+            data-group="stage"
+            data-value={opt.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'funnel-pill px-4 py-2.5 rounded-full border text-sm font-bold transition-all cursor-pointer text-left',
+              idx === 0
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                : 'bg-slate-50 text-ink border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50',
+            ]}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Paso 2 -->
+    <fieldset class="space-y-3 border-0 p-0 m-0">
+      <legend class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2.5 mb-2">
+        <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+          2
+        </span>
+        <span>¿Cuál es tu objetivo principal?</span>
+      </legend>
+      <div class="flex flex-wrap gap-2.5">
+        {goalOptions.map((opt, idx) => (
+          <button
+            type="button"
+            data-group="goal"
+            data-value={opt.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'funnel-pill px-4 py-2.5 rounded-full border text-sm font-bold transition-all cursor-pointer text-left',
+              idx === 0
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                : 'bg-slate-50 text-ink border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50',
+            ]}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Vista previa + CTA WhatsApp -->
+    <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+          Vista previa de tu mensaje
+        </span>
+        <span class="text-xs font-semibold text-emerald-700">Editable antes de enviar en WhatsApp</span>
+      </div>
+
+      <div
+        class="bg-white border border-emerald-200/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 shadow-xs text-sm sm:text-base text-ink leading-relaxed"
+        aria-live="polite"
+      >
+        <p id="uberFunnelPreview" class="m-0">{defaultMessage}</p>
+      </div>
+
+      <div class="pt-1">
+        <a
+          id="uberFunnelWhatsappBtn"
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-6 py-4 rounded-xl shadow-md text-sm sm:text-base text-center"
+        >
+          <span aria-hidden="true">💬</span>
+          <span>Enviar este mensaje a Agus por WhatsApp →</span>
+        </a>
+        <p class="text-xs text-slate-500 text-center mt-3 mb-0">
+          Te responde Agus · Equipo TeAyudoJapón · Acompañamiento 100% gratuito.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('uberFunnelRoot');
+    if (!root) return;
+
+    const previewEl = document.getElementById('uberFunnelPreview');
+    const whatsappBtn = document.getElementById('uberFunnelWhatsappBtn');
+    const pills = Array.from(root.querySelectorAll('.funnel-pill'));
+
+    const messages = {
+      'no-cuenta': {
+        'juntar-plata':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta, me gustaría usar tu link de referido para evitar rechazos y armar estrategia para juntar plata fuerte. ¿Cómo arrancamos?',
+        'fines-semana':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta, me gustaría registrarme con tu link de referido para evitar bloqueos y aprovecharla para sacar un ingreso extra los fines de semana. ¿Cómo arrancamos?',
+        'arrancar-rapido':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta y quiero usar tu link de referido para arrancar rápido apenas llegue a Japón sin que me reboten ningún papel. ¿Cómo coordinamos?',
+      },
+      trabado: {
+        'juntar-plata':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Me trabé con un documento / me rechazaron el alta y necesito destrabarlo porque quiero juntar plata fuerte. ¿Te cuento qué me salió para ver si lo podemos resolver?',
+        'fines-semana':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Me trabé con la verificación de la cuenta y quería destrabarla para empezar a sumar un ingreso extra los fines de semana. ¿Te paso captura de dónde me quedé?',
+        'arrancar-rapido':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Recién arranco en Japón y me rebotaron o trabaron un documento en el registro. ¿Me das una mano para revisarlo antes de volver a mandarlo?',
+      },
+      mejorar: {
+        'juntar-plata':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya tengo la cuenta activa pero quiero mejorar mis ganancias y ajustar horarios/zonas para juntar plata fuerte. ¿Podemos charlar un toque sobre estrategia?',
+        'fines-semana':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya tengo cuenta activa y quiero optimizarla para exprimir al máximo los fines de semana como ingreso extra. ¿Qué recomendás ajustar primero?',
+        'arrancar-rapido':
+          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya creé la cuenta para arrancar apenas llego a Japón pero quiero asegurarme de configurar bien bici, zonas y horarios desde el primer día. ¿Me tirás unos tips?',
+      },
+    };
+
+    const state = {
+      stage: 'no-cuenta',
+      goal: 'juntar-plata',
+    };
+
+    const activeClasses = ['bg-emerald-600', 'text-white', 'border-emerald-600', 'shadow-xs'];
+    const inactiveClasses = [
+      'bg-slate-50',
+      'text-ink',
+      'border-slate-200',
+      'hover:border-emerald-400',
+      'hover:bg-emerald-50/50',
+    ];
+
+    const render = () => {
+      const msg = messages[state.stage]?.[state.goal] || messages['no-cuenta']['juntar-plata'];
+      if (previewEl) previewEl.textContent = msg;
+      if (whatsappBtn) {
+        whatsappBtn.setAttribute(
+          'href',
+          `https://wa.me/543513592220?text=${encodeURIComponent(msg)}`
+        );
+      }
+
+      pills.forEach((btn) => {
+        const group = btn.getAttribute('data-group');
+        const value = btn.getAttribute('data-value');
+        const isSelected = Boolean(group && value && state[group] === value);
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isSelected ? activeClasses : inactiveClasses));
+      });
+    };
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.getAttribute('data-group');
+        const value = btn.getAttribute('data-value');
+        if (!group || !value) return;
+        state[group] = value;
+        render();
+      });
+    });
+
+    render();
+  })();
+</script>

@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import UberWhatsAppFunnel from '../components/UberWhatsAppFunnel.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Realmente funciona Yucho Bank (Japan Post Bank) para cobrar Uber Eats?',
+    answer:
+      'Sí, funciona sin problema. El rechazo suele pasar cuando cargás los números tal como aparecen en la tapa de la libreta (Kigo y Bango) en vez de convertirlos al formato interbancario (Furikomi: sucursal de 3 dígitos + cuenta de 7 dígitos) o cuando el nombre en Katakana no coincide exactamente con el registrado en el correo/banco.',
+  },
+  {
+    question: '¿Puedo hacer Uber Eats con Working Holiday y también con visa de estudiante?',
+    answer:
+      'Sí en ambos casos. Con Working Holiday podés trabajar sin tope de horas semanales. Con visa de estudiante necesitás tener el permiso de actividad fuera de estatus (Shikakugai Katsudo) estampado en tu Zairyu Card y respetar el límite legal de 28 horas semanales entre todos tus trabajos.',
+  },
+  {
+    question: '¿Necesito hablar japonés para repartir en Uber Eats en Japón?',
+    answer:
+      'No necesitás japonés fluido para la calle: casi todo el flujo funciona por GPS, número de pedido en pantalla y mensajes automáticos. Donde sí suele trabar el idioma es durante el registro inicial y en los tickets de soporte si te rechazan un documento.',
+  },
+  {
+    question: '¿Conviene alquilar o comprar bicicleta eléctrica para empezar?',
+    answer:
+      'Si vas a estar pocos meses o querés salir a probar rápido sin gastar de entrada, un alquiler mensual (como CycleTrip o planes para delivery) te resuelve todo en 48 horas. Si te quedás 5 meses o más, comprar una e-bike usada en Jimoty o bicicletería local con batería de 12Ah–16Ah se amortiza rápido y después la revendés.',
+  },
+  {
+    question: '¿Uber Eats me descuenta impuestos en cada viaje?',
+    answer:
+      'No. Para la agencia tributaria japonesa (NTA) sos trabajador independiente (Kojin Jigyonushi) y nadie te retiene impuestos en cada entrega. Por eso es clave guardar tickets de bici, batería, mochila térmica, soporte y teléfono para deducirlos y revisar cómo declarar en el Kakutei Shinkoku.',
+  },
+];
+
+const strategies = [
+  {
+    badge: 'Estrategia 01 · Volumen vs. Distancia',
+    icon: '📍',
+    accentClass: 'bg-emerald-50 border-emerald-200/90',
+    badgeClass: 'bg-emerald-100 text-emerald-800',
+    title: 'Viajes Cortos vs. Viajes Largos',
+    body: 'En horarios pico (almuerzo y cena) dentro de zonas densas, encadenar viajes cortos (<2 km) te permite completar los Quests (bonos por cantidad de entregas) en tiempo récord y subir mucho el promedio por hora. Fuera de hora pico, cuando cae la demanda, recién ahí conviene aceptar pedidos más largos que pagan mejor tarifa base.',
+  },
+  {
+    badge: 'Estrategia 02 · Ritmo Semanal',
+    icon: '⚡',
+    accentClass: 'bg-indigo-50/70 border-indigo-200/90',
+    badgeClass: 'bg-indigo-100 text-primary-dark',
+    title: 'Solo Fines de Semana vs. Semana Completa',
+    body: 'Si ya tenés un baito o estás estudiando, un sprint bien armado de viernes noche + sábado y domingo (aprovechando multiplicadores de cena y lluvia) rinde muchísimo sin quemarte. Y si tenés una meta fuerte de ahorro —como pagar pasajes o financiar un viaje— una semana intensiva completa permite apuntar a picos de hasta ~¥400.000/mes.',
+  },
+  {
+    badge: 'Estrategia 03 · Equipamiento Clave',
+    icon: '🔋',
+    accentClass: 'bg-amber-50/70 border-amber-200/90',
+    badgeClass: 'bg-amber-100 text-amber-900',
+    title: 'El Factor Bici Eléctrica y Batería',
+    body: 'En ciudades llenas de subidas como Tokio, una bici común te corta el ritmo y limita tus ingresos por hora a partir de la tercera hora. Buscá una bici eléctrica asistida con buena autonomía —baterías de 16Ah o esquema de cambio rápido/recarga entre turnos— para no quedarte sin asistencia justo en medio de la hora pico.',
+  },
+  {
+    badge: 'Estrategia 04 · Impuestos al Día',
+    icon: '🧾',
+    accentClass: 'bg-sky-50/70 border-sky-200/90',
+    badgeClass: 'bg-sky-100 text-sky-900',
+    title: 'Orden Fiscal sin Sorpresas',
+    body: 'Como repartís como trabajador independiente, Uber no te retiene impuestos en origen. Anotá tus ingresos semanales y guardá todos los comprobantes de bici, batería, mochila, soporte y plan móvil para deducirlos sin drama en el Kakutei Shinkoku.',
+    linkHref: '/impuestos',
+    linkLabel: 'Ver guía de impuestos y Kakutei Shinkoku →',
+  },
+];
+---
+
+<BaseLayout
+  title="Trabajar en Uber Eats en Japón: Guía Real, Alta sin Rechazos y Estrategias | TeAyudoJapón"
+  description="Guía real para Working Holiday y estudiantes sobre cómo trabajar en Uber Eats en Japón sin rechazos: alta de Zairyu Card, carga de Yucho Bank en katakana, elección de bici eléctrica y acompañamiento gratuito 1 a 1 por WhatsApp."
+  keywords="trabajar en uber eats japon, uber eats japon working holiday, uber eats japon estudiantes, yucho bank uber eats katakana, bici electrica delivery tokio, alta uber eats japon sin rechazos"
+  canonicalPath="/uber-eats-japon"
+  isGuide={true}
+  articleTitle="Trabajar en Uber Eats en Japón: Guía Real, Alta sin Rechazos y Estrategias"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Trabajo en Japón', url: 'https://teayudojapon.com/trabajo' },
+    { name: 'Uber Eats en Japón', url: 'https://teayudojapon.com/uber-eats-japon' },
+  ]}
+>
+  <!-- Sección 1: Hero con Gancho Real -->
+  <header class="py-10 sm:py-14 text-center px-6 max-w-[920px] mx-auto">
+    <div class="mb-5">
+      <a
+        href="/trabajo"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark bg-indigo-50 hover:bg-indigo-100 px-3.5 py-1.5 rounded-full"
+      >
+        ← Volver a Trabajo en Japón
+      </a>
+    </div>
+
+    <span class="inline-flex items-center justify-center gap-2 bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide mb-4">
+      GUÍA PRÁCTICA + ACOMPAÑAMIENTO 1 A 1
+    </span>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-primary leading-tight tracking-tight mb-4">
+      Cómo arrancar en Uber Eats en Japón sin que te reboten la cuenta (y exprimir cada hora en la calle)
+    </h1>
+
+    <p class="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed mb-7">
+      El proceso de inscripción para extranjeros en Japón es trabado y lleno de detalles técnicos que no te explican en ningún lado. Pero una vez bien configurado, te da flujo semanal desde los primeros días y te permite generar ingresos muy altos cuando necesitás juntar plata fuerte —como cubrir pasajes de avión o financiar tus viajes.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a
+        href="#whatsapp-selector"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-7 py-3.5 rounded-xl shadow-sm text-sm sm:text-base"
+      >
+        <span>Coordinar mi alta gratis con Agus ↓</span>
+      </a>
+      <a
+        href="#la-verdad-alta"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-indigo-50 text-primary border border-primary/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
+      >
+        <span>Ver por qué rechazan cuentas</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <!-- Sección 2: La Verdad sobre el Alta -->
+    <ContentSection id="la-verdad-alta">
+      <h2>La verdad sobre el alta: por qué muchos se traban semanas</h2>
+      <p>
+        La mayoría de los bloqueos no pasan porque te falte un requisito imposible, sino por mandar una foto o un dato bancario en el formato equivocado antes de tiempo. El filtro automático en Japón es rígido: si algo no coincide al 100%, te frena el alta.
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener sí o sí la dirección sellada en el reverso por el municipio (<em>Kuyakusho</em>). Si todavía está en blanco o la foto tiene reflejos o bordes cortados, el sistema la rebota. Si tenés visa de estudiante, también tiene que figurar el sello de permiso laboral (<em>Shikakugai Katsudō</em>, hasta 28h/semana). Podés revisar el orden de tus papeles en{' '}
+          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1</a>.
+        </li>
+        <li>
+          <strong>Carga bancaria en Katakana y códigos de sucursal (Yucho Bank SÍ funciona):</strong> Existe el mito de que Japan Post Bank / Yucho Bank no sirve para Uber Eats. <strong>Es falso: Yucho Bank funciona perfecto</strong> si se carga bien. El secreto está en convertir el número de libreta al formato de transferencia interbancaria (<em>Furikomi</em>: código de sucursal de 3 dígitos + número de cuenta de 7 dígitos) y escribir tu nombre en <strong>Katakana exactamente igual</strong> al que figura en el banco, sin espacios de más ni caracteres raros.
+        </li>
+        <li>
+          <strong>Bicicleta, registro antirrobo y seguro obligatorio:</strong> Desde el inicio tenés que cargar el vehículo correcto con el que vas a repartir, contar con registro antirrobo (<em>Bohan Toroku</em>) y póliza de responsabilidad civil para bicicletas (<em>Jitensha Hoken</em>), obligatoria en Tokio, Osaka y la mayoría de prefecturas. Mirá los detalles en{' '}
+          <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">la guía de transporte y bicicletas</a>.
+        </li>
+      </ul>
+
+      <CalloutBox type="trampa" title="Anécdota de calle: lo que pasa si mandás mal un dato">
+        <p>
+          Un error mínimo —mandar la Zairyu Card antes de sellar el domicilio, poner un espacio de más en el Katakana o cargar mal el código de sucursal de Yucho— alcanza para que el sistema te deje atrapado en un bucle de soporte automático en japonés durante 2 a 4 semanas. Cada día trabado respondiendo tickets genéricos son días de ganancias que perdés en la calle; revisar cada captura antes de apretar “enviar” te ahorra semanas enteras de frustración.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <!-- Sección 3: Estrategias Reales en la Calle -->
+    <ContentSection id="estrategias-calle">
+      <h2>Estrategias reales en la calle: cómo aprovechar cada turno</h2>
+      <p>
+        Tener la cuenta aprobada es solo la mitad del partido. En Japón la diferencia entre ganar el mínimo por hora y hacer semanas muy rentables está en cómo elegís los pedidos, los días y tu herramienta de trabajo:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        {strategies.map((item) => (
+          <article class:list={['rounded-2xl border p-6 flex flex-col justify-between', item.accentClass]}>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class:list={['text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full', item.badgeClass]}>
+                  {item.badge}
+                </span>
+                <span class="text-2xl leading-none" aria-hidden="true">{item.icon}</span>
+              </div>
+              <h3 class="!mt-0 !mb-2.5 !text-xl !text-ink">{item.title}</h3>
+              <p class="text-sm sm:text-base text-ink-muted !mb-0 leading-relaxed">{item.body}</p>
+            </div>
+            {item.linkHref && (
+              <div class="mt-4 pt-3 border-t border-sky-200/70">
+                <a href={item.linkHref} class="text-sm font-extrabold text-primary hover:text-primary-dark underline underline-offset-4">
+                  {item.linkLabel}
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </ContentSection>
+
+    <!-- Sección 4: Transparencia Total -->
+    <section
+      id="por-que-gratis"
+      class="bg-gradient-to-br from-emerald-50/90 via-white to-indigo-50/70 border border-emerald-200 rounded-[20px] p-6 sm:p-10 mb-8 shadow-sm"
+    >
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 bg-white text-emerald-800 border border-emerald-200 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+          🤝 Transparencia Total
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-3 leading-snug">
+          ¿Por qué te guío gratis 1 a 1?
+        </h2>
+        <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-3">
+          Simple y sin letra chica: <strong>vos no pagás absolutamente nada</strong>, ni hay cursos pagos ni mentorías escondidas detrás.
+        </p>
+        <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-0">
+          El modelo funciona con mi enlace de invitación oficial: cuando te registrás con mi link de referido, <strong>Uber me paga un bono recién cuando vos completás tus primeros viajes</strong>. Por eso mi incentivo está 100% alineado con el tuyo: me conviene ayudarte paso a paso hasta que tu cuenta esté aprobada, activa y cobrando en la calle.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección 5: Embudo Interactivo hacia WhatsApp -->
+    <UberWhatsAppFunnel />
+
+    <FaqAccordion
+      title="Dudas rápidas antes de escribirme"
+      subtitle="Respuestas cortas sobre requisitos, Yucho Bank, bici eléctrica e impuestos en Uber Eats Japón."
+      items={faqItems}
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Guía armada desde nuestra experiencia real repartiendo y acompañando a otros hispanohablantes en Tokio (Adachi-ku). Escribinos sin compromiso y revisamos tus papeles antes de que los subas a la app."
+    />
+  </main>
+</BaseLayout>
