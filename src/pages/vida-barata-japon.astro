@@ -1,0 +1,455 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Se puede entrar comida y bebida propia a los karaokes Utahiroba en Japón?',
+    answer:
+      'Sí. Utahiroba (ウタヒロバ) permite el mochikomi (持ち込み), es decir, entrar con tu propia comida y bebidas compradas afuera en el supermercado o konbini. Además, tu entrada ya incluye el drink bar libre de bebidas sin alcohol y podés pedir vasos con hielo gratis adentro para armarte tus tragos en la sala.',
+  },
+  {
+    question: '¿Cuánto cuesta el Drink Bar de Saizeriya y cuánto sale comer ahí?',
+    answer:
+      'En Saizeriya el Drink Bar cuesta alrededor de ¥200 cuando acompañás un plato principal (alrededor de ¥300 solo). Si pedís una pasta base como Peperoncino (~¥300) o Arrabbiata (~¥350–¥400) más el Drink Bar, comés un plato caliente y tomás café expreso, capuchino, té y gaseosas ilimitadas por unos ¥500–¥600 en total.',
+  },
+  {
+    question: '¿Qué tomar en Japón antes de salir y para la resaca en el konbini?',
+    answer:
+      'Antes de tomar alcohol, los locales suelen elegir Ukon no Chikara (shot de cúrcuma, ~¥220–¥260) o Hepalyse (extracto hepático, ~¥280–¥350). Para hidratar antes de dormir o recuperar al día siguiente funcionan muy bien los sueros isotónicos Pocari Sweat o Aquarius (~¥140–¥170), sumados a shots vitamínicos como C1000 u Oronamin C (~¥130–¥160).',
+  },
+  {
+    question: '¿A qué hora ponen los descuentos waribiki en los supermercados japoneses?',
+    answer:
+      'En cadenas como Life, Seiyu, Summit o Maruetsu las etiquetas de descuento waribiki (割引) empiezan entre las 19:00 y las 19:30 con rebajas del 20% al 30% en comida preparada, karaage y bentos, y suelen bajar al 50% OFF (hangaku / 半額) alrededor de las 20:00–21:00 antes del cierre.',
+  },
+  {
+    question: '¿Se puede tomar alcohol en la calle o en un parque en Tokio?',
+    answer:
+      'En gran parte de Japón está permitido tomar en parques de barrio (koen) siempre que mantengas volumen bajo y te lleves toda tu basura. Sin embargo, tenés que evitar beber en la vía pública en zonas con ordenanzas de prohibición nocturna o local vigente, como las calles céntricas de Shibuya o sectores restringidos de Shinjuku.',
+  },
+];
+
+const potions = [
+  {
+    name: 'Pocari Sweat / Aquarius',
+    jp: 'ポカリスエット / アクエリアス',
+    price: '~¥140 – ¥170',
+    when: 'Antes de dormir y al despertar',
+    badgeClass: 'bg-sky-100 text-sky-900',
+    cardClass: 'bg-sky-50/70 border-sky-200',
+    detail:
+      'Sueros isotónicos de absorción rápida. En botella de 500 ml o 900 ml en el súper te salen todavía más baratos que en el konbini y cortan la deshidratación de raíz.',
+  },
+  {
+    name: 'Ukon no Chikara',
+    jp: 'ウコンの力',
+    price: '~¥220 – ¥260',
+    when: 'Antes de arrancar la previa',
+    badgeClass: 'bg-amber-100 text-amber-900',
+    cardClass: 'bg-amber-50/70 border-amber-200',
+    detail:
+      'El clásico shot amarillo de cúrcuma en botellita metálica que encontrás en la heladera de cualquier 7-Eleven, Lawson o FamilyMart. Se toma frío justo antes del primer trago.',
+  },
+  {
+    name: 'Hepalyse',
+    jp: 'ヘパリーゼ',
+    price: '~¥280 – ¥350',
+    when: 'Previa o antes de acostarte',
+    badgeClass: 'bg-rose-100 text-rose-900',
+    cardClass: 'bg-rose-50/70 border-rose-200',
+    detail:
+      'Extracto hepático muy usado por oficinistas japoneses tras los nomikai. Lo venden en konbini (versión W) y en farmacias/drugstores como Matsumoto Kiyoshi.',
+  },
+  {
+    name: 'C1000 / Oronamin C',
+    jp: 'C1000 / オロナミンC',
+    price: '~¥130 – ¥160',
+    when: 'Mañana siguiente para levantar',
+    badgeClass: 'bg-emerald-100 text-emerald-900',
+    cardClass: 'bg-emerald-50/70 border-emerald-200',
+    detail:
+      'Shots chicos con gas cargados de vitamina C y complejo B. Ideales para acompañarlos con un café en lata o antes de sentarte en Saizeriya a volver a la vida.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cómo Salir y Comer Barato en Japón: Supermercados, Karaoke, Saizeriya y Trucos Reales | TeAyudoJapón"
+  description="Guía callejera para viajeros y Working Holiday en Japón: ahorrá combinando supermercados (waribiki), karaoke Utahiroba con comida propia, combos de ~¥600 en Saizeriya y bebidas clave del konbini."
+  keywords="comer barato en japon, salir barato en tokio, utahiroba mochikomi app, saizeriya drink bar precio, supermercados japon waribiki hangaku, pocari sweat ukon no chikara hepalyse, vida barata japon working holiday"
+  canonicalPath="/vida-barata-japon"
+  isGuide={true}
+  articleTitle="Cómo Salir y Comer Barato en Japón: Supermercados, Karaoke, Saizeriya y Trucos Reales"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Vida Barata en Japón', url: 'https://teayudojapon.com/vida-barata-japon' },
+  ]}
+>
+  <header class="py-10 sm:py-14 text-center px-6 max-w-[920px] mx-auto">
+    <div class="mb-5">
+      <a
+        href="/presupuesto"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark bg-indigo-50 hover:bg-indigo-100 px-3.5 py-1.5 rounded-full"
+      >
+        ← Ver Presupuesto y Costo de Vida
+      </a>
+    </div>
+
+    <span class="inline-flex items-center justify-center gap-2 bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide mb-4">
+      🍜 GUÍA CALLEJERA · AGUS · EQUIPO TEAYUDOJAPÓN
+    </span>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-primary leading-tight tracking-tight mb-4">
+      La guía callejera para salir, comer y vivir bien en Japón sin fundirte
+    </h1>
+
+    <p class="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed mb-7">
+      Japón tiene fama de ser carísimo, pero en la calle la historia es otra: si conocés las cadenas locales, los horarios de descuento y las reglas no escritas, podés salir de karaoke, cenar caliente y resolver el día con muy pocos yenes —cero humo turístico.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a
+        href="#supermercados-utahiroba"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-extrabold px-7 py-3.5 rounded-xl shadow-sm text-sm sm:text-base"
+      >
+        <span>Ver los hacks paso a paso ↓</span>
+      </a>
+      <a
+        href="#comparativa-calle"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-indigo-50 text-primary border border-primary/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
+      >
+        <span>Comparar Modo Turista vs. Calle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <!-- Resumen Rápido (TL;DR) -->
+    <aside
+      aria-label="Resumen rápido de precios de calle en Japón"
+      data-toc-ignore
+      class="bg-white rounded-[20px] border border-slate-200/90 border-t-4 border-t-primary shadow-sm p-6 sm:p-8 mb-8"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+          TL;DR • Data de Calle Verificada en Tokio
+        </span>
+        <span class="text-xs font-medium text-slate-500">Por Agus · Equipo TeAyudoJapón</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">🎤 Súper + Utahiroba</div>
+          <div class="text-sm sm:text-base font-extrabold text-ink">~¥1.600 – ¥2.300</div>
+          <p class="text-xs text-ink-muted mt-1 mb-0">Entrada con app + comida y bebidas propias.</p>
+        </div>
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">🍝 Combo Saizeriya</div>
+          <div class="text-sm sm:text-base font-extrabold text-ink">~¥500 – ¥600</div>
+          <p class="text-xs text-ink-muted mt-1 mb-0">Pasta caliente + café y bebidas ilimitadas.</p>
+        </div>
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">📉 Ahorro vs. Turista</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-700">Hasta 70%–75% menos</div>
+          <p class="text-xs text-ink-muted mt-1 mb-0">~¥2.500/jornada frente a ~¥10.000+.</p>
+        </div>
+      </div>
+    </aside>
+
+    <TableOfContents defaultOpen={false} />
+
+    <!-- Sección 1 -->
+    <ContentSection id="supermercados-utahiroba">
+      <h2>1. Supermercados antes que Konbini + El Hack del Karaoke (Utahiroba)</h2>
+      <p>
+        El error número uno cuando recién aterrizás o estás de viaje es resolver cada comida y cada bebida en el konbini de la esquina. 7-Eleven, Lawson y FamilyMart son geniales para una emergencia a las 3 de la mañana, pero si comprás ahí todos los días pagás entre <strong>35% y 60% más caro</strong> por exactamente los mismos productos.
+      </p>
+
+      <h3>Por qué pasar primero por el súper (y cazar etiquetas waribiki)</h3>
+      <p>
+        Antes de cualquier previa, salida o compra semanal, entrá a un supermercado local de verdad. Las cadenas que más cuidan el bolsillo son:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Gyomu Super (業務スーパー):</strong> El mayorista abierto al público. Imbatible para stockear bebidas grandes, snacks, congelados, udon y comida para varios días por monedas.
+        </li>
+        <li>
+          <strong>OK Store (オーケー):</strong> Precios bajísimos en lácteos, bebidas en lata/botella, carne y platos listos. Si pagás en efectivo con su tarjeta de socio (~¥200 una sola vez), sumás un ~3% extra de descuento en alimentos.
+        </li>
+        <li>
+          <strong>Life (ライフ) y Seiyu (西友):</strong> Súpers de barrio muy bien surtidos (Seiyu suele abrir hasta muy tarde o 24 horas en varios puntos de Tokio) con excelente rotación de comida fresca.
+        </li>
+        <li>
+          <strong>Etiquetas nocturnas waribiki (割引) después de las 19:30:</strong> Pasadas las 19:30 empiezan a pegar stickers del <strong>20% al 30% OFF</strong> en bentos, pollo frito (<em>karaage</em>), ensaladas y sushi; y entre las 20:00 y 21:00 suelen bajar al <strong>50% OFF (<em>hangaku</em> / 半額)</strong>. Una bandeja de ¥600 queda en ¥300 y una botella de 500 ml de bebida que en el konbini sale ¥160–¥180 acá ronda los ¥90–¥110.
+        </li>
+      </ul>
+      <p>
+        Si querés armar tu compra mensual completa con tabla de precios por producto, date una vuelta por nuestra{' '}
+        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">
+          guía de Presupuesto y Supermercados en Japón (/presupuesto)
+        </a>.
+      </p>
+
+      <h3>El truco maestro de Utahiroba (ウタヒロバ): app oficial + mochikomi</h3>
+      <p>
+        En Japón salir a cantar o simplemente alquilar una sala privada con amigos es muchísimo más barato que ir a un bar —si elegís la cadena correcta y sabés cómo entrar. Nuestro comodín absoluto es <strong>Utahiroba (カラオケルーム歌広場)</strong>, presente en casi todas las estaciones grandes de Tokio y alrededores:
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Bajate la app oficial antes de entrar:</strong> Registrarte en la app de Utahiroba (<em>Uta-hiro</em>) te habilita en el acto la tarifa de socio (<em>kaiin ryōkin</em>), mucho más baja que la tarifa estándar de mostrador, y acceso a planes <strong>Free Time</strong> (varias horas corridas por unos ~¥700–¥1.300 según turno, día y sucursal, o fracciones de 30 minutos muy económicas).
+        </li>
+        <li>
+          <strong>Aprovechá el mochikomi (持ち込み):</strong> A diferencia de otras cadenas donde está prohibido o te cobran multa por descorche, <strong>Utahiroba permite ingresar con tu propia comida y bebida</strong>. Pasás antes por Gyomu Super, OK Store, Life o Seiyu, comprás tus snacks, comida con descuento <em>waribiki</em> y las bebidas que quieras a precio de góndola, y entrás directo con tu bolsa.
+        </li>
+        <li>
+          <strong>Drink Bar incluido en la tarifa:</strong> Tu entrada a Utahiroba ya trae incluido el acceso ilimitado a la barra de bebidas sin alcohol (gaseosas, tés fríos y calientes, café, agua con gas y saborizadas), así que no pagás un yen extra por mezcladores ni hidratación.
+        </li>
+        <li>
+          <strong>Vasos con hielo gratis adentro:</strong> Una vez en tu sala, podés pedir vasos con hielo sin cargo por el teléfono interno de la habitación o en mostrador para servirte tranquilo tus bebidas bien frías con privacidad y música.
+        </li>
+      </ul>
+
+      <CalloutBox type="hack" title="Frase clave para pedir hielo gratis en Utahiroba">
+        <p>
+          Cuando marques desde el teléfono de la sala o pases por recepción, pedí directamente:{' '}
+          <strong>«Kōri iri no gurasu wo kudasai» (氷入りのグラスをください)</strong> — «¿Me das vasos con hielo, por favor?». Si vas con amigos, agregá el número (<em>futatsu</em> = 2, <em>mittsu</em> = 3, <em>yottsu</em> = 4). Te ahorrás gastar ¥600+ por cada trago en un bar turístico.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <!-- Sección 2 -->
+    <ContentSection id="saizeriya-sushiro">
+      <h2>2. Saizeriya por ~¥600: El combo salvavidas para trabajar o curar la resaca</h2>
+      <p>
+        Si hay un templo gastronómico que todo extranjero viviendo en Japón aprende a querer en la primera semana es <strong>Saizeriya (サイゼリヤ)</strong>. Es una cadena de cocina italiana familiar con precios casi congelados en el tiempo, ideal tanto para almorzar por monedas como para tener una oficina improvisada con aire acondicionado o calefacción.
+      </p>
+
+      <h3>Pasta caliente + café y bebidas ilimitadas por ~¥500–¥600</h3>
+      <p>
+        La jugada clásica para comer bien, calentito y tomar todo lo que necesites sin que duela el bolsillo es simple:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Un plato de pasta base (~¥300 – ¥400):</strong> El <em>Peperoncino</em> (pasta al ajo y oliva, alrededor de ¥300) o una <em>Arrabbiata</em> / <em>Tarako Sauce</em> (~¥350–¥400) llegan recién salidos y cumplen perfecto. Si tenés más hambre, una <em>Milano Doria</em> (arroz gratinado con salsa blanca y carne) cuesta ~¥300 y una focaccia ~¥150.
+        </li>
+        <li>
+          <strong>+ Drink Bar (~¥200 acompañando comida):</strong> Por unos ~¥200 sumás acceso libre a toda la estación de bebidas: máquina de café expreso, capuchino, latte, chocolate caliente, variedad de tés en saquito, jugos y gaseosas.
+        </li>
+        <li>
+          <strong>Total de la jugada: ~¥500–¥600.</strong> Por menos de lo que sale un solo café en una cafetería de moda en Shibuya, tenés plato caliente y litros de café/bebida.
+        </li>
+      </ul>
+      <p>
+        <strong>Cuándo rinde el doble:</strong> Fuera del pico de almuerzo (12:00–13:30), Saizeriya es un salvavidas absoluto para sentarte tranquilo a organizar trámites, responder mensajes, buscar trabajo o recargar pilas el domingo después de haber salido la noche anterior.
+      </p>
+
+      <h3>Sushiro (スシロー): sushi de cinta transportadora cuidando el presupuesto</h3>
+      <p>
+        Cuando querés comer sushi rico sin gastar ¥4.000+ en un local turístico, el complemento perfecto es <strong>Sushiro</strong> (o cadenas hermanas como Kura Sushi y Hama Sushi). Casi todos los platos base arrancan en <strong>~¥120–¥150 el par de piezas</strong> (salmón, atún, tamago, camarón, gunkan), y en cada mesa tenés <strong>dispensador de agua hirviendo y matcha en polvo gratis</strong> para prepararte todo el té verde que quieras sin pagar bebida.
+      </p>
+      <p>
+        Con 7 a 10 platos comés súper satisfecho por <strong>~¥1.000–¥1.500</strong>. Tip práctico: bajate la app de Sushiro para reservar turno antes de ir y no comerte 45 minutos de fila un viernes o sábado a la noche.
+      </p>
+    </ContentSection>
+
+    <!-- Sección 3 -->
+    <ContentSection id="pociones-parque">
+      <h2>3. Las &quot;Pociones&quot; del Konbini y el Parque Local (Previa y Recuperación)</h2>
+      <p>
+        En la heladera de cualquier konbini (7-Eleven, Lawson, FamilyMart) o farmacia japonesa tenés un botiquín líquido que los locales usan de memoria para aguantar noches largas y levantarse enteros a trabajar al otro día. Acá tenés el mapa exacto de qué comprar y cuánto sale:
+      </p>
+
+      <h3>Guía rápida de bebidas funcionales que usa todo local</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        {potions.map((potion) => (
+          <article class:list={['border rounded-2xl p-6', potion.cardClass]}>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class:list={['text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full', potion.badgeClass]}>
+                {potion.when}
+              </span>
+              <span class="text-sm font-extrabold text-ink">{potion.price}</span>
+            </div>
+            <p class="text-lg font-extrabold text-ink mb-0.5">{potion.name}</p>
+            <p class="text-xs font-semibold text-slate-500 mb-2.5">{potion.jp}</p>
+            <p class="text-sm text-ink-muted mb-0 leading-relaxed">{potion.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3>Previa en el parque local (Koen / 公園): plan barato y reglas que tenés que respetar</h3>
+      <p>
+        Cuando el clima acompaña, uno de los mejores planes de Japón es juntarse a charlar antes de salir (o simplemente pasar la tarde) en un parque de barrio (<em>koen</em>, 公園). Pasás por el súper o el konbini y por <strong>~¥450–¥650 por persona</strong> resolvés latas de <strong>Lemon Sour / Chu-Hi</strong> o cerveza <strong>Asahi / Kirin</strong> (~¥130–¥230 la lata) junto con un <strong>Famichiki</strong> recién hecho (~¥230) o un par de <strong>onigiri</strong> (~¥140–¥180).
+      </p>
+
+      <CalloutBox type="trampa" title="Reglas obligatorias en parques y vía pública">
+        <p>
+          Que el plan sea relajado y barato no significa que valga todo. En Japón la convivencia vecinal se toma muy en serio:
+        </p>
+        <ul class="bullet-list !mb-0 !mt-2">
+          <li>
+            <strong>Llevate toda tu basura:</strong> En los parques casi nunca hay tachos. Llevá una bolsa propia y tirá tus latas y envases al volver a casa o en los cestos de reciclaje junto a máquinas expendedoras (solo latas/botellas).
+          </li>
+          <li>
+            <strong>Volumen bajo en zonas residenciales:</strong> De noche el sonido viaja muchísimo entre edificios. Si hablás o ponés música fuerte, los vecinos llaman a la policía local (<em>Koban</em>).
+          </li>
+          <li>
+            <strong>Evitá tomar en la vía pública en zonas prohibidas:</strong> En áreas con prohibición nocturna o local vigente —como las calles alrededor de la estación de <strong>Shibuya</strong> (ordenanza permanente) o sectores restringidos de <strong>Shinjuku</strong>— está prohibido beber en la calle. Respetá los carteles y elegí plazas de barrio habilitadas o una sala de Utahiroba.
+          </li>
+        </ul>
+      </CalloutBox>
+    </ContentSection>
+
+    <!-- Sección 4 -->
+    <ContentSection id="comparativa-calle">
+      <h2>4. Tabla Comparativa: Modo Turista vs. Modo Calle en Japón</h2>
+      <p>
+        Mirá la diferencia real en yenes de una jornada completa con comida, previa, salida nocturna y recuperación al día siguiente:
+      </p>
+
+      <figure class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 sm:p-6 my-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+            Comparativa de Gasto Diario / Salida (JPY)
+          </span>
+          <span class="text-xs text-slate-500">Misma experiencia social · Hasta 75% menos gasto</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <svg
+            viewBox="0 0 880 185"
+            class="w-full min-w-[600px] h-auto"
+            role="img"
+            aria-label="Comparativa en yenes entre Modo Turista con gasto de ¥11,500 o más y Modo Calle combinando supermercado, karaoke Utahiroba con app y Saizeriya por alrededor de ¥2,550"
+          >
+            <rect x="0" y="0" width="880" height="185" rx="14" fill="#FFFFFF" />
+
+            <!-- Modo Turista -->
+            <text x="28" y="44" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1E293B">
+              Modo Turista (Restaurante + Izakaya/Bar + Karaoke sin app + Cafetería)
+            </text>
+            <rect x="28" y="56" width="660" height="30" rx="8" fill="#EF4444" opacity="0.88" />
+            <text x="358" y="76" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">
+              Almuerzo ¥2.200 + Previa/Bar ¥4.500 + Karaoke ¥3.500 + Café/Desayuno ¥1.300+
+            </text>
+            <text x="704" y="76" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#B91C1C">
+              ~¥10.500 – ¥13.500+
+            </text>
+
+            <!-- Modo Calle -->
+            <text x="28" y="124" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1E293B">
+              Modo Calle (Súper Waribiki + Utahiroba con App + Pociones + Saizeriya)
+            </text>
+            <rect x="28" y="136" width="168" height="30" rx="8" fill="#059669" />
+            <text x="112" y="156" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">
+              Combo Calle
+            </text>
+            <text x="212" y="156" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#047857">
+              ~¥2.100 – ¥3.000 (ahorrás ~¥8.000+ en un solo día)
+            </text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Momento del día</th>
+              <th>Modo Turista (precio pleno)</th>
+              <th>Modo Calle (truco local)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Almuerzo / merienda para trabajar</strong></td>
+              <td>Restaurante turístico + café de cadena: <strong>~¥2.000 – ¥2.800</strong></td>
+              <td>Saizeriya (pasta Peperoncino/Arrabbiata + Drink Bar ilimitado): <strong>~¥500 – ¥600</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Comida y bebidas para la previa</strong></td>
+              <td>Todo en konbini o picada en izakaya (con <em>otoshi</em> obligatorio): <strong>~¥3.500 – ¥5.000</strong></td>
+              <td>Gyomu / OK Store / Life con etiqueta <em>waribiki</em> (post 19:30) + latas: <strong>~¥600 – ¥900</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Salida nocturna / Karaoke</strong></td>
+              <td>Karaoke sin app + tragos de carta adentro + bar: <strong>~¥3.800 – ¥5.500</strong></td>
+              <td>Utahiroba con app oficial + <em>mochikomi</em> del súper + hielo gratis: <strong>~¥800 – ¥1.300</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Hidratación / Recuperación</strong></td>
+              <td>Desayuno de hotel / brunch + bebidas de máquina turística: <strong>~¥1.500+</strong></td>
+              <td>Pocari Sweat + Ukon/C1000 del súper/konbini + té en casa o Saizeriya: <strong>~¥250 – ¥400</strong></td>
+            </tr>
+            <tr class="[&>td]:!bg-[#EEF2FF] [&>td]:!font-extrabold [&>td]:!text-primary-dark">
+              <td><strong>TOTAL JORNADA / SALIDA</strong></td>
+              <td><strong>~¥10.800 – ¥14.800+</strong></td>
+              <td><strong>~¥2.150 – ¥3.200</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <!-- Sección 5: Embudo natural de ingresos -->
+    <section
+      id="pagar-salidas"
+      class="rounded-[24px] p-6 sm:p-10 mb-8 text-white shadow-[0_16px_42px_rgba(6,78,59,0.16)] border border-emerald-400/40"
+      style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
+    >
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-emerald-50 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+          💸 De ahorrar en la calle a generar ingresos
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3 text-white">
+          5. ¿Querés que estas salidas se paguen solas?
+        </h2>
+        <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed mb-4">
+          Cuidar cada yen en supermercados, Saizeriya y Utahiroba te estira muchísimo los ahorros. Pero si estás en Japón con <strong>Working Holiday</strong> o <strong>visa de estudiante</strong> (con permiso de hasta 28 horas semanales), la ecuación cambia por completo: <strong>con apenas 2 o 3 horas de reparto o un turno corto ya cubrís todas tus salidas de la semana</strong> sin tocar tus ahorros en dólares.
+        </p>
+        <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed mb-6">
+          Revisá cómo empezar a facturar semanalmente sin depender de entrevistas en japonés o mirá los rubros con mejor paga por hora:
+        </p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+          <a
+            href="/uber-eats-japon"
+            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-6 py-3.5 rounded-xl shadow-md text-sm sm:text-base"
+          >
+            <span>Activar Uber Eats 1 a 1 Gratis →</span>
+          </a>
+          <a
+            href="/trabajo"
+            class="inline-flex items-center justify-center gap-2 bg-emerald-950/45 hover:bg-emerald-950/65 text-white border border-white/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
+          >
+            <span>Ver rubros y sueldos en /trabajo →</span>
+          </a>
+          <a
+            href="/presupuesto"
+            class="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/10 text-emerald-50 border border-white/25 font-semibold px-5 py-3.5 rounded-xl text-sm"
+          >
+            <span>Calculadora de presupuesto</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Salir y Comer Barato en Japón"
+      subtitle="Respuestas directas sobre Utahiroba, Saizeriya, etiquetas waribiki, bebidas de konbini y reglas de parques."
+      items={faqItems}
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Guía callejera escrita por Agus · Equipo TeAyudoJapón desde la experiencia real viviendo en Adachi-ku, Tokio: comprando con waribiki en el súper del barrio, resolviendo tardes de trámites en Saizeriya y armando salidas en Utahiroba sin gastar de más."
+    />
+  </main>
+</BaseLayout>

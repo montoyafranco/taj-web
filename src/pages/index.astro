@@ -12,6 +12,14 @@ const guides = [
     badge: '🔥 Alta 1 a 1 Gratis',
   },
   {
+    href: '/vida-barata-japon',
+    icon: '🍜',
+    title: 'Vida Barata en Japón',
+    description: 'Hacks de calle: súper waribiki, karaoke Utahiroba con comida propia, Saizeriya por ~¥600 y pociones de konbini.',
+    street: true,
+    badge: '🍜 Guía Callejera',
+  },
+  {
     href: '/trabajo',
     icon: '💼',
     title: 'Trabajo en Japón',
@@ -215,13 +223,20 @@ const services = [
                 'rounded-[20px] p-8 flex flex-col text-inherit transition-all duration-300 hover:-translate-y-2 hover:shadow-xl relative',
                 guide.featured
                   ? 'border-2 border-emerald-500 bg-gradient-to-br from-emerald-50/80 via-white to-white shadow-md hover:border-emerald-600'
-                  : guide.highlight
-                    ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
-                    : 'bg-white border border-slate-200/80 hover:border-primary',
+                  : guide.street
+                    ? 'border-2 border-primary bg-gradient-to-br from-indigo-50/80 via-white to-white shadow-md hover:border-primary-dark'
+                    : guide.highlight
+                      ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
+                      : 'bg-white border border-slate-200/80 hover:border-primary',
               ]}
             >
               {guide.badge && (
-                <span class="self-start inline-flex items-center gap-1 bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-4 shadow-xs">
+                <span
+                  class:list={[
+                    'self-start inline-flex items-center gap-1 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-4 shadow-xs',
+                    guide.street ? 'bg-primary' : 'bg-emerald-600',
+                  ]}
+                >
                   {guide.badge}
                 </span>
               )}

@@ -51,21 +51,107 @@ const {
   extraJsonLd,
 } = Astro.props;
 
-const cleanPath = canonicalPath === '/index.html' ? '/' : canonicalPath.replace(/\.html$/, '') || '/';
+const rawPath = canonicalPath === '/index.html' ? '/' : canonicalPath.replace(/\.html$/, '') || '/';
+const cleanPath = rawPath !== '/' ? rawPath.replace(/\/+$/, '') || '/' : '/';
 const canonicalUrl = new URL(cleanPath, SITE_URL).toString();
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
+
+const ROUTE_LABELS: Record<string, string> = {
+  '/trabajo': 'Trabajo en Japón',
+  '/uber-eats-japon': 'Uber Eats en Japón',
+  '/vida-barata-japon': 'Vida Barata en Japón',
+  '/presupuesto': 'Presupuesto y Ahorro',
+  '/impuestos': 'Impuestos y Pensión',
+  '/irse-de-japon': 'Irse de Japón',
+  '/working-holiday': 'Working Holiday Japón',
+  '/working-holiday/chile': 'Working Holiday Chile',
+  '/working-holiday/espana': 'Working Holiday España',
+  '/working-holiday/uruguay': 'Working Holiday Uruguay',
+  '/working-holiday/panama': 'Working Holiday Panamá',
+  '/visas-sin-convenio': 'Visas sin Convenio',
+  '/wh-alemania': 'Working Holiday Alemania',
+  '/tramites': 'Trámites Día 1',
+  '/alojamiento': 'Alojamiento en Japón',
+  '/transporte': 'Transporte en Japón',
+  '/salud': 'Salud en Japón',
+  '/sobre-mi': 'Quiénes Somos',
+  '/privacidad': 'Política de Privacidad',
+  '/terminos': 'Términos y Condiciones',
+};
+
+const cleanPageLabel = (value: string) =>
+  value.replace(/\s*\|\s*Te\s*Ayudo\s*Jap[oó]n\s*$/i, '').trim();
+
+const buildAutoBreadcrumbs = (path: string, fallbackTitle: string): BreadcrumbItem[] => {
+  const items: BreadcrumbItem[] = [{ name: 'Inicio', url: `${SITE_URL}/` }];
+  const segments = path.split('/').filter(Boolean);
+  let accPath = '';
+
+  segments.forEach((segment, idx) => {
+    accPath += `/${segment}`;
+    const isLast = idx === segments.length - 1;
+    const label =
+      ROUTE_LABELS[accPath] ??
+      (isLast
+        ? cleanPageLabel(fallbackTitle) || segment
+        : segment.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
+
+    items.push({
+      name: label,
+      url: `${SITE_URL}${accPath}`,
+    });
+  });
+
+  return items;
+};
 
 const resolvedBreadcrumbs: BreadcrumbItem[] | null =
   breadcrumbs && breadcrumbs.length > 0
     ? breadcrumbs
-    : isGuide
-      ? [
-          { name: 'Inicio', url: `${SITE_URL}/` },
-          { name: articleTitle, url: canonicalUrl },
-        ]
+    : cleanPath !== '/' && cleanPath !== '/404' && !noindex
+      ? buildAutoBreadcrumbs(cleanPath, articleTitle)
       : null;
 
 const jsonLdEntries: Record<string, unknown>[] = [];
+
+if (cleanPath === '/') {
+  jsonLdEntries.push(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'TeAyudoJapón',
+      alternateName: 'Te Ayudo Japón',
+      url: SITE_URL,
+      description,
+      email: 'mailto:fmontoya.pro@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Adachi-ku, Tokyo',
+        addressCountry: 'JP',
+      },
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'TeAyudoJapón',
+      alternateName: 'Te Ayudo Japón',
+      url: SITE_URL,
+      inLanguage: 'es',
+      description,
+      publisher: {
+        '@id': `${SITE_URL}/#organization`,
+      },
+    },
+  );
+}
 
 if (isGuide) {
   jsonLdEntries.push({
@@ -83,12 +169,14 @@ if (isGuide) {
     },
     author: {
       '@type': 'Person',
-      name: 'Agus — Equipo TeAyudoJapón',
+      name: 'Agus · Equipo TeAyudoJapón',
       url: `${SITE_URL}/sobre-mi`,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Te Ayudo Japón',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'TeAyudoJapón',
+      alternateName: 'Te Ayudo Japón',
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
