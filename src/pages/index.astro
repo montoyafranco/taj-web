@@ -369,20 +369,31 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
       </div>
     </section>
 
-    <section class="py-12 sm:py-16 px-6 bg-white">
+    <section aria-label="Calculadoras interactivas" class="py-5 sm:py-7 px-4 sm:px-6">
       <div class="max-w-[1100px] mx-auto">
-        <div class="bg-slate-50 rounded-[30px] p-6 sm:p-12">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-7">🆘 ¿Tenés una urgencia?</h2>
-          <div class="space-y-4">
-            <div class="bg-white p-5 rounded-2xl border-l-[5px] border-primary shadow-xs">
-              <strong>¿Perdiste tu Zairyu Card?</strong> Hacé la denuncia en la Koban más cercana y pedí el duplicado.
-            </div>
-            <div class="bg-white p-5 rounded-2xl border-l-[5px] border-primary shadow-xs">
-              <strong>¿Cobradores de NHK?</strong> Decí &quot;TV arimasen&quot; y no firmés nada. Es legal.
-            </div>
-            <div class="bg-white p-5 rounded-2xl border-l-[5px] border-primary shadow-xs">
-              <strong>¿Urgencia médica?</strong> Usá el sistema <em>Himawari</em> para buscar médicos en tu idioma.
-            </div>
+        <div class="rounded-2xl bg-white border border-slate-200/90 shadow-xs px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center bg-indigo-50 text-primary border border-indigo-200/80 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+              Calculadoras Interactivas
+            </span>
+            <p class="text-xs sm:text-sm font-medium text-ink-muted m-0">
+              Hacé tus números reales antes de viajar o al organizar tu trabajo:
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <a
+              href="/presupuesto#colchon-aterrizaje"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100/80 hover:border-emerald-400 text-emerald-900 font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+            >
+              <span>🧮 Calcular colchón para aterrizar →</span>
+            </a>
+            <a
+              href="/trabajo#simulador-ingresos"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100/80 hover:border-primary text-primary-dark font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+            >
+              <span>💴 Simular horas, incentivos Uber y Juminzei →</span>
+            </a>
           </div>
         </div>
       </div>
@@ -456,25 +467,89 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
       </div>
     </section>
 
-    <section id="comunidad" class="py-16 sm:py-20 px-6 bg-[#EEF2FF]">
-      <div class="max-w-[1100px] mx-auto text-center">
-        <div class="bg-white p-8 sm:p-14 rounded-[20px] shadow-[0_10px_30px_rgba(74,85,162,0.08)]">
-          <div class="text-4xl mx-auto mb-5 bg-[#EEF2FF] w-16 h-16 flex items-center justify-center rounded-2xl">
-            🙌
+    <section id="comunidad" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#EEF2FF]/75">
+      <div class="max-w-[1100px] mx-auto">
+        <div class="bg-white rounded-[28px] border border-indigo-100 shadow-[0_14px_38px_rgba(74,85,162,0.08)] p-6 sm:p-10 lg:p-12">
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-3.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              <span>RED REAL EN JAPÓN · CERO SPAM NI AGENCIAS</span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-ink leading-tight mb-3">
+              No aterrices solo: sumate a la comunidad en Japón
+            </h2>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Un grupo activo entre viajeros, Working Holiday y estudiantes hispanohablantes que ya están en Japón o por volar, para pasarse datos reales en el momento, destrabar dudas de trámites y armar juntadas.
+            </p>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-4">Unite a la Comunidad</h2>
-          <p class="max-w-[660px] mx-auto mb-8 text-ink-muted text-base sm:text-lg">
-            No estás solo en esto. Somos una red de argentinos, chilenos, españoles, uruguayos, panameños y viajeros de toda Hispanoamérica compartiendo data real, ofertas de trabajo y ayuda mutua en Japón.
-          </p>
-          <div class="flex justify-center flex-wrap gap-4">
+
+          <div class="mb-8">
+            <div class="flex items-center justify-between gap-2 mb-3.5 px-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-primary">
+                💬 Lo que se mueve adentro
+              </span>
+              <span class="text-xs font-medium text-slate-500 hidden sm:inline">
+                Mensajes reales del día a día en Tokio y alrededores
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+              <article class="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full">
+                    📦 Sayonara Sales / Datos
+                  </span>
+                  <span class="text-[11px] text-slate-400 font-semibold">Tokio</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink leading-relaxed m-0">
+                  &ldquo;Me vuelvo en 10 días y regalo arrocera y candado de bici por Adachi-ku. ¿Alguien los pasa a buscar?&rdquo;
+                </p>
+              </article>
+
+              <article class="rounded-2xl bg-indigo-50/55 border border-indigo-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary-dark bg-indigo-100 px-2.5 py-0.5 rounded-full">
+                    🏦 Trámites en vivo
+                  </span>
+                  <span class="text-[11px] text-slate-400 font-semibold">Hoy</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink leading-relaxed m-0">
+                  &ldquo;Dato fresco: hoy abrí cuenta en Yucho Bank llevando el Juminhyo impreso y salió en 25 minutos.&rdquo;
+                </p>
+              </article>
+
+              <article class="rounded-2xl bg-amber-50/55 border border-amber-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                    🍻 Juntadas de calle
+                  </span>
+                  <span class="text-[11px] text-slate-400 font-semibold">20:15</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink leading-relaxed m-0">
+                  &ldquo;¿Alguien por Shinjuku hoy a la noche para cortar semana en un Saizeriya o previa en el parque?&rdquo;
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
+            <div class="text-center md:text-left space-y-1">
+              <p class="text-xs sm:text-sm text-ink font-semibold m-0">
+                🛡️ <strong>Regla clara de convivencia:</strong> Prohibido vender cursos, paquetes turísticos o hacer spam.
+              </p>
+              <p class="text-xs text-slate-600 m-0">
+                Moderado por Agus · Equipo TeAyudoJapón
+              </p>
+            </div>
+
             <a
               href="https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC"
               target="_blank"
               rel="noopener noreferrer"
-              data-wa-cta="home-comunidad-whatsapp"
-              class="inline-block bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-9 py-4 rounded-xl shadow-sm"
+              data-wa-cta="home-comunidad"
+              class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-8 py-4 rounded-xl shadow-sm text-sm sm:text-base whitespace-nowrap hover:-translate-y-0.5"
             >
-              Unirse al Grupo de WhatsApp
+              <span>Sumarme gratis al Grupo de WhatsApp ↗</span>
             </a>
           </div>
         </div>
