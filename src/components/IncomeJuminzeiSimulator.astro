@@ -12,13 +12,13 @@ const resolvedHeading =
   heading ??
   (isUberDefault
     ? 'Simulá cuánto podés generar según tus horas en la calle'
-    : 'Simulá tus Horas, Incentivos de Uber Eats y Umbral de Juminzei');
+    : 'Simulá tus ingresos por hora, semana y Quests de Uber Eats');
 
 const resolvedSubtitle =
   subtitle ??
   (isUberDefault
-    ? 'Mové la barra de horas semanales para ver tu base por pedidos, el salto progresivo de Quests desde las 35 h/sem, tu rendimiento efectivo por hora y la referencia anual frente al Juminzei (~¥1.000.000/año).'
-    : 'Mové la barra de horas semanales para comparar cuánto facturás entre un baito tradicional y Uber Eats (con bonos progresivos por Quests desde las 35 h/sem) y chequeá tu cercanía al piso exento aproximado del Juminzei (~¥1.000.000/año).');
+    ? 'Mové la barra de horas semanales para ver tu base por pedidos, el salto progresivo de Quests desde las 35 h/sem, tu rendimiento efectivo por hora y tu proyección mensual y total.'
+    : 'Mové la barra de horas semanales para comparar cuánto podés generar entre un baito tradicional y Uber Eats (con bonos progresivos por Quests desde las 35 h/sem) según tu tarifa y meses trabajados.');
 
 const hourPresets = [
   { hours: 28, title: '28 h · Tope Estudiante', sub: 'Máximo legal c/permiso', kind: '28' },
@@ -40,9 +40,9 @@ const monthPresets = [3, 6, 9, 12];
   >
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
       <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
-        📊 Simulador Interactivo · Ingresos, Quests &amp; Juminzei
+        📊 Simulador Interactivo · Horas, Tarifa &amp; Quests
       </span>
-      <span class="text-xs text-indigo-100 font-semibold">Año calendario: 1 de enero al 31 de diciembre</span>
+      <span class="text-xs text-indigo-100 font-semibold">Cálculo en JPY y ref. USD en tiempo real</span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
       {resolvedHeading}
@@ -247,7 +247,7 @@ const monthPresets = [3, 6, 9, 12];
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="incomeSimMonthsSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
-            <span>Meses en el año calendario (1 ene – 31 dic)</span>
+            <span>Meses trabajados (proyección total)</span>
           </label>
           <span id="incomeSimMonthsVal" class="text-lg font-extrabold text-primary tabular-nums">6 meses</span>
         </div>
@@ -280,9 +280,9 @@ const monthPresets = [3, 6, 9, 12];
           class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
         />
         <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500">
-          <span>1 mes (fin de año)</span>
-          <span>6 meses (mitad de año)</span>
-          <span>12 meses (año completo)</span>
+          <span>1 mes</span>
+          <span>6 meses</span>
+          <span>12 meses</span>
         </div>
       </div>
     </div>
@@ -350,32 +350,28 @@ const monthPresets = [3, 6, 9, 12];
       <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
         <div>
           <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-            📆 Acumulado del año calendario (<span id="incomeSimMonthsBadge">6 meses</span>)
+            📆 Proyección total acumulada (<span id="incomeSimMonthsBadge">6 meses</span>)
           </span>
           <div id="incomeSimAnnualJpy" class="text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">
             {isUberDefault ? '¥1.704.000' : '¥1.284.000'}
           </div>
           <div id="incomeSimAnnualUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">
             {isUberDefault
-              ? '≈ $11,360 USD acumulados entre ene y dic'
-              : '≈ $8,560 USD acumulados entre ene y dic'}
+              ? '≈ $11,360 USD en 6 meses (ref. 1 USD ≈ ¥150)'
+              : '≈ $8,560 USD en 6 meses (ref. 1 USD ≈ ¥150)'}
           </div>
         </div>
 
-        <div class="mt-4">
-          <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
-            <span>Progreso frente al piso referencial (~¥1.000.000)</span>
-            <span id="incomeSimThresholdPct" class="tabular-nums">{isUberDefault ? '170%' : '128%'}</span>
+        <div class="mt-4 rounded-xl bg-white border border-slate-200/90 p-3.5 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2 text-slate-700">
+            <span>Promedio semanal estimado</span>
+            <strong id="incomeSimWeeklyJpy" class="tabular-nums text-ink">
+              {isUberDefault ? '¥65.600 / sem' : '¥49.400 / sem'}
+            </strong>
           </div>
-          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-            <div
-              id="incomeSimProgressBar"
-              class:list={[
-                'h-full transition-all duration-200',
-                isUberDefault ? 'bg-primary' : 'bg-amber-500',
-              ]}
-              style="width: 100%;"
-            ></div>
+          <div class="flex items-center justify-between gap-2 text-slate-700">
+            <span>Carga horaria mensual aprox.</span>
+            <strong id="incomeSimMonthlyHours" class="tabular-nums text-ink">165 h / mes</strong>
           </div>
         </div>
       </div>
@@ -408,41 +404,24 @@ const monthPresets = [3, 6, 9, 12];
       </div>
     </div>
 
-    <!-- Indicador orientativo Juminzei -->
-    <div id="incomeSimJuminzeiBox" class="rounded-2xl border-l-[6px] border-amber-500 bg-amber-50/90 ring-1 ring-amber-200 p-5 space-y-2 text-sm text-amber-950">
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="incomeSimJuminzeiPill" class="inline-block bg-amber-200/80 text-amber-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-          Indicador Juminzei
-        </span>
-        <strong id="incomeSimJuminzeiTitle">Supera el piso mínimo exento aproximado (~¥1.000.000/año)</strong>
-      </div>
-      <p id="incomeSimJuminzeiCopy" class="leading-relaxed">
-        Calculando...
-      </p>
-      <p class="text-xs text-slate-700 leading-relaxed pt-1">
-        <strong>Aclaración clave:</strong> El Juminzei solo se liquida si seguís empadronado (<em>Juminhyo</em>) en Japón el <strong>1 de enero del año siguiente</strong> (las boletas llegan recién en junio). Si te vas haciendo <em>Tenshutsu Todoke</em> antes del 31 de diciembre, no se genera impuesto para el año siguiente. Además, en Uber Eats podés deducir gastos reales (<em>Keihi</em>) y en relación de dependencia aplican deducciones salariales según municipio (~¥930.000–¥1.000.000).
-      </p>
-    </div>
-
-    <!-- Botones de acción secundarios -->
-    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+    <!-- Botón de acción secundario en modo baito -->
+    <div
+      id="incomeSimDefaultUberWrap"
+      class:list={['flex flex-col sm:flex-row gap-3 pt-1', { hidden: isUberDefault }]}
+    >
       <a
         id="incomeSimDefaultUberLink"
         href="/uber-eats-japon"
-        class:list={[
-          'flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base text-center',
-          { hidden: isUberDefault },
-        ]}
+        class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base text-center"
       >
         <span>Ver guía de Uber Eats y alta 1 a 1 gratis →</span>
       </a>
-      <a
-        href="/impuestos"
-        class="flex-1 inline-flex items-center justify-center gap-2 border border-primary/30 bg-indigo-50/60 hover:bg-indigo-100/70 text-primary-dark font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base text-center"
-      >
-        <span>Ver cómo funciona el Juminzei y Kakutei Shinkoku →</span>
-      </a>
     </div>
+
+    <p class="text-xs text-slate-500 leading-relaxed pt-3 border-t border-slate-100 m-0">
+      Nota al margen: la gran mayoría de quienes viajan con Working Holiday no llegan a pagar impuesto municipal (Juminzei); solo aplica si seguís empadronado al 1 de enero siguiente y superás el piso anual. Si querés ver cómo funciona, lo tenés explicado en la{' '}
+      <a href="/impuestos" class="underline hover:text-primary">guía de impuestos (/impuestos)</a>.
+    </p>
   </div>
 </section>
 
@@ -497,7 +476,6 @@ const monthPresets = [3, 6, 9, 12];
 
     const USD_RATE = 150;
     const WEEKS_PER_MONTH = 4.33;
-    const JUMINZEI_FLOOR = 1000000;
 
     const modeConfig = {
       baito: {
@@ -571,17 +549,12 @@ const monthPresets = [3, 6, 9, 12];
     const uberEffectiveRateEl = document.getElementById('incomeSimUberEffectiveRate');
 
     const uberCtaWrapEl = document.getElementById('incomeSimUberCtaWrap');
-    const defaultUberLinkEl = document.getElementById('incomeSimDefaultUberLink');
+    const defaultUberWrapEl = document.getElementById('incomeSimDefaultUberWrap');
 
     const annualJpyEl = document.getElementById('incomeSimAnnualJpy');
     const annualUsdEl = document.getElementById('incomeSimAnnualUsd');
-    const thresholdPctEl = document.getElementById('incomeSimThresholdPct');
-    const progressBarEl = document.getElementById('incomeSimProgressBar');
-
-    const juminzeiBoxEl = document.getElementById('incomeSimJuminzeiBox');
-    const juminzeiPillEl = document.getElementById('incomeSimJuminzeiPill');
-    const juminzeiTitleEl = document.getElementById('incomeSimJuminzeiTitle');
-    const juminzeiCopyEl = document.getElementById('incomeSimJuminzeiCopy');
+    const weeklyJpyEl = document.getElementById('incomeSimWeeklyJpy');
+    const monthlyHoursEl = document.getElementById('incomeSimMonthlyHours');
 
     const fmtJpy = (n) => `¥${Math.round(n).toLocaleString('es-AR')}`;
     const fmtUsd = (n) => `$${Math.round(n / USD_RATE).toLocaleString('en-US')} USD`;
@@ -693,8 +666,8 @@ const monthPresets = [3, 6, 9, 12];
       const effectiveHourly = Math.round(monthlyTotal / (state.hours * WEEKS_PER_MONTH));
 
       const annual = monthlyTotal * state.months;
-      const pct = Math.round((annual / JUMINZEI_FLOOR) * 100);
-      const barWidth = Math.min(100, Math.max(4, pct));
+      const weeklyTotal = Math.round(monthlyTotal / WEEKS_PER_MONTH / 100) * 100;
+      const monthlyHours = Math.round(state.hours * WEEKS_PER_MONTH);
       const monthLabel = state.months === 1 ? '1 mes' : `${state.months} meses`;
 
       const isUberHigh = state.mode === 'uber' && state.hours >= 35;
@@ -765,10 +738,10 @@ const monthPresets = [3, 6, 9, 12];
         }
       }
 
-      if (uberCtaWrapEl && defaultUberLinkEl) {
+      if (uberCtaWrapEl && defaultUberWrapEl) {
         const isUber = state.mode === 'uber';
         uberCtaWrapEl.classList.toggle('hidden', !isUber);
-        defaultUberLinkEl.classList.toggle('hidden', isUber);
+        defaultUberWrapEl.classList.toggle('hidden', isUber);
       }
 
       if (monthlyNoteEl) {
@@ -788,65 +761,9 @@ const monthPresets = [3, 6, 9, 12];
       }
 
       if (annualJpyEl) annualJpyEl.textContent = fmtJpy(annual);
-      if (annualUsdEl) annualUsdEl.textContent = `≈ ${fmtUsd(annual)} acumulados entre ene y dic`;
-      if (thresholdPctEl) thresholdPctEl.textContent = `${pct}%`;
-
-      if (progressBarEl) {
-        progressBarEl.style.width = `${barWidth}%`;
-        progressBarEl.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-primary');
-        if (annual < 930000) {
-          progressBarEl.classList.add('bg-emerald-500');
-        } else if (annual <= 1050000) {
-          progressBarEl.classList.add('bg-amber-500');
-        } else {
-          progressBarEl.classList.add('bg-primary');
-        }
-      }
-
-      if (juminzeiBoxEl && juminzeiPillEl && juminzeiTitleEl && juminzeiCopyEl) {
-        juminzeiBoxEl.classList.remove(
-          'border-emerald-500',
-          'bg-emerald-50/90',
-          'ring-emerald-200',
-          'text-emerald-950',
-          'border-amber-500',
-          'bg-amber-50/90',
-          'ring-amber-200',
-          'text-amber-950',
-          'border-primary',
-          'bg-indigo-50/80',
-          'ring-indigo-200',
-          'text-ink'
-        );
-        juminzeiPillEl.classList.remove(
-          'bg-emerald-200/80',
-          'text-emerald-950',
-          'bg-amber-200/80',
-          'text-amber-950',
-          'bg-indigo-200/80',
-          'text-primary-dark'
-        );
-
-        if (annual < 930000) {
-          juminzeiBoxEl.classList.add('border-emerald-500', 'bg-emerald-50/90', 'ring-emerald-200', 'text-emerald-950');
-          juminzeiPillEl.classList.add('bg-emerald-200/80', 'text-emerald-950');
-          juminzeiTitleEl.textContent = 'Por debajo del piso exento orientativo (~¥1.000.000/año)';
-          juminzeiCopyEl.innerHTML =
-            `Con un acumulado estimado de <strong>${fmtJpy(annual)}</strong> en ${monthLabel}, quedarías por debajo del piso mínimo exento municipal habitual (~¥930.000 a ¥1.000.000 según municipio), por lo que en general no se genera Juminzei aunque sigas empadronado el 1 de enero.`;
-        } else if (annual <= 1050000) {
-          juminzeiBoxEl.classList.add('border-amber-500', 'bg-amber-50/90', 'ring-amber-200', 'text-amber-950');
-          juminzeiPillEl.classList.add('bg-amber-200/80', 'text-amber-950');
-          juminzeiTitleEl.textContent = 'Zona límite del umbral de Juminzei (~¥1.000.000/año)';
-          juminzeiCopyEl.innerHTML =
-            `Con <strong>${fmtJpy(annual)}</strong> acumulados en el año calendario estás justo sobre el límite orientativo. Si seguís empadronado en Japón el <strong>1 de enero siguiente</strong>, tu municipio define si aplicás exención o cuota mínima según deducciones y gastos deducibles.`;
-        } else {
-          juminzeiBoxEl.classList.add('border-primary', 'bg-indigo-50/80', 'ring-indigo-200', 'text-ink');
-          juminzeiPillEl.classList.add('bg-indigo-200/80', 'text-primary-dark');
-          juminzeiTitleEl.textContent = 'Supera el piso exento de ~¥1.000.000/año (aplica solo si estás el 1 de enero)';
-          juminzeiCopyEl.innerHTML =
-            `Con <strong>${fmtJpy(annual)}</strong> acumulados dentro del año calendario superás el umbral de ~¥1.000.000. Si pensás quedarte en Japón después del <strong>1 de enero siguiente</strong>, te conviene separar ~10% sobre tu base imponible para las boletas de junio (o descontar gastos reales de bici/celular si hacés Uber Eats).`;
-        }
-      }
+      if (annualUsdEl) annualUsdEl.textContent = `≈ ${fmtUsd(annual)} en ${monthLabel} (ref. 1 USD ≈ ¥150)`;
+      if (weeklyJpyEl) weeklyJpyEl.textContent = `${fmtJpy(weeklyTotal)} / sem`;
+      if (monthlyHoursEl) monthlyHoursEl.textContent = `${monthlyHours} h / mes`;
 
       syncButtons();
     };
