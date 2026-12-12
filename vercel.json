@@ -14,6 +14,21 @@
       "source": "/working-holiday/panama-brasil",
       "destination": "/working-holiday/panama",
       "permanent": true
+    },
+    {
+      "source": "/working-holiday",
+      "destination": "/working-holiday-japon",
+      "statusCode": 301
+    },
+    {
+      "source": "/tramites",
+      "destination": "/primeros-tramites-japon",
+      "statusCode": 301
+    },
+    {
+      "source": "/alojamiento",
+      "destination": "/alojamiento-sharehouse-japon",
+      "statusCode": 301
     }
   ]
 }
