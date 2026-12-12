@@ -171,27 +171,6 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
     summary: 'Colombia, México, Perú, Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
   },
 ];
-
-const services = [
-  {
-    title: 'Revisión de Carpeta / CV / Plan',
-    description: 'Analizamos tus anexos, Plan de Viaje (80/20) y extractos antes de tu cita en cualquier embajada o para Alemania desde Tokio.',
-    price: '$20 USD',
-    href: 'https://wa.me/543513592220?text=Hola%20Agus!%20Estaba%20viendo%20la%20parte%20de%20revisi%C3%B3n%20de%20CV%20en%20la%20web%20y%20quer%C3%ADa%20sacarme%20un%20par%20de%20dudas.%20%C2%BFMe%20cont%C3%A1s%20un%20poco%20m%C3%A1s%3F',
-  },
-  {
-    title: 'Asesoría 1 a 1 (45 min)',
-    description: 'Para postulantes de todo el mundo hispanohablante o residentes en Tokio aplicando a Alemania: viaje, finanzas y estrategia.',
-    price: '$35 USD',
-    href: 'https://wa.me/543513592220?text=Hola%20Agus!%20Vi%20lo%20de%20la%20asesor%C3%ADa%20personalizada%20en%20Te%20Ayudo%20Jap%C3%B3n.%20Me%20gustar%C3%ADa%20charlar%20con%20el%20equipo%20para%20ver%20si%20mi%20perfil%20aplica%20bien.',
-  },
-  {
-    title: 'Apoyo Logístico',
-    description: 'Ayuda con mudanzas en Tokio o trámites telefónicos en japonés.',
-    price: 'A cotizar',
-    href: 'https://wa.me/543513592220?text=Hola!%20Te%20escribo%20desde%20la%20secci%C3%B3n%20de%20ayuda%20log%C3%ADstica.%20Tengo%20un%20tr%C3%A1mite/mudanza%20pendiente%20en%20Tokio%20y%20quer%C3%ADa%20consultarte%20c%C3%B3mo%20podemos%20hacer.',
-  },
-];
 ---
 
 <BaseLayout
@@ -244,7 +223,8 @@ const services = [
 
             <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <a
-                href="/uber-eats-japon"
+                href="/uber-eats-japon#calificador"
+                data-wa-cta="home-banner-uber-gratis"
                 class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-7 py-4 rounded-xl shadow-lg text-sm sm:text-base text-center hover:-translate-y-0.5"
               >
                 <span>Activar Uber Eats 1 a 1 Gratis →</span>
@@ -408,39 +388,70 @@ const services = [
       </div>
     </section>
 
-    <section id="servicios" class="py-16 sm:py-20 px-6">
+    <section id="acompanamiento" class="py-16 sm:py-20 px-6">
       <div class="max-w-[1100px] mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-6">
-          🤝 Ayuda Personalizada
-        </h2>
-
-        <div class="bg-[#F0FDF4] border border-dashed border-[#22C55E] rounded-[25px] p-7 sm:p-8 mb-12 text-center">
-          <h3 class="text-[#166534] font-bold text-xl sm:text-2xl mb-2.5">
-            🤝 Consulta libre de cargo
-          </h3>
-          <p class="text-[#166534] text-sm sm:text-base max-w-[850px] mx-auto opacity-95">
-            Nuestra meta es ser tu primera opción en Japón, <strong>sin sobreprecios</strong>. Si algún precio no te convence, escribinos igual. Estamos para ayudarnos entre todos y encontrar la mejor solución para vos.
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide mb-3">
+            🤝 Acompañamiento par a par · Agus · Equipo TeAyudoJapón
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink leading-tight mb-3">
+            Ayuda real de alguien que ya hizo el camino en Japón
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Todas las guías del portal son abiertas y gratuitas. Si además querés una mano directa desde Tokio para empezar a facturar sin trabas o revisar tu plan antes de volar, podés escribirme por acá.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <article class="bg-white border border-slate-200/80 rounded-[20px] p-8 sm:p-10 text-center flex flex-col justify-between shadow-xs">
-              <div>
-                <h3 class="text-xl font-bold text-ink mb-3">{service.title}</h3>
-                <p class="text-ink-muted text-sm sm:text-base">{service.description}</p>
-                <div class="text-4xl font-extrabold text-primary my-6">{service.price}</div>
-              </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-2xl border-2 border-emerald-400/80 bg-gradient-to-br from-emerald-50/70 via-white to-white p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold mb-4">
+                100 % Gratis · Con Link de Referido
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-3">
+                Arrancá en Uber Eats sin rechazos (Guía 1 a 1 Gratis)
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+                Te acompaño paso a paso por WhatsApp para aprobar la cuenta sin bloqueos (Zairyu Card, carga correcta de Yucho Bank en katakana, elección de bici eléctrica y estrategias de calle). Vos no pagás nada: Uber me paga un bono recién cuando completás tus primeros viajes con mi enlace de invitación.
+              </p>
+            </div>
+
+            <div class="mt-7">
               <a
-                href={service.href}
+                href="/uber-eats-japon#calificador"
+                data-wa-cta="home-uber-gratis"
+                class="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base text-center"
+              >
+                <span>Activar mi cuenta 1 a 1 gratis →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200/90 bg-white p-7 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold mb-4">
+                Videollamada 1 a 1 · Enfocada en tu caso
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-3">
+                Charla 1 a 1 para revisar tu plan de viaje o papeles
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+                Si preferís una videollamada personalizada antes de volar para revisar tu presupuesto, dudas de visa Working Holiday, elección de sharehouse o primeros trámites, coordinamos una sesión enfocada en tu caso.
+              </p>
+            </div>
+
+            <div class="mt-7">
+              <a
+                href="https://wa.me/543513592220?text=Hola%20Agus!%20Vi%20TeAyudoJap%C3%B3n%20y%20me%20gustar%C3%ADa%20coordinar%20una%20charla%201%20a%201%20para%20revisar%20mi%20plan%20de%20viaje%20a%20Jap%C3%B3n."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block w-full bg-primary hover:bg-primary-dark text-white py-4 px-5 rounded-xl font-bold text-center"
+                data-wa-cta="home-charla-1a1"
+                class="inline-flex items-center justify-center gap-2 w-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-6 py-3.5 rounded-xl text-sm sm:text-base text-center"
               >
-                Consultar
+                <span>Coordinar charla 1 a 1 por WhatsApp ↗</span>
               </a>
-            </article>
-          ))}
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -460,6 +471,7 @@ const services = [
               href="https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC"
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-cta="home-comunidad-whatsapp"
               class="inline-block bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-9 py-4 rounded-xl shadow-sm"
             >
               Unirse al Grupo de WhatsApp

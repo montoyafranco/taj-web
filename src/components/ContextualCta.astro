@@ -25,6 +25,12 @@ const {
 
 const whatsappHref = `https://wa.me/543513592220?text=${encodeURIComponent(whatsappMessage)}`;
 const emailHref = `mailto:fmontoya.pro@gmail.com?subject=${encodeURIComponent(emailSubject)}`;
+const waCtaSlug = topic
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '');
 ---
 
 <aside
@@ -69,6 +75,7 @@ const emailHref = `mailto:fmontoya.pro@gmail.com?subject=${encodeURIComponent(em
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-cta={`contextual-${waCtaSlug || 'consulta'}`}
         class="inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base"
       >
         <span aria-hidden="true">💬</span>

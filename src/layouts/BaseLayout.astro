@@ -283,5 +283,44 @@ const serializeJsonLd = (data: Record<string, unknown>) => JSON.stringify(data).
       <slot />
     </div>
     <Footer />
+    <script is:inline>
+      (() => {
+        document.addEventListener(
+          'click',
+          (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+
+            const trigger = target.closest('[data-wa-cta], a[href*="wa.me"]');
+            if (!trigger) return;
+
+            const cta =
+              trigger.getAttribute('data-wa-cta') ||
+              (trigger.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) ||
+              'whatsapp-link';
+            const path = window.location.pathname || '/';
+
+            try {
+              if (typeof window.va === 'function') {
+                window.va('event', { name: 'whatsapp_cta_click', data: { cta, path } });
+              }
+            } catch (_) {}
+
+            try {
+              if (Array.isArray(window.dataLayer)) {
+                window.dataLayer.push({ event: 'whatsapp_cta_click', cta, path });
+              }
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'whatsapp_cta_click', {
+                  cta_label: cta,
+                  page_path: path,
+                });
+              }
+            } catch (_) {}
+          },
+          { passive: true }
+        );
+      })();
+    </script>
   </body>
 </html>

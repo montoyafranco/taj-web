@@ -1,0 +1,374 @@
+---
+const housingOptions = [
+  {
+    id: 'economica',
+    label: 'Sharehouse económica',
+    sub: 'Habitación compartida o periferia',
+    monthly: 55000,
+  },
+  {
+    id: 'estandar',
+    label: 'Sharehouse estándar',
+    sub: 'Cuarto privado · servicios incl.',
+    monthly: 75000,
+  },
+  {
+    id: 'temporal',
+    label: 'Depto amoblado / temporal',
+    sub: 'Monthly apartment sin garante',
+    monthly: 110000,
+  },
+];
+
+const monthOptions = [
+  { value: 1, label: '1 mes', sub: 'Arranque rápido' },
+  { value: 2, label: '2 meses', sub: 'Colchón equilibrado' },
+  { value: 3, label: '3 meses', sub: 'Respaldo muy tranquilo' },
+];
+---
+
+<section
+  id="colchon-aterrizaje"
+  data-toc-ignore
+  class="bg-white rounded-[24px] border-2 border-emerald-500/35 shadow-[0_14px_40px_rgba(5,150,105,0.09)] overflow-hidden mb-8"
+>
+  <div
+    class="px-6 py-6 sm:px-9 sm:py-7 text-white"
+    style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
+        🧳 Calculadora Día 1 · Colchón para Aterrizar en Japón
+      </span>
+      <span class="text-xs text-emerald-100 font-semibold">Tipo de cambio referencial: 1 USD ≈ ¥150</span>
+    </div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
+      ¿Cuánta plata necesito para aterrizar tranquilo en Japón?
+    </h2>
+    <p class="text-sm sm:text-base text-emerald-50/95 max-w-3xl leading-relaxed">
+      Calculá en segundos tu fondo inicial real sumando pasaje (si todavía no lo compraste), alojamiento de llegada, meses sin ingresos (~¥75.000/mes de vida básica) y el kit de arranque.
+    </p>
+  </div>
+
+  <div class="p-6 sm:p-9 space-y-7" id="landingCalcRoot">
+    <!-- 1. Pasaje aéreo -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
+        <span>¿Ya tenés pasaje comprado?</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          data-landing-flight="yes"
+          aria-pressed="false"
+          class="landing-flight-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-white hover:border-emerald-400 transition-all cursor-pointer"
+        >
+          <span class="block font-extrabold text-sm text-ink">✈️ Sí, ya tengo pasaje</span>
+          <span class="block text-xs text-slate-600 mt-0.5">Suma ¥0 al colchón inicial</span>
+        </button>
+
+        <button
+          type="button"
+          data-landing-flight="no"
+          aria-pressed="true"
+          class="landing-flight-btn text-left rounded-2xl p-4 border-2 border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-200 transition-all cursor-pointer"
+        >
+          <span class="block font-extrabold text-sm text-ink">🎟️ No, todavía tengo que sacarlo</span>
+          <span class="block text-xs text-slate-600 mt-0.5">Suma un estimado configurable abajo</span>
+        </button>
+      </div>
+
+      <div id="landingCalcFlightSliderWrap" class="pt-2 border-t border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label for="landingCalcFlightSlider" class="text-xs sm:text-sm font-bold text-ink">
+            Estimado referencial de pasaje (ajustable)
+          </label>
+          <div class="text-right">
+            <span id="landingCalcFlightValJpy" class="text-base sm:text-lg font-extrabold text-emerald-700 tabular-nums">¥180.000</span>
+            <span id="landingCalcFlightValUsd" class="text-xs font-semibold text-slate-500 ml-1 tabular-nums">(~$1,200 USD)</span>
+          </div>
+        </div>
+        <input
+          id="landingCalcFlightSlider"
+          type="range"
+          min="90000"
+          max="300000"
+          step="10000"
+          value="180000"
+          class="w-full accent-emerald-600 h-2.5 bg-slate-200 rounded-lg cursor-pointer"
+        />
+        <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500 mt-1.5">
+          <span>¥90.000 (~$600 USD · solo ida / promo)</span>
+          <span>¥180.000 (~$1,200 USD)</span>
+          <span>¥300.000 (~$2,000 USD)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Tipo de alojamiento inicial -->
+    <div>
+      <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">2</span>
+        <span>Tipo de alojamiento inicial</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {housingOptions.map((opt, idx) => (
+          <button
+            type="button"
+            data-landing-housing={opt.id}
+            data-housing-cost={opt.monthly}
+            aria-pressed={idx === 1 ? 'true' : 'false'}
+            class:list={[
+              'landing-housing-btn text-left rounded-2xl p-4 border-2 transition-all cursor-pointer',
+              idx === 1
+                ? 'border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-200'
+                : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400',
+            ]}
+          >
+            <span class="block font-extrabold text-sm text-ink">{opt.label}</span>
+            <span class="block text-xs font-bold text-emerald-700 mt-0.5 tabular-nums">
+              ~¥{opt.monthly.toLocaleString('es-AR')}/mes
+            </span>
+            <span class="block text-xs text-slate-500 mt-1">{opt.sub}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- 3. Meses de respaldo y 4. Kit de arranque -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2">
+        <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
+          <span>Meses de respaldo tranquilo sin ingresos (~¥75.000/mes comida, tren y básicos)</span>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          {monthOptions.map((m, idx) => (
+            <button
+              type="button"
+              data-landing-months={m.value}
+              aria-pressed={idx === 1 ? 'true' : 'false'}
+              class:list={[
+                'landing-months-btn text-center rounded-2xl p-3.5 sm:p-4 border-2 transition-all cursor-pointer',
+                idx === 1
+                  ? 'border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-200'
+                  : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400',
+              ]}
+            >
+              <span class="block font-extrabold text-sm sm:text-base text-ink">{m.label}</span>
+              <span class="block text-[11px] sm:text-xs text-slate-600 mt-0.5">{m.sub}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
+          <span>Kit de arranque</span>
+        </div>
+        <button
+          type="button"
+          id="landingCalcKitBtn"
+          aria-pressed="true"
+          class="w-full text-left rounded-2xl p-4 border-2 border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-200 transition-all cursor-pointer"
+        >
+          <span class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-ink">🚲 SIM + bici / trámites</span>
+            <span id="landingCalcKitBadge" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white tabular-nums">
+              +¥25.000
+            </span>
+          </span>
+          <span class="block text-xs text-slate-600 mt-1">
+            Chip japonés 070/080/090, Suica, bici usada o gastos Día 1 (tocá para activar/quitar).
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Resultado instantáneo -->
+    <div class="rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-indigo-50/70 border-2 border-emerald-300 p-5 sm:p-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-2">
+            Colchón total sugerido
+          </span>
+          <div id="landingCalcTotalJpy" class="text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">
+            ¥505.000
+          </div>
+          <div id="landingCalcTotalUsd" class="text-base sm:text-lg font-extrabold text-emerald-700 tabular-nums mt-1">
+            ≈ $3,367 USD
+          </div>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            Equivalente calculado a tipo de cambio referencial <strong>1 USD ≈ ¥150</strong>. Algunas sharehouses suman depósito reembolsable o ingreso de ~¥15.000–¥30.000.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 bg-white/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-ink-muted">Pasaje aéreo</span>
+            <strong id="landingCalcBreakFlight" class="text-ink tabular-nums">¥180.000</strong>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span id="landingCalcBreakHousingLabel" class="text-ink-muted">Alojamiento inicial (2 meses)</span>
+            <strong id="landingCalcBreakHousing" class="text-ink tabular-nums">¥150.000</strong>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span id="landingCalcBreakLivingLabel" class="text-ink-muted">Comida, transporte y básicos (2 meses)</span>
+            <strong id="landingCalcBreakLiving" class="text-ink tabular-nums">¥150.000</strong>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <span class="text-ink-muted">Kit de arranque (SIM + bici / trámites)</span>
+            <strong id="landingCalcBreakKit" class="text-ink tabular-nums">¥25.000</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+        <a
+          href="/alojamiento-sharehouse-japon"
+          class="font-bold text-emerald-800 hover:text-emerald-950 underline underline-offset-4"
+        >
+          Ver sharehouses sin garante ni key money →
+        </a>
+        <a
+          href="/working-holiday-japon#solvencia-economica"
+          class="font-bold text-primary hover:text-primary-dark underline underline-offset-4"
+        >
+          Comparar con fondos exigidos por embajada (Working Holiday) →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('landingCalcRoot');
+    if (!root) return;
+
+    const USD_RATE = 150;
+    const MONTHLY_LIVING = 75000;
+    const KIT_COST = 25000;
+
+    const state = {
+      hasFlight: false,
+      flightCost: 180000,
+      housingMonthly: 75000,
+      months: 2,
+      includeKit: true,
+    };
+
+    const flightButtons = Array.from(root.querySelectorAll('.landing-flight-btn'));
+    const housingButtons = Array.from(root.querySelectorAll('.landing-housing-btn'));
+    const monthsButtons = Array.from(root.querySelectorAll('.landing-months-btn'));
+    const flightSliderWrap = document.getElementById('landingCalcFlightSliderWrap');
+    const flightSlider = document.getElementById('landingCalcFlightSlider');
+    const flightValJpy = document.getElementById('landingCalcFlightValJpy');
+    const flightValUsd = document.getElementById('landingCalcFlightValUsd');
+    const kitBtn = document.getElementById('landingCalcKitBtn');
+    const kitBadge = document.getElementById('landingCalcKitBadge');
+
+    const totalJpyEl = document.getElementById('landingCalcTotalJpy');
+    const totalUsdEl = document.getElementById('landingCalcTotalUsd');
+    const breakFlightEl = document.getElementById('landingCalcBreakFlight');
+    const breakHousingLabelEl = document.getElementById('landingCalcBreakHousingLabel');
+    const breakHousingEl = document.getElementById('landingCalcBreakHousing');
+    const breakLivingLabelEl = document.getElementById('landingCalcBreakLivingLabel');
+    const breakLivingEl = document.getElementById('landingCalcBreakLiving');
+    const breakKitEl = document.getElementById('landingCalcBreakKit');
+
+    const fmtJpy = (n) => `¥${Math.round(n).toLocaleString('es-AR')}`;
+    const fmtUsd = (n) => `$${Math.round(n / USD_RATE).toLocaleString('en-US')} USD`;
+
+    const activeClasses = ['border-emerald-600', 'bg-emerald-50/80', 'ring-2', 'ring-emerald-200'];
+    const inactiveClasses = ['border-slate-200', 'bg-slate-50/70'];
+    const inactiveFlightClasses = ['border-slate-200', 'bg-white'];
+
+    const setGroupStyle = (buttons, activeBtn, inactiveList) => {
+      buttons.forEach((btn) => {
+        const isSelected = btn === activeBtn;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove(...activeClasses, ...inactiveList);
+        btn.classList.add(...(isSelected ? activeClasses : inactiveList));
+      });
+    };
+
+    const render = () => {
+      const flightTotal = state.hasFlight ? 0 : state.flightCost;
+      const housingTotal = state.housingMonthly * state.months;
+      const livingTotal = MONTHLY_LIVING * state.months;
+      const kitTotal = state.includeKit ? KIT_COST : 0;
+      const grandTotal = flightTotal + housingTotal + livingTotal + kitTotal;
+
+      if (flightSliderWrap) {
+        flightSliderWrap.classList.toggle('hidden', state.hasFlight);
+      }
+      if (flightValJpy) flightValJpy.textContent = fmtJpy(state.flightCost);
+      if (flightValUsd) flightValUsd.textContent = `(~${fmtUsd(state.flightCost)})`;
+
+      if (kitBtn && kitBadge) {
+        kitBtn.setAttribute('aria-pressed', state.includeKit ? 'true' : 'false');
+        kitBtn.classList.remove(...activeClasses, ...inactiveClasses);
+        kitBtn.classList.add(...(state.includeKit ? activeClasses : inactiveClasses));
+        kitBadge.textContent = state.includeKit ? '+¥25.000' : '¥0';
+        kitBadge.classList.toggle('bg-emerald-600', state.includeKit);
+        kitBadge.classList.toggle('text-white', state.includeKit);
+        kitBadge.classList.toggle('bg-slate-200', !state.includeKit);
+        kitBadge.classList.toggle('text-slate-700', !state.includeKit);
+      }
+
+      const monthWord = state.months === 1 ? '1 mes' : `${state.months} meses`;
+      if (totalJpyEl) totalJpyEl.textContent = fmtJpy(grandTotal);
+      if (totalUsdEl) totalUsdEl.textContent = `≈ ${fmtUsd(grandTotal)}`;
+      if (breakFlightEl) breakFlightEl.textContent = fmtJpy(flightTotal);
+      if (breakHousingLabelEl) breakHousingLabelEl.textContent = `Alojamiento inicial (${monthWord})`;
+      if (breakHousingEl) breakHousingEl.textContent = fmtJpy(housingTotal);
+      if (breakLivingLabelEl) breakLivingLabelEl.textContent = `Comida, transporte y básicos (${monthWord})`;
+      if (breakLivingEl) breakLivingEl.textContent = fmtJpy(livingTotal);
+      if (breakKitEl) breakKitEl.textContent = fmtJpy(kitTotal);
+    };
+
+    flightButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.hasFlight = btn.getAttribute('data-landing-flight') === 'yes';
+        setGroupStyle(flightButtons, btn, inactiveFlightClasses);
+        render();
+      });
+    });
+
+    if (flightSlider) {
+      flightSlider.addEventListener('input', () => {
+        state.flightCost = Number(flightSlider.value || 180000);
+        render();
+      });
+    }
+
+    housingButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.housingMonthly = Number(btn.getAttribute('data-housing-cost') || 75000);
+        setGroupStyle(housingButtons, btn, inactiveClasses);
+        render();
+      });
+    });
+
+    monthsButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.months = Number(btn.getAttribute('data-landing-months') || 2);
+        setGroupStyle(monthsButtons, btn, inactiveClasses);
+        render();
+      });
+    });
+
+    if (kitBtn) {
+      kitBtn.addEventListener('click', () => {
+        state.includeKit = !state.includeKit;
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>

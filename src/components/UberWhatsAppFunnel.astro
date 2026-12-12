@@ -36,10 +36,11 @@ const defaultMessage =
 ---
 
 <section
-  id="whatsapp-selector"
+  id="calificador"
   data-toc-ignore
   class="bg-white rounded-[24px] border-2 border-emerald-500 shadow-[0_14px_40px_rgba(5,150,105,0.12)] overflow-hidden mb-8"
 >
+  <span id="whatsapp-selector" class="sr-only" aria-hidden="true"></span>
   <div
     class="px-6 py-6 sm:px-9 sm:py-8 text-white"
     style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
@@ -139,6 +140,7 @@ const defaultMessage =
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
+          data-wa-cta="uber-calificador-whatsapp"
           class="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-6 py-4 rounded-xl shadow-md text-sm sm:text-base text-center"
         >
           <span aria-hidden="true">💬</span>

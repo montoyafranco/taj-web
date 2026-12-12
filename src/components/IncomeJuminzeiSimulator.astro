@@ -1,0 +1,522 @@
+---
+const hourPresets = [
+  { hours: 28, title: '28 h', sub: 'Tope Visa Estudiante' },
+  { hours: 38, title: '38 h', sub: 'Working Holiday estándar' },
+  { hours: 52, title: '52 h', sub: 'Sprint ahorro intenso' },
+];
+
+const monthPresets = [3, 6, 9, 12];
+---
+
+<section
+  id="simulador-ingresos"
+  data-toc-ignore
+  class="bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(74,85,162,0.10)] overflow-hidden mb-8"
+>
+  <div
+    class="px-6 py-6 sm:px-9 sm:py-7 text-white"
+    style="background: linear-gradient(135deg, #37408A 0%, #4A55A2 55%, #047857 100%);"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
+        📊 Simulador Interactivo · Ingresos &amp; Umbral de Juminzei
+      </span>
+      <span class="text-xs text-indigo-100 font-semibold">Año calendario: 1 de enero al 31 de diciembre</span>
+    </div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
+      Simulá tus Horas, Ingresos Mensuales y Cercanía al Piso del Juminzei
+    </h2>
+    <p class="text-sm sm:text-base text-indigo-50/95 max-w-3xl leading-relaxed">
+      Compará cuánto podés facturar por mes entre un baito tradicional y Uber Eats, y chequeá cuánto acumulás dentro del mismo año calendario respecto al piso mínimo exento aproximado del Juminzei (~¥1.000.000/año).
+    </p>
+  </div>
+
+  <div class="p-6 sm:p-9 space-y-7" id="incomeSimRoot">
+    <!-- 1. Modalidad de trabajo -->
+    <div>
+      <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
+        <span>Elegí tu modalidad de trabajo</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          data-sim-mode="baito"
+          aria-pressed="true"
+          class="sim-mode-btn text-left rounded-2xl p-4 border-2 border-primary bg-indigo-50/80 ring-2 ring-indigo-200 transition-all cursor-pointer"
+        >
+          <span class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-ink">🏪 Baito tradicional (por hora)</span>
+            <span class="text-xs font-bold text-primary bg-white px-2.5 py-0.5 rounded-full border border-indigo-200">¥1.150–¥1.800/h</span>
+          </span>
+          <span class="block text-xs text-slate-600 mt-1">
+            Konbini, gastronomía, limpieza o fábrica (cobro a mes vencido).
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-sim-mode="uber"
+          aria-pressed="false"
+          class="sim-mode-btn text-left rounded-2xl p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-emerald-400 transition-all cursor-pointer"
+        >
+          <span class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-ink">🚴 Uber Eats / Reparto independiente</span>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">¥1.400–¥2.400/h</span>
+          </span>
+          <span class="block text-xs text-slate-600 mt-1">
+            Cobro semanal; según zona y demanda podés escalar en horas pico.
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Tarifa por hora + 3. Horas semanales -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="incomeSimRateSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">2</span>
+            <span>Valor hora estimado</span>
+          </label>
+          <span id="incomeSimRateVal" class="text-xl font-extrabold text-primary tabular-nums">¥1.300 / h</span>
+        </div>
+
+        <input
+          id="incomeSimRateSlider"
+          type="range"
+          min="1150"
+          max="1800"
+          step="50"
+          value="1300"
+          class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
+        />
+
+        <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500">
+          <span id="incomeSimRateMinLabel">¥1.150/h</span>
+          <span id="incomeSimRateMidLabel">¥1.450/h</span>
+          <span id="incomeSimRateMaxLabel">¥1.800/h</span>
+        </div>
+        <p id="incomeSimRateHint" class="text-xs text-slate-600 leading-relaxed pt-1">
+          En Tokio los baitos diurnos arrancan en ~¥1.163–¥1.450/h; turno noche (Yakin) o fábricas suben a ¥1.560–¥1.800/h.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="incomeSimHoursSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
+            <span>Horas semanales</span>
+          </label>
+          <span id="incomeSimHoursVal" class="text-xl font-extrabold text-primary tabular-nums">38 h / sem</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          {hourPresets.map((p, idx) => (
+            <button
+              type="button"
+              data-sim-hours={p.hours}
+              aria-pressed={idx === 1 ? 'true' : 'false'}
+              class:list={[
+                'sim-hours-btn rounded-xl px-3 py-2.5 border text-left transition-all cursor-pointer',
+                idx === 1
+                  ? 'border-primary bg-indigo-50 text-primary-dark ring-1 ring-primary/40'
+                  : 'border-slate-200 bg-white text-ink hover:border-primary/50',
+              ]}
+            >
+              <span class="block text-xs sm:text-sm font-extrabold">{p.title}</span>
+              <span class="block text-[11px] text-slate-600 leading-tight">{p.sub}</span>
+            </button>
+          ))}
+        </div>
+
+        <input
+          id="incomeSimHoursSlider"
+          type="range"
+          min="10"
+          max="60"
+          step="1"
+          value="38"
+          class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
+        />
+      </div>
+    </div>
+
+    <!-- 4. Meses trabajados dentro del mismo año calendario -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label for="incomeSimMonthsSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
+          <span>Meses trabajados dentro del mismo año calendario (1 ene – 31 dic)</span>
+        </label>
+        <div class="flex items-center gap-1.5">
+          {monthPresets.map((m) => (
+            <button
+              type="button"
+              data-sim-months={m}
+              aria-pressed={m === 6 ? 'true' : 'false'}
+              class:list={[
+                'sim-months-btn px-2.5 py-1 rounded-lg text-xs font-extrabold border transition-all cursor-pointer',
+                m === 6
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-primary/50',
+              ]}
+            >
+              {m}m
+            </button>
+          ))}
+          <span id="incomeSimMonthsVal" class="text-lg font-extrabold text-primary tabular-nums ml-2">6 meses</span>
+        </div>
+      </div>
+
+      <input
+        id="incomeSimMonthsSlider"
+        type="range"
+        min="1"
+        max="12"
+        step="1"
+        value="6"
+        class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
+      />
+      <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500">
+        <span>1 mes (llegada fin de año)</span>
+        <span>6 meses (llegada mitad de año)</span>
+        <span>12 meses (año calendario completo)</span>
+      </div>
+    </div>
+
+    <!-- Resultados en tiempo real -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-indigo-50/75 border border-indigo-200 p-5 sm:p-6">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
+          💴 Ingreso mensual bruto estimado
+        </span>
+        <div id="incomeSimMonthlyJpy" class="text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">
+          ¥214.000
+        </div>
+        <div id="incomeSimMonthlyUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">
+          ≈ $1,427 USD / mes (ref. 1 USD ≈ ¥150)
+        </div>
+        <p id="incomeSimMonthlyNote" class="text-xs sm:text-sm text-ink-muted mt-3 leading-relaxed">
+          Calculado sobre ~4,33 semanas por mes. En semanas intensivas de reparto en Uber Eats se puede apuntar a picos de <strong>~¥350.000–¥400.000/mes</strong>.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+          📆 Acumulado del año calendario (<span id="incomeSimMonthsBadge">6 meses</span>)
+        </span>
+        <div id="incomeSimAnnualJpy" class="text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">
+          ¥1.284.000
+        </div>
+        <div id="incomeSimAnnualUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">
+          ≈ $8,560 USD acumulados entre ene y dic
+        </div>
+
+        <div class="mt-3">
+          <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+            <span>Progreso frente al piso referencial (~¥1.000.000)</span>
+            <span id="incomeSimThresholdPct" class="tabular-nums">128%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="incomeSimProgressBar" class="h-full bg-amber-500 transition-all duration-200" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador orientativo Juminzei -->
+    <div id="incomeSimJuminzeiBox" class="rounded-2xl border-l-[6px] border-amber-500 bg-amber-50/90 ring-1 ring-amber-200 p-5 space-y-2 text-sm text-amber-950">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="incomeSimJuminzeiPill" class="inline-block bg-amber-200/80 text-amber-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+          Indicador Juminzei
+        </span>
+        <strong id="incomeSimJuminzeiTitle">Supera el piso mínimo exento aproximado (~¥1.000.000/año)</strong>
+      </div>
+      <p id="incomeSimJuminzeiCopy" class="leading-relaxed">
+        Calculando...
+      </p>
+      <p class="text-xs text-slate-700 leading-relaxed pt-1">
+        <strong>Aclaración clave:</strong> El Juminzei solo se liquida si seguís empadronado (<em>Juminhyo</em>) en Japón el <strong>1 de enero del año siguiente</strong> (las boletas llegan recién en junio). Si te vas haciendo <em>Tenshutsu Todoke</em> antes del 31 de diciembre, no se genera impuesto para el año siguiente. Además, en Uber Eats podés deducir gastos reales (<em>Keihi</em>) y en relación de dependencia aplican deducciones salariales según municipio (~¥930.000–¥1.000.000).
+      </p>
+    </div>
+
+    <!-- Botones de acción natural -->
+    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+      <a
+        href="/uber-eats-japon"
+        class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base text-center"
+      >
+        <span>Ver guía de Uber Eats y alta 1 a 1 gratis →</span>
+      </a>
+      <a
+        href="/impuestos"
+        class="flex-1 inline-flex items-center justify-center gap-2 border border-primary/30 bg-indigo-50/60 hover:bg-indigo-100/70 text-primary-dark font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base text-center"
+      >
+        <span>Ver cómo funciona el Juminzei y Kakutei Shinkoku →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('incomeSimRoot');
+    if (!root) return;
+
+    const USD_RATE = 150;
+    const WEEKS_PER_MONTH = 4.33;
+    const JUMINZEI_FLOOR = 1000000;
+
+    const modeConfig = {
+      baito: {
+        min: 1150,
+        max: 1800,
+        defaultRate: 1300,
+        midLabel: '¥1.450/h',
+        hint: 'En Tokio los baitos diurnos arrancan en ~¥1.163–¥1.450/h; turno noche (Yakin) o fábricas suben a ¥1.560–¥1.800/h.',
+      },
+      uber: {
+        min: 1400,
+        max: 2400,
+        defaultRate: 1750,
+        midLabel: '¥1.900/h',
+        hint: 'Según zona, lluvia, multiplicadores y Quests. En semanas intensivas de reparto se puede apuntar a picos de ~¥350.000–¥400.000/mes.',
+      },
+    };
+
+    const state = {
+      mode: 'baito',
+      rate: 1300,
+      hours: 38,
+      months: 6,
+    };
+
+    const modeButtons = Array.from(root.querySelectorAll('.sim-mode-btn'));
+    const hourButtons = Array.from(root.querySelectorAll('.sim-hours-btn'));
+    const monthButtons = Array.from(root.querySelectorAll('.sim-months-btn'));
+
+    const rateSlider = document.getElementById('incomeSimRateSlider');
+    const rateValEl = document.getElementById('incomeSimRateVal');
+    const rateMinLabel = document.getElementById('incomeSimRateMinLabel');
+    const rateMidLabel = document.getElementById('incomeSimRateMidLabel');
+    const rateMaxLabel = document.getElementById('incomeSimRateMaxLabel');
+    const rateHintEl = document.getElementById('incomeSimRateHint');
+
+    const hoursSlider = document.getElementById('incomeSimHoursSlider');
+    const hoursValEl = document.getElementById('incomeSimHoursVal');
+
+    const monthsSlider = document.getElementById('incomeSimMonthsSlider');
+    const monthsValEl = document.getElementById('incomeSimMonthsVal');
+    const monthsBadgeEl = document.getElementById('incomeSimMonthsBadge');
+
+    const monthlyJpyEl = document.getElementById('incomeSimMonthlyJpy');
+    const monthlyUsdEl = document.getElementById('incomeSimMonthlyUsd');
+    const monthlyNoteEl = document.getElementById('incomeSimMonthlyNote');
+    const annualJpyEl = document.getElementById('incomeSimAnnualJpy');
+    const annualUsdEl = document.getElementById('incomeSimAnnualUsd');
+    const thresholdPctEl = document.getElementById('incomeSimThresholdPct');
+    const progressBarEl = document.getElementById('incomeSimProgressBar');
+
+    const juminzeiBoxEl = document.getElementById('incomeSimJuminzeiBox');
+    const juminzeiPillEl = document.getElementById('incomeSimJuminzeiPill');
+    const juminzeiTitleEl = document.getElementById('incomeSimJuminzeiTitle');
+    const juminzeiCopyEl = document.getElementById('incomeSimJuminzeiCopy');
+
+    const fmtJpy = (n) => `¥${Math.round(n).toLocaleString('es-AR')}`;
+    const fmtUsd = (n) => `$${Math.round(n / USD_RATE).toLocaleString('en-US')} USD`;
+
+    const modeActiveBaito = ['border-primary', 'bg-indigo-50/80', 'ring-2', 'ring-indigo-200'];
+    const modeActiveUber = ['border-emerald-600', 'bg-emerald-50/80', 'ring-2', 'ring-emerald-200'];
+    const modeInactive = ['border-slate-200', 'bg-slate-50/70'];
+
+    const hourActive = ['border-primary', 'bg-indigo-50', 'text-primary-dark', 'ring-1', 'ring-primary/40'];
+    const hourInactive = ['border-slate-200', 'bg-white', 'text-ink'];
+
+    const monthActive = ['border-primary', 'bg-primary', 'text-white'];
+    const monthInactive = ['border-slate-200', 'bg-white', 'text-slate-700'];
+
+    const syncButtons = () => {
+      modeButtons.forEach((btn) => {
+        const btnMode = btn.getAttribute('data-sim-mode');
+        const isSelected = btnMode === state.mode;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove(...modeActiveBaito, ...modeActiveUber, ...modeInactive);
+        if (isSelected) {
+          btn.classList.add(...(btnMode === 'uber' ? modeActiveUber : modeActiveBaito));
+        } else {
+          btn.classList.add(...modeInactive);
+        }
+      });
+
+      hourButtons.forEach((btn) => {
+        const h = Number(btn.getAttribute('data-sim-hours'));
+        const isSelected = h === state.hours;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove(...hourActive, ...hourInactive);
+        btn.classList.add(...(isSelected ? hourActive : hourInactive));
+      });
+
+      monthButtons.forEach((btn) => {
+        const m = Number(btn.getAttribute('data-sim-months'));
+        const isSelected = m === state.months;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove(...monthActive, ...monthInactive);
+        btn.classList.add(...(isSelected ? monthActive : monthInactive));
+      });
+    };
+
+    const render = () => {
+      const monthly = Math.round((state.rate * state.hours * WEEKS_PER_MONTH) / 1000) * 1000;
+      const annual = monthly * state.months;
+      const pct = Math.round((annual / JUMINZEI_FLOOR) * 100);
+      const barWidth = Math.min(100, Math.max(4, pct));
+      const monthLabel = state.months === 1 ? '1 mes' : `${state.months} meses`;
+
+      if (rateValEl) rateValEl.textContent = `${fmtJpy(state.rate)} / h`;
+      if (hoursValEl) hoursValEl.textContent = `${state.hours} h / sem`;
+      if (monthsValEl) monthsValEl.textContent = monthLabel;
+      if (monthsBadgeEl) monthsBadgeEl.textContent = monthLabel;
+
+      if (monthlyJpyEl) monthlyJpyEl.textContent = fmtJpy(monthly);
+      if (monthlyUsdEl) monthlyUsdEl.textContent = `≈ ${fmtUsd(monthly)} / mes (ref. 1 USD ≈ ¥150)`;
+
+      if (monthlyNoteEl) {
+        if (state.hours <= 28) {
+          monthlyNoteEl.innerHTML =
+            'Con <strong>28 h/semana</strong> respetás el tope legal de Visa Estudiante. En Uber Eats podés concentrarlas en almuerzos, cenas y fines de semana.';
+        } else if (state.mode === 'uber' || state.hours >= 48) {
+          monthlyNoteEl.innerHTML =
+            'Calculado sobre ~4,33 semanas por mes. En semanas intensivas de reparto en Uber Eats se puede apuntar a picos de <strong>~¥350.000–¥400.000/mes</strong>.';
+        } else {
+          monthlyNoteEl.innerHTML =
+            'Calculado sobre ~4,33 semanas por mes. Combinar baito fijo con turnos de reparto en Uber Eats suele subir el promedio mensual y dar liquidez semanal.';
+        }
+      }
+
+      if (annualJpyEl) annualJpyEl.textContent = fmtJpy(annual);
+      if (annualUsdEl) annualUsdEl.textContent = `≈ ${fmtUsd(annual)} acumulados entre ene y dic`;
+      if (thresholdPctEl) thresholdPctEl.textContent = `${pct}%`;
+
+      if (progressBarEl) {
+        progressBarEl.style.width = `${barWidth}%`;
+        progressBarEl.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-primary');
+        if (annual < 930000) {
+          progressBarEl.classList.add('bg-emerald-500');
+        } else if (annual <= 1050000) {
+          progressBarEl.classList.add('bg-amber-500');
+        } else {
+          progressBarEl.classList.add('bg-primary');
+        }
+      }
+
+      if (juminzeiBoxEl && juminzeiPillEl && juminzeiTitleEl && juminzeiCopyEl) {
+        juminzeiBoxEl.classList.remove(
+          'border-emerald-500',
+          'bg-emerald-50/90',
+          'ring-emerald-200',
+          'text-emerald-950',
+          'border-amber-500',
+          'bg-amber-50/90',
+          'ring-amber-200',
+          'text-amber-950',
+          'border-primary',
+          'bg-indigo-50/80',
+          'ring-indigo-200',
+          'text-ink'
+        );
+        juminzeiPillEl.classList.remove(
+          'bg-emerald-200/80',
+          'text-emerald-950',
+          'bg-amber-200/80',
+          'text-amber-950',
+          'bg-indigo-200/80',
+          'text-primary-dark'
+        );
+
+        if (annual < 930000) {
+          juminzeiBoxEl.classList.add('border-emerald-500', 'bg-emerald-50/90', 'ring-emerald-200', 'text-emerald-950');
+          juminzeiPillEl.classList.add('bg-emerald-200/80', 'text-emerald-950');
+          juminzeiTitleEl.textContent = `Por debajo del piso exento orientativo (~¥1.000.000/año)`;
+          juminzeiCopyEl.innerHTML =
+            `Con un acumulado estimado de <strong>${fmtJpy(annual)}</strong> en ${monthLabel}, quedarías por debajo del piso mínimo exento municipal habitual (~¥930.000 a ¥1.000.000 según municipio), por lo que en general no se genera Juminzei aunque sigas empadronado el 1 de enero.`;
+        } else if (annual <= 1050000) {
+          juminzeiBoxEl.classList.add('border-amber-500', 'bg-amber-50/90', 'ring-amber-200', 'text-amber-950');
+          juminzeiPillEl.classList.add('bg-amber-200/80', 'text-amber-950');
+          juminzeiTitleEl.textContent = `Zona límite del umbral de Juminzei (~¥1.000.000/año)`;
+          juminzeiCopyEl.innerHTML =
+            `Con <strong>${fmtJpy(annual)}</strong> acumulados en el año calendario estás justo sobre el límite orientativo. Si seguís empadronado en Japón el <strong>1 de enero siguiente</strong>, tu municipio define si aplicás exención o cuota mínima según deducciones y gastos deducibles.`;
+        } else {
+          juminzeiBoxEl.classList.add('border-primary', 'bg-indigo-50/80', 'ring-indigo-200', 'text-ink');
+          juminzeiPillEl.classList.add('bg-indigo-200/80', 'text-primary-dark');
+          juminzeiTitleEl.textContent = `Supera el piso exento de ~¥1.000.000/año (aplica solo si estás el 1 de enero)`;
+          juminzeiCopyEl.innerHTML =
+            `Con <strong>${fmtJpy(annual)}</strong> acumulados dentro del año calendario superás el umbral de ~¥1.000.000. Si pensás quedarte en Japón después del <strong>1 de enero siguiente</strong>, te conviene separar ~10% sobre tu base imponible para las boletas de junio (o descontar gastos reales de bici/celular si hacés Uber Eats).`;
+        }
+      }
+
+      syncButtons();
+    };
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.getAttribute('data-sim-mode');
+        if (!nextMode || !modeConfig[nextMode]) return;
+        state.mode = nextMode;
+        const cfg = modeConfig[nextMode];
+        state.rate = cfg.defaultRate;
+
+        if (rateSlider) {
+          rateSlider.min = String(cfg.min);
+          rateSlider.max = String(cfg.max);
+          rateSlider.value = String(cfg.defaultRate);
+        }
+        if (rateMinLabel) rateMinLabel.textContent = `${fmtJpy(cfg.min)}/h`;
+        if (rateMidLabel) rateMidLabel.textContent = cfg.midLabel;
+        if (rateMaxLabel) rateMaxLabel.textContent = `${fmtJpy(cfg.max)}/h`;
+        if (rateHintEl) rateHintEl.textContent = cfg.hint;
+
+        render();
+      });
+    });
+
+    if (rateSlider) {
+      rateSlider.addEventListener('input', () => {
+        state.rate = Number(rateSlider.value || 1300);
+        render();
+      });
+    }
+
+    hourButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.hours = Number(btn.getAttribute('data-sim-hours') || 38);
+        if (hoursSlider) hoursSlider.value = String(state.hours);
+        render();
+      });
+    });
+
+    if (hoursSlider) {
+      hoursSlider.addEventListener('input', () => {
+        state.hours = Number(hoursSlider.value || 38);
+        render();
+      });
+    }
+
+    monthButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.months = Number(btn.getAttribute('data-sim-months') || 6);
+        if (monthsSlider) monthsSlider.value = String(state.months);
+        render();
+      });
+    });
+
+    if (monthsSlider) {
+      monthsSlider.addEventListener('input', () => {
+        state.months = Number(monthsSlider.value || 6);
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>
