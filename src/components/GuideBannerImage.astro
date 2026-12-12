@@ -1,0 +1,29 @@
+---
+export interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  class?: string;
+}
+
+const { src, alt, caption, class: className = '' } = Astro.props;
+---
+
+<figure class:list={['mb-8', className]}>
+  <div class="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm bg-slate-100 aspect-[16/9]">
+    <img
+      src={src}
+      alt={alt}
+      width="1200"
+      height="675"
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover block"
+    />
+  </div>
+  {caption && (
+    <figcaption class="mt-2.5 text-xs sm:text-sm text-slate-500 text-center px-2">
+      {caption}
+    </figcaption>
+  )}
+</figure>

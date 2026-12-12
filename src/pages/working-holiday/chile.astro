@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
@@ -87,6 +88,12 @@ const faqItems = [
         <strong>Regla clave en Santiago:</strong> No se engrapa ni corchetea ningún papel, los formularios van en español con tinta negra o azul y el <strong>Seguro Internacional por 1 año</strong> se exige obligatorio al momento del retiro junto con los CLP 94.000.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-work-city.webp"
+      alt="Edificios y horizonte urbano de Tokio para viajeros chilenos con Working Holiday"
+      caption="200 cupos anuales para chilenos en la Embajada de Santiago, con trabajo legal en todo Japón."
+    />
 
     <TableOfContents defaultOpen={false} />
 

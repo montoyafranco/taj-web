@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -71,9 +72,17 @@ const faqItems = [
     >
       <p>
         <strong>Requisito previo innegociable:</strong> Antes de postularte a cualquier empleo o app, completá tus{' '}
-        <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">trámites iniciales (Zairyu Card con dirección al dorso, SIM 070/080/090 y cuenta en Yucho Bank o Sony Bank)</a>.
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">primeros trámites en el Kuyakusho y Yucho Bank</a>, sacá tu{' '}
+        <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">chip con número japonés 070/080/090</a> y verificá las reglas de tu visa en{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday Japón</a>.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-work-city.webp"
+      alt="Horizonte urbano y edificios de oficinas en Chiyoda-ku, Tokio"
+      caption="Tokio concentra la mayor demanda de empleos part-time, fábricas logísticas y delivery de Japón."
+    />
 
     <TableOfContents defaultOpen={false} />
 

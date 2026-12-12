@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -84,6 +85,12 @@ const faqItems = [
         <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">trámites en el Kuyakusho</a>.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-neighborhood-housing.webp"
+      alt="Calle residencial japonesa tranquila con viviendas de barrio en Tokio"
+      caption="Conocer los barrios residenciales y evitar el Key Money te ahorra más de ¥300.000 al entrar."
+    />
 
     <TableOfContents defaultOpen={false} />
 

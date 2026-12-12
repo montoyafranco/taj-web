@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -84,6 +85,12 @@ const faqItems = [
         <strong>Nota de transparencia:</strong> Esta guía resume reglas vigentes de la NTA y municipalidades japonesas con fines educativos. Si manejás ingresos altos o estructuras societarias, validá siempre con un contador certificado (<em>Zeirishi</em>) o la oficina fiscal de tu distrito (<em>Zeimusho</em>).
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-neighborhood-housing.webp"
+      alt="Barrio residencial japonés en Tokio donde rigen los impuestos municipales Juminzei y el seguro NHI"
+      caption="Tu domicilio registrado en el municipio define tu NHI, Juminzei y exención de pensión."
+    />
 
     <TableOfContents defaultOpen={false} />
 
@@ -499,7 +506,9 @@ const faqItems = [
 
       <CalloutBox type="hack" title="Verificá tu simulador antes de donar">
         <p>
-          <strong>No te pases del tope:</strong> Tanto Satoful como Rakuten tienen calculadoras gratuitas donde cargás tu sueldo bruto anual y estado civil. Donar por encima de tu límite sí sale de tu bolsillo. Y recordá: solo conviene cuando ya sos <strong>residente fiscal</strong> y vas a tener Juminzei en Japón al año siguiente.
+          <strong>No te pases del tope:</strong> Tanto Satoful como Rakuten tienen calculadoras gratuitas donde cargás tu sueldo bruto anual y estado civil. Donar por encima de tu límite sí sale de tu bolsillo. Y recordá: solo conviene cuando ya sos <strong>residente fiscal</strong> y vas a tener Juminzei en Japón al año siguiente. Si recién aterrizás, revisá primero la exención de pensión en{' '}
+          <a href="/primeros-tramites-japon" class="font-bold underline hover:text-primary">Primeros Trámites (14 días)</a> y recordá que siendo residente tampoco aplicás al{' '}
+          <a href="/tax-free-compras-japon" class="font-bold underline hover:text-primary">Tax-Free turístico</a>.
         </p>
       </CalloutBox>
     </ContentSection>

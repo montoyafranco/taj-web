@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import BudgetCalculator from '../components/BudgetCalculator.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -79,6 +80,12 @@ const faqItems = [
         <strong>La verdad sobre vivir en Japón:</strong> Alquilar caro te come el sueldo; comer afuera en restaurantes turísticos también. En cambio, viviendo en barrios inteligentes y cocinando con compras de <strong>Gyomu Super / OK Store</strong>, Japón es sorprendentemente accesible y permite ahorrar fuerte.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-food-ramen.webp"
+      alt="Comida japonesa cotidiana en Tokio, clave para calcular el presupuesto diario real"
+      caption="Comida y vivienda explican más del 70 % de tu presupuesto mensual en Japón."
+    />
 
     <TableOfContents defaultOpen={false} />
 
@@ -304,7 +311,10 @@ const faqItems = [
           Combiná las ofertas nocturnas <em>waribiki</em> del súper con el hack de <strong>Utahiroba con comida propia (mochikomi)</strong>, el combo de pasta + Drink Bar de <strong>Saizeriya por ~¥600</strong>, sushi en Sushiro y las bebidas de recuperación del konbini en nuestra{' '}
           <a href="/vida-barata-japon" class="font-bold underline hover:text-primary">
             Guía Callejera de Vida Barata en Japón (/vida-barata-japon) →
-          </a>
+          </a>. Para reducir todavía más tus costos fijos, revisá también{' '}
+          <a href="/alojamiento-sharehouse-japon" class="font-bold underline hover:text-primary">Alojamiento y Sharehouses</a>,{' '}
+          <a href="/internet-chip-japon" class="font-bold underline hover:text-primary">planes móviles 070/080/090 económicos</a> y{' '}
+          <a href="/tax-free-compras-japon" class="font-bold underline hover:text-primary">Tax-Free y Compras Baratas</a>.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -397,7 +407,10 @@ const faqItems = [
           Combiná las ofertas nocturnas <em>waribiki</em> del súper con el hack de <strong>Utahiroba con comida propia (mochikomi)</strong>, el combo de pasta + Drink Bar de <strong>Saizeriya por ~¥600</strong>, sushi en Sushiro y las bebidas de recuperación del konbini en nuestra{' '}
           <a href="/vida-barata-japon" class="font-bold underline hover:text-primary">
             Guía Callejera de Vida Barata en Japón (/vida-barata-japon) →
-          </a>
+          </a>. Para reducir todavía más tus costos fijos, revisá también{' '}
+          <a href="/alojamiento-sharehouse-japon" class="font-bold underline hover:text-primary">Alojamiento y Sharehouses</a>,{' '}
+          <a href="/internet-chip-japon" class="font-bold underline hover:text-primary">planes móviles 070/080/090 económicos</a> y{' '}
+          <a href="/tax-free-compras-japon" class="font-bold underline hover:text-primary">Tax-Free y Compras Baratas</a>.
         </p>
       </CalloutBox>
     </ContentSection>

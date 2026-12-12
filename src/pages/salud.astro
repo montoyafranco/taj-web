@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -79,6 +80,12 @@ const faqItems = [
         <strong>Regla básica al enfermarte:</strong> Nunca vayas directo a un hospital grande sin carta de derivación (<em>Shokaijo</em>), salvo emergencia real, o te cobrarán una multa de ¥7,700–¥11,000. Primero consultá una <strong>clínica local (<em>Kuriniiku</em>)</strong>.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-station-mobile.webp"
+      alt="Señalética ferroviaria japonesa en Tokio, clave para ubicar clínicas locales y servicios médicos"
+      caption="Con tu tarjeta NHI y clínicas de barrio cercanas al tren, atendés cualquier consulta pagando solo el 30 %."
+    />
 
     <TableOfContents defaultOpen={false} />
 

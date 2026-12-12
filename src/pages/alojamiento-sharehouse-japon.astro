@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AlertBox from '../components/AlertBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Cuánto cuesta entrar a una sharehouse en Tokio frente a un departamento tradicional?',
+    answer:
+      'En una sharehouse económica (como GG House, Oakhouse o Sakura House) necesitás entre ¥70.000 y ¥115.000 totales para entrar (primer mes + tarifa administrativa o depósito, con muebles, Wi-Fi y servicios incluidos). En un departamento privado tradicional en Tokio los costos iniciales suelen trepar a ¥350.000–¥480.000 entre shikikin, reikin, comisión, garante, seguro y muebles.',
+  },
+  {
+    question: '¿Qué son el shikikin y el reikin ("key money") en los alquileres japoneses?',
+    answer:
+      'El shikikin es el depósito de garantía reembolsable (menos limpieza o reparaciones al salir). El reikin o "key money" es un pago de 1 a 2 meses de alquiler no reembolsable que se queda el propietario como "agradecimiento" por alquilarte; nunca te lo devuelven.',
+  },
+  {
+    question: '¿Todas las sharehouses permiten registrar mi domicilio en la Zairyu Card?',
+    answer:
+      'La mayoría de las cadenas serias con contrato mensual (GG House, Oakhouse, Sakura House, Borderless House) sí lo permiten, pero tenés que confirmarlo por escrito antes de pagar la seña. Algunos alojamientos por noche o estilo hostel no califican para empadronamiento en el Kuyakusho.',
+  },
+  {
+    question: '¿Qué tengo que revisar en el contrato de una sharehouse antes de reservar?',
+    answer:
+      'Verificá cinco puntos: distancia real caminando a la estación de tren, si los gastos comunes (electricidad, gas, agua, Wi-Fi) son fijos o variables, estadía mínima obligatoria (1 a 3 meses), penalidad por salida anticipada y autorización explícita para registrar la dirección en el Kuyakusho.',
+  },
+  {
+    question: '¿Qué barrios de Tokio son más baratos para vivir sin quedar lejos de todo?',
+    answer:
+      'Adachi-ku (Takenotsuka, Kita-Senju, Ayase), Edogawa-ku (Kasai, Koiwa) y Katsushika-ku tienen los alquileres más accesibles dentro de los 23 distritos con metro rápido al centro. Si buscás ambiente más bohemio cerca de Shinjuku, mirá Suginami-ku (Koenji, Asagaya) o Nakano.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cómo Alquilar en Japón siendo Extranjero: Sharehouses sin Garante y Costos Reales | TeAyudoJapón"
+  description="Guía real sobre cómo alquilar en Japón siendo extranjero: por qué evitar departamentos tradicionales al llegar (shikikin, reikin, garante), comparativa GG House, Oakhouse, Sakura House y Borderless House, y checklist antes de reservar."
+  keywords="alquilar en japon extranjero, sharehouse tokio sin garante, gg house oakhouse sakura house borderless house, shikikin reikin key money japon, registrar zairyu card sharehouse"
+  canonicalPath="/alojamiento-sharehouse-japon"
+  isGuide={true}
+  articleTitle="Cómo Alquilar en Japón siendo Extranjero: Sharehouses sin Garante y Costos Reales"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Alojamiento y Sharehouses', url: 'https://teayudojapon.com/alojamiento-sharehouse-japon' },
+  ]}
+>
+  <GuideHeader
+    badge="🏠 Vivienda Sin Garante • Costos Reales en Tokio"
+    title="Cómo Alquilar en Japón siendo Extranjero: Sharehouses sin Garante y Costos Reales"
+    subtitle="Por qué intentar alquilar un departamento común recién aterrizado te cuesta una fortuna en trámites y depósitos (shikikin, reikin y garante), cómo funcionan las sharehouses al llegar y qué chequear antes de señar."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha de Alojamiento al Llegar a Japón (2026–2027)"
+      badge="TL;DR • Sharehouse vs. Tradicional"
+      costoOficial="Sharehouse Tokio: ¥45.000–¥85.000/mes · Depto 1K tradicional: ¥65.000–¥95.000/mes + expensas"
+      fondosDemostrables="Ingreso inicial: ~¥80.000–¥115.000 en Sharehouse vs. ¥380.000+ en depto común"
+      tiempoTramite="Reserva Sharehouse: 2–5 días online · Inmobiliaria tradicional: 2–4 semanas"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Tokyo Metropolitan Government Housing & UR"
+      fuenteOficialUrl="https://www.ur-net.go.jp/chintai/english/"
+    >
+      <p>
+        <strong>Consejo clave de entrada:</strong> Para tus primeros 3 a 12 meses en Japón (Working Holiday o estudiante), una <strong>sharehouse</strong> amueblada y sin garante es la forma más rápida de tener dirección legal para tu{' '}
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Zairyu Card y trámites en el Kuyakusho</a> sin quemar tus ahorros.
+      </p>
+    </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-neighborhood-housing.webp"
+      alt="Calle residencial japonesa con viviendas bajas en un barrio tranquilo de Tokio"
+      caption="Vivir en barrios residenciales bien conectados como Adachi-ku o Edogawa-ku reduce hasta un 35 % tu gasto mensual de vivienda."
+    />
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection id="trampa-departamento-tradicional">
+      <h2>1. Por qué los departamentos tradicionales son tan caros al llegar</h2>
+      <p>
+        Muchos viajeros aterrizan en Tokio buscando alquilar un monoambiente (<em>1R</em> o <em>1K</em>) por su cuenta y se chocan de frente con la estructura inmobiliaria japonesa. Más allá de la barrera del idioma, entrar a un contrato estándar de 2 años exige sumar varios costos iniciales no recuperables:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Concepto inicial</th>
+              <th>Qué es en la práctica</th>
+              <th>Costo típico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Shikikin (敷金)</strong></td>
+              <td>Depósito en garantía (se devuelve descontando limpieza/daños)</td>
+              <td>1 a 2 meses de alquiler</td>
+            </tr>
+            <tr>
+              <td><strong>Reikin (礼金 / Key Money)</strong></td>
+              <td>Dinero de "agradecimiento" al propietario. <strong>No reembolsable</strong></td>
+              <td>1 a 2 meses de alquiler</td>
+            </tr>
+            <tr>
+              <td><strong>Comisión inmobiliaria (Chukai)</strong></td>
+              <td>Honorarios de la agencia que muestra el departamento</td>
+              <td>0,5 a 1 mes + 10 % IVA</td>
+            </tr>
+            <tr>
+              <td><strong>Empresa garante (Hoshogaisha)</strong></td>
+              <td>Reemplaza al garante japonés; difícil de aprobar sin recibo de sueldo local</td>
+              <td>50 % a 100 % de 1 mes</td>
+            </tr>
+            <tr>
+              <td><strong>Seguro, llaves y muebles</strong></td>
+              <td>Seguro contra incendios, cambio de cerradura y comprar cama/heladera/lavarropas</td>
+              <td>¥70.000 – ¥150.000+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Resultado: para un alquiler de ¥75.000/mes terminás desembolsando entre <strong>¥380.000 y ¥480.000 el día uno</strong>. Si más adelante decidís mudarte a un departamento privado sin <em>reikin</em>, te conviene explorar{' '}
+        <a href="/alojamiento" class="text-primary font-semibold underline hover:text-primary-dark">UR Housing y muebles gratis en Jimoty</a>.
+      </p>
+    </ContentSection>
+
+    <ContentSection id="sharehouses-recomendadas">
+      <h2>2. Sharehouses recomendadas para extranjeros (sin garante ni key money)</h2>
+      <p>
+        Las sharehouses te permiten alquilar una habitación privada (o compartida) dentro de una casa equipada con cocina, lavarropas, heladera y Wi-Fi desde 1 mes, pagando online con tarjeta extranjera antes de tener banco japonés:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Cadena</th>
+              <th>Rango mensual estimado</th>
+              <th>Lo mejor</th>
+              <th>A tener en cuenta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GG House</strong></td>
+              <td>¥42.000 – ¥68.000 (con expensas)</td>
+              <td>La más barata en barrios conectados (Adachi-ku, Kita-ku, Edogawa)</td>
+              <td>Habitaciones compactas; revisar limpieza y reseñas de la casa puntual</td>
+            </tr>
+            <tr>
+              <td><strong>Oakhouse</strong></td>
+              <td>¥55.000 – ¥90.000</td>
+              <td>Casas grandes tipo Social Residence, muy bien mantenidas y con eventos</td>
+              <td>Tarifa administrativa de contrato inicial (~¥30.000–¥50.000 según promo)</td>
+            </tr>
+            <tr>
+              <td><strong>Sakura House</strong></td>
+              <td>¥60.000 – ¥95.000</td>
+              <td>Atención multilingüe (incluye español/inglés), súper amigable recién llegado</td>
+              <td>Algo más cara por m² que opciones locales en zonas periféricas</td>
+            </tr>
+            <tr>
+              <td><strong>Borderless House</strong></td>
+              <td>¥65.000 – ¥92.000</td>
+              <td>Cupos 50 % japoneses / 50 % extranjeros para practicar idioma e integrarte</td>
+              <td>Suele exigir entrevista breve online y estancia mínima de 1–3 meses</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="hack" title="El truco de aterrizar 5 días antes de cerrar contrato">
+        <p>
+          Si podés, reservá solo 5 a 7 noches en un hostel o guesthouse al aterrizar y visitá 2 o 3 sharehouses en persona antes de firmar por varios meses. En Tokio dos casas de la misma cadena pueden ser mundos distintos según quién limpie la cocina y qué tan ruidosa sea la avenida de enfrente.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="checklist-antes-de-reservar">
+      <h2>3. Checklist obligatoria antes de reservar tu sharehouse</h2>
+      <p>
+        Antes de transferir la seña o pagar el primer mes, revisá cada uno de estos puntos para evitar dolores de cabeza en tus primeros días:
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Confirmación de registro en la Zairyu Card:</strong> Preguntá explícitamente por mail/WhatsApp: <em>&quot;Can I register my address on my Zairyu Card at the Ward Office (Kuyakusho)?&quot;</em>. Sin eso no podés sacar teléfono ni banco.
+        </li>
+        <li>
+          <strong>Distancia real a la estación de tren:</strong> Buscá la dirección aproximada en Google Maps. Más de 15–18 minutos caminando se sienten larguísimos en verano húmedo o cuando volvés cansado del trabajo.
+        </li>
+        <li>
+          <strong>Gastos comunes (<em>Kyoekihi</em> / Utilities):</strong> Verificá si agua, luz, gas y Wi-Fi vienen incluidos en un monto fijo mensual (~¥10.000–¥15.000) o se dividen aparte.
+        </li>
+        <li>
+          <strong>Estadía mínima y preaviso de salida:</strong> La mayoría pide al menos 1 mes de estadía mínima y aviso de salida con 30 días de anticipación para devolverte el depósito.
+        </li>
+        <li>
+          <strong>Reglas de visitas y estacionamiento de bici:</strong> Si pensás repartir en{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a>, chequeá que la casa tenga espacio para dejar tu bicicleta eléctrica (y cargar la batería en tu pieza).
+        </li>
+      </ul>
+
+      <AlertBox variant="warning" icon="📄">
+        <p>
+          <strong>Ojo con los alojamientos temporales turísticos:</strong> Airbnb por pocos días u hoteles cápsula NO te sirven como domicilio permanente en el Kuyakusho. Si te trabás con el contrato, revisá nuestra guía de{' '}
+          <a href="/primeros-tramites-japon" class="font-bold underline">Primeros Trámites (días 1 a 14)</a> y cómo sacar tu{' '}
+          <a href="/internet-chip-japon" class="font-bold underline">chip con número japonés</a> apenas te mudes.
+        </p>
+      </AlertBox>
+
+      <p>
+        Para encajar tu alquiler dentro de un plan mensual realista junto con comida de súper y transporte, combiná esta guía con{' '}
+        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto y Costo de Vida</a>,{' '}
+        <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a> y los rubros mejor pagos en{' '}
+        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a>.
+      </p>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Alquiler y Sharehouses en Japón"
+      subtitle="Respuestas claras sobre costos iniciales, garantías, registro de Zairyu Card y mejores barrios en Tokio."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Alojamiento y sharehouses en Japón"
+      title="¿Querés validar barrios, presupuesto o un contrato antes de pagar?"
+      description="Vivimos en Adachi-ku (Tokio) y conocemos las zonas con mejor conexión y alquiler bajo para arrancar sin quemar tus ahorros."
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Guía escrita por Agus · Equipo TeAyudoJapón desde Takenotsuka (Adachi-ku, Tokio), donde recorrimos sharehouses, UR Housing y equipamos pieza desde cero sin pagar key money."
+    />
+  </main>
+</BaseLayout>

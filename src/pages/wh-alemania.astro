@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -101,6 +102,12 @@ const faqItems = [
         <strong>Requisito excluyente:</strong> Tenés que contar con <strong>Zairyu Card vigente</strong> y domicilio registrado en Japón. No aplica para ingresos con visa de turista.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-airport-train.webp"
+      alt="Tren Shinkansen en Tokio simbolizando el salto de Japón hacia Europa con Working Holiday Alemania"
+      caption="Con tu Zairyu Card vigente en Tokio u Osaka podés tramitar tu próxima Working Holiday en Alemania."
+    />
 
     <TableOfContents defaultOpen={false} />
 

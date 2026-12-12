@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AlertBox from '../components/AlertBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Cómo funciona el nuevo Tax-Free en Japón desde el 1 de noviembre de 2026?',
+    answer:
+      'Desde la reforma de noviembre de 2026 ya no te descuentan el 10 % en la caja del negocio. Pagás el precio completo con impuesto al consumo incluido, presentás tu pasaporte para que registren la compra y recibís el reembolso del 10 % recién al salir de Japón, tras validar tu pasaporte en el quiosco de aduana del aeropuerto antes de despachar las valijas.',
+  },
+  {
+    question: '¿Si voy con Working Holiday o visa de estudiante por un año puedo comprar Tax-Free?',
+    answer:
+      'No. El beneficio Tax-Free aplica únicamente a visitantes temporales (estadía menor a 6 meses, como turistas). Si entrás con Zairyu Card por Working Holiday o visa de estudiante de más de 6 meses sos residente y pagás el 10 % de IVA japonés en todas tus compras.',
+  },
+  {
+    question: '¿Desaparecieron las bolsas plásticas selladas y el tope de ¥500.000 para consumibles?',
+    answer:
+      'Sí. La reforma elimina el empaquetado obligatorio en bolsas selladas y unifica consumibles (cosméticos, snacks, medicamentos) con bienes generales (electrónica, ropa). Mantenés el mínimo de ¥5.000 antes de impuestos por tienda y día, y debés sacar los productos sin abrir fuera de Japón dentro de los 90 días.',
+  },
+  {
+    question: '¿Qué pasa si despacho la valija con compras Tax-Free antes de pasar por aduana?',
+    answer:
+      'Es un error que puede hacerte perder todo el reembolso. Tenés que escanear tu pasaporte (o el QR vinculado en Visit Japan Web) en los lectores de aduana ANTES de entregar tu equipaje en el mostrador de la aerolínea. Si sale luz verde, despachás normal; si sale luz roja, un inspector revisará físicamente todos los ítems de tus recibos.',
+  },
+  {
+    question: '¿Dónde conviene comprar barato en Tokio si soy residente y no tengo Tax-Free?',
+    answer:
+      'Si vivís en Japón con Working Holiday o estudio, ahorrás mucho más comprando en cadenas locales de descuento y segunda mano: Don Quijote (marcas propias y promos nocturnas), Matsumoto Kiyoshi o Sundrug para farmacia/cosmética, Bic Camera o Yodobashi con tarjeta de puntos (10 % en puntos) y Second Street o Book Off Super Bazaar para ropa, muebles y electrónica.',
+  },
+];
+---
+
+<BaseLayout
+  title="Nuevo Tax-Free en Japón (2026–2027): Reembolso en Aeropuerto y Dónde Comprar Barato | TeAyudoJapón"
+  description="Guía actualizada sobre el nuevo sistema Tax-Free en Japón vigente desde el 1 de noviembre de 2026: reembolso del 10% al salir, trámite antes de despachar valijas, por qué Working Holiday no califica y mejores tiendas baratas."
+  keywords="tax free japon 2026 2027, reforma tax free japon noviembre 2026, reembolso aeropuerto japon, tax free working holiday japon, don quijote bic camera second street japon"
+  canonicalPath="/tax-free-compras-japon"
+  isGuide={true}
+  articleTitle="Nuevo Tax-Free en Japón (2026–2027): Reembolso en Aeropuerto y Dónde Comprar Barato"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Tax-Free y Compras en Japón', url: 'https://teayudojapon.com/tax-free-compras-japon' },
+  ]}
+>
+  <GuideHeader
+    badge="🛍️ Reforma Vigente Nov 2026 • Compras Inteligentes"
+    title="Nuevo Tax-Free en Japón (2026–2027): Reembolso y Dónde Comprar Barato"
+    subtitle="Cómo cambió el Tax-Free en Japón desde noviembre de 2026, cómo hacer el trámite obligatorio en el aeropuerto antes de despachar tu equipaje, quiénes quedan afuera del beneficio y en qué cadenas comprar al mejor precio."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Rápida: Tax-Free Japón (2026–2027)"
+      badge="TL;DR • Reforma 1 Nov 2026"
+      costoOficial="Pagás precio con 10 % IVA en caja · Reembolso del 10 % al salir de Japón"
+      fondosDemostrables="Compra mínima: ¥5.000 antes de impuestos (misma tienda y día) · Plazo: 90 días"
+      tiempoTramite="Validación en aeropuerto ANTES de despachar valijas (Narita, Haneda, Kansai)"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Japan Tourism Agency (JTA) & National Tax Agency"
+      fuenteOficialUrl="https://www.mlit.go.jp/kankocho/tax-free/index_en.html"
+    >
+      <p>
+        <strong>Cambio clave desde el 1 de noviembre de 2026:</strong> Se terminó el descuento instantáneo en tienda y las bolsas plásticas selladas. Ahora pagás el total en caja y cobrás la devolución al salir del país —y ojo, si vivís en Japón con Working Holiday o estudiante, <strong>no calificás para Tax-Free</strong>.
+      </p>
+    </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-shopping-street.webp"
+      alt="Calle comercial en Akihabara, Tokio, con tiendas de electrónica, duty-free y locales minoristas"
+      caption="Distritos comerciales como Akihabara y Ginza lideran las compras Tax-Free y de electrónica en Tokio."
+    />
+
+    <TableOfContents defaultOpen={false} />
+
+    <AlertBox variant="danger" icon="🚫">
+      <p>
+        <strong>Aclaración crítica para Working Holiday y Estudiantes (&gt;6 meses):</strong> Si ingresaste a Japón con Zairyu Card por visa Working Holiday, estudiante o trabajo de más de 6 meses, <strong>NO calificás para compras Tax-Free</strong>. Usar el pasaporte para pedir devolución siendo residente es infracción fiscal y aduanera. Para estirar tus yenes viviendo allá, aprovechá nuestras guías de{' '}
+        <a href="/vida-barata-japon" class="font-bold underline">Vida Barata en Japón</a> y{' '}
+        <a href="/presupuesto" class="font-bold underline">Presupuesto Mensual</a>.
+      </p>
+    </AlertBox>
+
+    <ContentSection id="reforma-noviembre-2026">
+      <h2>1. Qué cambió con la reforma Tax-Free de noviembre de 2026</h2>
+      <p>
+        Durante años, comprar sin impuestos en Japón significaba pagar el precio neto en la caja del local y caminar por Tokio cargando bolsas transparentes selladas que no podías abrir hasta llegar a tu país. Desde el <strong>1 de noviembre de 2026</strong>, el gobierno japonés reemplazó ese sistema por un esquema de <strong>reembolso en salida (Airport Refund)</strong> para frenar la reventa ilegal dentro del país.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Regla</th>
+              <th>Sistema anterior (hasta oct 2026)</th>
+              <th>Nuevo sistema (desde 1 nov 2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Momento de la devolución</strong></td>
+              <td>Descuento directo del 10 % en la caja de la tienda</td>
+              <td>Pagás el 100 % con impuesto en tienda y recibís el reembolso del 10 % al salir de Japón</td>
+            </tr>
+            <tr>
+              <td><strong>Bolsas selladas</strong></td>
+              <td>Obligatorias para cosméticos, snacks y remedios</td>
+              <td>Eliminadas: podés guardar tus compras libres en la valija</td>
+            </tr>
+            <tr>
+              <td><strong>Consumibles vs. Bienes generales</strong></td>
+              <td>Categorías separadas, tope de ¥500.000 por tienda/día en consumibles</td>
+              <td>Unificados bajo una sola regla sin tope de ¥500.000 por consumibles</td>
+            </tr>
+            <tr>
+              <td><strong>Mínimo por compra</strong></td>
+              <td>¥5.000 sin impuestos (mismo día y tienda)</td>
+              <td>Se mantiene ¥5.000 antes de impuestos en misma tienda y día</td>
+            </tr>
+            <tr>
+              <td><strong>Exportación</strong></td>
+              <td>Sin abrir consumibles en Japón</td>
+              <td>Sacar todos los productos sin usar/abrir dentro de los 90 días</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="tip" title="¿Cómo cobrás el reembolso?">
+        <p>
+          Al registrar la compra en el local con tu pasaporte (o el código QR de <strong>Visit Japan Web</strong>), elegís o vinculás tu método de reembolso: devolución a tu tarjeta de crédito/débito internacional, billetera electrónica admitida o retiro en mostrador habilitado en el aeropuerto tras la luz verde de aduana. Guardá siempre los comprobantes digitales o en papel hasta salir del país.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="tramite-aeropuerto">
+      <h2>2. El trámite obligatorio en el aeropuerto ANTES de despachar valijas</h2>
+      <p>
+        Este es el paso donde más viajeros pierden plata el día del vuelo de regreso. Con el nuevo sistema, <strong>la verificación aduanera se hace antes de entregar el equipaje en el mostrador de check-in</strong> si compraste cosas que van en la valija despachada.
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Paso 1 — Llegá con 3 horas de anticipación a Narita, Haneda o Kansai:</strong> Empacá tus compras Tax-Free de forma accesible por si te toca revisión. No las uses ni abras las cajas/precintos originales dentro de Japón.
+        </li>
+        <li>
+          <strong>Paso 2 — Escaneá tu pasaporte ANTES de despachar la valija:</strong> Acercate a los quioscos automáticos de Aduana (<em>Customs Tax-Free Kiosk</em>) en el hall de partidas y escaneá tu pasaporte físico (o código de Visit Japan Web si corresponde).
+        </li>
+        <li>
+          <strong>Paso 3 — Luz Verde vs. Luz Roja:</strong> Si la pantalla muestra <strong>luz verde</strong>, tu exportación queda aprobada automáticamente: ya podés despachar tu valija y el reembolso se procesa sin más vueltas. Si te toca <strong>luz roja</strong> (control aleatorio o compras de alto valor), pasás por el mostrador de inspección física donde el agente verifica cada ítem del recibo; si falta un producto, no se aprueba la devolución y pueden cobrarte el impuesto.
+        </li>
+        <li>
+          <strong>Paso 4 — Compras en carry-on:</strong> Si llevás electrónica o relojes en el equipaje de mano, igual validás el pasaporte en los lectores antes o en el punto aduanero previo a seguridad según la señalización de tu terminal.
+        </li>
+      </ul>
+
+      <CalloutBox type="trampa" title="No despaches la valija primero pensando que el trámite está después de seguridad">
+        <p>
+          Si entregás tu valija en el check-in antes de pasar por el quiosco de aduana y te toca inspección física (luz roja), no vas a poder mostrar los productos que ya están en la bodega del avión. El resultado es automático: perdés el reembolso del 10 %.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="residentes-alternativas">
+      <h2>3. Qué hacer si estás con Working Holiday o Visa de Estudiante</h2>
+      <p>
+        Si viajaste para vivir y trabajar en Japón, el Tax-Free no es para vos —pero igualmente podés gastar mucho menos que un turista usando las herramientas de residentes locales:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Tarjetas de puntos de tiendas (Point Cards):</strong> En cadenas de electrónica como Bic Camera o Yodobashi Camera, en vez del 10 % Tax-Free podés sacar su tarjeta/app de socio gratuita y acumular hasta un <strong>10 % en puntos</strong> para futuras compras (cables, pilas, electrodomésticos o regalos).
+        </li>
+        <li>
+          <strong>Supermercados con etiquetas <em>waribiki</em> y <em>hangaku</em>:</strong> Para el día a día, ahorrás muchísimo más comprando en Gyomu Super, OK Store o en horarios nocturnos con 50 % OFF que con cualquier descuento turístico. Mirá la guía completa de{' '}
+          <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a>.
+        </li>
+        <li>
+          <strong>Orden fiscal y devolución de aportes al irte:</strong> Si ya estás pensando en tus finanzas del año, revisá cómo manejar{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos, Pensión y Furusato Nozei</a> y tu checklist en{' '}
+          <a href="/irse-de-japon" class="text-primary font-semibold underline hover:text-primary-dark">Irse de Japón</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection id="donde-comprar-barato">
+      <h2>4. Dónde comprar barato e inteligente en Japón (turistas y residentes)</h2>
+      <p>
+        Tanto si estás cerrando un viaje corto con Tax-Free como si vivís en Tokio armando tu pieza o valija de regreso, estas cuatro cadenas concentran los mejores precios reales:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+        <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-2">
+            24h / Todo en uno
+          </span>
+          <h3 class="!mt-0 !mb-2">Don Quijote (Donki)</h3>
+          <p class="text-sm text-ink-muted mb-0">
+            Imbatible para valijas rígidas baratas, snacks, cosméticos, termos, adaptadores y souvenirs de madrugada. Usá la app/cupón de Donki si sos turista (suma hasta ~5 %–7 % extra según monto) y revisá la línea propia <em>Jonetz</em> si sos residente.
+          </p>
+        </article>
+
+        <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-primary-dark mb-2">
+            Electrónica y Cámaras
+          </span>
+          <h3 class="!mt-0 !mb-2">Bic Camera y Yodobashi Camera</h3>
+          <p class="text-sm text-ink-muted mb-0">
+            Precios oficiales transparentes, garantía clara y enorme stock en Akihabara, Shinjuku o Ikebukuro. Verificá siempre el voltaje (100V en Japón) y la banda de celulares/cargadores antes de comprar.
+          </p>
+        </article>
+
+        <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 mb-2">
+            Farmacia y Skincare
+          </span>
+          <h3 class="!mt-0 !mb-2">Matsumoto Kiyoshi y Sundrug</h3>
+          <p class="text-sm text-ink-muted mb-0">
+            Mucho más baratas que las farmacias turísticas del centro en protector solar, cremas japonesas, gotas oculares y remedios de venta libre. Sundrug suele tener precios aún más bajos en barrios residenciales.
+          </p>
+        </article>
+
+        <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-2">
+            Segunda Mano Impecable
+          </span>
+          <h3 class="!mt-0 !mb-2">2nd STREET y Book Off Super Bazaar</h3>
+          <p class="text-sm text-ink-muted mb-0">
+            La joya oculta de Japón: ropa de marca (Uniqlo, North Face, Patagonia), camperas de invierno, mochilas, bicicletas y electrónica usada en estado casi nuevo a 30 %–60 % del precio original.
+          </p>
+        </article>
+      </div>
+
+      <p>
+        ¿Recién estás armando tu presupuesto total o ya estás por aterrizar? Seguí por{' '}
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites al Llegar</a>,{' '}
+        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Calculadora de Presupuesto</a> o{' '}
+        <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">cómo empezar en Uber Eats en Japón</a> para financiar tus compras desde la primera semana.
+      </p>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre el Nuevo Tax-Free en Japón"
+      subtitle="Dudas concretas sobre la reforma de noviembre de 2026, residentes con Working Holiday y control en aeropuerto."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Tax-Free, presupuesto y compras en Japón"
+      title="¿Querés armar tu presupuesto real de viaje o estadía en Japón?"
+      description="Te ayudamos a calcular cuánto vas a gastar realmente en Tokio, qué conviene comprar allá y cómo evitar errores con tu visa o trámites al llegar."
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Guía redactada por Agus · Equipo TeAyudoJapón combinando la normativa vigente de la reforma Tax-Free 2026 y la experiencia diaria comprando barato en barrios de Tokio."
+    />
+  </main>
+</BaseLayout>

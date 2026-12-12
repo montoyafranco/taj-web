@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -90,6 +91,12 @@ const faqItems = [
         <strong>Cambio clave desde 2027 en Argentina:</strong> Se mantiene el cupo anual de <strong>400 visas</strong>, pero repartido en <strong>4 períodos trimestrales de 100 cupos</strong>, con <strong>turno previo obligatorio</strong> en CABA y opción de envío/apoderado a más de 300 km.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-airport-train.webp"
+      alt="Tren Shinkansen en la estación de Tokio esperando viajeros Working Holiday"
+      caption="Un año completo para recorrer Japón de punta a punta financiando tu estadía con trabajo temporal."
+    />
 
     <TableOfContents defaultOpen={false} />
 

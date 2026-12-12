@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ModoVentanilla from '../components/ModoVentanilla.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -85,6 +86,12 @@ const faqItems = [
         <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">delivery o baito</a>.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/tokyo-street-night.webp"
+      alt="Avenida urbana iluminada en Tokio al comenzar la vida como residente en Japón"
+      caption="Completar el orden domicilio → línea 070/080/090 → Yucho Bank destraba toda tu estadía."
+    />
 
     <TableOfContents defaultOpen={false} />
 

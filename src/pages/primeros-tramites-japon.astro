@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AlertBox from '../components/AlertBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Visit Japan Web es obligatorio o tiene algún costo?',
+    answer:
+      'Es totalmente gratuito (¥0) y oficial del gobierno japonés. Generás dos códigos QR (Migraciones y Aduana) que agilizan muchísimo la fila al aterrizar en Narita, Haneda o Kansai. Si una página te pide tarjeta de crédito para tramitar Visit Japan Web, cerrala al instante porque es una web falsa o intermediaria.',
+  },
+  {
+    question: '¿Cuánto tiempo tengo por ley para empadronarme en el Kuyakusho o Shiyakusho?',
+    answer:
+      'La ley migratoria japonesa exige registrar tu domicilio dentro de los 14 días posteriores a establecer tu residencia en Japón. Ese día te estampan la dirección al dorso de la Zairyu Card, te emiten el Juminhyo y te inscriben en el Seguro Nacional de Salud (NHI).',
+  },
+  {
+    question: '¿Qué hago si me llegan boletas de pensión (Kokumin Nenkin) apenas llego sin ingresos?',
+    answer:
+      'El mismo día que te empadronás en el Kuyakusho pedí en la ventanilla de Nenkin la exención o reducción por bajos ingresos previos en Japón (Menjo / Gaku-menjo). Así evitás pagar ~¥17.000/mes o acumular deudas que perjudiquen futuras renovaciones.',
+  },
+  {
+    question: '¿Cómo saco la cuenta en Japan Post Bank (Yucho Bank) sin que me reboten?',
+    answer:
+      'Seguí el orden exacto: primero Zairyu Card con domicilio sellado en el Kuyakusho, luego línea celular japonesa 070/080/090 (como Rakuten Mobile o Mobal) y recién después pedís la apertura en Yucho Bank llevando pasaporte, Zairyu Card, Juminhyo y tu número japonés activo.',
+  },
+  {
+    question: '¿Si tengo visa de estudiante puedo pedir el permiso de trabajo en el aeropuerto?',
+    answer:
+      'Sí. Al pasar por migraciones en Narita, Haneda o Kansai podés entregar el formulario de permiso de actividad fuera de estatus (Shikakugai Katsudo) junto con tu pasaporte y COE para que te sellen el permiso de hasta 28 horas semanales directamente al dorso de tu Zairyu Card el mismo día que aterrizás.',
+  },
+];
+---
+
+<BaseLayout
+  title="Qué Hacer al Llegar a Japón: Visit Japan Web y Checklist de los Primeros 14 Días | TeAyudoJapón"
+  description="Hoja de ruta cronológica al aterrizar en Japón: QR gratuito en Visit Japan Web (alerta webs falsas), registro en Kuyakusho en 14 días, Zairyu Card, Seguro Nacional de Salud (NHI), exención de pensión Kokumin Nenkin, chip 070/080/090 y Yucho Bank."
+  keywords="que hacer al llegar a japon, visit japan web gratis qr, primeros 14 dias japon, kuyakusho zairyu card, kokumin kenko hoken nhi, kokumin nenkin menjo, abrir yucho bank japon"
+  canonicalPath="/primeros-tramites-japon"
+  isGuide={true}
+  articleTitle="Qué Hacer al Llegar a Japón: Visit Japan Web y Checklist de los Primeros 14 Días"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Primeros Trámites al Llegar', url: 'https://teayudojapon.com/primeros-tramites-japon' },
+  ]}
+>
+  <GuideHeader
+    badge="📋 Hoja de Ruta Cronológica • Día 0 al Día 14"
+    title="Qué Hacer al Llegar a Japón: Visit Japan Web y Checklist de los Primeros 14 Días"
+    subtitle="El orden exacto para aterrizar sin errores: qué cargar gratis antes de subir al avión, cómo empadronarte por ley en el Kuyakusho, activar salud y exención de pensión, abrir Yucho Bank y empezar a generar ingresos."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Checklist Cronológica: Antes de Volar y Primeros 14 Días"
+      badge="TL;DR • Secuencia Exacta"
+      costoOficial="Visit Japan Web / Kuyakusho / NHI / Menjo / Yucho Bank: ¥0 (solo ~¥300 por Juminhyo)"
+      fondosDemostrables="Llevá ~¥50.000–¥80.000 en efectivo + tarjeta Wise/Mastercard habilitada"
+      tiempoTramite="Plazo legal de registro en municipio: 14 días · Banco y trabajo: semana 1 a 2"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Digital Agency Japan (Visit Japan Web) & ISA"
+      fuenteOficialUrl="https://services.digital.go.jp/en/visit-japan-web/"
+    >
+      <p>
+        <strong>¿Estás parado frente a la ventanilla del municipio ahora mismo?</strong> Abrí también nuestra herramienta de{' '}
+        <a href="/tramites#modo-ventanilla" class="text-primary font-semibold underline hover:text-primary-dark">Modo Ventanilla en japonés para mostrar en el celular</a>.
+      </p>
+    </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/tokyo-street-night.webp"
+      alt="Calle urbana iluminada en Tokio por la noche, meta de llegada para viajeros y Working Holiday"
+      caption="Completar el circuito municipio → chip japonés → banco en los primeros días te deja listo para vivir y trabajar en Tokio sin trabas."
+    />
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection id="antes-de-volar-visit-japan-web">
+      <h2>1. Antes de volar: QR gratuito en Visit Japan Web</h2>
+      <p>
+        Dentro de los días previos a tu vuelo (hasta 6 horas antes de aterrizar) ingresá al portal oficial del gobierno japonés (<strong>services.digital.go.jp</strong>) para completar tu declaración de Migraciones y Aduana y generar tu <strong>código QR único</strong>. Te ahorra rellenar formularios en papel en el avión y acelera la fila al bajar en Narita, Haneda o Kansai.
+      </p>
+
+      <AlertBox variant="danger" icon="🚨">
+        <p>
+          <strong>Cuidado con las webs falsas que cobran por Visit Japan Web:</strong> En Google suelen aparecer anuncios patrocinados de sitios truchos que imitan el diseño oficial y te piden USD 30–60 con tarjeta para &quot;procesar tu QR&quot;. <strong>Visit Japan Web es 100 % gratuito</strong> y nunca pide datos de tarjeta de crédito. Verificá siempre que el dominio termine en <code>.go.jp</code>.
+        </p>
+      </AlertBox>
+    </ContentSection>
+
+    <ContentSection id="aeropuerto-dia-1">
+      <h2>2. Al aterrizar en el aeropuerto: Zairyu Card y permiso 28h</h2>
+      <p>
+        Si llegás con Working Holiday, visa de estudiante o trabajo, pasá por la fila de residentes/nuevos ingresos (no por la de turistas) para que emitan tu tarjeta de residencia en el acto:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Recibís tu Zairyu Card (在留カード):</strong> Revisá que tu nombre, fecha de nacimiento y vencimiento estén bien escritos antes de salir de la cabina.
+        </li>
+        <li>
+          <strong>Solo si venís con Visa de Estudiante:</strong> Entregá el formulario de permiso de trabajo parcial (<em>Shikakugai Katsudō Kyoka</em>) en el mismo mostrador para que te sellen el tope legal de <strong>28 horas semanales</strong> al dorso desde el día 1.
+        </li>
+        <li>
+          <strong>Conectividad y efectivo inicial:</strong> Activá tu eSIM temporal de datos, sacá yenes de un cajero 7-Bank (7-Eleven) si no trajiste efectivo y cargá la tarjeta Suica en Apple Wallet para tomar el tren a tu{' '}
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">sharehouse</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection id="dias-1-a-14-kuyakusho">
+      <h2>3. Días 1 a 14 (obligatorio por ley): Kuyakusho, NHI y Pensión</h2>
+      <p>
+        Una vez que tenés dirección estable (tu contrato de sharehouse o departamento), la ley exige presentarte en el ayuntamiento de tu barrio (<em>Kuyakusho</em> o <em>Shiyakusho</em>) <strong>dentro de los 14 días</strong> para hacer tres gestiones en la misma mañana:
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>1) Empadronamiento (<em>Tennyu Todoke</em>) y sello al dorso:</strong> Registrás tu domicilio, te imprimen la dirección detrás de la Zairyu Card y pedís 2 copias del certificado de residencia (<em>Juminhyo</em>, ~¥300 c/u, sin omitir el campo de nacionalidad/estado de residencia).
+        </li>
+        <li>
+          <strong>2) Inscripción en el Seguro Nacional de Salud (<em>Kokumin Kenko Hoken</em> / NHI):</strong> Obligatorio para todos los residentes. Cubre el <strong>70 % de tus gastos médicos</strong> (pagás solo el 30 % en clínicas y farmacias). En el año 1, sin ingresos previos en Japón, la cuota mensual mínima suele rondar ¥1.800–¥2.500.
+        </li>
+        <li>
+          <strong>3) Exención o reducción de pensión (<em>Kokumin Nenkin — Menjo</em>):</strong> Todos los residentes de 20 a 59 años quedan inscriptos en la pensión pública (~¥17.000/mes). Para no recibir boletas impagables apenas llegás, tramitá en la ventanilla de Nenkin la <strong>solicitud de exención por bajos ingresos iniciales (<em>Menjo</em>)</strong>. Leé todos los detalles fiscales en nuestra guía de{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión en Japón</a>.
+        </li>
+      </ul>
+
+      <CalloutBox type="tip" title="El bucle que tenés que resolver en orden">
+        <p>
+          Primero <strong>dirección en el Kuyakusho</strong> → segundo <strong>chip japonés 070/080/090</strong> (revisá opciones en{' '}
+          <a href="/internet-chip-japon" class="font-bold underline">Internet y Chip en Japón</a>) → tercero <strong>cuenta bancaria</strong>. Si intentás ir al banco antes de tener número japonés y dirección sellada, te rechazan la solicitud.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="cuenta-yucho-bank">
+      <h2>4. Abrir tu cuenta en Japan Post Bank (Yucho Bank)</h2>
+      <p>
+        Casi todos los empleadores y plataformas de delivery exigen una cuenta bancaria japonesa doméstica. <strong>Japan Post Bank (Yucho Bank)</strong> es la puerta de entrada más rápida para recién llegados porque tiene sucursales en todas las estaciones y acepta apertura incluso antes de que cumplas 6 meses en el país (aunque al inicio opera con transferencias locales estándar y libreta/app).
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Qué llevar a la sucursal:</strong> Pasaporte, Zairyu Card con dirección sellada al dorso, copia de tu <em>Juminhyo</em>, tu teléfono japonés 070/080/090 funcionando en mano y un sello <em>Hanko</em> económico (~¥1.000 en Don Quijote o Hanko21) si la sucursal elegida lo pide.
+        </li>
+        <li>
+          <strong>Tip clave para tu nombre en Katakana:</strong> Anotá exactamente cómo escribieron tu nombre en Katakana en la libreta/app de Yucho; después lo vas a necesitar idéntico para cobrar tu sueldo o vincular{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats sin rechazos</a>.
+        </li>
+        <li>
+          <strong>¿Qué pasa con los ahorros diarios mientras arrancás?</strong> Combiná tu arranque con{' '}
+          <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a> y{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto Mensual</a> para estirar tu colchón hasta el primer cobro.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <section
+      id="primeros-yenes"
+      class="rounded-[24px] p-6 sm:p-10 mb-8 text-white shadow-[0_16px_42px_rgba(6,78,59,0.18)] border border-emerald-400/40"
+      style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
+    >
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-emerald-50 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+          💴 Paso siguiente · Tu primera semana facturando
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3 text-white">
+          ¿Listo para generar tus primeros yenes?
+        </h2>
+        <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed mb-6">
+          Una vez que tenés tu Zairyu Card sellada, tu número 070/080/090 y tu cuenta de Yucho Bank, no hace falta esperar 45 días para cobrar el primer sueldo de un <em>baito</em>. Con nuestro <strong>acompañamiento 1 a 1 gratuito</strong> activás <strong>Uber Eats en Japón</strong> sin rebotes técnicos y cobrás todas las semanas, o podés revisar los mejores rubros pagos en nuestra guía laboral.
+        </p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+          <a
+            href="/uber-eats-japon"
+            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-6 py-3.5 rounded-xl shadow-md text-sm sm:text-base"
+          >
+            <span>Activar Uber Eats 1 a 1 Gratis →</span>
+          </a>
+          <a
+            href="/trabajo"
+            class="inline-flex items-center justify-center gap-2 bg-emerald-950/45 hover:bg-emerald-950/65 text-white border border-white/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
+          >
+            <span>Ver rubros y sueldos en /trabajo →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre los Primeros 14 Días en Japón"
+      subtitle="Respuestas prácticas sobre Visit Japan Web, Kuyakusho, NHI, exención de pensión y Yucho Bank."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Primeros trámites en Japón y apertura de banco"
+      title="¿Llegaste hace poco y se te trabó algún papel en el Kuyakusho o Yucho Bank?"
+      description="Escribinos por WhatsApp desde Tokio: te orientamos con tus papeles iniciales o te ayudamos gratis 1 a 1 a dejar lista tu cuenta de Uber Eats."
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Checklist validada en carne propia por Agus · Equipo TeAyudoJapón en el Kuyakusho de Adachi-ku y sucursales de Yucho Bank en Tokio."
+    />
+  </main>
+</BaseLayout>

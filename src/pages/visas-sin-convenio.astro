@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -84,6 +85,12 @@ const faqItems = [
         <strong>Realidad directa:</strong> Pasaportes de Ecuador, Colombia, México, Perú, Bolivia, Venezuela o Centroamérica (salvo Panamá) <strong>no tienen acuerdo Working Holiday con Japón</strong>. No existe truco para esquivarlo salvo contar con doble ciudadanía de un país con convenio o usar una de las 4 visas regulares de abajo.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-work-city.webp"
+      alt="Horizonte urbano de Tokio, sede de escuelas de idioma y empleadores para visas regulares en Japón"
+      caption="Si tu país no tiene convenio WHV, existen cuatro vías migratorias reales para vivir y trabajar legalmente."
+    />
 
     <TableOfContents defaultOpen={false} />
 

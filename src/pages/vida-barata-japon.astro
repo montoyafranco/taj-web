@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -163,6 +164,12 @@ const potions = [
       </div>
     </aside>
 
+    <GuideBannerImage
+      src="/images/guides/japan-food-ramen.webp"
+      alt="Plato de abura soba y fideos japoneses locales servidos en Tokio"
+      caption="Comer rico y caliente por pocos yenes es cuestión de elegir cadenas locales y horarios de súper waribiki."
+    />
+
     <TableOfContents defaultOpen={false} />
 
     <!-- Sección 1 -->
@@ -194,7 +201,9 @@ const potions = [
         Si querés armar tu compra mensual completa con tabla de precios por producto, date una vuelta por nuestra{' '}
         <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">
           guía de Presupuesto y Supermercados en Japón (/presupuesto)
-        </a>.
+        </a>. Si además comprás ropa o electrónica en cadenas como Don Quijote o Bic Camera, recordá cómo funciona el{' '}
+        <a href="/tax-free-compras-japon" class="text-primary font-semibold underline hover:text-primary-dark">nuevo Tax-Free y compras baratas</a> (y por qué quienes tienen Working Holiday no califican), y bajá tu gasto fijo desde el día 1 con{' '}
+        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses sin garante</a>.
       </p>
 
       <h3>El truco maestro de Utahiroba (ウタヒロバ): app oficial + mochikomi</h3>
@@ -285,6 +294,12 @@ const potions = [
       </div>
 
       <h3>Previa en el parque local (Koen / 公園): plan barato y reglas que tenés que respetar</h3>
+      <GuideBannerImage
+        src="/images/guides/tokyo-street-night.webp"
+        alt="Calle comercial nocturna iluminada con neones en Tokio"
+        caption="Las noches de Tokio se disfrutan mucho más gastando lo justo y respetando las ordenanzas locales de cada barrio."
+        class="my-6"
+      />
       <p>
         Cuando el clima acompaña, uno de los mejores planes de Japón es juntarse a charlar antes de salir (o simplemente pasar la tarde) en un parque de barrio (<em>koen</em>, 公園). Pasás por el súper o el konbini y por <strong>~¥450–¥650 por persona</strong> resolvés latas de <strong>Lemon Sour / Chu-Hi</strong> o cerveza <strong>Asahi / Kirin</strong> (~¥130–¥230 la lata) junto con un <strong>Famichiki</strong> recién hecho (~¥230) o un par de <strong>onigiri</strong> (~¥140–¥180).
       </p>

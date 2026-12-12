@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -80,6 +81,12 @@ const faqItems = [
         <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday en Alemania</a>).
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-airport-train.webp"
+      alt="Tren Shinkansen en la estación de Tokio listo para viajar rumbo al cierre de estadía en Japón"
+      caption="Dejar tu domicilio, seguro NHI, banco y Zairyu Card cerrados en orden te deja la puerta abierta para volver."
+    />
 
     <TableOfContents defaultOpen={false} />
 
@@ -371,7 +378,9 @@ const faqItems = [
 
       <p>
         Podés ver la comparativa completa entre pedir <em>Menjo</em> vs. aportar para <em>Lump-sum Withdrawal</em> en nuestra{' '}
-        <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de impuestos y pensión en Japón (/impuestos)</a>.
+        <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de impuestos y pensión en Japón (/impuestos)</a>. Y si viajaste como turista o vas a despedirte haciendo compras antes de pasar por migraciones, revisá las reglas del{' '}
+        <a href="/tax-free-compras-japon" class="text-primary font-semibold underline hover:text-primary-dark">nuevo reembolso Tax-Free en el aeropuerto</a> y tené presente el flujo inicial en{' '}
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites al Llegar</a>.
       </p>
     </ContentSection>
 

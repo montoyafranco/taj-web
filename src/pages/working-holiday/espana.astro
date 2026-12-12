@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
@@ -87,6 +88,12 @@ const faqItems = [
         <strong>Dos plazos críticos en España:</strong> El certificado de saldo bancario caduca a los <strong>15 días</strong> y el certificado médico (con su frase literal obligatoria) debe haberse emitido en las últimas <strong>3 semanas</strong> antes de tu cita.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/tokyo-street-night.webp"
+      alt="Calle urbana iluminada de Tokio por la noche para jóvenes españoles con Working Holiday"
+      caption="700 plazas anuales para España entre Madrid, Barcelona y Las Palmas."
+    />
 
     <TableOfContents defaultOpen={false} />
 

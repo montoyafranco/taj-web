@@ -5,6 +5,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import UberWhatsAppFunnel from '../components/UberWhatsAppFunnel.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 
 const faqItems = [
   {
@@ -127,6 +128,12 @@ const strategies = [
   </header>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <GuideBannerImage
+      src="/images/guides/uber-bicycle-tokyo.webp"
+      alt="Bicicleta urbana en calle de Japón preparada para reparto y movilidad diaria en Tokio"
+      caption="Con bici eléctrica, Yucho Bank bien cargado y alta limpia, Uber Eats te permite facturar todas las semanas."
+    />
+
     <!-- Sección 2: La Verdad sobre el Alta -->
     <ContentSection id="la-verdad-alta">
       <h2>La verdad sobre el alta: por qué muchos se traban semanas</h2>
@@ -136,8 +143,9 @@ const strategies = [
 
       <ul class="check-list">
         <li>
-          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener sí o sí la dirección sellada en el reverso por el municipio (<em>Kuyakusho</em>). Si todavía está en blanco o la foto tiene reflejos o bordes cortados, el sistema la rebota. Si tenés visa de estudiante, también tiene que figurar el sello de permiso laboral (<em>Shikakugai Katsudō</em>, hasta 28h/semana). Podés revisar el orden de tus papeles en{' '}
-          <a href="/tramites" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1</a>.
+          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener sí o sí la dirección sellada en el reverso por el municipio (<em>Kuyakusho</em>). Si todavía está en blanco o la foto tiene reflejos o bordes cortados, el sistema la rebota. Si tenés visa de estudiante, también tiene que figurar el sello de permiso laboral (<em>Shikakugai Katsudō</em>, hasta 28h/semana). Podés revisar el orden exacto en{' '}
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites (14 días)</a> y validar tu línea 070/080/090 en{' '}
+          <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a>.
         </li>
         <li>
           <strong>Carga bancaria en Katakana y códigos de sucursal (Yucho Bank SÍ funciona):</strong> Existe el mito de que Japan Post Bank / Yucho Bank no sirve para Uber Eats. <strong>Es falso: Yucho Bank funciona perfecto</strong> si se carga bien. El secreto está en convertir el número de libreta al formato de transferencia interbancaria (<em>Furikomi</em>: código de sucursal de 3 dígitos + número de cuenta de 7 dígitos) y escribir tu nombre en <strong>Katakana exactamente igual</strong> al que figura en el banco, sin espacios de más ni caracteres raros.

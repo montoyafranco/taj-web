@@ -2,12 +2,34 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FlagIcon, { type FlagCode } from '../components/FlagIcon.astro';
 
-const guides = [
+type GuideStage = 'antes' | 'trabajo' | 'vivir';
+
+interface GuideItem {
+  href: string;
+  icon: string;
+  title: string;
+  description: string;
+  stage: GuideStage;
+  featured?: boolean;
+  street?: boolean;
+  highlight?: boolean;
+  badge?: string;
+}
+
+const stageFilters: { id: 'todas' | GuideStage; label: string }[] = [
+  { id: 'todas', label: 'Todas' },
+  { id: 'antes', label: 'Antes de Viajar' },
+  { id: 'trabajo', label: 'Trabajo y Plata' },
+  { id: 'vivir', label: 'Vivir y Ahorrar' },
+];
+
+const guides: GuideItem[] = [
   {
     href: '/uber-eats-japon',
     icon: '🚴',
     title: 'Uber Eats en Japón',
     description: 'Guía real para aprobar el alta sin rechazos, usar Yucho Bank, bici eléctrica y acompañamiento 1 a 1 gratis.',
+    stage: 'trabajo',
     featured: true,
     badge: '🔥 Alta 1 a 1 Gratis',
   },
@@ -16,6 +38,7 @@ const guides = [
     icon: '🍜',
     title: 'Vida Barata en Japón',
     description: 'Hacks de calle: súper waribiki, karaoke Utahiroba con comida propia, Saizeriya por ~¥600 y pociones de konbini.',
+    stage: 'vivir',
     street: true,
     badge: '🍜 Guía Callejera',
   },
@@ -24,60 +47,88 @@ const guides = [
     icon: '💼',
     title: 'Trabajo en Japón',
     description: 'Rubros sin japonés avanzado, rangos por hora, Resort Baito, fábricas Yakin, Rirekisho y portales.',
+    stage: 'trabajo',
   },
   {
-    href: '/working-holiday',
+    href: '/working-holiday-japon',
     icon: '✈️',
-    title: 'Working Holiday',
-    description: 'Requisitos 2026, formularios traducidos y cómo aplicar sin errores.',
+    title: 'Working Holiday Japón 2027',
+    description: 'Requisitos 18–30 años, solvencia económica, cupos trimestrales 4×100 en Argentina y entrada única.',
+    stage: 'antes',
+    badge: '✈️ Cupos 2027',
   },
   {
-    href: '/tramites',
-    icon: '🏦',
-    title: 'Trámites Día 1',
-    description: 'Zairyu, My Number, Modo Ventanilla en japonés y cuenta en Yucho Bank.',
+    href: '/primeros-tramites-japon',
+    icon: '📋',
+    title: 'Primeros Trámites y Visit Japan Web',
+    description: 'QR gratuito antes de volar, registro obligatorio en Kuyakusho (14 días), NHI, pensión y Yucho Bank.',
+    stage: 'antes',
+    badge: '📋 Primeros 14 Días',
   },
   {
-    href: '/alojamiento',
+    href: '/internet-chip-japon',
+    icon: '📱',
+    title: 'Internet y Chip en Japón',
+    description: 'eSIM turística vs. chip con número japonés 070/080/090 (Mobal, Sakura, Rakuten) para bancos y Uber Eats.',
+    stage: 'antes',
+    badge: '📱 070/080/090',
+  },
+  {
+    href: '/tax-free-compras-japon',
+    icon: '🛍️',
+    title: 'Tax-Free y Compras 2026–2027',
+    description: 'Reforma desde nov 2026 (reembolso en aeropuerto), qué hacer antes de despachar y dónde comprar barato.',
+    stage: 'vivir',
+    badge: '🛍️ Reforma Nov 2026',
+  },
+  {
+    href: '/alojamiento-sharehouse-japon',
     icon: '🏠',
-    title: 'Alojamiento',
-    description: 'Alquileres sin garante ni "Key Money". Inmobiliarias para extranjeros.',
+    title: 'Alojamiento y Sharehouses',
+    description: 'Sharehouses sin garante ni key money (GG House, Oakhouse, Sakura), costos reales y Zairyu Card.',
+    stage: 'vivir',
   },
   {
     href: '/presupuesto',
     icon: '💰',
-    title: 'Costo de Vida',
-    description: 'Calculadora interactiva de presupuesto, súper Hangaku y ahorro en Japón.',
+    title: 'Presupuesto y Costo de Vida',
+    description: 'Calculadora interactiva de presupuesto, súper Hangaku y ahorro real en Japón.',
+    stage: 'vivir',
   },
   {
     href: '/impuestos',
     icon: '🧾',
     title: 'Impuestos y Pensión',
     description: 'Retención 20.42%, Juminzei Año 2, Uber Eats (Kakutei Shinkoku) y Furusato Nozei.',
+    stage: 'trabajo',
   },
   {
     href: '/transporte',
     icon: '🚇',
-    title: 'Transporte',
+    title: 'Transporte en Japón',
     description: 'Dominá el tren, la Suica en iPhone y viajá barato entre ciudades.',
+    stage: 'vivir',
   },
   {
     href: '/salud',
     icon: '🏥',
-    title: 'Salud',
-    description: 'Hospitales con staff en español y seguro nacional (NHI).',
+    title: 'Salud y Hospitales',
+    description: 'Hospitales con staff en español y Seguro Nacional de Salud (NHI 70/30).',
+    stage: 'vivir',
   },
   {
     href: '/irse-de-japon',
     icon: '🧳',
     title: 'Irse de Japón',
     description: 'Checklist de salida definitiva: Tenshutsu, bancos, Zairyu Card y reembolso de pensión.',
+    stage: 'vivir',
   },
   {
     href: '/wh-alemania',
     icon: '🗺️',
     title: 'Próximo: Alemania',
     description: '¿Se termina tu visa? Te explico cómo aplicar a la WH Alemania desde Tokio.',
+    stage: 'vivir',
     highlight: true,
   },
 ];
@@ -210,46 +261,92 @@ const services = [
       </div>
     </section>
 
-    <section id="guias" class="py-16 sm:py-20 px-6">
+    <section id="guias" class="py-14 sm:py-20 px-4 sm:px-6">
       <div class="max-w-[1100px] mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-6 sm:mb-8">
           📚 Todo lo que necesitás saber
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div
+          class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-6 sm:mb-8 sm:justify-center -mx-1 px-1"
+          role="group"
+          aria-label="Filtrar guías por etapa"
+        >
+          {stageFilters.map((tab, idx) => (
+            <button
+              type="button"
+              data-stage-filter={tab.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer whitespace-nowrap',
+                idx === 0
+                  ? 'bg-primary text-white border-primary shadow-xs'
+                  : 'bg-white text-ink-muted border-slate-200 hover:border-primary/50 hover:text-primary',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div id="guidesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-6">
           {guides.map((guide) => (
             <a
               href={guide.href}
+              data-guide-card
+              data-stage={guide.stage}
               class:list={[
-                'rounded-[20px] p-8 flex flex-col text-inherit transition-all duration-300 hover:-translate-y-2 hover:shadow-xl relative',
+                'group rounded-2xl md:rounded-[20px] p-3.5 md:p-7 flex flex-row md:flex-col items-center md:items-start gap-3.5 md:gap-0 text-inherit transition-all duration-300 md:hover:-translate-y-1.5 hover:shadow-lg relative',
                 guide.featured
-                  ? 'border-2 border-emerald-500 bg-gradient-to-br from-emerald-50/80 via-white to-white shadow-md hover:border-emerald-600'
+                  ? 'border-2 border-emerald-500 bg-gradient-to-br from-emerald-50/80 via-white to-white shadow-sm hover:border-emerald-600'
                   : guide.street
-                    ? 'border-2 border-primary bg-gradient-to-br from-indigo-50/80 via-white to-white shadow-md hover:border-primary-dark'
+                    ? 'border-2 border-primary bg-gradient-to-br from-indigo-50/80 via-white to-white shadow-sm hover:border-primary-dark'
                     : guide.highlight
                       ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
                       : 'bg-white border border-slate-200/80 hover:border-primary',
               ]}
             >
-              {guide.badge && (
-                <span
-                  class:list={[
-                    'self-start inline-flex items-center gap-1 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-4 shadow-xs',
-                    guide.street ? 'bg-primary' : 'bg-emerald-600',
-                  ]}
-                >
-                  {guide.badge}
-                </span>
-              )}
               <div
                 class:list={[
-                  'text-4xl mb-5 w-16 h-16 flex items-center justify-center rounded-2xl',
+                  'w-11 h-11 md:w-16 md:h-16 shrink-0 text-2xl md:text-4xl flex items-center justify-center rounded-xl md:rounded-2xl md:mb-4',
                   guide.featured ? 'bg-emerald-100' : 'bg-[#EEF2FF]',
                 ]}
+                aria-hidden="true"
               >
                 {guide.icon}
               </div>
-              <h3 class="text-xl font-bold text-ink mb-2">{guide.title}</h3>
-              <p class="text-ink-muted text-sm sm:text-base">{guide.description}</p>
+
+              <div class="min-w-0 flex-1 md:w-full">
+                <div class="flex flex-wrap items-center gap-1.5 md:flex-col md:items-start md:gap-2 mb-0.5 md:mb-2">
+                  {guide.badge && (
+                    <span
+                      class:list={[
+                        'inline-flex items-center gap-1 text-white text-[10px] md:text-[11px] font-extrabold px-2 md:px-3 py-0.5 md:py-1 rounded-full shadow-xs md:order-first order-last',
+                        guide.street ? 'bg-primary' : guide.featured ? 'bg-emerald-600' : 'bg-primary/90',
+                      ]}
+                    >
+                      {guide.badge}
+                    </span>
+                  )}
+                  <h3 class="text-[15px] sm:text-base md:text-xl font-bold text-ink group-hover:text-primary leading-snug">
+                    {guide.title}
+                  </h3>
+                </div>
+                <p class="text-ink-muted text-xs sm:text-sm leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none">
+                  {guide.description}
+                </p>
+              </div>
+
+              <svg
+                class="w-5 h-5 text-slate-400 group-hover:text-primary shrink-0 md:hidden transition-transform group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           ))}
         </div>
@@ -372,4 +469,39 @@ const services = [
       </div>
     </section>
   </main>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('[data-stage-filter]'));
+      const cards = Array.from(document.querySelectorAll('[data-guide-card]'));
+      if (!buttons.length || !cards.length) return;
+
+      const setActive = (filter) => {
+        buttons.forEach((btn) => {
+          const isActive = btn.getAttribute('data-stage-filter') === filter;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.classList.toggle('bg-primary', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('border-primary', isActive);
+          btn.classList.toggle('shadow-xs', isActive);
+          btn.classList.toggle('bg-white', !isActive);
+          btn.classList.toggle('text-ink-muted', !isActive);
+          btn.classList.toggle('border-slate-200', !isActive);
+        });
+
+        cards.forEach((card) => {
+          const stage = card.getAttribute('data-stage');
+          const show = filter === 'todas' || stage === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-stage-filter') || 'todas';
+          setActive(filter);
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

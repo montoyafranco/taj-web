@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
@@ -87,6 +88,12 @@ const faqItems = [
         <strong>Detalle clave de Uruguay:</strong> El <strong>Plan de Viaje (Anexo 2)</strong> debe presentarse redactado <strong>en inglés</strong> mes por mes, y podés usar el <strong>Anexo 3</strong> (compromiso de alta en NHI) en lugar de comprar un seguro privado costoso por adelantado.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-shopping-street.webp"
+      alt="Calle comercial japonesa en Akihabara, Tokio, destino de viajeros uruguayos con Working Holiday"
+      caption="100 cupos anuales ante la Embajada de Japón en Montevideo."
+    />
 
     <TableOfContents defaultOpen={false} />
 

@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AlertBox from '../components/AlertBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+
+const faqItems = [
+  {
+    question: '¿Cómo funciona la distribución trimestral de cupos 2027 en Argentina?',
+    answer:
+      'La Embajada de Japón en Argentina mantiene 400 cupos anuales para la visa Working Holiday, divididos en 4 períodos trimestrales de 100 visas cada uno (enero–marzo, abril–junio, julio–septiembre y octubre–diciembre), con turno previo obligatorio en CABA.',
+  },
+  {
+    question: '¿Cuánto dinero tengo que demostrar para la Working Holiday Japón?',
+    answer:
+      'La referencia oficial en Argentina es de USD 4.000 si no presentás pasajes, USD 3.000 si ya tenés pasaje de ida, o USD 2.000 si presentás pasajes de ida y vuelta, acreditados mediante extractos bancarios de los últimos 3 meses a tu nombre. Chile, España, Uruguay y Panamá tienen montos equivalentes y reglas propias según su embajada.',
+  },
+  {
+    question: '¿Puedo aplicar si vivo lejos de Buenos Aires sin viajar dos veces a CABA?',
+    answer:
+      'Sí, en Argentina si residís a más de 300 km de CABA (acreditado con tu domicilio) la embajada habilita el envío de la carpeta por correo postal o mediante apoderado con poder firmado. Aun así, recordá que el retiro del pasaporte con la visa aprobada suele requerir presentación personal.',
+  },
+  {
+    question: '¿Puedo salir de Japón de vacaciones durante mi año de Working Holiday?',
+    answer:
+      'La visa impresa en el pasaporte es de entrada única, pero una vez que ingresás a Japón y recibís tu Zairyu Card podés salir temporalmente (por ejemplo a Corea o Tailandia) usando el Permiso Especial de Reingreso (Minashi Sainyukoku Kyoka) marcando la casilla correspondiente en migraciones del aeropuerto al salir, siempre que regreses antes del vencimiento de tu visa.',
+  },
+  {
+    question: '¿Se puede trabajar tiempo completo con Working Holiday o tengo límite de 28 horas?',
+    answer:
+      'No tenés el tope de 28 horas semanales que rige para visas de estudiante. Podés trabajar en baito, fábricas, hoteles o reparto independiente como Uber Eats para financiar tu estadía y viajes, siempre evitando los rubros nocturnos restringidos (entretenimiento adulto / Fuzoku).',
+  },
+];
+---
+
+<BaseLayout
+  title="Visa Working Holiday Japón 2027: Requisitos, Fondos y Cambios en Cupos | TeAyudoJapón"
+  description="Guía pilar de la Visa Working Holiday Japón 2027: requisitos (18–30 años), solvencia económica (Argentina y nota para Chile, España, Uruguay y Panamá), turnos y cupos trimestrales 4x100, envío +300 km y Permiso de Reingreso."
+  keywords="visa working holiday japon 2027, requisitos working holiday japon, fondos working holiday japon, cupos trimestrales argentina japon, permiso especial de reingreso minashi sainyukoku kyoka"
+  canonicalPath="/working-holiday-japon"
+  isGuide={true}
+  articleTitle="Visa Working Holiday Japón 2027: Requisitos, Fondos y Cambios en Cupos"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
+  ]}
+>
+  <GuideHeader
+    badge="✈️ Visa Working Holiday 2027 • Guía Pilar"
+    title="Visa Working Holiday Japón 2027: Requisitos, Fondos y Cambios en Cupos"
+    subtitle="Todo lo que tenés que cumplir para aprobar la visa sin rebotes: edad y requisitos base, escala real de solvencia económica, el esquema 2027 de cupos trimestrales y turnos en Argentina, y cómo salir de viaje sin perder la residencia."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Técnica: Working Holiday Japón (Ciclo 2027)"
+      badge="TL;DR • Requisitos y Cupos"
+      costoOficial="Arancel gratuito (¥0 / USD 0) en Argentina, España y Uruguay · CLP 94.000 en Chile"
+      fondosDemostrables="Argentina: USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta (3 meses)"
+      tiempoTramite="Edad: 18–30 años inclusive · Ingreso a Japón: dentro de los 3 meses desde emisión"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Embajada de Japón en Argentina & MOFA"
+      fuenteOficialUrl="https://www.ar.emb-japan.go.jp/"
+    >
+      <p>
+        <strong>¿Buscás el detalle exacto de tu país?</strong> Entrá al{' '}
+        <a href="/working-holiday" class="text-primary font-semibold underline hover:text-primary-dark">selector comparativo por país</a> o directo a{' '}
+        <a href="/working-holiday/chile" class="text-primary font-semibold underline">Chile</a>,{' '}
+        <a href="/working-holiday/espana" class="text-primary font-semibold underline">España</a>,{' '}
+        <a href="/working-holiday/uruguay" class="text-primary font-semibold underline">Uruguay</a>,{' '}
+        <a href="/working-holiday/panama" class="text-primary font-semibold underline">Panamá</a> o{' '}
+        <a href="/visas-sin-convenio" class="text-primary font-semibold underline">Países sin convenio</a>.
+      </p>
+    </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-airport-train.webp"
+      alt="Tren Shinkansen estacionado en plataforma de Tokio, símbolo de movilidad para viajar por Japón con Working Holiday"
+      caption="Con la Working Holiday aprobada tenés 3 meses para aterrizar en Japón y 1 año completo para recorrer y trabajar."
+    />
+
+    <TableOfContents defaultOpen={false} />
+
+    <ContentSection id="requisitos-base">
+      <h2>1. Requisitos base para aplicar (18 a 30 años)</h2>
+      <p>
+        El acuerdo Working Holiday te permite residir en Japón durante <strong>1 año completo</strong> con el objetivo principal de vacacionar y conocer el país, pudiendo trabajar de forma legal para costear tu viaje. Los criterios fundamentales compartidos por todas las sedes consulares son:
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Edad de 18 a 30 años inclusive al momento de aplicar:</strong> Podés presentar tu carpeta hasta el día previo a cumplir 31 años (incluso si cumplís 31 antes de viajar a Japón).
+        </li>
+        <li>
+          <strong>Pasaporte vigente y nacionalidad del país con convenio:</strong> Necesitás ciudadanía de un país con tratado vigente (Argentina, Chile, España, Uruguay o Panamá en Hispanoamérica) y residencia en la demarcación consular correspondiente.
+        </li>
+        <li>
+          <strong>Sin dependientes:</strong> No podés viajar acompañado de hijos ni personas a cargo bajo esta visa (tu pareja debe postular por separado si califica).
+        </li>
+        <li>
+          <strong>Sin antecedentes penales y buen estado de salud:</strong> Certificado de antecedentes penales o declaración jurada según sede y buena salud física/mental.
+        </li>
+        <li>
+          <strong>Intención genuina de vacacionar y regresar:</strong> Tu Plan de Viaje debe reflejar turismo e intercambio cultural como eje central (regla 80 % viaje / 20 % trabajo ocasional) y compromiso de abandonar Japón al terminar la visa.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection id="solvencia-economica">
+      <h2>2. Solvencia económica exigida (Argentina y referencia regional)</h2>
+      <p>
+        La embajada necesita comprobar que podés sostener tus primeros meses en Japón y comprar el pasaje de regreso sin quedar varado. En la <strong>Embajada de Japón en Argentina</strong> la escala oficial es:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Situación de pasajes (Argentina)</th>
+              <th>Fondos mínimos exigidos</th>
+              <th>Cómo se acredita</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sin pasajes emitidos</strong></td>
+              <td><strong>USD 4.000</strong> (o equivalente en moneda local / EUR)</td>
+              <td>Extractos bancarios oficiales de los últimos 3 meses a tu nombre</td>
+            </tr>
+            <tr>
+              <td><strong>Con pasaje de ida comprado</strong></td>
+              <td><strong>USD 3.000</strong></td>
+              <td>Reserva/ticket aéreo emitido + extractos de 3 meses</td>
+            </tr>
+            <tr>
+              <td><strong>Con pasaje de ida y vuelta</strong></td>
+              <td><strong>USD 2.000</strong></td>
+              <td>Itinerario ida/vuelta confirmado + extractos de 3 meses</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="tip" title="Nota orientativa para Chile, España, Uruguay y Panamá">
+        <p>
+          <strong>España</strong> exige €4.000 sin billete / €3.000 con ida / €2.000 con ida y vuelta (con certificado bancario emitido en los últimos 15 días). <strong>Uruguay</strong> pide USD 2.000 + pasaje ida y vuelta (o ~USD 2.200 adicionales). <strong>Panamá</strong> pide B/. 4.200 sin pasaje o B/. 2.200 con ida y vuelta + manutención. <strong>Chile</strong> evalúa cartolas de los últimos 3 meses (incluyendo Cuenta RUT o aval notarial de padres). Revisá cada ficha en{' '}
+          <a href="/working-holiday" class="font-bold underline">Working Holiday por País</a>.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="novedades-2027-argentina">
+      <h2>3. Novedades del procedimiento 2027 en Argentina</h2>
+      <p>
+        Quienes postulen desde Argentina tienen que planificar con calendario en mano porque el esquema operativo dejó atrás las filas espontáneas de madrugada:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Turno previo obligatorio en CABA:</strong> Ya no se reciben carpetas sin cita previa confirmada en la Sección Consular de Buenos Aires.
+        </li>
+        <li>
+          <strong>Distribución trimestral del cupo anual (400 en 4×100):</strong> El cupo anual de 400 visas se divide en <strong>4 bloques de 100 visas por trimestre</strong> (enero–marzo, abril–junio, julio–septiembre y octubre–diciembre). Si se agota un trimestre, volvés a intentar en la apertura del siguiente.
+        </li>
+        <li>
+          <strong>Envío postal o apoderado a más de 300 km de CABA:</strong> Si vivís a más de 300 kilómetros de la Ciudad Autónoma de Buenos Aires, podés enviar tu documentación por correo postal o presentarla mediante un tercero con poder firmado a mano y copia de tu DNI. El retiro del pasaporte visado sigue siendo personal.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <ContentSection id="entrada-unica-reingreso">
+      <h2>4. Regla de entrada única y Permiso Especial de Reingreso</h2>
+      <p>
+        Un error frecuente es creer que la etiqueta de la visa en el pasaporte te deja entrar y salir de Japón libremente durante todo el año. La visa Working Holiday se emite como <strong>entrada única (Single Entry)</strong>: sirve para ingresar una vez dentro de los 90 días de emisión y recibir tu <strong>Zairyu Card</strong> en el aeropuerto.
+      </p>
+
+      <AlertBox variant="warning" icon="🛂">
+        <p>
+          <strong>Cómo viajar fuera de Japón sin perder tu visa:</strong> Si durante tu año querés visitar Corea del Sur, Taiwán o volver unos días a tu país, en el control de salida del aeropuerto japonés tenés que completar la tarjeta de embarque/reingreso marcando la opción de <strong>Permiso Especial de Reingreso (<em>Minashi Sainyukoku Kyoka</em>)</strong> y presentar tu Zairyu Card junto al pasaporte. Si salís sin marcar esa casilla, tu visa se cancela en el acto.
+        </p>
+      </AlertBox>
+
+      <h3>Tu hoja de ruta apenas te aprueban la visa</h3>
+      <p>
+        Con el pasaporte visado en mano, el éxito de tu primer mes en Japón depende de ejecutar estos pasos en orden sin perder semanas en rechazos:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Antes y primeros 14 días:</strong> Completá el QR gratuito en Visit Japan Web y registrá tu domicilio en el municipio siguiendo{' '}
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites al Llegar a Japón</a>.
+        </li>
+        <li>
+          <strong>Vivienda y chip japonés:</strong> Reservá una sharehouse que permita empadronar tu Zairyu Card en{' '}
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a> y sacá tu línea 070/080/090 en{' '}
+          <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a>.
+        </li>
+        <li>
+          <strong>Ingresos y vida diaria:</strong> Empezá a generar flujo semanal con{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón (alta 1 a 1 gratis)</a> o explorá rubros en{' '}
+          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a>, entendiendo antes tus{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión</a> y cómo gastar menos con{' '}
+          <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre la Visa Working Holiday Japón 2027"
+      subtitle="Respuestas rápidas sobre cupos trimestrales, fondos, envíos a +300 km, entrada única y trabajo."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Visa Working Holiday Japón 2027"
+      title="¿Querés que revisemos tu carpeta y Plan de Viaje antes de tu turno?"
+      description="Controlamos tu Plan de Viaje 80/20, extractos bancarios y anexos consulares para evitar rechazos de 6 meses."
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Guía elaborada por Agus · Equipo TeAyudoJapón luego de completar nuestra Working Holiday en Tokio y asesorar a cientos de postulantes hispanohablantes."
+    />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada de Japón en Argentina"
+      officialSourceUrl="https://www.ar.emb-japan.go.jp/"
+    />
+  </main>
+</BaseLayout>

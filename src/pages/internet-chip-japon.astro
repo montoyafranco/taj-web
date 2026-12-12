@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHeader from '../components/GuideHeader.astro';
+import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ContentSection from '../components/ContentSection.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import AlertBox from '../components/AlertBox.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+
+const faqItems = [
+  {
+    question: '¿Sirve una eSIM turística como Ubigi, Airalo o Holafly para vivir con Working Holiday?',
+    answer:
+      'Sirve únicamente los primeros días para tener mapas y WhatsApp apenas aterrizás en Narita o Haneda. Como esas eSIM son de solo datos (sin número japonés de voz ni SMS), no te alcanzan para abrir cuenta bancaria en Yucho Bank, verificar apps locales, alquilar bicis eléctricas ni activar Uber Eats.',
+  },
+  {
+    question: '¿Cuál es el mejor chip o eSIM con número japonés 070/080/090 apenas llego?',
+    answer:
+      'Si recién llegaste y todavía no tenés cuenta bancaria japonesa o querés todo en inglés antes de empadronarte, Mobal y Sakura Mobile aceptan tarjeta extranjera y entregan número japonés 070/080/090. Una vez que tenés Zairyu Card con dirección sellada, Rakuten Mobile, IIJmio o LINEMO son muchísimo más baratos mes a mes.',
+  },
+  {
+    question: '¿Cuánto cuesta por mes una línea móvil japonesa con voz, SMS y datos?',
+    answer:
+      'Con operadoras locales como Rakuten Mobile pagás desde ¥1.078/mes (hasta 3 GB) hasta ¥3.278/mes con datos ilimitados en Japón. Opciones como IIJmio o LINEMO arrancan alrededor de ¥990–¥1.650/mes para 3–10 GB con número 070/080/090.',
+  },
+  {
+    question: '¿Por qué me piden número japonés para abrir Yucho Bank o hacer Uber Eats?',
+    answer:
+      'Tanto los bancos japoneses como las apps de trabajo, alquiler de bicicletas (LUUP / Docomo Bike Share), reservas médicas y verificación de dos pasos por SMS (OTP) exigen un prefijo doméstico japonés +81 (070, 080 o 090). Sin ese número activo el proceso se traba.',
+  },
+  {
+    question: '¿Conviene Pocket Wi-Fi o eSIM si viajo por turismo de 2 a 3 semanas?',
+    answer:
+      'Si viajás solo o en pareja con celulares desbloqueados, una eSIM de datos (Ubigi, Airalo o Holafly) es mucho más cómoda y económica que el Pocket Wi-Fi porque no cargás otro aparato ni pagás envío/devolución en el aeropuerto. El Pocket Wi-Fi solo conviene si viajan 3 o 4 personas compartiendo datos todo el día o si tu teléfono no soporta eSIM.',
+  },
+];
+---
+
+<BaseLayout
+  title="Internet en Japón: Mejor eSIM Turística vs. Chip con Número Japonés (070/080/090) | TeAyudoJapón"
+  description="Comparativa real de internet en Japón: eSIM turística (Ubigi, Airalo, Holafly) vs Pocket Wi-Fi, el error #1 de Working Holiday y cómo sacar SIM/eSIM con número japonés 070/080/090 en Mobal, Sakura Mobile, Rakuten, IIJmio o LINEMO."
+  keywords="internet en japon, mejor esim japon, chip numero japones 070 080 090, mobal sakura mobile rakuten mobile iijmio linemo, sim working holiday japon"
+  canonicalPath="/internet-chip-japon"
+  isGuide={true}
+  articleTitle="Internet en Japón: Mejor eSIM Turística vs. Chip con Número Japonés (070/080/090)"
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Internet y Chip en Japón', url: 'https://teayudojapon.com/internet-chip-japon' },
+  ]}
+>
+  <GuideHeader
+    badge="📱 Conectividad Real • Turismo vs. Residentes"
+    title="Internet en Japón: Mejor eSIM Turística vs. Chip con Número Japonés (070/080/090)"
+    subtitle="Qué elegir si vas de vacaciones (eSIM de datos vs. Pocket Wi-Fi) y por qué quienes viajan con Working Holiday o estudio necesitan sí o sí una línea con voz y SMS 070/080/090 para abrir banco, alquilar bici y trabajar."
+  />
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <QuickSummaryCard
+      title="Ficha Rápida: Internet y Telefonía en Japón (2026–2027)"
+      badge="TL;DR • Datos vs. Número +81"
+      costoOficial="eSIM turista: ~USD 4–35 · Línea residente 070/080/090: ~¥990–¥3.278/mes"
+      fondosDemostrables="Para línea residente: Pasaporte + Zairyu Card con dirección + Tarjeta Visa/MC"
+      tiempoTramite="eSIM turista: 2 minutos · Rakuten/Mobal/Sakura: mismo día o 24–72 h"
+      ultimaVerificacion="Diciembre 2026"
+      fuenteOficial="Rakuten Mobile & Mobal Japón"
+      fuenteOficialUrl="https://network.mobile.rakuten.co.jp/"
+    >
+      <p>
+        <strong>La regla de oro:</strong> Si vas de turismo, una eSIM de datos (Ubigi/Airalo) te resuelve todo. Si vas a vivir, trabajar o estudiar, usá la eSIM solo la primera semana y pasate rápido a un chip o eSIM con <strong>número japonés real 070/080/090</strong>.
+      </p>
+    </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-station-mobile.webp"
+      alt="Señalética ferroviaria en estación de Tokio, donde la conexión móvil estable es clave para moverse y trabajar"
+      caption="Sin conexión de datos y número japonés activo, desde moverte en tren hasta validar apps locales se vuelve cuesta arriba."
+    />
+
+    <TableOfContents defaultOpen={false} />
+
+    <AlertBox variant="danger" icon="📵">
+      <p>
+        <strong>El error #1 de quienes llegan con Working Holiday o visa de estudiante:</strong> Comprar una eSIM turística ilimitada de solo datos creyendo que con WhatsApp alcanza. En Japón, sin un número local <strong>070 / 080 / 090 con voz y SMS</strong> te rebotan la apertura de{' '}
+        <a href="/primeros-tramites-japon" class="font-bold underline">Yucho Bank</a>, la verificación de apps de transporte o alquiler de bicis y el registro en{' '}
+        <a href="/uber-eats-japon" class="font-bold underline">Uber Eats Japón</a>.
+      </p>
+    </AlertBox>
+
+    <ContentSection id="turismo-esim-vs-pocket-wifi">
+      <h2>1. Para turistas: eSIM de datos (Ubigi, Airalo, Holafly) vs. Pocket Wi-Fi</h2>
+      <p>
+        Si viajás entre 7 y 30 días de turismo, no necesitás un número japonés para trámites bancarios ni laborales. Lo único que buscás es Google Maps, Google Translate, Suica y mensajería funcionando apenas bajás del avión.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Opción turística</th>
+              <th>Red / Cobertura</th>
+              <th>Ventaja principal</th>
+              <th>Desventaja a considerar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ubigi</strong> (eSIM)</td>
+              <td>NTT Docomo (excelente en todo el país)</td>
+              <td>Muy rápida, permite compartir hotspot y recargar en segundos</td>
+              <td>Solo datos (sin voz ni SMS japonés)</td>
+            </tr>
+            <tr>
+              <td><strong>Airalo</strong> (eSIM)</td>
+              <td>SoftBank / KDDI</td>
+              <td>Planes chicos muy baratos para viajes cortos (1–20 GB)</td>
+              <td>Solo datos; si consumís mucho video se agota rápido</td>
+            </tr>
+            <tr>
+              <td><strong>Holafly</strong> (eSIM)</td>
+              <td>SoftBank / KDDI</td>
+              <td>Datos ilimitados reales para despreocuparte de gigas</td>
+              <td>Precio más alto y límite diario en hotspot compartido</td>
+            </tr>
+            <tr>
+              <td><strong>Pocket Wi-Fi</strong></td>
+              <td>SoftBank / WiMAX</td>
+              <td>Conecta 3 a 5 dispositivos juntos (notebooks, celulares viejos)</td>
+              <td>Tenés que cargar otra batería todo el día y retirarlo/devolverlo en aeropuerto</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Tip práctico: verificá antes de viajar que tu teléfono esté <strong>liberado de fábrica (SIM-unlocked)</strong> y sea compatible con eSIM. Si tenés un iPhone XR/XS o posterior o Android gama media/alta reciente, la eSIM le gana por goleada al Pocket Wi-Fi.
+      </p>
+    </ContentSection>
+
+    <ContentSection id="numero-japones-070-080-090">
+      <h2>2. Cómo sacar un chip o eSIM con número japonés (070 / 080 / 090)</h2>
+      <p>
+        Apenas tengas tu <strong>Zairyu Card con la dirección registrada en el Kuyakusho</strong> (mirá cómo hacerlo en{' '}
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites al Llegar</a>), estás habilitado para contratar una línea japonesa real con voz, SMS y datos. Estas son las 5 opciones más usadas por hispanohablantes:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Operadora</th>
+              <th>Precio aproximado</th>
+              <th>¿Acepta tarjeta extranjera?</th>
+              <th>Ideal para...</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rakuten Mobile</strong></td>
+              <td>¥1.078 (≤3 GB) · ¥2.178 (≤20 GB) · ¥3.278 (ilimitado)</td>
+              <td>Sí (Visa / Mastercard como Wise)</td>
+              <td>La mejor relación precio/gigas para repartidores en moto/bici y uso diario intensivo</td>
+            </tr>
+            <tr>
+              <td><strong>Mobal</strong></td>
+              <td>~¥4.380 (7 GB) a ~¥6.980 (ilimitado/alto)</td>
+              <td>Sí (100 % en inglés desde tu país)</td>
+              <td>Llegar ya con número 070/080 antes de tener dirección fija; después podés portar</td>
+            </tr>
+            <tr>
+              <td><strong>Sakura Mobile</strong></td>
+              <td>~¥3.278–¥6.578 según plan de datos</td>
+              <td>Sí (atención en inglés amigable)</td>
+              <td>Quienes priorizan soporte rápido en inglés sin pisar tiendas en japonés</td>
+            </tr>
+            <tr>
+              <td><strong>IIJmio</strong></td>
+              <td>~¥850 (2 GB) · ¥1.500 (10 GB) · ¥2.000 (20 GB)</td>
+              <td>Mayormente tarjetas emitidas en Japón / algunas Visa</td>
+              <td>Ahorro extremo si ya tenés tarjeta de débito japonesa o Sony Bank</td>
+            </tr>
+            <tr>
+              <td><strong>LINEMO</strong> (SoftBank)</td>
+              <td>¥990 (3 GB) · ¥2.728 (20 GB)</td>
+              <td>Tarjeta japonesa o cuenta bancaria local</td>
+              <td>Excelente señal en metro y túneles (red SoftBank) una vez que tenés banco</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="hack" title="La jugada inteligente en tus primeros 7 días">
+        <p>
+          Aterrizá con una eSIM económica de 3 GB (Ubigi o Airalo) para moverte del aeropuerto a tu{' '}
+          <a href="/alojamiento-sharehouse-japon" class="font-bold underline">sharehouse</a>. Apenas selles tu domicilio en el municipio (día 2 a 5), acercate a una tienda de <strong>Rakuten Mobile</strong> (con pasaporte, Zairyu Card sellada y tarjeta Wise/Revolut): en 30–45 minutos salís con eSIM o chip físico 070/080/090 funcionando y podés pasar directo a abrir Yucho Bank.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="embudo-trabajo-bancos">
+      <h2>3. Por qué este paso destraba tu banco, tu bici y tus primeros ingresos</h2>
+      <p>
+        En Japón casi todo está encadenado a tu teléfono doméstico. Cuando dejás lista tu línea 070/080/090 con SMS y datos ilimitados o amplios:
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>Cuentas bancarias y billeteras:</strong> Podés recibir códigos SMS de confirmación para operar Yucho Bank, Sony Bank o PayPay sin bloqueos.
+        </li>
+        <li>
+          <strong>Alquiler de bicicletas eléctricas y servicios:</strong> Apps como LUUP, Docomo Bike Share o CycleTrip validan tu identidad enviando un SMS a un número +81.
+        </li>
+        <li>
+          <strong>Alta en plataformas y empleos:</strong> Tanto entrevistas de <em>baito</em> en{' '}
+          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a> como el registro de repartidor en{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a> requieren un número japonés real activo para notificaciones y soporte. Además, si hacés delivery, recordá guardar las facturas mensuales de tu plan móvil para deducirlas en el{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Kakutei Shinkoku</a>.
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes sobre Internet y Chip en Japón"
+      subtitle="Dudas sobre eSIM turísticas, líneas 070/080/090, Rakuten Mobile, Mobal y requisitos para residentes."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Internet, chip 070/080/090 y arranque en Japón"
+      title="¿Ya tenés tu línea japonesa y querés arrancar a facturar esta semana?"
+      description="Si estás por sacar tu chip y abrir banco, te guiamos paso a paso en tus trámites y en el alta gratuita 1 a 1 de Uber Eats para que no te rebote nada."
+    />
+
+    <AuthorCard
+      updatedDate="Actualizado en Tokio · Diciembre 2026"
+      note="Guía escrita por Agus · Equipo TeAyudoJapón probando en la calle Ubigi, Rakuten Mobile y líneas MVNO repartiendo en Tokio."
+    />
+  </main>
+</BaseLayout>

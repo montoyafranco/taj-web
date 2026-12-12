@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ContentSection from '../../components/ContentSection.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
@@ -87,6 +88,12 @@ const faqItems = [
         <strong>Regla clave en Ciudad de Panamá:</strong> El programa cuenta con <strong>100 cupos anuales</strong> asignados <strong>por orden de llegada</strong> y exige coincidencia exacta entre las fechas de tus pasajes/reservas y tu Plan de Viaje.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-station-mobile.webp"
+      alt="Señalética ferroviaria en Tokio para ciudadanos panameños del nuevo convenio Working Holiday"
+      caption="100 cupos anuales para Panamá por orden de llegada en Ciudad de Panamá."
+    />
 
     <TableOfContents defaultOpen={false} />
 

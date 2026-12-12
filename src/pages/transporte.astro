@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -78,6 +79,12 @@ const faqItems = [
         <strong>Dato clave para residentes:</strong> Con visa Working Holiday y Zairyu Card <strong>no podés usar el JR Pass nacional</strong>, pero sí podés aprovechar abonos <strong>Teikiken</strong>, el <strong>JR Tokyo Wide Pass</strong>, <strong>Seishun 18 Kippu</strong>, <strong>Willer Express</strong> y vuelos internos low-cost.
       </p>
     </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-airport-train.webp"
+      alt="Tren Shinkansen estacionado en Tokio listo para viajar por Japón"
+      caption="Combinar Suica en Apple Wallet, abono Teikiken y pases regionales te hace ahorrar miles de yenes al mes."
+    />
 
     <TableOfContents defaultOpen={false} />
 
