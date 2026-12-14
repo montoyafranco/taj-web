@@ -41,7 +41,7 @@ const faqItems = [
   {
     question: '¿Necesito obligatoriamente un sello Hanko para abrir Yucho Bank?',
     answer:
-      'Para cuentas abiertas en sucursal presencial o mediante la app de Yucho Bank, muchos extranjeros pueden abrirla con firma manuscrita, pero algunas sucursales físicas todavía piden Hanko (o te ahorran fricciones si lo llevás). Hacer un sello económico de tu apellido en Katakana cuesta ~¥1,000 en Don Quijote o en locales Hanko21 y sirve para varios trámites y alquileres.',
+      'No. Hoy no es obligatorio ni un trámite de vida o muerte: casi todo (Yucho Bank en app o ventanilla, Kuyakusho, sharehouse y chip celular) se resuelve perfectamente con firma manuscrita. Solo si querés tener uno de recuerdo o justo te toca un trámite tradicional puntual, podés hacer un sello básico de tu apellido en Katakana por ~¥1,000 en Don Quijote o Hanko21.',
   },
   {
     question: '¿Puedo recibir mi sueldo o pagos de Uber Eats en Wise en lugar de un banco japonés?',
@@ -64,7 +64,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Primeros Trámites en Japón (Día 0 a 14): Visit Japan Web, Kuyakusho, SIM y Banco"
   datePublished="2026-02-01"
-  dateModified="2026-12-11"
+  dateModified="2026-12-14"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Primeros Trámites al Llegar', url: 'https://teayudojapon.com/primeros-tramites-japon' },
@@ -80,7 +80,7 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Operativa: Antes de Volar y Tus Primeros 14 Días en Japón"
       badge="TL;DR • Orden Obligatorio"
-      costoOficial="Visit Japan Web / Zairyu / NHI / Menjo / Yucho Bank: ¥0 · Juminhyo: ¥300 c/u · Hanko: ~¥1,000 · SIM: ~¥1,078–¥3,278/mes"
+      costoOficial="Visit Japan Web / Zairyu / NHI / Menjo / Yucho Bank: ¥0 · Juminhyo: ¥300 c/u · SIM: ~¥1,078–¥3,278/mes (Hanko: opcional, casi todo va con firma)"
       fondosDemostrables="Llevá ¥50,000–¥80,000 en efectivo + tarjeta internacional (Wise/Mastercard) habilitada"
       tiempoTramite="Plazo legal: 14 días para registrar domicilio en Kuyakusho desde que tenés vivienda estable"
       ultimaVerificacion="Diciembre 2026"
@@ -397,7 +397,7 @@ const faqItems = [
             <tr>
               <td><strong>Yucho Bank (JP Post Bank)</strong></td>
               <td><strong>Desde la semana 1–2</strong> (sin esperar 6 meses)</td>
-              <td>Zairyu Card con dirección, pasaporte, <em>Juminhyo</em>, teléfono 070/080/090 (Hanko opcional según sucursal).</td>
+              <td>Zairyu Card con dirección, pasaporte, <em>Juminhyo</em>, teléfono 070/080/090 (con firma manuscrita alcanza; Hanko es opcional).</td>
               <td><strong>Cuenta principal obligatoria:</strong> sucursales en todas las estaciones para cobrar sueldos de baito, Uber Eats, Rocket Now y pagar servicios por débito directo.</td>
             </tr>
             <tr>
@@ -418,7 +418,7 @@ const faqItems = [
 
       <h3>Checklist para abrir Yucho Bank sin rebotes</h3>
       <ul class="check-list">
-        <li><strong>Sello Hanko (por las dudas):</strong> Hacé uno con tu apellido en Katakana por ~¥1,000 en Don Quijote o Hanko21. Aunque la app <em>Yucho Tetsuzuki</em> permite abrir sin sello en muchos casos, si vas a sucursal física llevar Hanko evita discusiones.</li>
+        <li><strong>Firma manuscrita alcanza (no te vuelvas loco con el Hanko):</strong> Hoy el sello personal (<em>Hanko</em> / <em>Inkan</em>) dejó de ser un trámite de vida o muerte. Para el 99 % de los casos, casi todo —Yucho Bank (por app <em>Yucho Tetsuzuki</em> o en ventanilla), el Kuyakusho, tu sharehouse y el chip celular— se resuelve perfectamente con <strong>firma manuscrita</strong>. Solo si te pinta tener uno o justo te lo piden en un contrato muy tradicional, podés hacer uno simple en Katakana por ~¥1,000 en Don Quijote o Hanko21.</li>
         <li><strong>Tip clave para tu nombre en Katakana:</strong> Anotá exactamente cómo escribieron tu nombre en Katakana en la libreta/app de Yucho; después lo vas a necesitar idéntico para cobrar tu sueldo o vincular{' '}
           <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats sin rechazos</a>.</li>
         <li><strong>Limitación de los primeros 6 meses:</strong> Durante tus primeros 6 meses en Japón, tu cuenta de Yucho opera en modo &quot;No Residente&quot; para giros internacionales (no te deja enviar/recibir transferencias SWIFT directas desde bancos extranjeros sin pagar comisiones altas o pasar por ventanilla). Para eso usás{' '}
@@ -480,6 +480,28 @@ const faqItems = [
             Hacé de inmediato la denuncia en la <strong>Koban</strong> más cercana y pedí el comprobante de extravío (<em>Ishitsu Todoke Juri Shomeisho</em>). Con ese papel, tu pasaporte y una foto carnet (3×4 cm), tramitá el <strong>duplicado presencial en la Oficina de Inmigración dentro de los 14 días</strong> (es gratuito).
           </p>
         </div>
+      </div>
+
+      <div id="cambio-domicilio-post-mudanza" class="scroll-mt-24">
+        <CalloutBox type="trampa" icon="📦" title="¿Te mudaste dentro de Japón? No te olvides de actualizar tu dirección acá">
+          <p>
+            Que hayas hecho el cambio de domicilio en el <strong>Kuyakusho</strong> no significa que el municipio le avise automáticamente a tu banco ni a tus apps. Si tu banco te manda una carta postal (renovación de tarjeta, clave o verificación) y rebota porque ya no vivís ahí, <strong>pueden congelarte o restringirte la cuenta</strong> hasta que regularices el domicilio:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 my-2 text-left">
+            <li>
+              <strong>Yucho Bank (JP Post Bank):</strong> Actualizalo en minutos desde el celular con la app <strong>Yucho Tetsuzuki</strong> (o <strong>Yucho Direct</strong>) escaneando tu Zairyu Card con el nuevo domicilio ya impreso al dorso; o pasá por ventanilla con tu <strong>Zairyu Card actualizada</strong>, tu <strong>cash card / libreta</strong> y <strong>firma manuscrita</strong> (o hanko solo si abriste la cuenta con sello).
+            </li>
+            <li>
+              <strong>Bancos digitales (Sony Bank / Wise):</strong> Subí foto frente y dorso de la Zairyu Card actualizada directo desde la app (Wise a veces pide también un <em>Juminhyo</em> reciente).
+            </li>
+            <li>
+              <strong>Compañía de celular (Rakuten Mobile, Mobal, GTN, etc.):</strong> Cambiá la dirección en la app o portal de tu operadora para evitar bloqueos en facturas, envíos de SIM o validaciones de identidad.
+            </li>
+            <li>
+              <strong>Uber Eats (y apps de trabajo):</strong> Actualizá tu domicilio en la app o vía soporte para mantener tus datos alineados con la Zairyu Card ante controles y para el resumen anual de impuestos.
+            </li>
+          </ul>
+        </CalloutBox>
       </div>
     </ContentSection>
 
