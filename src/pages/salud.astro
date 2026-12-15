@@ -9,6 +9,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -42,13 +43,18 @@ const faqItems = [
     answer:
       'No. Japón cuenta con el sistema Kogaku Ryoyohi Seido (límite mensual por gastos médicos elevados). Si durante un mes calendario tu copago del 30% supera un tope según tus ingresos (alrededor de ¥35,400 para ingresos bajos o ~¥80,100 para ingresos medios), el Estado cubre o reembolsa todo el excedente presentando el certificado Gendo-gaku Tekiyo Ninteisho.',
   },
+  {
+    question: '¿Cómo llevar medicamentos con receta, inhaladores o tratamientos largos a Japón?',
+    answer:
+      'Las reglas del MHLW aplican a cualquier viajero que ingresa a Japón (turista, estudiante, Working Holiday o residente): podés entrar sin trámite previo con hasta 1 mes de medicamentos con receta y hasta 2 meses de venta libre o uso externo (máx. 24 unidades por tipo). Si necesitás llevar más cantidad, varios inhaladores de asma o autoinyectables, se tramita gratis y 100 % online el certificado Yunyu Kakunin-sho entre 2 y 4 semanas antes del vuelo adjuntando receta en inglés e itinerario. Llevá siempre los blísters originales y nunca viajes con sustancias prohibidas (anfetaminas/Adderall, antigripales con alta pseudoefedrina o codeína, narcóticos sin permiso del NCD o productos con trazas de THC).',
+  },
 ];
 ---
 
 <BaseLayout
   title="Salud, NHI y Hospitales en Japón 2027 | TeAyudoJapón"
-  description="Cómo funciona el Seguro Nacional de Salud en Japón (70/30), buscar médicos en español con Himawari, evitar multas Sentei Ryo, farmacias y emergencias."
-  keywords="salud japon extranjeros 2027, seguro nacional de salud japon nhi, himawari tokio español, hospitales tokio ingles español, equivalentes medicamentos japon loxonin eve, emergencia 119 #7119 japon, dentista salud mental japon"
+  description="Salud en Japón: cómo ingresar medicamentos en aduana (Yunyu Kakunin-sho), Seguro Nacional (NHI 70/30), médicos en español con Himawari y emergencias."
+  keywords="salud japon extranjeros 2027, llevar medicamentos a japon, yunyu kakuninsho yakkan shoumei, aduana japon medicamentos, seguro nacional de salud japon nhi, himawari tokio español, hospitales tokio ingles español, equivalentes medicamentos japon loxonin eve, emergencia 119 #7119 japon"
   canonicalPath="/salud"
   isGuide={true}
   articleTitle="Salud, NHI y Hospitales en Japón 2027: Guía Completa"
@@ -318,16 +324,130 @@ const faqItems = [
         </table>
       </div>
 
-      <CalloutBox type="trampa" title="Ojo con qué medicamentos traés en la valija al entrar a Japón">
+      <p class="text-sm text-ink-muted mt-4">
+        ¿Pensás llevar tu propio botiquín, inhaladores o tratamiento para varios meses desde tu país? Mirá justo abajo los límites legales y cómo funciona el control real en el aeropuerto.
+      </p>
+    </ContentSection>
+
+    <ContentSection id="medicamentos-japon">
+      <h2>4. Cómo Llevar Medicamentos a Japón: Límites en Aduana, Yunyu Kakunin-sho y Realidad en Calle</h2>
+      <p>
+        <strong>Aclaración clave desde el primer minuto:</strong> las reglas de ingreso de medicamentos aplican por igual a <strong>cualquier viajero que entra a Japón</strong> —ya viajes 10 días como <strong>turista</strong>, por estudios, con <strong>Working Holiday</strong> o como residente—. Para no pasar un mal trago ni volverte loco de más, conviene separar qué dice la letra estricta del Ministerio de Salud japonés (MHLW) y qué ocurre realmente en la aduana del aeropuerto.
+      </p>
+
+      <h3>A. Plano Oficial: Límites sin trámite, Yunyu Kakunin-sho y sustancias prohibidas</h3>
+      <SourceBadge
+        type="official"
+        sourceName="MHLW Japón · Ingreso de Medicamentos de Uso Personal"
+        sourceUrl="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html"
+      />
+      <p>
+        Bajo la normativa farmacéutica y aduanera japonesa, podés ingresar medicación exclusivamente para <strong>uso personal</strong> sin ningún permiso previo siempre que no contenga sustancias controladas y respetes estos topes máximos:
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Medicamentos con receta médica:</strong> hasta <strong>1 mes de suministro</strong> sin trámite previo.
+        </li>
+        <li>
+          <strong>Medicamentos de venta libre (OTC / cuasi-fármacos) y uso externo (cremas, gotas, parches, ungüentos):</strong> hasta <strong>2 meses de suministro</strong> (o hasta <strong>24 unidades por tipo</strong> en productos de uso externo y cosmética medicinal).
+        </li>
+        <li>
+          <strong>Dispositivos médicos, inyectables o varios inhaladores (&quot;paff&quot; de asma):</strong> los autoinyectables prellenados permitidos tienen tope de 1 mes; llevar varios inhaladores o suministro para más de 1 mes requiere autorización previa antes de volar.
+        </li>
+      </ul>
+
+      <h3>Cómo tramitar el permiso para llevar más cantidad: Yunyu Kakunin-sho (輸入確認証)</h3>
+      <p>
+        Si necesitás viajar con tratamiento para varios meses o todo el año, el trámite oficial se llama <strong>Yunyu Kakunin-sho</strong> (antes conocido como <em>Yakkan Shoumei</em>):
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>100 % gratuito y online:</strong> se gestiona directamente ante el portal del MHLW (sin gestores pagos), idealmente entre <strong>2 y 4 semanas antes de tu vuelo</strong>.
+        </li>
+        <li>
+          <strong>Qué documentos te pide subir:</strong> copia de la <strong>receta o certificado médico en inglés</strong> (indicando diagnóstico breve, principio activo, dosis diaria y cantidad total) junto con tu <strong>itinerario de vuelo</strong>.
+        </li>
+        <li>
+          <strong>Alcance real del certificado:</strong> aprueba <strong>únicamente la cantidad exacta respaldada por tu receta médica</strong> (no habilita un ingreso &quot;sin límite&quot;). Una vez emitido, descargalo o llevá copia impresa para presentarlo junto a tus cajas en el control de Aduana al aterrizar.
+        </li>
+      </ul>
+
+      <CalloutBox type="trampa" icon="⚠️" title="Zona Roja — Sustancias prohibidas o bajo control estricto (NUNCA improvisar)">
         <p>
-          Japón tiene leyes durísimas sobre estupefacientes y estimulantes. Medicamentos comunes en América Latina o Europa como ciertos inhaladores o antigripales con <strong>pseudoefedrina</strong>, fármacos para TDAH (Adderall, etc.) o derivados de codeína están prohibidos o exigen permiso previo <strong>Yakkan Shomei / Yunyu Kakuninsho</strong> antes de embarcar. Verificá siempre tu botiquín antes de volar con tu{' '}
-          <a href="/working-holiday-japon" class="font-bold underline hover:text-primary">visa Working Holiday</a>.
+          <strong>Revisá siempre el principio activo en inglés, nunca solo la marca comercial de tu país.</strong> Japón aplica <strong>tolerancia cero</strong> con estimulantes y anfetaminas (como ciertos fármacos para TDAH tipo <em>Adderall</em>, ilegales incluso con receta médica extranjera), antigripales o descongestivos con alta concentración de <strong>pseudoefedrina</strong> o <strong>codeína</strong>, <strong>narcóticos</strong> (que no van por <em>Yunyu Kakunin-sho</em> estándar sino por permiso especial previo del <em>Narcotics Control Department</em>), <strong>psicotrópicos</strong> fuera del cupo permitido en miligramos y cualquier producto con <strong>trazas de THC</strong> (extrema precaución con aceites de CBD).
         </p>
+      </CalloutBox>
+
+      <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 my-5">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-primary mb-2.5">
+          🏛️ Las 3 fuentes oficiales del Gobierno de Japón para verificar y tramitar
+        </p>
+        <ul class="space-y-2 text-xs sm:text-sm text-ink-muted list-none pl-0 mb-0">
+          <li>
+            <strong>1. Guía general MHLW sobre ingreso de medicamentos para uso personal:</strong>{' '}
+            <a
+              href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary font-semibold underline hover:text-primary-dark"
+            >
+              Information for those who are bringing medicines for personal use into Japan (MHLW) ↗
+            </a>
+          </li>
+          <li>
+            <strong>2. Portal online oficial para solicitar gratis el Yunyu Kakunin-sho:</strong>{' '}
+            <a
+              href="https://impconf.mhlw.go.jp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary font-semibold underline hover:text-primary-dark"
+            >
+              MHLW Online Import Confirmation System (impconf.mhlw.go.jp) ↗
+            </a>
+          </li>
+          <li>
+            <strong>3. Sustancias controladas, narcóticos y tabla oficial de psicotrópicos:</strong>{' '}
+            <a
+              href="https://www.ncd.mhlw.go.jp/en/application2.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary font-semibold underline hover:text-primary-dark"
+            >
+              Narcotics Control Department (MHLW — ncd.mhlw.go.jp) ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <h3>B. Plano Real de Calle: Qué pasa de verdad en la aduana japonesa</h3>
+      <SourceBadge
+        type="experience"
+        note="Experiencia práctica del equipo entrando varias veces por Narita y Haneda — no reemplaza la regla oficial del MHLW"
+      />
+
+      <CalloutBox type="tip" icon="🧭" title="Qué pasa realmente en la aduana japonesa (sin alarmismo, pero con criterio)">
+        <p>
+          <strong>La realidad del 99 % de los viajes:</strong> si llevás medicación común de uso personal que <strong>no contiene sustancias prohibidas ni controladas</strong> (por ejemplo, medicación para el pelo, cremas dermatológicas o tratamientos cotidianos para varios meses guardados en tu valija), en la práctica Aduana casi nunca te frena ni te pide papeles. En nuestra experiencia personal entrando repetidas veces a Japón con tratamientos capilares para varios meses en el equipaje, jamás nos preguntaron nada.
+        </p>
+        <p>
+          <strong>Cuándo SÍ conviene hacer el trámite o tomar recaudos:</strong>
+        </p>
+        <ul class="list-decimal pl-5 space-y-1.5 text-sm my-2 text-left">
+          <li>
+            <strong>Volumen llamativo o medicación crítica:</strong> si llevás muchas cajas grandes o medicación de la que dependés sí o sí (varios inhaladores de asma, autoinyectables o un tratamiento diario difícil de reemplazar) y no podés arriesgarte a que en un control aleatorio de valija te retengan el excedente de 1 mes, tramitá el <em>Yunyu Kakunin-sho</em>. Como es 100 % gratis y online, te viajás con tranquilidad total.
+          </li>
+          <li>
+            <strong>Blísters originales + foto de la receta:</strong> llevá siempre los medicamentos en sus <strong>envases y blísters originales con rótulo de fábrica</strong> (nunca pastillas sueltas en bolsas o pastilleros sin identificar) y guardá en el celular una foto o PDF de la receta en inglés donde figure el principio activo.
+          </li>
+          <li>
+            <strong>No mezcles dos mundos distintos:</strong> nunca confundas <em>&quot;llevar medicación común por más de 1 mes&quot;</em> con <em>&quot;llevar sustancias prohibidas o narcóticos&quot;</em>. Con lo primero, ante una revisión estricta el peor escenario suele ser que retengan el excedente; con lo segundo, el riesgo real es detención y deportación.
+          </li>
+        </ul>
       </CalloutBox>
     </ContentSection>
 
     <ContentSection>
-      <h2>4. Emergencias Médicas: 119 (Ambulancia) vs. #7119 (Consulta Médica)</h2>
+      <h2>5. Emergencias Médicas: 119 (Ambulancia) vs. #7119 (Consulta Médica)</h2>
       <p>
         En Japón el traslado en ambulancia estatal es <strong>100% gratuito</strong> (no te llega una factura millonaria como en Estados Unidos), pero no debe saturarse con consultas menores. Guardá estos dos números en favoritos apenas aterrices:
       </p>
@@ -356,7 +476,7 @@ const faqItems = [
     </ContentSection>
 
     <ContentSection>
-      <h2>5. Salud Dental y Salud Mental en Japón</h2>
+      <h2>6. Salud Dental y Salud Mental en Japón</h2>
       <p>
         Dos dudas que casi nadie responde bien antes de emigrar: qué pasa si te duele una muela en Tokio o si atravesás un momento de ansiedad o burnout viviendo lejos de casa.
       </p>

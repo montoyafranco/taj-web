@@ -486,8 +486,30 @@ const faqItems = [
 
     <ContentSection id="checklist-carpeta">
       <h2>4. Checklist Completo de la Carpeta Consular (Anexos Oficiales)</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Formularios Oficiales Working Holiday · Embajada del Japón en Argentina"
+        sourceUrl="https://www.ar.emb-japan.go.jp/itpr_ja/NuevoAvisoWorkingHoliday03112020.html"
+      />
       <p>
-        Ordená la carpeta exactamente en el orden que indica el instructivo de la embajada, sin abrochar las hojas (usá folios o clips si necesitás agrupar) y verificando que ninguna fecha supere los 3 meses de antigüedad al día de tu turno:
+        Descargá siempre las plantillas vigentes directamente desde la{' '}
+        <a
+          href="https://www.ar.emb-japan.go.jp/itpr_ja/NuevoAvisoWorkingHoliday03112020.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary font-semibold underline hover:text-primary-dark"
+        >
+          página oficial de Working Holiday de la Embajada del Japón en Argentina ↗
+        </a>{' '}
+        (donde están publicados el <strong>Formulario de Solicitud de Visa en inglés</strong>, el <strong>Anexo 1 — CV</strong>, el <strong>Anexo 2 — Plan de Viaje</strong> y el <strong>Anexo 5 — Declaración NHI</strong>, además de las{' '}
+        <a
+          href="https://www.ar.emb-japan.go.jp/itpr_ja/WHpreguntasfrecuentes.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary font-semibold underline hover:text-primary-dark"
+        >
+          Preguntas Frecuentes oficiales ↗
+        </a>). Ordená la carpeta exactamente como indica el instructivo, sin abrochar las hojas (usá folios o clips) y verificando que ningún certificado supere los 3 meses de antigüedad al día de tu turno:
       </p>
 
       <ul class="check-list">
@@ -622,10 +644,23 @@ const faqItems = [
         </div>
       </div>
 
+      <div class="mt-6">
+        <SourceBadge
+          type="experience"
+          note="Tip práctico para completar formularios en inglés sin confusiones de formato en ventanilla"
+        />
+        <CalloutBox type="hack" icon="📅" title="¿MM/DD/YYYY o DD/MM/YYYY? Cómo escribir fechas en formularios en inglés sin ambigüedad">
+          <p>
+            Una duda clásica al llenar el formulario en inglés, el CV (Anexo 1) y el Plan de Viaje (Anexo 2) es si poner primero el mes o el día. <strong>Regla simple para cero rebotes:</strong> si el casillero del PDF oficial pide expresamente un orden (por ejemplo <code>YYYY/MM/DD</code> o <code>dd/mm/yyyy</code>), respetalo tal cual. Y en cualquier campo libre donde no esté especificado, <strong>escribí el mes con letras en inglés</strong> (ej. <code>15 Mar 2027</code> o <code>Mar 2027</code>) o usá el <strong>estándar japonés <code>YYYY/MM/DD</code></strong> (ej. <code>2027/03/15</code>) de forma consistente en toda la carpeta para eliminar cualquier ambigüedad en ventanilla.
+          </p>
+        </CalloutBox>
+      </div>
+
       <CalloutBox type="tip" title="Siguiente paso apenas te estampen la visa">
         <p>
           Con la visa aprobada en tu pasaporte, no compres un alquiler definitivo desde tu país: reservá 5 a 7 noches temporales, revisá nuestra{' '}
-          <a href="/primeros-tramites-japon" class="font-bold underline hover:text-primary">hoja de ruta Día 1 a Día 14</a> para no fallar en el Kuyakusho y prepará tu{' '}
+          <a href="/primeros-tramites-japon" class="font-bold underline hover:text-primary">hoja de ruta Día 1 a Día 14</a> para no fallar en el Kuyakusho, chequeá los{' '}
+          <a href="/salud#medicamentos-japon" class="font-bold underline hover:text-primary">límites de medicamentos en aduana si llevás tratamiento o inhaladores</a> y prepará tu{' '}
           <a href="/presupuesto#colchon-aterrizaje" class="font-bold underline hover:text-primary">colchón de entrada en yenes</a>.
         </p>
       </CalloutBox>
@@ -674,7 +709,8 @@ const faqItems = [
           <strong>Koban si perdés la Zairyu Card y cobradores de NHK:</strong> Llevá siempre encima tu Zairyu Card original (si la perdés, denunciá en la <strong>Koban</strong> más cercana). Y si tocan el timbre cobradores de NHK, decí con calma <strong>&quot;TV arimasen&quot;</strong> y no firmes nada.
         </li>
         <li>
-          <strong>Médicos en tu idioma con Himawari:</strong> Ante cualquier urgencia médica en Tokio, usá el buscador oficial <strong>Himawari</strong> para encontrar clínicas con soporte en español o inglés y usar tu NHI al 30%. Ver{' '}
+          <strong>Médicos en tu idioma con Himawari y botiquín pre-viaje:</strong> Si armás valija con medicación recetada, inhaladores o tratamiento para varios meses, revisá antes de embarcar los{' '}
+          <a href="/salud#medicamentos-japon" class="text-primary font-semibold underline hover:text-primary-dark">límites de medicamentos en aduana y permiso Yunyu Kakunin-sho</a>. Y ante cualquier urgencia en Tokio, usá el buscador oficial <strong>Himawari</strong> para encontrar clínicas en español o inglés con tu NHI al 30% en nuestra{' '}
           <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de Salud →</a>
         </li>
         <li>
