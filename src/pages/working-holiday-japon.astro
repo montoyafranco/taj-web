@@ -12,6 +12,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import CountryVisaSelector from '../components/CountryVisaSelector.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -59,14 +60,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Visa Working Holiday Japón 2027: Guía Completa por País, Cupos y Requisitos | Te Ayudo Japón"
-  description="Guía definitiva en español para la Visa Working Holiday Japón 2027: requisitos para Argentina, Chile, España, Uruguay y Panamá, cupos trimestrales 4x100 en Argentina, turnos, envío +300 km, escala de fondos, checklist de anexos y Permiso de Reingreso."
+  title="Working Holiday Japón 2027: Cupos y Requisitos | TeAyudoJapón"
+  description="Guía 2027 para Argentina (4×100 trimestrales), Chile, España, Uruguay y Panamá: requisitos oficiales, fondos, anexos, turnos y consejos desde Tokio."
   keywords="visa working holiday japon 2027, working holiday japon argentina, cupos trimestrales japon, embajada japon argentina turnos, anexo 1 anexo 2 anexo 5 japon, fondos working holiday japon, working holiday chile españa uruguay panama, minashi sainyukoku kyoka"
   canonicalPath="/working-holiday-japon"
   isGuide={true}
   articleTitle="Visa Working Holiday Japón 2027: Guía Completa por País, Cupos y Requisitos"
   datePublished="2026-02-01"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
@@ -86,12 +87,19 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón (Ciclo 2027)"
       badge="TL;DR • Postulación Consular"
-      costoOficial="Arancel gratuito (¥0 / USD 0) en Argentina, España y Uruguay · CLP 94.000 en Chile"
-      fondosDemostrables="Argentina: USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta (extractos 3 meses)"
-      tiempoTramite="Edad: 18–30 años inclusive · 5–10 días hábiles · Ingreso a Japón: dentro de los 3 meses desde emisión"
+      specs={[
+        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
+        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 3 meses para entrar)' },
+        { icon: '🎟️', label: 'Cupos anuales', value: 'AR 400 (4×100) · ES 700 · CL 200 · UY 100 · PA 100' },
+        { icon: '💴', label: 'Costo de visa', value: 'Gratuita en AR, ES y UY · CLP 94.000 en Chile · PA consultar en sede' },
+        { icon: '🏦', label: 'Solvencia (AR)', value: 'USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta' },
+        { icon: '🏥', label: 'Seguro médico', value: 'Anexo 5 NHI en AR (o póliza); varía en CL, ES, UY y PA' },
+        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige residencia legal vigente en tu país al aplicar' },
+        { icon: '🏛️', label: 'Fuente oficial', value: 'MOFA Japón y Embajadas por país (verificado dic. 2026)' },
+      ]}
       ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Embajada de Japón en Argentina & MOFA"
-      fuenteOficialUrl="https://www.ar.emb-japan.go.jp/"
+      fuenteOficial="MOFA Japón & Embajada en Argentina"
+      fuenteOficialUrl="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html"
     >
       <p>
         <strong>Cambio clave desde 2027 en Argentina:</strong> Se mantiene el cupo anual de <strong>400 visas</strong>, pero repartido en <strong>4 períodos trimestrales de 100 cupos</strong>, con <strong>turno previo obligatorio</strong> en CABA y opción de envío/apoderado a más de 300 km.{' '}
@@ -205,9 +213,17 @@ const faqItems = [
     </figure>
 
     <ContentSection id="requisitos-base">
-      <h2>1. Requisitos por País Hispanohablante (Argentina, Chile, España, Uruguay y Panamá)</h2>
+      <h2>1. ¿Cuáles son los requisitos de la Working Holiday Japón 2027 por país?</h2>
+      <SourceBadge
+        type="official"
+        sourceName="MOFA Japón · Working Holiday Programmes"
+        sourceUrl="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html"
+      />
       <p>
-        Aunque el espíritu del programa <em>Working Holiday</em> de Japón es idéntico para todos los convenios bilaterales —permitirte vacacionar en Japón durante un año mientras trabajás de forma ocasional para cubrir gastos—, <strong>cada embajada fija sus propios cupos, aranceles, reglas de seguro médico y formas de aplicar</strong>. Elegí tu país abajo para ver el checklist oficial exacto o abrí la guía dedicada de tu nacionalidad.
+        Para postular a la Working Holiday Japón 2027 debés tener entre <strong>18 y 30 años inclusive</strong>, pasaporte y residencia vigente de <strong>Argentina, Chile, España, Uruguay o Panamá</strong>, viajar sin dependientes y demostrar solvencia económica (desde USD 2.000 / €2.000 según pasajes). No se permite aplicar desde el exterior ni repetir el programa.
+      </p>
+      <p>
+        Aunque el espíritu del programa es el mismo —vacacionar hasta 1 año en Japón financiando parte del viaje con trabajo ocasional—, <strong>cada embajada fija sus propios cupos, aranceles, reglas de seguro médico y modalidad de turno</strong>. Elegí tu país abajo para ver el checklist oficial exacto o abrí la guía dedicada de tu nacionalidad.
       </p>
 
       <CountryVisaSelector />
@@ -217,11 +233,12 @@ const faqItems = [
           <thead>
             <tr>
               <th>País / Guía</th>
-              <th>Edad</th>
+              <th>Edad / Duración</th>
               <th>Cupo Anual</th>
               <th>Arancel</th>
               <th>Seguro Médico</th>
               <th>Fondos Referencia</th>
+              <th>¿Desde el exterior?</th>
             </tr>
           </thead>
           <tbody>
@@ -232,11 +249,12 @@ const faqItems = [
                   <span>Argentina</span>
                 </strong>
               </td>
-              <td>18 a 30 años</td>
+              <td>18–30 años · 1 año</td>
               <td><strong>400 / año</strong> (4 × 100 trimestral 2027)</td>
               <td>Gratuita</td>
               <td><strong>Anexo 5</strong> (alta NHI al llegar) o seguro internacional</td>
               <td>USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta</td>
+              <td>No (residir en Argentina)</td>
             </tr>
             <tr>
               <td>
@@ -247,11 +265,12 @@ const faqItems = [
                   </a>
                 </strong>
               </td>
-              <td>18 a 30 años</td>
+              <td>18–30 años · 1 año</td>
               <td><strong>200 / año</strong> (cita online)</td>
               <td>CLP 94.000 en efectivo al retirar</td>
               <td><strong>Seguro internacional</strong> por 1 año (al retirar)</td>
               <td>Cartolas últimos 3 meses (admite aval notarial de padres)</td>
+              <td>No (residir en Chile)</td>
             </tr>
             <tr>
               <td>
@@ -262,11 +281,12 @@ const faqItems = [
                   </a>
                 </strong>
               </td>
-              <td>18 a 30 años</td>
+              <td>18–30 años · 1 año</td>
               <td><strong>700 / año</strong> (Madrid y Consulados)</td>
               <td>Gratuita</td>
-              <td>Según demarcación / seguro internacional</td>
+              <td>Seguro médico internacional o cobertura según demarcación</td>
               <td>€4.000 s/ billete · €3.000 c/ ida · €2.000 c/ ida y vuelta (certificado 15 días)</td>
+              <td>No (residir en España)</td>
             </tr>
             <tr>
               <td>
@@ -277,11 +297,12 @@ const faqItems = [
                   </a>
                 </strong>
               </td>
-              <td>18 a 30 años</td>
+              <td>18–30 años · 1 año</td>
               <td><strong>100 / año</strong> (turno Montevideo)</td>
               <td>Gratuita</td>
               <td><strong>Anexo 3 (NHI)</strong> o seguro médico internacional</td>
               <td>USD 2.000 + pasaje ida y vuelta o ~USD 2.200 adicionales</td>
+              <td>No (residir en Uruguay)</td>
             </tr>
             <tr>
               <td>
@@ -292,11 +313,12 @@ const faqItems = [
                   </a>
                 </strong>
               </td>
-              <td>18 a 30 años</td>
-              <td><strong>100 / año</strong> (nov 2026, orden de llegada)</td>
-              <td>Verificar arancel consular vigente</td>
+              <td>18–30 años · 1 año</td>
+              <td><strong>100 / año</strong> (nov. 2026, orden de llegada)</td>
+              <td>Consultar arancel consular vigente en sede</td>
               <td>Declaración NHI firmada a mano o seguro internacional</td>
-              <td>B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta + ~B/. 2.000</td>
+              <td>B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta (manutención desde B/. 2.000)</td>
+              <td>No (residir en Panamá)</td>
             </tr>
             <tr class="bg-slate-50/70">
               <td>
@@ -306,8 +328,8 @@ const faqItems = [
                 </strong>
                 <span class="block text-xs text-slate-500 font-normal mt-0.5">Nota regional (lusófona)</span>
               </td>
-              <td>18 a 30 años</td>
-              <td><strong>500 / año</strong> (vigente desde dic 2026)</td>
+              <td>18–30 años · 1 año</td>
+              <td><strong>500 / año</strong> (vigente desde dic. 2026)</td>
               <td>Gratuita</td>
               <td>Requisitos bilaterales en Japón/Brasil</td>
               <td>
@@ -316,6 +338,7 @@ const faqItems = [
                   Embajada en Brasilia ↗
                 </a>
               </td>
+              <td>No (residir en Brasil)</td>
             </tr>
             <tr>
               <td>
@@ -331,6 +354,7 @@ const faqItems = [
               <td>Según visado</td>
               <td>NHI (larga estadía) o seguro privado (Nómada)</td>
               <td>Estudiante (28 h/sem máx.), Trabajo, Tokutei Ginou o Nómada Digital</td>
+              <td>COE previo en Japón</td>
             </tr>
           </tbody>
         </table>
@@ -338,7 +362,7 @@ const faqItems = [
 
       <h3>Requisitos comunes en todos los acuerdos (18 a 30 años)</h3>
       <ul class="check-list">
-        <li><strong>Nacionalidad y residencia:</strong> Tener pasaporte vigente del país por el que aplicás (Argentina, Chile, España, Uruguay o Panamá en Hispanoamérica) y residir allí al momento de presentar la carpeta.</li>
+        <li><strong>Nacionalidad y residencia:</strong> Tener pasaporte vigente del país por el que aplicás (Argentina, Chile, España, Uruguay o Panamá en el mundo hispanohablante) y residir allí al momento de presentar la carpeta.</li>
         <li><strong>Edad al aplicar (18 a 30 años inclusive):</strong> Podés entregar tu solicitud hasta el día anterior a cumplir 31 años (incluso si cumplís 31 antes de viajar a Japón).</li>
         <li><strong>Sin dependientes:</strong> No podés viajar acompañado de hijos ni cónyuges a cargo bajo esta visa (tu pareja debe postular por separado si califica).</li>
         <li><strong>Sin antecedentes penales y buen estado de salud:</strong> Certificado de antecedentes penales o declaración jurada según sede y apto físico/mental.</li>
@@ -356,9 +380,14 @@ const faqItems = [
     </ContentSection>
 
     <ContentSection id="reglas-argentina-2027">
-      <h2>2. Nuevas Reglas 2027 en la Embajada de Japón en Argentina</h2>
+      <h2>2. Novedades y cambios rumbo a 2027 en la Embajada de Japón en Argentina</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Embajada del Japón en Argentina"
+        sourceUrl="https://www.ar.emb-japan.go.jp/"
+      />
       <p>
-        Si aplicás desde Argentina, el proceso dejó atrás las filas espontáneas de madrugada, los cupos agotados en enero y las entregas improvisadas sin cita. Estas son las <strong>reglas vigentes desde 2027</strong> en la Sección Consular de la Embajada de Japón en Buenos Aires (Bouchard 547, Piso 15, CABA):
+        Si aplicás desde Argentina, el proceso dejó atrás las filas espontáneas de madrugada, los cupos agotados en enero y las entregas improvisadas sin cita. Estas son las <strong>reglas vigentes desde 2027</strong> en la Sección Consular de la Embajada de Japón en Buenos Aires (Bouchard 547, Piso 15, CABA); las fechas exactas de apertura de turnos de los próximos trimestres (Q2–Q4) quedan <strong>pendientes de publicación oficial en la web de la embajada</strong>:
       </p>
 
       <h3>A. Cupo anual de 400 visas en 4 períodos trimestrales de 100</h3>
@@ -439,7 +468,7 @@ const faqItems = [
 
       <CalloutBox type="tip" title="Nota orientativa para Chile, España, Uruguay y Panamá">
         <p>
-          <strong>España</strong> exige €4.000 sin billete / €3.000 con ida / €2.000 con ida y vuelta (con certificado bancario emitido en los últimos 15 días). <strong>Uruguay</strong> pide USD 2.000 + pasaje ida y vuelta (o ~USD 2.200 adicionales). <strong>Panamá</strong> pide B/. 4.200 sin pasaje o B/. 2.200 con ida y vuelta + manutención. <strong>Chile</strong> evalúa cartolas de los últimos 3 meses (incluyendo Cuenta RUT o aval notarial de padres). Revisá cada ficha en el{' '}
+          <strong>España</strong> exige €4.000 sin billete / €3.000 con ida / €2.000 con ida y vuelta (con certificado bancario emitido en los últimos 15 días). <strong>Uruguay</strong> pide USD 2.000 + pasaje ida y vuelta (o ~USD 2.200 adicionales). <strong>Panamá</strong> pide B/. 4.200 sin pasaje o B/. 2.200 con ida y vuelta (para manutención inicial desde B/. 2.000). <strong>Chile</strong> evalúa cartolas de los últimos 3 meses (incluyendo Cuenta RUT o aval notarial de padres). Revisá cada ficha en el{' '}
           <a href="#selector-pais" class="font-bold underline">selector comparativo de arriba</a>.
         </p>
       </CalloutBox>
@@ -448,7 +477,7 @@ const faqItems = [
         <p>
           Una cosa es lo que te pide la embajada en el extracto y otra cuánta plata te da tranquilidad real los primeros meses. Usá nuestra{' '}
           <a href="/presupuesto#colchon-aterrizaje" class="font-bold underline hover:text-primary">
-            Calculadora de Colchón para Aterrizar en Japón (/presupuesto#colchon-aterrizaje) →
+            Calculadora de Colchón para Aterrizar en Japón →
           </a>{' '}
           para sumar pasaje, sharehouse, meses sin ingresos y kit de arranque en yenes y dólares.
         </p>
@@ -499,6 +528,10 @@ const faqItems = [
 
     <ContentSection id="plan-de-viaje">
       <h2>5. Paso a Paso: Plan de Viaje (Anexo 2) y Nota de Motivación sin Rebotes</h2>
+      <SourceBadge
+        type="experience"
+        note="Estrategia editorial 80/20 basada en carpetas aprobadas — validá siempre los anexos vigentes en tu consulado"
+      />
       <p>
         La causa número uno de rechazo en consulados japoneses no es la falta de plata: es el rechazo por <strong>&quot;intención principal de trabajo&quot;</strong>. Japón no concibe la Working Holiday como una visa laboral encubierta, sino como un programa de intercambio cultural y vacaciones donde un <em>baito</em> ocasional te ayuda a estirar el viaje.
       </p>
@@ -652,7 +685,7 @@ const faqItems = [
         <li>
           <strong>Cash flow semanal (Uber Eats + Rocket Now), impuestos y Alemania:</strong> Generá ingresos semanales rápidos con{' '}
           <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón (alta 1 a 1 gratis)</a> o explorá rubros en{' '}
-          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a>, revisando la retención del 20,42% en{' '}
+          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">el simulador de ingresos y rubros de Trabajo en Japón</a>, revisando la retención del 20,42% en{' '}
           <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión</a>. Y antes de terminar tu año, evaluá{' '}
           <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">aplicar a Alemania desde Tokio →</a>
         </li>

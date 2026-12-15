@@ -4,6 +4,7 @@ import GuideHeader from '../components/GuideHeader.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import TableOfContents from '../components/TableOfContents.astro';
@@ -35,7 +36,7 @@ const aboutJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   dateCreated: '2026-02-01',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-15',
   publisher: {
     '@type': 'Organization',
     name: 'Te Ayudo Japón',
@@ -77,9 +78,10 @@ const aboutJsonLd = {
 ---
 
 <BaseLayout
-  title="Sobre Te Ayudo Japón: quiénes somos y cómo verificamos cada guía | Te Ayudo Japón"
-  description="Conocé al equipo detrás de Te Ayudo Japón (Agus · Equipo TeAyudoJapón). Experiencia real en Takenotsuka (Adachi-ku, Tokio) y Alemania, verificación consular y enfoque DIY sin sobreprecios."
+  title="Quiénes Somos y Cómo Verificamos Guías | TeAyudoJapón"
+  description="Conocé a Agus y el equipo editorial de TeAyudoJapón: experiencia real viviendo en Tokio y Alemania, verificación oficial vs. calle y enfoque sin humo."
   canonicalPath="/sobre-mi"
+  dateModified="2026-12-15"
   showReadingProgress={true}
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
@@ -119,7 +121,14 @@ const aboutJsonLd = {
         Muchas agencias te cobran fortunas por &quot;paquetes de bienvenida&quot; que incluyen una SIM cara, una reserva en una sharehouse con comisión inflada o la traducción básica de un formulario que lleva 15 minutos completar. Nuestra postura editorial es simple: <strong>si algo lo podés hacer vos con una buena guía paso a paso, tenés que hacerlo vos y quedarte con esos yenes</strong>.
       </p>
       <p>
-        Para sostener el rigor técnico de cada artículo seguimos un proceso de verificación en tres capas:
+        Para sostener el rigor técnico y que distingas al instante qué es normativa obligatoria y qué es consejo práctico, etiquetamos cada bloque clave de nuestras guías con dos sellos visibles:
+      </p>
+      <div class="flex flex-wrap gap-3 my-4">
+        <SourceBadge type="official" sourceName="MOFA / Embajadas / MHLW / NTA" />
+        <SourceBadge type="experience" />
+      </div>
+      <p>
+        Detrás de ese etiquetado seguimos un proceso de verificación en tres capas:
       </p>
       <ul class="check-list">
         <li><strong>Fuentes oficiales directas:</strong> Contrastamos cada regla consular y fiscal con los sitios de MOFA, las Embajadas de Japón en cada país, la Agencia de Servicios de Inmigración (ISA), municipios (<em>Kuyakusho</em>) y la Agencia Tributaria Nacional (NTA).</li>
@@ -219,7 +228,7 @@ const aboutJsonLd = {
               Ayuda puntual con mudanzas en Tokio o llamadas y trámites telefónicos en japonés cuando necesitás destrabar algo urgente.
             </p>
           </div>
-          <div class="text-2xl font-extrabold text-primary">A cotizar</div>
+          <div class="text-2xl font-extrabold text-primary">A coordinar</div>
         </div>
       </div>
 

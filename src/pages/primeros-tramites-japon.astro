@@ -11,6 +11,7 @@ import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 
 const faqItems = [
   {
@@ -51,20 +52,20 @@ const faqItems = [
   {
     question: '¿Tengo que pedir la exención de pensión (Menjo) y qué hago antes de irme de Japón?',
     answer:
-      'Sí, tramitá el Menjo el mismo día que te registrás en el Kuyakusho para evitar boletas mensuales de ~¥17,000 de Kokumin Nenkin (pagás ¥0 por bajos ingresos previos en Japón). Y cuando te vayas definitivamente del país, entre 14 días antes y el día previo al vuelo hacé el Tenshutsu Todoke en el Kuyakusho, cerrá NHI/celular y entregá tu Zairyu Card en el aeropuerto (guía completa en /irse-de-japon).',
+      'Sí, tramitá el Menjo el mismo día que te registrás en el Kuyakusho para evitar boletas mensuales de ~¥17,000 de Kokumin Nenkin (pagás ¥0 por bajos ingresos previos en Japón). Y cuando te vayas definitivamente del país, entre 14 días antes y el día previo al vuelo hacé el Tenshutsu Todoke en el Kuyakusho, cerrá NHI/celular y entregá tu Zairyu Card en el aeropuerto como detallamos en nuestra guía de salida definitiva.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Primeros Trámites en Japón (Día 0 a 14): Visit Japan Web, Kuyakusho, SIM y Yucho Bank | Te Ayudo Japón"
-  description="Ruta cronológica exacta de los primeros 14 días al llegar a Japón: Visit Japan Web gratuito (alerta webs falsas), Zairyu Card en aeropuerto, Kuyakusho, Juminhyo, NHI, exención Menjo de pensión, My Number, Modo Ventanilla, chip 070/080/090 y Yucho Bank, Sony Bank y Wise."
-  keywords="primeros tramites japon, que hacer al llegar a japon, visit japan web gratis qr, dia 1 a 14 japon, zairyu card kuyakusho, juminhyo my number, kokumin nenkin menjo, sim japonesa rakuten mobal, abrir yucho bank, sony bank extranjeros"
+  title="Primeros Trámites en Japón (Día 1 a 14) 2027 | TeAyudoJapón"
+  description="Hoja de ruta Día 0 a 14 en Japón: Visit Japan Web gratis, Zairyu Card, Kuyakusho, NHI, exención Menjo, Yucho Bank, cambio de domicilio y Modo Ventanilla."
+  keywords="primeros tramites japon 2027, que hacer al llegar a japon, visit japan web gratis qr, dia 1 a 14 japon, zairyu card kuyakusho, juminhyo my number, kokumin nenkin menjo, sim japonesa rakuten mobal, abrir yucho bank, sony bank extranjeros"
   canonicalPath="/primeros-tramites-japon"
   isGuide={true}
-  articleTitle="Primeros Trámites en Japón (Día 0 a 14): Visit Japan Web, Kuyakusho, SIM y Banco"
+  articleTitle="Primeros Trámites en Japón (Día 0 a 14) 2027: Visit Japan Web, Kuyakusho, SIM y Banco"
   datePublished="2026-02-01"
-  dateModified="2026-12-14"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Primeros Trámites al Llegar', url: 'https://teayudojapon.com/primeros-tramites-japon' },
@@ -105,6 +106,11 @@ const faqItems = [
 
     <ContentSection id="antes-de-volar-visit-japan-web">
       <h2>1. Antes de volar: QR gratuito en Visit Japan Web</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Digital Agency Japan · Visit Japan Web"
+        sourceUrl="https://services.digital.go.jp/en/visit-japan-web/"
+      />
       <p>
         Dentro de los días previos a tu vuelo (hasta 6 horas antes de aterrizar) ingresá al portal oficial del gobierno japonés (<strong>services.digital.go.jp</strong>) para completar tu declaración de Migraciones y Aduana y generar tu <strong>código QR único</strong>. Te ahorra rellenar formularios en papel en el avión y acelera la fila al bajar en Narita, Haneda o Kansai.
       </p>
@@ -470,7 +476,7 @@ const faqItems = [
             Si te mudás a otro distrito dentro de Japón o te volvés definitivamente (o{' '}
             <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">saltás a Alemania con otra Working Holiday</a>), tenés que tramitar el <strong>Tenshutsu Todoke</strong> en tu Kuyakusho actual antes de irte. En salida definitiva del país, este paso cierra tu NHI, evita que se genere un eventual{' '}
             <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">impuesto municipal (Juminzei)</a> si seguías empadronado al 1 de enero siguiente y habilita el retiro de aportes de pensión.{' '}
-            <a href="/irse-de-japon" class="text-primary font-bold underline hover:text-primary-dark">Ver guía completa de salida de Japón (/irse-de-japon) →</a>
+            <a href="/irse-de-japon" class="text-primary font-bold underline hover:text-primary-dark">Ver guía completa de salida definitiva de Japón →</a>
           </p>
         </div>
 
@@ -532,7 +538,7 @@ const faqItems = [
             href="/trabajo"
             class="inline-flex items-center justify-center gap-2 bg-emerald-950/45 hover:bg-emerald-950/65 text-white border border-white/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
           >
-            <span>Ver rubros y sueldos en /trabajo →</span>
+            <span>Ver rubros y sueldos en Trabajo en Japón →</span>
           </a>
         </div>
       </div>

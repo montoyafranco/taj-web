@@ -9,6 +9,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -51,28 +52,28 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Impuestos, Pensión y Finanzas Reales en Japón 2026 | Te Ayudo Japón"
-  description="Guía fiscal completa en español para extranjeros en Japón: retención 20.42% (No Residente vs Residente), la bomba del Juminzei, Kakutei Shinkoku para Uber Eats y freelancers, exención de pensión (Menjo), Lump-sum Withdrawal y Furusato Nozei."
-  keywords="impuestos japon extranjeros, retencion 20.42 japon, juminzei japon, kakutei shinkoku uber eats, exencion pension japon menjo, lump sum withdrawal japon, furusato nozei español"
+  title="Impuestos y Pensión en Japón 2027: Guía Real | TeAyudoJapón"
+  description="Entendé el 20,42% de retención Working Holiday, Juminzei sin pánico, Kakutei Shinkoku para Uber Eats, exención Menjo de pensión y reembolso al volver."
+  keywords="impuestos japon extranjeros 2027, retencion 20.42 japon, juminzei japon, kakutei shinkoku uber eats, exencion pension japon menjo, lump sum withdrawal japon, furusato nozei español"
   canonicalPath="/impuestos"
   isGuide={true}
-  articleTitle="Impuestos, Pensión y Finanzas Reales en Japón 2026"
+  articleTitle="Impuestos, Pensión y Finanzas Reales en Japón 2027"
   datePublished="2026-12-11"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Impuestos y Finanzas en Japón', url: 'https://teayudojapon.com/impuestos' },
   ]}
 >
   <GuideHeader
-    badge="🧾 Finanzas Reales • NTA & Nenkin 2026"
+    badge="🧾 Finanzas Reales • NTA & Nenkin 2027"
     title="Impuestos, Pensión y Finanzas en Japón"
-    subtitle="Entendé la retención del 20.42%, la bomba del Juminzei en el Año 2, cómo deducir gastos si hacés Uber Eats, la exención de pensión (Menjo) y el hack del Furusato Nozei con números reales en yenes."
+    subtitle="Entendé la retención del 20.42%, cómo funciona realmente el Juminzei, cómo deducir gastos si hacés Uber Eats, la exención de pensión (Menjo) y el hack del Furusato Nozei con números reales en yenes."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Fiscal Rápida en Japón (2026)"
+      title="Ficha Fiscal Rápida en Japón (2027)"
       badge="TL;DR • Mapa Impositivo"
       costoOficial="Renta: 20.42% (No Residente) / 5%–45% (Residente) · Juminzei: ¥0 Año 1 → ~10% Año 2"
       fondosDemostrables="Ahorrá 10% mensual para Juminzei Año 2 · Pensión: ~¥17,000/mes (¥0 con Menjo)"
@@ -177,6 +178,11 @@ const faqItems = [
 
     <ContentSection>
       <h2>1. Residente vs. No Residente Fiscal (Por qué te retienen el 20.42%)</h2>
+      <SourceBadge
+        type="official"
+        sourceName="National Tax Agency (NTA)"
+        sourceUrl="https://www.nta.go.jp/english/"
+      />
       <p>
         El primer shock al cobrar tu primer sueldo en Japón suele ser ver el recibo (<em>Kyuyo Meisai</em>) y notar que te descontaron exactamente un <strong>20.42%</strong> de impuesto a la renta (<em>Shotokuzei</em> + recargo de reconstrucción), incluso ganando el salario mínimo. No es un error de tu jefe: es la clasificación fiscal que hace la ley japonesa según cuánto tiempo vas a quedarte en el país.
       </p>
@@ -344,7 +350,7 @@ const faqItems = [
         <p>
           ¿Querés ver cuánto acumulás entre el 1 de enero y el 31 de diciembre según trabajes en <em>baito</em> tradicional o <strong>Uber Eats</strong>? Probá nuestro{' '}
           <a href="/trabajo#simulador-ingresos" class="font-bold underline hover:text-primary">
-            Simulador de Horas, Ingresos y Umbral de Juminzei (/trabajo#simulador-ingresos) →
+            Simulador de Horas, Ingresos y Umbral de Juminzei →
           </a>
         </p>
       </CalloutBox>
@@ -352,7 +358,7 @@ const faqItems = [
       <CalloutBox type="trampa" title="La regla de oro del 1 de enero si te vas de Japón">
         <p>
           <strong>Ahorrá el 10% mensual desde el día 1:</strong> No te gastes todo pensando que en Japón "casi no hay impuestos". Además, tené presente la fecha límite del <strong>1 de enero</strong>: si ya estás por terminar tu estadía definitiva y hacés el aviso de salida (<em>Tenshutsu</em>) <strong>antes del 31 de diciembre</strong>, no quedás obligado al Juminzei del período siguiente; si seguís empadronado el 1 de enero y te vas en febrero o marzo <strong>habiendo superado el piso exento (~¥930,000–¥1,000,000) el año calendario anterior</strong>, el municipio igualmente te liquida el período (y corresponde pagarlo antes de salir o designar un representante fiscal); si estuviste pocos meses y quedaste por debajo de ese mínimo, no generás deuda.{' '}
-          <a href="/irse-de-japon" class="font-bold underline hover:text-red-900">Ver checklist completa de salida en /irse-de-japon →</a>
+          <a href="/irse-de-japon" class="font-bold underline hover:text-red-900">Ver checklist completa de salida definitiva de Japón →</a>
         </p>
       </CalloutBox>
     </ContentSection>

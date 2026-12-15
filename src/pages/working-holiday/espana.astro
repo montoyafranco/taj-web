@@ -10,6 +10,7 @@ import CalloutBox from '../../components/CalloutBox.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
+import SourceBadge from '../../components/SourceBadge.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -47,14 +48,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Working Holiday Japón para Españoles 2027: 700 Cupos, Anexos A-D y Requisitos | Te Ayudo Japón"
-  description="Guía completa para españoles (Ciclo 2027): 700 cupos en Madrid y Consulados, arancel €0, certificado bancario (15 días), fórmula literal del certificado médico (3 semanas), Anexos A-D y tips al llegar a Japón."
+  title="Working Holiday Japón España 2027: 700 Cupos | TeAyudoJapón"
+  description="Guía 2027 para españoles: 700 cupos en Madrid y Consulados, tasa €0, fondos €2.000–€4.000 (15 días), certificado médico (3 semanas) y Anexos A–D."
   keywords="working holiday japon españa 2027, visa working holiday japon españoles, embajada japon madrid working holiday, anexo a b c d japon españa, certificado medico working holiday japon españa"
   canonicalPath="/working-holiday/espana"
   isGuide={true}
   articleTitle="Working Holiday Japón para Españoles (Ciclo 2027): Requisitos, Anexos A–D y Guía"
   datePublished="2026-12-11"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
@@ -77,15 +78,23 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón — España (2027)"
       badge="TL;DR • Madrid / Barcelona / Las Palmas"
-      costoOficial="Gratuita (€0 de tasa consular)"
-      fondosDemostrables="€4.000 sin billete · €3.000 con ida · €2.000 con ida y vuelta (certificado últimos 15 días)"
-      tiempoTramite="700 cupos/año · Cita previa (3 meses a 3 semanas antes) · Mín. 5 días hábiles"
+      specs={[
+        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
+        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
+        { icon: '🎟️', label: 'Cupos anuales', value: '700 visas/año (Madrid, Barcelona y Las Palmas)' },
+        { icon: '💴', label: 'Costo de visa', value: 'Gratuita (€0 de tasa consular)' },
+        { icon: '🏦', label: 'Solvencia requerida', value: '€4.000 s/ billete · €3.000 c/ ida · €2.000 c/ ida y vuelta (≤15 días)' },
+        { icon: '🏥', label: 'Seguro obligatorio', value: 'Póliza médica/viaje por la estancia (verificar detalle por demarcación)' },
+        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige nacionalidad española y residencia en España' },
+        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada en Madrid y Consulados Generales' },
+      ]}
       ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Embajada de Japón en España"
+      fuenteOficial="Embajada de Japón en España & MOFA"
       fuenteOficialUrl="https://www.es.emb-japan.go.jp/"
     >
       <p>
-        <strong>Dos plazos críticos en España:</strong> El certificado de saldo bancario caduca a los <strong>15 días</strong> y el certificado médico (con su frase literal obligatoria) debe haberse emitido en las últimas <strong>3 semanas</strong> antes de tu cita.
+        <strong>Dos plazos críticos en España:</strong> El certificado de saldo bancario caduca a los <strong>15 días</strong> y el certificado médico (con su frase literal obligatoria) debe haberse emitido en las últimas <strong>3 semanas</strong> antes de tu cita. Compará todos los países en nuestra{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>.
       </p>
     </QuickSummaryCard>
 
@@ -98,9 +107,18 @@ const faqItems = [
     <TableOfContents defaultOpen={false} />
 
     <ContentSection>
-      <h2>1. Cómo Funciona el Convenio España–Japón (Ciclo 2027)</h2>
+      <h2>1. Cómo Funciona el Convenio España–Japón y Novedades 2027</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Embajada de Japón en España / MOFA"
+        sourceUrl="https://www.es.emb-japan.go.jp/"
+      />
       <p>
-        España cuenta con uno de los cupos más amplios del mundo hispanohablante: <strong>700 visas anuales</strong> para jóvenes españoles de <strong>18 a 30 años inclusive</strong> que residan en España y viajen por un máximo de 12 meses con fines primordialmente vacacionales y culturales.
+        España cuenta en 2027 con un cupo anual oficial de <strong>700 visas Working Holiday</strong> (cifra registrada en MOFA) para ciudadanos españoles de <strong>18 a 30 años inclusive</strong> residentes en España, por un máximo de 12 meses de viaje y trabajo ocasional, con tasa consular gratuita (€0).
+      </p>
+      <p>
+        Las solicitudes para el ciclo anual abren desde el 1 de diciembre del año anterior ante la oficina correspondiente a tu empadronamiento. La disponibilidad puntual de citas por demarcación (Madrid, Barcelona o Las Palmas) para cada mes de 2027 debe consultarse en tiempo real en la{' '}
+        <a href="https://www.es.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline hover:text-primary-dark">web oficial de la Embajada de Japón en España ↗</a>.
       </p>
       <ul class="check-list">
         <li><strong>Demarcación consular:</strong> Debés presentar tu carpeta presencialmente con cita previa en la oficina correspondiente a tu empadronamiento (Embajada en Madrid, Consulado General en Barcelona o Consulado en Las Palmas).</li>
@@ -226,6 +244,10 @@ const faqItems = [
 
     <ContentSection>
       <h2>4. Anexo C y Escrito de Motivación: Cómo Evitar el Rechazo Consular</h2>
+      <SourceBadge
+        type="experience"
+        note="Criterio práctico 80/20 para el Anexo C y carta de motivación — seguí siempre los anexos oficiales vigentes"
+      />
       <p>
         Incluso con €4.000 en el banco y el certificado médico perfecto, podés quedar fuera si tu <strong>Anexo C</strong> o tu <strong>Escrito de Motivación (mín. 1 página A4)</strong> transmiten que vas principalmente a trabajar.
       </p>
@@ -238,30 +260,36 @@ const faqItems = [
 
     <ContentSection>
       <h2>5. Tips de Trinchera al Aterrizar en Japón</h2>
+      <SourceBadge
+        type="experience"
+        note="Guía callejera del equipo TeAyudoJapón desde Tokio — complementa los trámites oficiales"
+      />
       <p>
-        Cuando aterrices en Narita, Haneda o Kansai con tu visado español, recordá que la Working Holiday prohíbe estrictamente trabajar en locales de entretenimiento adulto o juegos de azar (<em>Fūzoku Eigyō</em>). Para sobrevivir gastando poco desde el día 1:
+        Cuando aterrices en Narita, Haneda o Kansai con tu visado español, recordá que la Working Holiday prohíbe estrictamente trabajar en locales de entretenimiento adulto o juegos de azar (<em>Fūzoku Eigyō</em>). Para sobrevivir gastando poco desde el día 1 (y revisar el detalle general en la{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>):
       </p>
       <ul class="check-list">
         <li>
           <strong>Primeros 14 días (Kuyakusho y Yucho Bank):</strong> Empadronate en tu municipio, tramitá el NHI (obligatorio para residentes) y abrí cuenta en <strong>Yucho Bank</strong> para cobrar trabajos locales sin trabas. Ver{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">hoja de ruta de Primeros Trámites Día 1 a 14 →</a>
         </li>
         <li>
           <strong>Koban y Zairyu Card:</strong> Llevala siempre en la cartera; ante pérdida o robo, hacé la denuncia en la <strong>Koban</strong> del barrio de inmediato.
         </li>
         <li>
-          <strong>NHK y Himawari:</strong> Si un cobrador de NHK toca el timbre, decí <strong>&quot;TV arimasen&quot;</strong> sin firmar nada. Para médicos en inglés o español usá <strong>Himawari</strong> (ver{' '}
-          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>).
+          <strong>NHK y Himawari:</strong> Si un cobrador de NHK toca el timbre, decí <strong>&quot;TV arimasen&quot;</strong> sin firmar nada. Para médicos en inglés o español usá <strong>Himawari</strong> (explicado en nuestra{' '}
+          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de Salud y NHI</a>).
         </li>
         <li>
-          <strong>Ahorro e ingresos rápidos:</strong> Comprá en <strong>Gyomu Super</strong>, buscá etiquetas <strong>Hangaku</strong> (50% de descuento al final del día) y conseguí muebles gratis en <strong>Jimoty</strong> (¥0). Para flujo de caja semanal combiná <strong>Uber Eats</strong> y <strong>Rocket Now</strong> (ver{' '}
-          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a> y retenciones fiscales del 20,42% en{' '}
-          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>).
+          <strong>Ahorro e ingresos rápidos:</strong> Comprá en <strong>Gyomu Super</strong>, buscá etiquetas <strong>Hangaku</strong> (50% de descuento al final del día) y conseguí muebles gratis en <strong>Jimoty</strong> (¥0). Para flujo de caja semanal combiná{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón (alta 1 a 1 gratis)</a> y Rocket Now, calculá tus horas en el{' '}
+          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">simulador de ingresos y rubros laborales</a> y revisá las retenciones fiscales del 20,42% en la{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de Impuestos y Pensión en Japón</a>.
         </li>
         <li>
-          <strong>Alojamiento sin Key Money:</strong> Mirá cómo conseguir sharehouse o piso sin garantes japoneses en{' '}
-          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a> y armá tu presupuesto real en{' '}
-          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a>.
+          <strong>Alojamiento sin Key Money y colchón de llegada:</strong> Mirá cómo conseguir sharehouse o piso sin garantes japoneses en{' '}
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a> y calculá tu dinero inicial en la{' '}
+          <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de colchón para aterrizar en Japón</a>.
         </li>
       </ul>
     </ContentSection>

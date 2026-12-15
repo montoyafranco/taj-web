@@ -10,6 +10,7 @@ import CalloutBox from '../../components/CalloutBox.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
+import SourceBadge from '../../components/SourceBadge.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -47,14 +48,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Working Holiday Japón para Uruguayos: 100 Cupos, Anexo 2 en Inglés y Guía | Te Ayudo Japón"
-  description="Guía completa para uruguayos: 100 cupos/año en Montevideo, trámite gratuito, USD 2.000 + pasaje (o ~USD 2.200 extra), Plan de Viaje en inglés (Anexo 2), Anexo 3 NHI y tips reales en Tokio."
-  keywords="working holiday japon uruguay, visa working holiday japon uruguayos, embajada japon montevideo working holiday, anexo 2 ingles uruguay japon, anexo 3 nhi uruguay"
+  title="Working Holiday Japón Uruguay 2027: Requisitos | TeAyudoJapón"
+  description="Requisitos 2027 para uruguayos: 100 cupos en Montevideo, visa gratis, USD 2.000 + pasaje, Plan de Viaje en inglés (Anexo 2) y Anexo 3 NHI paso a paso."
+  keywords="working holiday japon uruguay 2027, visa working holiday japon uruguayos, embajada japon montevideo working holiday, anexo 2 ingles uruguay japon, anexo 3 nhi uruguay"
   canonicalPath="/working-holiday/uruguay"
   isGuide={true}
-  articleTitle="Working Holiday Japón para Uruguayos: Requisitos en Montevideo y Guía Práctica"
+  articleTitle="Working Holiday Japón para Uruguayos (2027): Requisitos en Montevideo y Guía Práctica"
   datePublished="2026-12-11"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
@@ -75,17 +76,25 @@ const faqItems = [
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Técnica: Working Holiday Japón — Uruguay"
+      title="Ficha Técnica: Working Holiday Japón — Uruguay (2027)"
       badge="TL;DR • Embajada en Montevideo"
-      costoOficial="Gratuita (¥0 / UYU 0)"
-      fondosDemostrables="USD 2.000 manutención + pasaje ida y vuelta o ~USD 2.200 adicionales (extracto 3 meses)"
-      tiempoTramite="100 cupos/año · Solicitud presencial con turno en Montevideo"
+      specs={[
+        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
+        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
+        { icon: '🎟️', label: 'Cupos anuales', value: '100 visas/año (solicitud continua con turno en Montevideo)' },
+        { icon: '💴', label: 'Costo de visa', value: 'Gratuita (¥0 / UYU 0)' },
+        { icon: '🏦', label: 'Solvencia requerida', value: 'USD 2.000 + pasaje ida y vuelta o ~USD 2.200 adicionales (3 meses)' },
+        { icon: '🏥', label: 'Seguro obligatorio', value: 'Anexo 3 (compromiso NHI) o póliza médica internacional' },
+        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige ciudadanía y residencia vigente en Uruguay' },
+        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada del Japón en Montevideo (turno por email)' },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Embajada del Japón en Uruguay"
       fuenteOficialUrl="https://www.uy.emb-japan.go.jp/"
     >
       <p>
-        <strong>Detalle clave de Uruguay:</strong> El <strong>Plan de Viaje (Anexo 2)</strong> debe presentarse redactado <strong>en inglés</strong> mes por mes, y podés usar el <strong>Anexo 3</strong> (compromiso de alta en NHI) en lugar de comprar un seguro privado costoso por adelantado.
+        <strong>Detalle clave de Uruguay:</strong> El <strong>Plan de Viaje (Anexo 2)</strong> debe presentarse redactado <strong>en inglés</strong> mes por mes, y podés usar el <strong>Anexo 3</strong> (compromiso de alta en NHI) en lugar de comprar un seguro privado costoso por adelantado. Revisá el panorama general en nuestra{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>.
       </p>
     </QuickSummaryCard>
 
@@ -98,14 +107,21 @@ const faqItems = [
     <TableOfContents defaultOpen={false} />
 
     <ContentSection>
-      <h2>1. Cómo Funciona el Convenio Uruguay–Japón</h2>
+      <h2>1. Cómo Funciona el Convenio Uruguay–Japón (2027)</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Embajada del Japón en Uruguay"
+        sourceUrl="https://www.uy.emb-japan.go.jp/"
+      />
       <p>
-        El acuerdo entre Uruguay y Japón habilita <strong>100 visas Working Holiday al año</strong> para ciudadanos uruguayos de <strong>18 a 30 años inclusive</strong> que residan en Uruguay y busquen vivir una experiencia cultural y turística de hasta 12 meses en Japón.
+        El acuerdo Working Holiday Uruguay–Japón otorga <strong>100 visas anuales gratuitas</strong> a ciudadanos uruguayos de <strong>18 a 30 años inclusive</strong> residentes en Uruguay, para viajar hasta 1 año y trabajar de forma ocasional. La gestión es presencial con turno por correo electrónico en Montevideo hasta agotar el cupo.
       </p>
       <ul class="check-list">
-        <li><strong>Sede y modalidad:</strong> Solicitud presencial con turno previo ante la Embajada del Japón en Montevideo.</li>
+        <li><strong>Sede y disponibilidad 2027:</strong> Turno previo solicitado por email ante la Embajada del Japón en Montevideo (las solicitudes suelen recibirse de forma continua durante el año; la disponibilidad restante del ciclo 2027 debe consultarse directamente en{' '}
+          <a href="https://www.uy.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline hover:text-primary-dark">uy.emb-japan.go.jp ↗</a>).</li>
         <li><strong>Costo:</strong> Totalmente <strong>gratuita</strong>.</li>
         <li><strong>Edad y condiciones:</strong> Tener entre 18 y 30 años al momento de presentar la carpeta, no viajar con dependientes, no haber tenido antes esta visa y demostrar fondos suficientes.</li>
+        <li><strong>Nota sobre pasaportes uruguayos recientes:</strong> Si renovaste pasaporte recientemente, consultá por email a la sección consular los criterios vigentes sobre la indicación del lugar de nacimiento antes de tu turno.</li>
         <li><strong>Plazo de ingreso:</strong> Tenés 90 días (3 meses) tras la emisión para aterrizar en Japón; al entrar por aeropuerto comienza tu año de estadía.</li>
       </ul>
     </ContentSection>
@@ -205,6 +221,10 @@ const faqItems = [
 
     <ContentSection>
       <h2>4. Cómo Redactar el Anexo 2 en Inglés y la Nota de Motivación</h2>
+      <SourceBadge
+        type="experience"
+        note="Criterio práctico 80/20 del equipo — verificá siempre el formulario Anexo 2 actualizado de Montevideo"
+      />
       <p>
         Al igual que en Buenos Aires, el filtro principal de aprobación está en tu <strong>Plan de Viaje (Anexo 2 en inglés)</strong> y tu <strong>Nota de Motivación</strong>. La regla de oro es mantener un equilibrio <strong>80% turismo/cultura y 20% trabajo ocasional</strong>:
       </p>
@@ -222,26 +242,38 @@ const faqItems = [
 
     <ContentSection>
       <h2>5. Tips de Trinchera al Aterrizar en Japón</h2>
+      <SourceBadge
+        type="experience"
+        note="Experiencia real en Tokio — complementa tu cumplimiento legal municipal"
+      />
       <p>
-        Una vez con tu pasaporte visado rumbo a Narita o Haneda, aplicá el mismo manual de supervivencia que usamos en Takenotsuka (Adachi-ku):
+        Una vez con tu pasaporte visado rumbo a Narita o Haneda, aplicá el mismo manual de supervivencia que usamos en Takenotsuka (Adachi-ku), empezando por calcular tu capital en nuestra{' '}
+        <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de colchón para aterrizar en Japón</a> y revisar la{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>:
       </p>
       <ul class="check-list">
         <li>
           <strong>Primeros 14 días (Kuyakusho, NHI y Yucho Bank):</strong> Registrá tu domicilio en la municipalidad, tramitá el NHI (obligatorio y más aún si entraste con el Anexo 3), pedí la exención de pensión <em>Nenkin</em> si tus ingresos iniciales son bajos y abrí cuenta en <strong>Yucho Bank</strong>. Ver{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">hoja de ruta de Primeros Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Vivienda sin garante ni key money:</strong> Conseguí tu primera habitación sin depósito abusivo en nuestra{' '}
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de Alojamiento y Sharehouses en Japón</a>.
         </li>
         <li>
           <strong>Koban y Zairyu Card:</strong> Llevá tu tarjeta de residencia siempre encima; si la extravías, denunciá en la <strong>Koban</strong> más cercana para tramitar el duplicado.
         </li>
         <li>
-          <strong>NHK y Himawari:</strong> Ante cobradores de NHK en la puerta, decí <strong>&quot;TV arimasen&quot;</strong> y no firmes nada. Para encontrar médicos que hablen español o inglés, usá <strong>Himawari</strong> (ver{' '}
-          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>).
+          <strong>NHK y Himawari:</strong> Ante cobradores de NHK en la puerta, decí <strong>&quot;TV arimasen&quot;</strong> y no firmes nada. Para encontrar médicos que hablen español o inglés, usá <strong>Himawari</strong> (detallado en nuestra{' '}
+          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de Salud y hospitales en Japón</a>).
         </li>
         <li>
-          <strong>Ahorro e ingresos semanales:</strong> Comprá en <strong>Gyomu Super</strong>, aprovechá stickers <strong>Hangaku</strong> (50% de descuento nocturno) y amueblá tu cuarto gratis en <strong>Jimoty</strong> (¥0). Para generar cash flow rápido mientras te acomodás, combiná <strong>Uber Eats</strong> y <strong>Rocket Now</strong> (ver{' '}
-          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">/trabajo</a>,{' '}
-          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a> e{' '}
-          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>).
+          <strong>Ahorro e ingresos semanales:</strong> Comprá en <strong>Gyomu Super</strong>, aprovechá stickers <strong>Hangaku</strong> (50% de descuento nocturno) y amueblá tu cuarto gratis en <strong>Jimoty</strong> (¥0). Para generar cash flow rápido mientras te acomodás, combiná{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón (alta 1 a 1 gratis)</a> y Rocket Now, simulá tus horas en el{' '}
+          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">simulador de ingresos de Trabajo en Japón</a>, planificá gastos en la{' '}
+          <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de presupuesto</a> y revisá el cierre fiscal en la{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de Impuestos y Pensión</a>. Si pensás seguir viaje, mirá cómo{' '}
+          <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">aplicar a Working Holiday Alemania desde Japón →</a>
         </li>
       </ul>
     </ContentSection>

@@ -5,6 +5,7 @@ import QuickSummaryCard from '../components/QuickSummaryCard.astro';
 import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import IncomeJuminzeiSimulator from '../components/IncomeJuminzeiSimulator.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -41,31 +42,31 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Trabajar en Japón 2026: Rubros sin Japonés, Sueldos, Resort Baito y Rirekisho | Te Ayudo Japón"
-  description="Panorama completo para trabajar en Japón: rubros principales sin japonés avanzado, rangos salariales por hora en Tokio y provincias, Resort Baito y temporada de esquí, fábricas turno noche (Yakin), Rirekisho, portales de empleo y acceso a nuestra guía de Uber Eats."
-  keywords="trabajar en japon 2026, trabajos sin japones en japon, sueldos japon por hora, resort baito japon, temporada esqui japon trabajo, turno noche yakin japon, rirekisho formato, portales empleo japon extranjeros"
+  title="Trabajar en Japón 2027: Sueldos y Sin Japonés | TeAyudoJapón"
+  description="Guía 2027 para trabajar en Japón: salario mínimo Tokio ¥1.280/h, rubros sin japonés, turno noche Yakin, Resort Baito, Rirekisho y simulador de ingresos."
+  keywords="trabajar en japon 2027, trabajos sin japones en japon, salario minimo tokio 1280, sueldos japon por hora, resort baito japon, temporada esqui japon trabajo, turno noche yakin japon, rirekisho formato, portales empleo japon extranjeros"
   canonicalPath="/trabajo"
   isGuide={true}
-  articleTitle="Trabajar en Japón 2026: Rubros, Sueldos, Resort Baito y Búsqueda de Empleo"
+  articleTitle="Trabajar en Japón 2027: Rubros, Sueldos, Resort Baito y Búsqueda de Empleo"
   datePublished="2026-02-01"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Trabajo en Japón', url: 'https://teayudojapon.com/trabajo' },
   ]}
 >
   <GuideHeader
-    badge="💼 Guía Pilar de Empleo en Japón · 2026"
+    badge="💼 Guía Pilar de Empleo en Japón · 2027"
     title="Trabajar en Japón: Rubros, Sueldos y Cómo Conseguir Empleo"
-    subtitle="Mapa real de oportunidades para hispanohablantes: trabajos sin japonés avanzado, rangos por hora en Tokio y provincias, temporada de esquí y hotelería (Resort Baito), fábricas turno noche (Yakin) y plataformas para conseguir tu primer puesto."
+    subtitle="Mapa real de oportunidades para hispanohablantes: trabajos sin japonés avanzado, rangos por hora en Tokio (mínimo ¥1,280/h) y provincias, temporada de esquí y hotelería (Resort Baito), fábricas turno noche (Yakin) y plataformas para conseguir tu primer puesto."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Panorama Laboral Rápido en Japón (2026)"
+      title="Panorama Laboral Rápido en Japón (2026–2027)"
       badge="TL;DR • Rubros y Pagos"
-      costoOficial="Baito Tokio: ~¥1,163–¥1,450/h · Yakin (+25%): ~¥1,560–¥1,900/h · Provincias: ~¥980–¥1,300/h"
-      fondosDemostrables="Baito/Fábrica pagan día 15 o 25 a mes vencido · Delivery independiente paga semanal"
+      costoOficial="Mínimo Tokio (oct. 2026): ¥1,280/h · Baito Tokio: ¥1,280–¥1,550/h · Yakin (+25%): ¥1,600–¥1,950/h"
+      fondosDemostrables="Promedio nacional MHLW: ¥1,177/h · Baito paga día 15 o 25 a mes vencido · Delivery paga semanal"
       tiempoTramite="Delivery: días tras tener banco y SIM · Baito/Fábrica: 1–3 semanas · Resort Baito: ~1 semana"
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Ministry of Health, Labour and Welfare (MHLW)"
@@ -162,19 +163,19 @@ const faqItems = [
           <text x="32" y="114" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Konbini / Cadena Comida (Tokio)</text>
           <rect x="290" y="98" width="440" height="22" rx="11" fill="#E2E8F0" />
           <rect x="290" y="98" width="165" height="22" rx="11" fill="#4A55A2" />
-          <text x="745" y="114" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#37408A">¥1,200 – ¥1,450/h (+ comida Makanai)</text>
+          <text x="745" y="114" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#37408A">¥1,280 – ¥1,550/h (+ comida Makanai)</text>
 
           <!-- Fila 3: Fábrica Día -->
           <text x="32" y="156" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Fábrica / Logística (Turno Día)</text>
           <rect x="290" y="140" width="440" height="22" rx="11" fill="#E2E8F0" />
           <rect x="290" y="140" width="185" height="22" rx="11" fill="#2563EB" />
-          <text x="745" y="156" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">¥1,250 – ¥1,500/h (japonés bajo)</text>
+          <text x="745" y="156" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">¥1,300 – ¥1,550/h (japonés bajo)</text>
 
           <!-- Fila 4: Fábrica Noche -->
           <text x="32" y="198" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Fábrica Turno Noche (Yakin +25%)</text>
           <rect x="290" y="182" width="440" height="22" rx="11" fill="#E2E8F0" />
           <rect x="290" y="182" width="245" height="22" rx="11" fill="#7C3AED" />
-          <text x="745" y="198" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">¥1,560 – ¥1,900/h (22:00 a 05:00)</text>
+          <text x="745" y="198" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">¥1,600 – ¥1,950/h (22:00 a 05:00)</text>
 
           <!-- Fila 5: Resort Baito -->
           <text x="32" y="240" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Resort Baito (Hotelería / Esquí)</text>
@@ -197,8 +198,15 @@ const faqItems = [
 
     <ContentSection>
       <h2>1. Rubros Principales para Trabajar en Japón (Incluyendo Opciones sin Japonés Avanzado)</h2>
+      <SourceBadge
+        type="experience"
+        note="Mapeo real de empleos más accesibles para hispanohablantes en Tokio y zonas turísticas"
+      />
       <p>
-        Muchos viajeros llegan pensando que sin JLPT N2 es imposible conseguir empleo formal o <em>baito</em>. La realidad es que Japón tiene escasez de mano de obra y existen cuatro grandes caminos donde trabajan la mayoría de los hispanohablantes, desde puestos sin japonés hasta trabajos en hotelería, montaña o enseñanza:
+        Sí es posible trabajar en Japón sin japonés avanzado: los cuatro rubros con mayor demanda para extranjeros son reparto independiente (Uber Eats), fábricas y logística con turno noche (<em>Yakin</em>), cocina o limpieza hotelera, y <em>Resort Baito</em> con vivienda y comida incluidas, además de clases de español o inglés.
+      </p>
+      <p>
+        Muchos viajeros llegan pensando que sin JLPT N2 es imposible conseguir empleo formal o <em>baito</em>. La realidad es que Japón tiene escasez de mano de obra y existen cuatro grandes caminos donde trabajan la mayoría de los hispanohablantes:
       </p>
 
       <h3>A. Baito en Konbini, Restaurantes, Cocina y Limpieza Hotelera</h3>
@@ -238,9 +246,15 @@ const faqItems = [
     </ContentSection>
 
     <ContentSection>
-      <h2>2. Rangos Salariales por Hora: Tokio vs. Provincias</h2>
+      <h2>2. Rangos Salariales por Hora: Tokio vs. Provincias (Mínimo 2026–2027)</h2>
+      <SourceBadge
+        type="official"
+        sourceName="MHLW Japón · Salarios Mínimos Regionales"
+        sourceUrl="https://www.mhlw.go.jp/english/"
+        verifiedDate="Vigente desde oct. 2026"
+      />
       <p>
-        El salario mínimo legal se actualiza cada octubre por prefectura. Tokio y Kanagawa encabezan el país, mientras que en prefecturas del norte o sur el sueldo nominal baja, aunque también cae muchísimo el costo de alquiler (podés simular tu ahorro real en la{' '}
+        Desde el <strong>1 de octubre de 2026</strong>, el salario mínimo legal en <strong>Tokio</strong> subió a <strong>¥1,280/h</strong> (Kanagawa ¥1,279/h y promedio nacional ponderado <strong>¥1,177/h</strong>). En prefecturas del norte o sur el sueldo nominal es menor, aunque también cae muchísimo el costo de alquiler (podés simular tu ahorro real en la{' '}
         <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de presupuesto por ciudad</a>).
       </p>
 
@@ -258,30 +272,30 @@ const faqItems = [
           <tbody>
             <tr>
               <td><strong>Konbini / Supermercado</strong></td>
-              <td>¥1,200 – ¥1,450/h</td>
-              <td>¥1,100 – ¥1,300/h</td>
-              <td>¥980 – ¥1,150/h</td>
+              <td>¥1,280 – ¥1,500/h</td>
+              <td>¥1,150 – ¥1,350/h</td>
+              <td>¥1,020 – ¥1,200/h</td>
               <td>N4 – N3</td>
             </tr>
             <tr>
               <td><strong>Cocina / Limpieza Hotel</strong></td>
-              <td>¥1,250 – ¥1,550/h</td>
-              <td>¥1,150 – ¥1,350/h</td>
-              <td>¥1,000 – ¥1,250/h</td>
+              <td>¥1,300 – ¥1,600/h</td>
+              <td>¥1,200 – ¥1,400/h</td>
+              <td>¥1,050 – ¥1,280/h</td>
               <td>N5 – N4 (o nulo)</td>
             </tr>
             <tr>
               <td><strong>Fábrica Turno Día</strong></td>
-              <td>¥1,250 – ¥1,500/h</td>
-              <td>¥1,150 – ¥1,400/h</td>
-              <td>¥1,050 – ¥1,300/h</td>
+              <td>¥1,300 – ¥1,550/h</td>
+              <td>¥1,200 – ¥1,420/h</td>
+              <td>¥1,080 – ¥1,320/h</td>
               <td>N5 / Nulo (Haken)</td>
             </tr>
             <tr>
               <td><strong>Fábrica Turno Noche (Yakin)</strong></td>
-              <td><strong>¥1,560 – ¥1,900/h</strong></td>
-              <td><strong>¥1,440 – ¥1,750/h</strong></td>
-              <td><strong>¥1,310 – ¥1,625/h</strong></td>
+              <td><strong>¥1,600 – ¥1,950/h</strong></td>
+              <td><strong>¥1,480 – ¥1,780/h</strong></td>
+              <td><strong>¥1,350 – ¥1,650/h</strong></td>
               <td>N5 / Nulo</td>
             </tr>
             <tr>
@@ -303,9 +317,9 @@ const faqItems = [
                 <strong>Reparto Independiente</strong><br />
                 <a href="/uber-eats-japon" class="text-xs font-bold text-emerald-700 underline hover:text-emerald-900">Ver guía Uber Eats →</a>
               </td>
-              <td><strong>¥1,200 – ¥2,200+/h</strong></td>
-              <td><strong>¥1,100 – ¥1,850/h</strong></td>
-              <td>¥1,000 – ¥1,500/h</td>
+              <td><strong>¥1,280 – ¥2,200+/h</strong></td>
+              <td><strong>¥1,150 – ¥1,850/h</strong></td>
+              <td>¥1,050 – ¥1,500/h</td>
               <td>Nulo (solo app)</td>
             </tr>
           </tbody>
@@ -387,6 +401,11 @@ const faqItems = [
 
     <ContentSection>
       <h2>4. Derechos Laborales Básicos y Vocabulario de Supervivencia</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Rōdō Kijunhō · MHLW Japón"
+        sourceUrl="https://www.mhlw.go.jp/english/"
+      />
       <p>
         La <strong>Ley de Normas Laborales de Japón (<em>Rodo Kijunho</em>)</strong> protege por igual a ciudadanos japoneses y a extranjeros con Working Holiday. No aceptes condiciones ilegales por miedo a perder el puesto:
       </p>
@@ -422,7 +441,7 @@ const faqItems = [
     <ContextualCta
       topic="Trabajo en Japón"
       title="¿Tenés dudas sobre cómo buscar trabajo, Resort Baito o tu Rirekisho?"
-      description="Si querés arrancar por reparto independiente en Uber Eats con alta 1 a 1 gratuita, pasate directo por nuestra guía dedicada en /uber-eats-japon; o escribime por WhatsApp si tenés consultas sobre baito, fábricas o Rirekisho."
+      description="Si querés arrancar por reparto independiente en Uber Eats con alta 1 a 1 gratuita, pasate directo por nuestra guía dedicada de Uber Eats en Japón; o escribime por WhatsApp si tenés consultas sobre baito, fábricas o Rirekisho."
       whatsappLabel="Consultar sobre trabajo por WhatsApp"
     />
 

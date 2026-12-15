@@ -11,10 +11,11 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 
 const faqItems = [
   {
-    question: '¿Cuánto cuesta vivir por mes en Tokio en 2026 sin pasar hambre ni vivir encerrado?',
+    question: '¿Cuánto cuesta vivir por mes en Tokio en 2027 sin pasar hambre ni vivir encerrado?',
     answer:
       'Con un estilo de vida equilibrado en barrios accesibles como Adachi-ku, Edogawa o Suginami (sharehouse cómoda, cocinando la mayor parte de la semana con compras en Gyomu Super/OK Store, seguro NHI, línea móvil y salidas moderadas) gastás alrededor de ¥155,000 a ¥175,000 por mes. Si aplicás modo ahorro estricto podés bajar a ¥110,000–¥120,000.',
   },
@@ -47,28 +48,28 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Presupuesto, Costo de Vida y Ahorro en Japón 2026 | Te Ayudo Japón"
-  description="Presupuestos desglosados en 3 perfiles (Ahorro estricto, Equilibrado Tokio, Regional Osaka/Fukuoka), precios reales de supermercado (Gyomu Super, OK Store, Hangaku), apps de ahorro, remesas Wise/Revolut y conexión con impuestos."
-  keywords="costo de vida japon 2026, presupuesto mensual tokio, precios supermercado japon gyomu super ok store, hangaku 50 off, wise revolut japon, ahorrar dinero working holiday japon"
+  title="Cuánto Dinero Llevar a Japón 2027 y Costos | TeAyudoJapón"
+  description="Calculá cuánto dinero llevar a Japón en 2027: colchón de aterrizaje, costo de vida real en Tokio vs. Osaka, súper Hangaku, Wise/Revolut y ahorro real."
+  keywords="cuanto dinero llevar a japon 2027, costo de vida japon 2027, presupuesto mensual tokio, precios supermercado japon gyomu super ok store, hangaku 50 off, wise revolut japon, ahorrar dinero working holiday japon"
   canonicalPath="/presupuesto"
   isGuide={true}
-  articleTitle="Presupuesto, Costo de Vida y Ahorro en Japón 2026"
+  articleTitle="Presupuesto, Costo de Vida y Ahorro en Japón 2027"
   datePublished="2026-02-01"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Presupuesto y Ahorro en Japón', url: 'https://teayudojapon.com/presupuesto' },
   ]}
 >
   <GuideHeader
-    badge="💴 Finanzas Personales • Costo de Vida Real"
+    badge="💴 Finanzas Personales • Costo de Vida 2027"
     title="Presupuesto y Ahorro en Japón"
     subtitle="Presupuestos reales en 3 perfiles (Ahorro estricto, Equilibrado en Tokio y Ciudades Regionales), tabla de precios de supermercado en Gyomu Super y OK Store, stickers Hangaku, remesas con Wise/Revolut y cómo blindarte contra el Juminzei."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha de Costo de Vida Mensual en Japón (2026)"
+      title="Ficha de Costo de Vida Mensual en Japón (2027)"
       badge="TL;DR • 3 Perfiles Reales"
       costoOficial="Ahorro estricto: ~¥115,000 · Equilibrado Tokio: ~¥168,000 · Osaka/Fukuoka: ~¥130,000"
       fondosDemostrables="Colchón Día 1 (Sharehouse + mes 1): ¥200,000–¥260,000 · +10% reserva Juminzei"
@@ -166,7 +167,14 @@ const faqItems = [
     </figure>
 
     <ContentSection>
-      <h2>1. Costo de Entrada y Presupuestos Mensuales en 3 Perfiles Reales</h2>
+      <h2>1. ¿Cuánta plata necesito para ir a Japón en 2027? Costo de entrada y perfiles mensuales</h2>
+      <SourceBadge
+        type="experience"
+        note="Presupuestos reales relevados por el equipo en Tokio — ajustá según tu estilo de vida"
+      />
+      <p>
+        Para aterrizar tranquilo en Japón en 2027 necesitás entre <strong>¥180,000 y ¥250,000 (~USD 1,200–1,670) disponibles</strong> al llegar (sumando ingreso a sharehouse, primer mes de comida/transporte/SIM y kit inicial), además de tu pasaje. Mes a mes en Tokio vivís cómodo con <strong>¥155,000–¥175,000</strong> (o ~¥115,000 en ahorro estricto).
+      </p>
       <p>
         Antes de mirar el gasto mensual, acordate del escalón inicial que analizamos en detalle en la{' '}
         <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de alojamiento estratégico</a>: entrar a una sharehouse cuesta alrededor de <strong>¥85,000–¥100,000</strong> llave en mano, mientras que un departamento privado tradicional supera los <strong>¥420,000+</strong> entre <em>Shikikin</em>, <em>Reikin</em>, garante y muebles.
@@ -313,7 +321,7 @@ const faqItems = [
         <p>
           Combiná las ofertas nocturnas <em>waribiki</em> del súper con el hack de <strong>Utahiroba con comida propia (mochikomi)</strong>, el combo de pasta + Drink Bar de <strong>Saizeriya por ~¥600</strong>, sushi en Sushiro y las bebidas de recuperación del konbini en nuestra{' '}
           <a href="/vida-barata-japon" class="font-bold underline hover:text-primary">
-            Guía Callejera de Vida Barata en Japón (/vida-barata-japon) →
+            Guía Callejera de Vida Barata en Japón →
           </a>. Para reducir todavía más tus costos fijos, revisá también{' '}
           <a href="/alojamiento-sharehouse-japon" class="font-bold underline hover:text-primary">Alojamiento y Sharehouses</a>,{' '}
           <a href="/internet-chip-japon" class="font-bold underline hover:text-primary">planes móviles 070/080/090 económicos</a> y{' '}
@@ -409,7 +417,7 @@ const faqItems = [
         <p>
           Combiná las ofertas nocturnas <em>waribiki</em> del súper con el hack de <strong>Utahiroba con comida propia (mochikomi)</strong>, el combo de pasta + Drink Bar de <strong>Saizeriya por ~¥600</strong>, sushi en Sushiro y las bebidas de recuperación del konbini en nuestra{' '}
           <a href="/vida-barata-japon" class="font-bold underline hover:text-primary">
-            Guía Callejera de Vida Barata en Japón (/vida-barata-japon) →
+            Guía Callejera de Vida Barata en Japón →
           </a>. Para reducir todavía más tus costos fijos, revisá también{' '}
           <a href="/alojamiento-sharehouse-japon" class="font-bold underline hover:text-primary">Alojamiento y Sharehouses</a>,{' '}
           <a href="/internet-chip-japon" class="font-bold underline hover:text-primary">planes móviles 070/080/090 económicos</a> y{' '}
@@ -435,7 +443,7 @@ const faqItems = [
         <p>
           Para calcular exactamente cuánto vas a pagar de <strong>20.42% vs. escala residente</strong>, cómo deducir gastos de bicicleta/celular en el <em>Kakutei Shinkoku</em> si hacés delivery, la regla del <strong>1 de enero</strong> antes de irte y cómo recibir arroz y carne "gratis" con <strong>Furusato Nozei</strong> en el Año 2, leé nuestra{' '}
           <a href="/impuestos" class="font-bold underline hover:text-primary">
-            Guía Completa de Impuestos, Pensión y Finanzas en Japón (/impuestos) →
+            Guía Completa de Impuestos, Pensión y Finanzas en Japón →
           </a>
         </p>
       </CalloutBox>

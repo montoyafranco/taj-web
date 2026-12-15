@@ -10,6 +10,7 @@ import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 
 const faqItems = [
   {
@@ -41,14 +42,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Nuevo Tax-Free en Japón (2026–2027): Reembolso en Aeropuerto y Dónde Comprar Barato | TeAyudoJapón"
-  description="Guía actualizada sobre el nuevo sistema Tax-Free en Japón vigente desde el 1 de noviembre de 2026: reembolso del 10% al salir, trámite antes de despachar valijas, por qué Working Holiday no califica y mejores tiendas baratas."
-  keywords="tax free japon 2026 2027, reforma tax free japon noviembre 2026, reembolso aeropuerto japon, tax free working holiday japon, don quijote bic camera second street japon"
+  title="Nuevo Tax-Free en Japón 2027: Reembolso | TeAyudoJapón"
+  description="Reforma Tax-Free Japón vigente desde nov. 2026: reembolso del 10% en aeropuerto antes de despachar, por qué Working Holiday no aplica y tiendas baratas."
+  keywords="tax free japon 2027, reforma tax free japon noviembre 2026, reembolso aeropuerto japon, tax free working holiday japon, don quijote bic camera second street japon"
   canonicalPath="/tax-free-compras-japon"
   isGuide={true}
   articleTitle="Nuevo Tax-Free en Japón (2026–2027): Reembolso en Aeropuerto y Dónde Comprar Barato"
   datePublished="2026-12-11"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Tax-Free y Compras en Japón', url: 'https://teayudojapon.com/tax-free-compras-japon' },
@@ -94,6 +95,11 @@ const faqItems = [
 
     <ContentSection id="reforma-noviembre-2026">
       <h2>1. Qué cambió con la reforma Tax-Free de noviembre de 2026</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Japan Tourism Agency (JTA) · Reforma Nov 2026"
+        sourceUrl="https://www.mlit.go.jp/kankocho/tax-free/index_en.html"
+      />
       <p>
         Durante años, comprar sin impuestos en Japón significaba pagar el precio neto en la caja del local y caminar por Tokio cargando bolsas transparentes selladas que no podías abrir hasta llegar a tu país. Desde el <strong>1 de noviembre de 2026</strong>, el gobierno japonés reemplazó ese sistema por un esquema de <strong>reembolso en salida (Airport Refund)</strong> para frenar la reventa ilegal dentro del país.
       </p>
@@ -201,7 +207,7 @@ const faqItems = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
         <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-2">
+          <span class="inline-flex items-center w-fit text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-2">
             24h / Todo en uno
           </span>
           <h3 class="!mt-0 !mb-2">Don Quijote (Donki)</h3>
@@ -211,7 +217,7 @@ const faqItems = [
         </article>
 
         <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-primary-dark mb-2">
+          <span class="inline-flex items-center w-fit text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-primary-dark mb-2">
             Electrónica y Cámaras
           </span>
           <h3 class="!mt-0 !mb-2">Bic Camera y Yodobashi Camera</h3>
@@ -221,7 +227,7 @@ const faqItems = [
         </article>
 
         <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 mb-2">
+          <span class="inline-flex items-center w-fit text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 mb-2">
             Farmacia y Skincare
           </span>
           <h3 class="!mt-0 !mb-2">Matsumoto Kiyoshi y Sundrug</h3>
@@ -231,7 +237,7 @@ const faqItems = [
         </article>
 
         <article class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5">
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-2">
+          <span class="inline-flex items-center w-fit text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-2">
             Segunda Mano Impecable
           </span>
           <h3 class="!mt-0 !mb-2">2nd STREET y Book Off Super Bazaar</h3>

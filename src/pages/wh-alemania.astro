@@ -10,6 +10,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -66,14 +67,14 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
 ---
 
 <BaseLayout
-  title="Working Holiday Alemania desde Japón 2026: La Biblia Completa | Te Ayudo Japón"
-  description="Guía definitiva en español para aplicar a la Visa Working Holiday Alemania desde Tokio u Osaka con Zairyu Card: turnos RK-Termin, fondos en bancos japoneses (Tsūchō), seguro Mawista/HanseMerkur, Letterpack Plus y primeros pasos en Alemania."
-  keywords="working holiday alemania desde japon, visa alemania desde tokio, rk-termin alemania japon, mawista hansemerkur wh alemania, yucho bank fondos visa alemania, encadenar working holiday"
+  title="Working Holiday Alemania 2027 desde Japón | TeAyudoJapón"
+  description="Cómo aplicar a la WH Alemania 2027 desde Tokio u Osaka (o sedes rápidas en Europa): turnos RK-Termin, salario €14,60/h, Minijob €633 y límite 6 meses AR."
+  keywords="working holiday alemania desde japon 2027, visa alemania desde tokio, rk-termin alemania japon, mawista hansemerkur wh alemania, yucho bank fondos visa alemania, encadenar working holiday, salario minimo alemania 2027 14.60 minijob 633"
   canonicalPath="/wh-alemania"
   isGuide={true}
-  articleTitle="Working Holiday Alemania desde Japón 2026: La Biblia Completa"
+  articleTitle="Working Holiday Alemania 2027 desde Japón: Guía Completa"
   datePublished="2026-02-01"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Alemania desde Japón', url: 'https://teayudojapon.com/wh-alemania' },
@@ -87,23 +88,30 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
       <FlagIcon code="jp" size="sm" />
       <span aria-hidden="true">→</span>
       <FlagIcon code="de" size="sm" />
-      <span>• La Biblia del Encadenamiento 2026</span>
+      <span>• La Biblia del Encadenamiento 2027</span>
     </Fragment>
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Técnica: Visa WH Alemania desde Japón"
+      title="Ficha Técnica: Visa WH Alemania desde Japón (2027)"
       badge="TL;DR • Encadenamiento Tokio → Berlín"
-      costoOficial="€75 en efectivo (pagaderos en ¥ en ventanilla, ~¥12,000–¥13,500) + ¥600 Letterpack Plus"
-      fondosDemostrables="€2,000 con pasaje de salida (~¥370,000+ recomendados) o ~€3,000–€3,500 sin pasaje"
-      tiempoTramite="1 a 2 semanas tras la cita (caza de turno 4–8 semanas antes)"
+      specs={[
+        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
+        { icon: '🗓️', label: 'Duración', value: '12 meses (AR: máx. 6 meses totales de trabajo; CL/UY: 6 meses/empleador)' },
+        { icon: '🎟️', label: 'Cupos anuales', value: 'Sin cupo numérico fijo en convenios AR, CL y UY (sujeto a turno)' },
+        { icon: '💴', label: 'Costo de visa', value: '€75 pagaderos en ¥ en efectivo (~¥12,000–¥13,500) + ¥600 Letterpack' },
+        { icon: '🏦', label: 'Solvencia requerida', value: '€2,000 con pasaje de salida (~¥370,000+) o ~€3,000–€3,500 sin salida' },
+        { icon: '🏥', label: 'Seguro obligatorio', value: 'Internacional 12 meses (€30k+, repatriación y maternidad; NHI NO sirve)' },
+        { icon: '🌍', label: '¿Desde el exterior?', value: 'Sí, desde Japón con Zairyu Card vigente (o sedes europeas según país)' },
+        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada de Alemania en Tokio / Consulado en Osaka-Kobe' },
+      ]}
       ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Embajada de Alemania en Japón"
+      fuenteOficial="Embajada de Alemania en Japón (diplo.de)"
       fuenteOficialUrl="https://japan.diplo.de/ja-en"
     >
       <p>
-        <strong>Requisito excluyente:</strong> Tenés que contar con <strong>Zairyu Card vigente</strong> y domicilio registrado en Japón. No aplica para ingresos con visa de turista.
+        <strong>Novedad enero 2027 en Alemania:</strong> El salario mínimo legal sube de €13,90 a <strong>€14,60/hora</strong> y el tope de <strong>Minijob</strong> libre de cargas pasa de €603 a <strong>€633/mes</strong>. Requisito excluyente en Japón: tener <strong>Zairyu Card vigente</strong> (no aplica con sello de turista).
       </p>
     </QuickSummaryCard>
 
@@ -223,7 +231,15 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
     </div>
 
     <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>1. Elegibilidad y la Trampa de la Jurisdicción Consular</h2>
+      <h2>1. Elegibilidad, Jurisdicción Consular y Reglas de Trabajo 2027</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Auswärtiges Amt / Misiones Alemanas en Japón"
+        sourceUrl="https://japan.diplo.de/ja-en"
+      />
+      <p>
+        Podés tramitar la Working Holiday Alemania 2027 desde Tokio u Osaka si tenés entre <strong>18 y 30 años inclusive</strong>, pasaporte elegible (Argentina, Chile, Uruguay, etc.) y <strong>Zairyu Card vigente</strong> con domicilio registrado en Japón. No aplica para ingresos como turista.
+      </p>
       <p>
         La regla general de la ley migratoria alemana es que las visas nacionales (categoría D, como la Working Holiday) se solicitan en la misión diplomática correspondiente a tu <strong>lugar de residencia habitual</strong>. Como residente legal en Japón con <strong>Zairyu Card</strong>, Japón es tu domicilio legal y tenés derecho a tramitarla acá.
       </p>
@@ -413,6 +429,10 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
       <h2 class="text-2xl sm:text-[1.75rem] font-extrabold text-ink leading-tight mb-4 pb-3 border-b-2 border-amber-200/80">
         El Hack de las Embajadas Rápidas en Europa (Mi Experiencia en Grecia y Top 4 Sedes Alternativas)
       </h2>
+      <SourceBadge
+        type="experience"
+        note="Relato personal de Agus en ruta — los plazos consulares pueden variar según la carga de cada sede"
+      />
 
       <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
         Si ya estás viajando o fuera de tu país —y tu nacionalidad permite aplicar desde el exterior, como ocurre con el convenio de <strong>Argentina</strong>— no hace falta quedarte meses frenado esperando turnos saturados en embajadas grandes como <strong>Madrid, Tokio u Osaka</strong>. Si tu hoja de ruta te permite cruzar por Europa, presentar tu carpeta en una sede alemana con menor demanda puede destrabarte la visa en cuestión de días y ahorrarte semanas de espera.
@@ -525,7 +545,7 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
             <tr>
               <th>Escenario de Viaje</th>
               <th>Mínimo Exigido (EUR)</th>
-              <th>Margen Seguro en Yenes (2026)</th>
+              <th>Margen Seguro en Yenes (2027)</th>
             </tr>
           </thead>
           <tbody>
@@ -717,7 +737,7 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
     <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
       <h2>6. Primeros Pasos al Llegar a Alemania (Primeros 14 Días)</h2>
       <p>
-        Una vez que cerrás tus cosas en Japón (<a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">recordá hacer el Tenshutsu en tu municipio</a> y revisar tu <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">cierre fiscal y pensión en /impuestos</a>) y aterrizás en Berlín, Múnich, Hamburgo o Frankfurt, estas son las 4 prioridades de tus primeras dos semanas:
+        Una vez que cerrás tus cosas en Japón (<a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">recordá hacer el Tenshutsu en tu municipio</a> y revisar tu <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">cierre fiscal, Juminzei y pensión</a>; también podés consultar la <a href="/irse-de-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía completa de salida definitiva de Japón</a>) y aterrizás en Berlín, Múnich, Hamburgo o Frankfurt, estas son las 4 prioridades de tus primeras dos semanas:
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
@@ -752,9 +772,15 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
     </ContentSection>
 
     <ContentSection id="trabajo-alemania-numeros" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>7. Números Reales de Trabajo en Alemania: el Techo de 40 Horas, Minijobs y Ciudad vs. Housekeeping</h2>
+      <h2>7. Números Reales de Trabajo en Alemania 2027: Techo de 40 Horas, Minijobs y Ciudad vs. Housekeeping</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Normativa Laboral Alemania (Mindestlohn & Minijob 2027)"
+        sourceUrl="https://www.bmas.de/EN/Home/home.html"
+        verifiedDate="Vigente desde 1 ene. 2027"
+      />
       <p>
-        Antes de armar tu presupuesto o aceptar la primera oferta laboral que te aparezca, conviene entender cómo funciona el mercado alemán en la calle. Alemania no es un destino para "hacer 60 horas semanales y juntar fortuna en 3 meses" —y si venís con <strong>pasaporte argentino</strong> (con un límite de <strong>6 meses totales de trabajo en el año</strong>), acertar con el formato y la ciudad hace toda la diferencia entre ahorrar bien o sentir que quemaste tus meses habilitados.
+        Desde el <strong>1 de enero de 2027</strong>, el salario mínimo legal en Alemania sube a <strong>€14,60/hora</strong> (frente a €13,90 en 2026) y el tope de <strong>Minijob</strong> libre de cargas pasa a <strong>€633/mes</strong> (antes €603). Con contratos estándar de 35–40 h semanales y el límite de 6 meses totales para argentinos, elegir formato y ciudad define cuánto ahorrás.
       </p>
 
       <h3>El techo estricto de las 40 horas semanales (Stechuhr y Arbeitszeitgesetz)</h3>
@@ -764,9 +790,9 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">€13,90 / hora</div>
+          <div class="text-lg sm:text-xl font-extrabold text-ink">€14,60 / hora</div>
           <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Salario mínimo legal (sube a <strong>€14,60/h en 2027</strong>)
+            Salario mínimo legal desde enero 2027 (antes €13,90 en 2026)
           </div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
@@ -776,15 +802,15 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
           </div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">€2.250–€2.400</div>
+          <div class="text-lg sm:text-xl font-extrabold text-ink">€2.350–€2.530</div>
           <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Bruto mensual orientativo (38–40 h semanales)
+            Bruto mensual orientativo 2027 (38–40 h semanales)
           </div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">~€1.550–€1.700</div>
+          <div class="text-lg sm:text-xl font-extrabold text-ink">~€1.620–€1.780</div>
           <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Neto mensual estimado (según clase fiscal)
+            Neto mensual estimado 2027 (según clase fiscal)
           </div>
         </div>
       </div>
@@ -795,7 +821,7 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
       </p>
       <ul class="check-list">
         <li>
-          <strong>Tope de €603/mes (sube a €633/mes en 2027):</strong> ese ingreso mensual queda <strong>libre de cargas sociales e impuesto a la renta</strong> para el empleado (lo cobrás limpio en cuenta).
+          <strong>Tope de €633/mes desde enero 2027 (antes €603 en 2026):</strong> ese ingreso mensual queda <strong>libre de cargas sociales e impuesto a la renta</strong> para el empleado (lo cobrás limpio en cuenta).
         </li>
         <li>
           <strong>Regla de horas obligatoria:</strong> la suma de horas entre tu trabajo principal y el Minijob debe <strong>respetar siempre el límite legal máximo semanal</strong> de la <em>Arbeitszeitgesetz</em> (y conviene avisar a tu empleador principal si el contrato lo requiere).

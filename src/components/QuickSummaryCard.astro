@@ -1,10 +1,17 @@
 ---
+export interface SpecItem {
+  label: string;
+  value: string;
+  icon?: string;
+}
+
 export interface Props {
   title?: string;
   badge?: string;
   costoOficial?: string;
   fondosDemostrables?: string;
   tiempoTramite?: string;
+  specs?: SpecItem[];
   ultimaVerificacion?: string;
   fuenteOficial?: string;
   fuenteOficialUrl?: string;
@@ -17,6 +24,7 @@ const {
   costoOficial,
   fondosDemostrables,
   tiempoTramite,
+  specs = [],
   ultimaVerificacion,
   fuenteOficial,
   fuenteOficialUrl,
@@ -26,6 +34,7 @@ const {
 const hasCosto = Boolean(costoOficial) || Astro.slots.has('costo');
 const hasFondos = Boolean(fondosDemostrables) || Astro.slots.has('fondos');
 const hasTiempo = Boolean(tiempoTramite) || Astro.slots.has('tiempo');
+const hasSpecs = specs && specs.length > 0;
 const hasVerificacion = Boolean(ultimaVerificacion) || Astro.slots.has('verificacion');
 const hasFuente = Boolean(fuenteOficial) || Astro.slots.has('fuente');
 const hasDefault = Astro.slots.has('default');
@@ -41,14 +50,28 @@ const hasDefault = Astro.slots.has('default');
 >
   <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
     <div>
-      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
+      <span class="inline-flex items-center w-fit text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
         {badge}
       </span>
       <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">{title}</h3>
     </div>
   </div>
 
-  {(hasCosto || hasFondos || hasTiempo) && (
+  {hasSpecs ? (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {specs.map((spec) => (
+        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-3.5 sm:p-4 min-w-0">
+          <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
+            {spec.icon && <span aria-hidden="true">{spec.icon}</span>}
+            <span>{spec.label}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-ink leading-snug break-words">
+            {spec.value}
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : (hasCosto || hasFondos || hasTiempo) && (
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       {hasCosto && (
         <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">

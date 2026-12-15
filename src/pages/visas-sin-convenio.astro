@@ -10,6 +10,7 @@ import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
@@ -47,14 +48,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Visas para Japón sin Convenio Working Holiday (Colombia, México, Perú, Ecuador) | Te Ayudo Japón"
-  description="¿Tu país no tiene Working Holiday con Japón? Alternativas legales reales para Colombia, México, Perú, Ecuador, Bolivia y Venezuela: Visa de Estudiante (tope 28h), Trabajo, Tokutei Ginou y Nómada Digital."
-  keywords="vivir en japon sin working holiday, visa japon colombia mexico peru ecuador, visa estudiante japon 28 horas shikakugai katsudo, tokutei ginou ssw japon, visa nomada digital japon"
+  title="Visas para Japón sin Working Holiday (2027) | TeAyudoJapón"
+  description="Alternativas legales para México, Colombia, Perú, Ecuador y Venezuela en 2027: visa de estudiante (28 h/sem), trabajo profesional, Tokutei Ginou y nómada."
+  keywords="vivir en japon sin working holiday 2027, visa japon colombia mexico peru ecuador, visa estudiante japon 28 horas shikakugai katsudo, tokutei ginou ssw japon, visa nomada digital japon"
   canonicalPath="/visas-sin-convenio"
   isGuide={true}
-  articleTitle="Visas para Japón sin Convenio Working Holiday: Alternativas Legales Reales"
+  articleTitle="Visas para Japón sin Convenio Working Holiday (2027): Alternativas Legales Reales"
   datePublished="2026-12-11"
-  dateModified="2026-12-11"
+  dateModified="2026-12-15"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Visas sin Convenio WHV', url: 'https://teayudojapon.com/visas-sin-convenio' },
@@ -72,17 +73,24 @@ const faqItems = [
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Técnica: Vivir en Japón sin Convenio WHV"
+      title="Ficha Técnica: Vivir en Japón sin Convenio WHV (2027)"
       badge="TL;DR • Rutas Legales Reales"
-      costoOficial="Varía según visa y COE (escuela / empleador / tasa consular)"
-      fondosDemostrables="Estudiante: ~¥1.5M–¥2M/año · Nómada Digital: ingreso ≥ ¥10.000.000/año"
-      tiempoTramite="COE estudiante/trabajo: 1 a 3 meses antes del viaje"
+      specs={[
+        { icon: '🛂', label: 'Convenios activos', value: 'Solo Argentina, Chile, España, Uruguay y Panamá en español' },
+        { icon: '🎓', label: 'Visa Estudiante', value: 'Tope legal de 28 h/sem con permiso Shikakugai Katsudō' },
+        { icon: '💼', label: 'Trabajo / SSW', value: 'Tiempo completo con contrato y COE (universitario o Tokutei Ginou)' },
+        { icon: '💻', label: 'Nómada Digital', value: '6 meses remoto · Ingresos ≥ ¥10M/año y seguro privado' },
+        { icon: '🏦', label: 'Solvencia Estudiante', value: 'Aprox. ¥1.5M–¥2M/año entre matrícula y manutención' },
+        { icon: '⏱️', label: 'Plazo de COE', value: '1 a 3 meses antes del viaje (escuela o empleador)' },
+        { icon: '🪪', label: 'Doble nacionalidad', value: 'Aplica solo si residís y cumplís reglas de esa embajada' },
+        { icon: '🏛️', label: 'Fuente oficial', value: 'ISA Japón & MOFA (verificado dic. 2026)' },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Immigration Services Agency of Japan (ISA)"
       fuenteOficialUrl="https://www.moj.go.jp/isa/?hl=en"
     >
       <p>
-        <strong>Realidad directa:</strong> Pasaportes de Ecuador, Colombia, México, Perú, Bolivia, Venezuela o Centroamérica (salvo Panamá) <strong>no tienen acuerdo Working Holiday con Japón</strong>. No existe truco para esquivarlo salvo contar con doble ciudadanía de un país con convenio o usar una de las 4 visas regulares de abajo.
+        <strong>Realidad directa:</strong> Pasaportes de Ecuador, Colombia, México, Perú, Bolivia, Venezuela o Centroamérica (salvo Panamá) <strong>no tienen acuerdo Working Holiday con Japón</strong> a diciembre de 2026. No existe truco para esquivarlo salvo contar con doble ciudadanía de un país con convenio o usar una de las 4 visas regulares de abajo.
       </p>
     </QuickSummaryCard>
 
@@ -96,8 +104,14 @@ const faqItems = [
 
     <ContentSection>
       <h2>1. ¿Por Qué No Existe Working Holiday y Qué Pasa con la Doble Nacionalidad?</h2>
+      <SourceBadge
+        type="official"
+        sourceName="MOFA Japón · Working Holiday Programmes"
+        sourceUrl="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html"
+      />
       <p>
-        La visa Working Holiday depende exclusivamente de tratados bilaterales firmados entre el Ministerio de Asuntos Exteriores de Japón (MOFA) y cada país. En Hispanoamérica, únicamente tienen acuerdo vigente <strong>Argentina, Chile, España, Uruguay y Panamá</strong> (además de <strong>Brasil</strong> en Sudamérica).
+        La visa Working Holiday depende exclusivamente de tratados bilaterales firmados entre el Ministerio de Asuntos Exteriores de Japón (MOFA) y cada país. En el mundo hispanohablante (España y Latinoamérica), a diciembre de 2026 únicamente tienen acuerdo vigente <strong>Argentina, Chile, España, Uruguay y Panamá</strong> (además de <strong>Brasil</strong> en Sudamérica); consultá el detalle en la{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>.
       </p>
       <ul class="check-list">
         <li><strong>Pasaportes sin convenio WHV:</strong> Colombia, México, Perú, Ecuador, Bolivia, Paraguay, Venezuela, Costa Rica, República Dominicana, Guatemala, El Salvador, Honduras y Nicaragua no pueden postular a Working Holiday Japón con ese pasaporte.</li>
@@ -198,23 +212,35 @@ const faqItems = [
 
     <ContentSection>
       <h2>5. Tips de Trinchera al Aterrizar en Japón (Si Vas con Zairyu Card)</h2>
+      <SourceBadge
+        type="experience"
+        note="Consejos reales de vida en Tokio para residentes con Zairyu Card"
+      />
       <p>
         Si viajás con Visa de Estudiante, Trabajo o <em>Tokutei Ginou</em> (todas otorgan Zairyu Card de residente), en cuanto aterrizás aplican exactamente los mismos trucos cotidianos para cuidar cada yen:
       </p>
       <ul class="check-list">
         <li>
           <strong>Kuyakusho en 14 días, NHI y Yucho Bank:</strong> Empadronate en el municipio, anotate en el Seguro Nacional de Salud (NHI al 30%), tramitá la exención de <em>Nenkin</em> si sos estudiante y abrí cuenta en <strong>Yucho Bank</strong>. Ver{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Trámites Día 1 a 14 →</a>
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">hoja de ruta de Primeros Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Vivienda sin garante ni key money:</strong> Reservá tu primer cuarto revisando nuestra{' '}
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de Alojamiento y Sharehouses en Japón</a>.
         </li>
         <li>
           <strong>Koban y NHK:</strong> Llevá tu Zairyu Card siempre encima (si se pierde, denunciá en la <strong>Koban</strong>). Si llegan cobradores de NHK a tu puerta, decí <strong>&quot;TV arimasen&quot;</strong> y no firmes nada.
         </li>
         <li>
-          <strong>Himawari, Gyomu Super, Hangaku y Jimoty ¥0:</strong> Buscá atención médica en tu idioma en <strong>Himawari</strong> (<a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">/salud</a>), ahorrá comprando en <strong>Gyomu Super</strong> con stickers <strong>Hangaku</strong> (50% off al cierre) y amueblá tu cuarto gratis con <strong>Jimoty</strong> (<a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">/presupuesto</a>).
+          <strong>Himawari, Gyomu Super, Hangaku y Jimoty ¥0:</strong> Buscá atención médica en tu idioma en <strong>Himawari</strong> (explicado en nuestra{' '}
+          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de Salud y NHI</a>), ahorrá comprando en <strong>Gyomu Super</strong> con stickers <strong>Hangaku</strong> (50% off al cierre), amueblá tu cuarto gratis con <strong>Jimoty</strong> y armá tus números en la{' '}
+          <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de presupuesto y colchón para aterrizar</a>.
         </li>
         <li>
-          <strong>Trabajo legal dentro de tus límites:</strong> Con permiso <em>Shikakugai Katsudō</em> (máx. 28 h/semana en estudiante) podés complementar tus estudios haciendo delivery en <strong>Uber Eats</strong> (<a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">/uber-eats-japon</a>) y revisar tus impuestos anuales en{' '}
-          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">/impuestos</a>.
+          <strong>Trabajo legal dentro de tus límites:</strong> Con permiso <em>Shikakugai Katsudō</em> (máx. 28 h/semana en estudiante) podés complementar tus estudios haciendo delivery en{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a>, simular tus 28 h en el{' '}
+          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">simulador de ingresos de Trabajo en Japón</a> y revisar tus impuestos anuales en la{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de Impuestos y Pensión</a>.
         </li>
       </ul>
     </ContentSection>

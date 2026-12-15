@@ -34,7 +34,7 @@ const SITE_URL = 'https://teayudojapon.com';
 const {
   title,
   description = 'Vivir en Japón no tiene por qué ser difícil. Guías técnicas sobre visas, trabajo y trámites sin sobreprecios.',
-  keywords = 'vivir en japón, working holiday japón, latinos en japón, guía japón español, alquiler tokio, uber eats japón, adachi-ku',
+  keywords = 'vivir en japón, working holiday japón 2027, hispanohablantes en japón, guía japón español, alquiler tokio, uber eats japón, adachi-ku',
   ogTitle = title,
   ogDescription = description,
   ogImage = '/og-image.png',
@@ -45,7 +45,7 @@ const {
   noindex = false,
   articleTitle = title,
   datePublished = '2026-02-01',
-  dateModified = '2026-12-11',
+  dateModified = '2026-12-15',
   breadcrumbs,
   showReadingProgress = isGuide,
   extraJsonLd,
@@ -92,15 +92,16 @@ const buildAutoBreadcrumbs = (path: string, fallbackTitle: string): BreadcrumbIt
   segments.forEach((segment, idx) => {
     accPath += `/${segment}`;
     const isLast = idx === segments.length - 1;
+    const resolvedPath = accPath === '/working-holiday' ? '/working-holiday-japon' : accPath;
     const label =
-      ROUTE_LABELS[accPath] ??
+      ROUTE_LABELS[resolvedPath] ??
       (isLast
         ? cleanPageLabel(fallbackTitle) || segment
         : segment.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
 
     items.push({
       name: label,
-      url: `${SITE_URL}${accPath}`,
+      url: `${SITE_URL}${resolvedPath}`,
     });
   });
 
@@ -227,7 +228,11 @@ const serializeJsonLd = (data: Record<string, unknown>) => JSON.stringify(data).
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Te Ayudo Japón" />
-    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="es_AR" />
+    <meta property="og:locale:alternate" content="es_CL" />
+    <meta property="og:locale:alternate" content="es_MX" />
+    <meta property="og:locale:alternate" content="es_UY" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
