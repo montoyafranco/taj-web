@@ -1,0 +1,253 @@
+---
+import type { GuideWayfindingContext } from '../data/journey';
+
+export interface Props {
+  context: GuideWayfindingContext;
+}
+
+const { context } = Astro.props;
+const { guide, stage, starGuides } = context;
+
+const showHospedaje = guide.slug === '/trabajo' || guide.slug === '/uber-eats-japon' || guide.slug === '/impuestos';
+const promoGuide = showHospedaje ? starGuides.hospedaje : starGuides.trabajo;
+const promoEyebrow = showHospedaje ? 'Columna vertebral · Hospedaje' : 'Columna vertebral · Trabajo';
+const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Trabajo →';
+---
+
+<aside
+  data-guide-desktop-toc
+  aria-label="Índice y navegación de la guía"
+  class="hidden lg:block sticky top-24 space-y-4 pb-8"
+>
+  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-ink">
+        En esta guía
+      </span>
+      <span class="text-[11px] font-bold text-primary bg-rose-50 px-2 py-0.5 rounded-full">
+        Etapa {stage.id}/5
+      </span>
+    </div>
+
+    <ol
+      data-desktop-toc-list
+      class="space-y-1 list-none p-0 m-0 max-h-[55vh] overflow-y-auto pr-1 text-[13px]"
+    ></ol>
+  </div>
+
+  <!-- Mini-tarjeta contextual a Trabajo o Hospedaje -->
+  <a
+    href={promoGuide.slug}
+    class="group block rounded-2xl bg-ink text-white p-5 shadow-sm border border-slate-800 hover:border-primary/70 transition-all"
+  >
+    <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mb-1.5">
+      {promoEyebrow}
+    </span>
+    <p class="text-sm font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1.5">
+      {promoGuide.icon} {promoGuide.shortTitle}
+    </p>
+    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+      {promoGuide.summary}
+    </p>
+    <span class="inline-flex items-center text-xs font-extrabold text-rose-300 group-hover:translate-x-0.5 transition-transform">
+      {promoCta}
+    </span>
+  </a>
+</aside>
+
+<script is:inline>
+  (() => {
+    const main = document.querySelector('.guide-layout main') || document.querySelector('main');
+    if (!main) return;
+
+    const desktopList = document.querySelector('[data-desktop-toc-list]');
+    const mobileList = document.querySelector('[data-mobile-toc-list]');
+    const mobileToggle = document.getElementById('guideMobileTocToggle');
+    const mobileDrawer = document.getElementById('guideMobileTocDrawer');
+    const mobileChevron = document.querySelector('[data-mobile-toc-chevron]');
+    const mobileCurrentEl = document.querySelector('[data-mobile-toc-current]');
+    const mobileCounterEl = document.querySelector('[data-mobile-toc-counter]');
+    const mobileProgressBar = document.getElementById('guideMobileProgressBar');
+
+    const headings = Array.from(main.querySelectorAll('h2, h3')).filter((el) => {
+      if (el.closest('[data-toc-ignore]')) return false;
+      if (el.closest('summary')) return false;
+      const text = (el.textContent || '').trim();
+      return text.length > 0;
+    });
+
+    if (!headings.length) {
+      document.getElementById('guideMobileTocWrap')?.classList.add('hidden');
+      document.querySelector('[data-guide-desktop-toc]')?.classList.add('hidden');
+      return;
+    }
+
+    const slugify = (text) => {
+      const cleaned = text
+        .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+      return cleaned || 'seccion';
+    };
+
+    const usedIds = new Set(Array.from(document.querySelectorAll('[id]')).map((el) => el.id));
+    const items = headings.map((el, idx) => {
+      const rawText = (el.textContent || '').trim();
+      if (!el.id) {
+        const base = slugify(rawText);
+        let candidate = base;
+        let n = 2;
+        while (usedIds.has(candidate)) {
+          candidate = `${base}-${n}`;
+          n += 1;
+        }
+        el.id = candidate;
+        usedIds.add(candidate);
+      }
+      return {
+        id: el.id,
+        label: rawText,
+        level: el.tagName === 'H3' ? 3 : 2,
+        index: idx + 1,
+        el,
+      };
+    });
+
+    const total = items.length;
+    const desktopLinks = new Map();
+    const mobileLinks = new Map();
+
+    items.forEach((item) => {
+      if (desktopList) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${item.id}`;
+        a.textContent = item.label;
+        a.className =
+          item.level === 3
+            ? 'block py-1 pl-4 pr-2 border-l-2 border-slate-200 text-xs text-slate-500 hover:text-primary hover:border-primary/50 transition-colors leading-snug'
+            : 'block py-1.5 pl-3 pr-2 border-l-2 border-transparent font-semibold text-ink-muted hover:text-primary hover:border-primary/40 transition-colors leading-snug';
+        li.appendChild(a);
+        desktopList.appendChild(li);
+        desktopLinks.set(item.id, a);
+      }
+
+      if (mobileList) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${item.id}`;
+        a.className =
+          item.level === 3
+            ? 'flex items-baseline gap-2 py-1.5 pl-6 pr-2 rounded-lg text-xs text-slate-600 hover:bg-rose-50 hover:text-primary'
+            : 'flex items-baseline gap-2 py-1.5 px-2 rounded-lg font-semibold text-ink hover:bg-rose-50 hover:text-primary';
+
+        const num = document.createElement('span');
+        num.className = 'text-[11px] font-extrabold text-primary/75 tabular-nums shrink-0';
+        num.textContent = `${item.index}.`;
+
+        const txt = document.createElement('span');
+        txt.textContent = item.label;
+
+        a.appendChild(num);
+        a.appendChild(txt);
+        li.appendChild(a);
+        mobileList.appendChild(li);
+        mobileLinks.set(item.id, a);
+      }
+    });
+
+    const closeMobileDrawer = () => {
+      if (!mobileDrawer || !mobileToggle) return;
+      mobileDrawer.classList.add('hidden');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileChevron?.classList.remove('rotate-180');
+    };
+
+    mobileToggle?.addEventListener('click', () => {
+      if (!mobileDrawer || !mobileToggle) return;
+      const isHidden = mobileDrawer.classList.contains('hidden');
+      mobileDrawer.classList.toggle('hidden', !isHidden);
+      mobileToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      mobileChevron?.classList.toggle('rotate-180', isHidden);
+    });
+
+    mobileList?.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a')) {
+        closeMobileDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileDrawer();
+    });
+
+    const setActive = (activeItem) => {
+      if (!activeItem) return;
+
+      if (mobileCurrentEl) mobileCurrentEl.textContent = activeItem.label;
+      if (mobileCounterEl) mobileCounterEl.textContent = `${activeItem.index}/${total}`;
+
+      desktopLinks.forEach((a, id) => {
+        const isMatch = id === activeItem.id;
+        a.classList.toggle('border-primary', isMatch);
+        a.classList.toggle('text-primary', isMatch);
+        a.classList.toggle('font-bold', isMatch);
+        a.classList.toggle('bg-rose-50/70', isMatch);
+        a.classList.toggle('rounded-r-lg', isMatch);
+        a.classList.toggle('border-transparent', !isMatch && a.classList.contains('pl-3'));
+      });
+
+      mobileLinks.forEach((a, id) => {
+        const isMatch = id === activeItem.id;
+        a.classList.toggle('bg-rose-50', isMatch);
+        a.classList.toggle('text-primary', isMatch);
+        a.classList.toggle('font-bold', isMatch);
+      });
+    };
+
+    setActive(items[0]);
+
+    if ('IntersectionObserver' in window) {
+      const byId = new Map(items.map((item) => [item.id, item]));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting);
+          if (visible.length > 0) {
+            visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            const matched = byId.get(visible[0].target.id);
+            if (matched) setActive(matched);
+          }
+        },
+        { rootMargin: '-115px 0px -65% 0px', threshold: 0.05 },
+      );
+      items.forEach((item) => observer.observe(item.el));
+    }
+
+    if (mobileProgressBar) {
+      let ticking = false;
+      const updateBar = () => {
+        ticking = false;
+        const docEl = document.documentElement;
+        const top = window.scrollY || docEl.scrollTop || 0;
+        const max = docEl.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+        mobileProgressBar.style.width = `${pct.toFixed(2)}%`;
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateBar);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateBar();
+    }
+  })();
+</script>

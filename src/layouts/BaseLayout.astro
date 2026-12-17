@@ -4,6 +4,11 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
+import GuideMobileToc from '../components/GuideMobileToc.astro';
+import GuideBreadcrumbBar from '../components/GuideBreadcrumbBar.astro';
+import GuideSidebarAside from '../components/GuideSidebarAside.astro';
+import GuideNextPrev from '../components/GuideNextPrev.astro';
+import { getGuideContext } from '../data/journey';
 import Analytics from '@vercel/analytics/astro';
 
 export interface BreadcrumbItem {
@@ -39,8 +44,8 @@ const {
   keywords = 'vivir en japón, working holiday japón 2027, hispanohablantes en japón, guía japón español, alquiler tokio, uber eats japón, adachi-ku',
   ogTitle = title,
   ogDescription = description,
-  ogImage = '/og-image.png',
-  ogImageAlt = 'Te Ayudo Japón — Guías prácticas sobre visas, trabajo y vida en Japón',
+  ogImage = '/og-default.png',
+  ogImageAlt = 'Te Ayudo Japón — Guías prácticas de Working Holiday Japón 2027',
   isGuide = false,
   ogType = isGuide ? 'article' : 'website',
   canonicalPath = Astro.url.pathname,
@@ -57,6 +62,7 @@ const rawPath = canonicalPath === '/index.html' ? '/' : canonicalPath.replace(/\
 const cleanPath = rawPath !== '/' ? rawPath.replace(/\/+$/, '') || '/' : '/';
 const canonicalUrl = new URL(cleanPath, SITE_URL).toString();
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
+const guideContext = isGuide ? getGuideContext(cleanPath) : null;
 
 const ROUTE_LABELS: Record<string, string> = {
   '/trabajo': 'Trabajo en Japón',
@@ -137,7 +143,7 @@ if (cleanPath === '/') {
       },
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/og-image.png`,
+        url: `${SITE_URL}/og-default.png`,
         width: 1200,
         height: 630,
       },
@@ -185,7 +191,7 @@ if (isGuide) {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/og-image.png`,
+        url: `${SITE_URL}/og-default.png`,
       },
     },
   });
@@ -261,7 +267,10 @@ const isProd = import.meta.env.PROD;
     <meta name="twitter:image" content={resolvedOgImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/icon-96.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -356,11 +365,23 @@ const isProd = import.meta.env.PROD;
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-surface text-ink">
+  <body class="min-h-screen flex flex-col bg-surface text-ink overflow-x-clip">
     {showReadingProgress && <ReadingProgress />}
     <Navbar />
-    <div class="flex-1">
-      <slot />
+    {guideContext && <GuideMobileToc context={guideContext} />}
+    <div class="flex-1 overflow-x-clip">
+      {guideContext ? (
+        <>
+          <GuideBreadcrumbBar context={guideContext} />
+          <div class="guide-layout max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <slot />
+            <GuideSidebarAside context={guideContext} />
+          </div>
+          <GuideNextPrev context={guideContext} />
+        </>
+      ) : (
+        <slot />
+      )}
     </div>
     <Footer />
     <CookieBanner />

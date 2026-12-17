@@ -738,8 +738,16 @@ const countries: CountryTab[] = [
       savedSlug = normalizeSlug(localStorage.getItem(STORAGE_COUNTRY_KEY) || '');
     } catch {}
 
-    const initialSlug = paramSlug || savedSlug || 'argentina';
+    const globalSlug = normalizeSlug(window.__tajCountry?.selectorSlug || '');
+    const initialSlug = paramSlug || savedSlug || globalSlug || 'argentina';
     activateCountry(initialSlug, false);
+
+    window.addEventListener('taj:country-change', (ev) => {
+      const nextSlug = normalizeSlug(ev?.detail?.country?.selectorSlug || '');
+      if (nextSlug) {
+        activateCountry(nextSlug, false);
+      }
+    });
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {

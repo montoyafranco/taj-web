@@ -1,5 +1,5 @@
 ---
-export type FlagCode = 'ar' | 'cl' | 'es' | 'uy' | 'pa' | 'de' | 'jp' | 'br' | 'latam';
+export type FlagCode = 'ar' | 'cl' | 'es' | 'mx' | 'uy' | 'pa' | 'de' | 'jp' | 'br' | 'latam';
 
 export interface Props {
   code: FlagCode;
@@ -82,6 +82,16 @@ const a11yProps = label ? { role: 'img' as const, 'aria-label': label } : { 'ari
         <rect x="-3.4" y="-1.8" width="0.7" height="4.2" fill="#94A3B8" />
         <rect x="2.7" y="-1.8" width="0.7" height="4.2" fill="#94A3B8" />
       </g>
+    </svg>
+  )}
+
+  {code === 'mx' && (
+    <svg viewBox="0 0 32 24" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+      <rect width="10.67" height="24" x="0" fill="#006847" />
+      <rect width="10.67" height="24" x="10.67" fill="#FFFFFF" />
+      <rect width="10.67" height="24" x="21.33" fill="#CE1126" />
+      <circle cx="16" cy="12" r="2.2" fill="#8C6239" />
+      <path d="M13.8,13.1 Q16,15.2 18.2,13.1" fill="none" stroke="#006847" stroke-width="0.9" stroke-linecap="round" />
     </svg>
   )}
 

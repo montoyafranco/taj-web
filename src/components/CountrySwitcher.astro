@@ -1,0 +1,273 @@
+---
+import FlagIcon from './FlagIcon.astro';
+import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
+
+const initialCountry = COUNTRIES.find((c) => c.code === DEFAULT_COUNTRY_CODE) ?? COUNTRIES[0];
+const clientCountries = COUNTRIES.map((c) => ({
+  code: c.code,
+  shortLabel: c.shortLabel,
+  name: c.name,
+  flag: c.flag,
+  hasWhAgreement: c.hasWhAgreement,
+  whStatus: c.whStatus,
+  quotaBadge: c.quotaBadge,
+  fundsSummary: c.fundsSummary,
+  route: c.route,
+  selectorSlug: c.selectorSlug,
+}));
+---
+
+<div class="relative shrink-0" data-country-switcher>
+  <button
+    type="button"
+    id="countrySwitcherBtn"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls="countrySwitcherMenu"
+    aria-label="Cambiar país de pasaporte"
+    class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200 text-xs sm:text-[13px] font-bold text-ink transition-colors cursor-pointer whitespace-nowrap"
+  >
+    <span data-cs-flag-wrap class="inline-flex items-center">
+      {COUNTRIES.map((c) => (
+        <span
+          data-cs-flag={c.code}
+          class={c.code === initialCountry.code ? 'inline-flex' : 'hidden'}
+        >
+          <FlagIcon code={c.flag} size="sm" />
+        </span>
+      ))}
+    </span>
+    <span data-cs-label>{initialCountry.shortLabel}</span>
+    <svg
+      class="w-3.5 h-3.5 text-slate-500 transition-transform duration-150"
+      data-cs-chevron
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <div
+    id="countrySwitcherMenu"
+    role="listbox"
+    aria-label="Seleccionar país de pasaporte"
+    class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-2 z-[70]"
+  >
+    <div class="px-2.5 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+      <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+        Tu pasaporte / país
+      </span>
+      <span data-cs-detected-tag class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+        Auto
+      </span>
+    </div>
+
+    <div class="space-y-0.5 max-h-[65vh] overflow-y-auto">
+      {COUNTRIES.map((c) => (
+        <button
+          type="button"
+          role="option"
+          data-cs-option={c.code}
+          aria-selected={c.code === initialCountry.code ? 'true' : 'false'}
+          class="w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs sm:text-sm hover:bg-slate-100/90 transition-colors cursor-pointer"
+        >
+          <span class="flex items-center gap-2.5 min-w-0">
+            <FlagIcon code={c.flag} size="sm" />
+            <span class="min-w-0">
+              <span class="block font-bold text-ink truncate">{c.name}</span>
+              <span class="block text-[11px] text-slate-500 truncate">
+                {c.hasWhAgreement ? c.quotaBadge : 'Sin convenio WH · Otras visas'}
+              </span>
+            </span>
+          </span>
+          <span
+            data-cs-check={c.code}
+            class:list={[
+              'w-2 h-2 rounded-full shrink-0',
+              c.code === initialCountry.code ? 'bg-primary' : 'bg-transparent',
+            ]}
+          />
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ clientCountries }}>
+  (() => {
+    const STORAGE_KEY = 'taj_country';
+    const validCodes = clientCountries.map((c) => c.code);
+    const byCode = Object.fromEntries(clientCountries.map((c) => [c.code, c]));
+
+    const inferCountryFromBrowser = () => {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (/^America\/Argentina\//i.test(tz) || tz === 'America/Buenos_Aires') return 'AR';
+        if (tz === 'America/Santiago' || tz === 'America/Punta_Arenas' || tz === 'Pacific/Easter') return 'CL';
+        if (tz === 'Europe/Madrid' || tz === 'Atlantic/Canary') return 'ES';
+        if (
+          tz === 'America/Mexico_City' ||
+          tz === 'America/Monterrey' ||
+          tz === 'America/Tijuana' ||
+          tz === 'America/Cancun' ||
+          tz === 'America/Merida' ||
+          tz === 'America/Chihuahua' ||
+          tz === 'America/Hermosillo' ||
+          tz === 'America/Mazatlan' ||
+          tz === 'America/Bahia_Banderas' ||
+          tz === 'America/Matamoros' ||
+          tz === 'America/Ojinaga'
+        ) {
+          return 'MX';
+        }
+        if (tz === 'America/Montevideo') return 'UY';
+        if (tz === 'America/Panama') return 'PA';
+
+        const otherLatamZones = [
+          'America/Bogota',
+          'America/Lima',
+          'America/Guayaquil',
+          'America/Caracas',
+          'America/La_Paz',
+          'America/Asuncion',
+          'America/Costa_Rica',
+          'America/Guatemala',
+          'America/Santo_Domingo',
+          'America/El_Salvador',
+          'America/Tegucigalpa',
+          'America/Managua',
+        ];
+        if (otherLatamZones.includes(tz)) return 'OTHER';
+      } catch (_) {}
+
+      try {
+        const lang = (navigator.language || '').toLowerCase();
+        if (lang.includes('-es')) return 'ES';
+        if (lang.includes('-cl')) return 'CL';
+        if (lang.includes('-mx')) return 'MX';
+        if (lang.includes('-uy')) return 'UY';
+        if (lang.includes('-pa')) return 'PA';
+        if (lang.includes('-ar')) return 'AR';
+      } catch (_) {}
+
+      return 'AR';
+    };
+
+    const root = document.querySelector('[data-country-switcher]');
+    const btn = document.getElementById('countrySwitcherBtn');
+    const menu = document.getElementById('countrySwitcherMenu');
+    const labelEl = root?.querySelector('[data-cs-label]');
+    const chevronEl = root?.querySelector('[data-cs-chevron]');
+    const detectedTag = root?.querySelector('[data-cs-detected-tag]');
+    const flagEls = Array.from(root?.querySelectorAll('[data-cs-flag]') || []);
+    const optionEls = Array.from(root?.querySelectorAll('[data-cs-option]') || []);
+    const checkEls = Array.from(root?.querySelectorAll('[data-cs-check]') || []);
+
+    const closeMenu = () => {
+      if (!menu || !btn) return;
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      chevronEl?.classList.remove('rotate-180');
+    };
+
+    const openMenu = () => {
+      if (!menu || !btn) return;
+      menu.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      chevronEl?.classList.add('rotate-180');
+    };
+
+    const applyCountry = (rawCode, source = 'manual', persist = true) => {
+      const code = validCodes.includes(rawCode) ? rawCode : 'AR';
+      const country = byCode[code];
+      if (!country) return;
+
+      if (persist) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, code);
+        } catch (_) {}
+      }
+
+      document.documentElement.dataset.country = code;
+      window.__tajCountry = country;
+
+      if (labelEl) labelEl.textContent = country.shortLabel;
+      if (detectedTag) {
+        detectedTag.textContent = source === 'auto' ? 'Detectado' : 'Elegido';
+      }
+
+      flagEls.forEach((el) => {
+        const isMatch = el.getAttribute('data-cs-flag') === code;
+        el.classList.toggle('inline-flex', isMatch);
+        el.classList.toggle('hidden', !isMatch);
+      });
+
+      optionEls.forEach((opt) => {
+        const isMatch = opt.getAttribute('data-cs-option') === code;
+        opt.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        opt.classList.toggle('bg-rose-50/80', isMatch);
+      });
+
+      checkEls.forEach((dot) => {
+        const isMatch = dot.getAttribute('data-cs-check') === code;
+        dot.classList.toggle('bg-primary', isMatch);
+        dot.classList.toggle('bg-transparent', !isMatch);
+      });
+
+      window.dispatchEvent(
+        new CustomEvent('taj:country-change', {
+          detail: { code, country, source },
+        }),
+      );
+    };
+
+    window.__tajSetCountry = (code) => applyCountry(code, 'manual', true);
+    window.__tajOpenCountrySwitcher = () => {
+      if (!menu) return;
+      if (menu.classList.contains('hidden')) {
+        openMenu();
+        btn?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        closeMenu();
+      }
+    };
+
+    let saved = '';
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY) || '';
+      if (validCodes.includes(raw)) saved = raw;
+    } catch (_) {}
+
+    const initialCode = saved || inferCountryFromBrowser();
+    const initialSource = saved ? 'saved' : 'auto';
+    applyCountry(initialCode, initialSource, false);
+
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menu?.classList.contains('hidden')) openMenu();
+      else closeMenu();
+    });
+
+    optionEls.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const code = opt.getAttribute('data-cs-option');
+        if (code) applyCountry(code, 'manual', true);
+        closeMenu();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (root && e.target instanceof Node && !root.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+</script>

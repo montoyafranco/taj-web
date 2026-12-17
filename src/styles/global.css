@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #4A55A2;
-  --color-primary-dark: #37408A;
-  --color-surface: #F9FAFB;
-  --color-ink: #1A202C;
-  --color-ink-muted: #2D3748;
-  --color-footer-bg: #1E2325;
+  --color-primary: #C8102E;
+  --color-primary-dark: #9B0D24;
+  --color-accent-soft: #FEF2F2;
+  --color-surface: #F8FAFC;
+  --color-ink: #0F172A;
+  --color-ink-muted: #334155;
+  --color-footer-bg: #0F172A;
   --color-whatsapp: #25D366;
   --color-whatsapp-dark: #1EBE5D;
   --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -15,6 +16,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -22,7 +24,7 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -32,6 +34,10 @@
 }
 
 /* Utilidades compartidas para contenido editorial de guías */
+.guide-prose {
+  overflow-wrap: break-word;
+}
+
 .guide-prose p {
   margin-bottom: 1rem;
   color: var(--color-ink-muted);
@@ -42,26 +48,26 @@
 }
 
 .guide-prose h2 {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  font-weight: 700;
-  color: var(--color-primary);
-  border-bottom: 3px solid #F0F2F5;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  font-weight: 800;
+  color: var(--color-ink);
+  border-bottom: 2px solid #E2E8F0;
   padding-bottom: 0.75rem;
   margin-bottom: 1.25rem;
-  scroll-margin-top: 90px;
+  scroll-margin-top: 120px;
 }
 
 .guide-prose h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
+  color: #1E293B;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
-  scroll-margin-top: 90px;
+  scroll-margin-top: 120px;
 }
 
 main [id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 120px;
 }
 
 .guide-prose ul.check-list {
@@ -96,39 +102,75 @@ main [id] {
 }
 
 .guide-table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 1.5rem 0;
   border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
 }
 
 .guide-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 540px;
+  min-width: 520px;
 }
 
 .guide-table th {
-  background: #f8fafc;
-  color: var(--color-primary-dark);
+  background: #F8FAFC;
+  color: var(--color-ink);
   font-weight: 700;
-  padding: 1rem 1.125rem;
+  padding: 0.9rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 0.95rem;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 0.9rem;
 }
 
 .guide-table td {
-  padding: 1rem 1.125rem;
-  border-bottom: 1px solid #f1f5f9;
-  font-size: 0.95rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 0.9rem;
   color: var(--color-ink-muted);
   vertical-align: top;
 }
 
 .guide-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* Wayfinding Desktop Layout en páginas de guía */
+.guide-layout [data-toc-root] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .guide-layout > header {
+    grid-column: 1 / -1;
+  }
+
+  .guide-layout > main {
+    grid-column: 1;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    min-width: 0;
+  }
+
+  .guide-layout > aside[data-guide-desktop-toc] {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
 
 .scrollbar-none {

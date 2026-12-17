@@ -1,0 +1,42 @@
+---
+import type { GuideWayfindingContext } from '../data/journey';
+
+export interface Props {
+  context: GuideWayfindingContext;
+}
+
+const { context } = Astro.props;
+const { guide, stage } = context;
+---
+
+<nav
+  aria-label="Ruta de la guía"
+  class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-1"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px] text-ink-muted">
+    <ol class="flex flex-wrap items-center gap-1.5 min-w-0 list-none p-0 m-0">
+      <li>
+        <a href="/" class="font-semibold text-ink-muted hover:text-primary">Inicio</a>
+      </li>
+      <li aria-hidden="true" class="text-slate-400">›</li>
+      <li>
+        <a
+          href={`/#etapa-${stage.id}`}
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200/80 text-primary font-extrabold hover:bg-rose-100/80"
+        >
+          <span>Etapa {stage.id} de 5</span>
+          <span class="hidden sm:inline font-semibold text-primary-dark">· {stage.shortLabel}</span>
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-slate-400">›</li>
+      <li class="font-bold text-ink truncate max-w-[200px] sm:max-w-none" aria-current="page">
+        {guide.shortTitle}
+      </li>
+    </ol>
+
+    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full shrink-0">
+      <span aria-hidden="true">⏱️</span>
+      <span>~{guide.readTime} de lectura</span>
+    </span>
+  </div>
+</nav>

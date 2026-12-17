@@ -1,407 +1,509 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FlagIcon, { type FlagCode } from '../components/FlagIcon.astro';
+import FlagIcon from '../components/FlagIcon.astro';
+import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
+import { JOURNEY_STAGES, JOURNEY_GUIDES } from '../data/journey';
 
-type GuideStage = 'antes' | 'trabajo' | 'vivir';
-
-interface GuideItem {
-  href: string;
-  icon: string;
-  title: string;
-  description: string;
-  stage: GuideStage;
-  featured?: boolean;
-  street?: boolean;
-  highlight?: boolean;
-  badge?: string;
-}
-
-const stageFilters: { id: 'todas' | GuideStage; label: string }[] = [
-  { id: 'todas', label: 'Todas' },
-  { id: 'antes', label: 'Antes de Viajar' },
-  { id: 'trabajo', label: 'Trabajo y Plata' },
-  { id: 'vivir', label: 'Vivir y Ahorrar' },
-];
-
-const guides: GuideItem[] = [
-  {
-    href: '/uber-eats-japon',
-    icon: '🚴',
-    title: 'Uber Eats en Japón',
-    description: 'Guía real para aprobar el alta sin rechazos, usar Yucho Bank, bici eléctrica y acompañamiento 1 a 1 gratis.',
-    stage: 'trabajo',
-    featured: true,
-    badge: '🔥 Alta 1 a 1 Gratis',
-  },
-  {
-    href: '/vida-barata-japon',
-    icon: '🍜',
-    title: 'Vida Barata en Japón',
-    description: 'Hacks de calle: súper waribiki, karaoke Utahiroba con comida propia, Saizeriya por ~¥600 y pociones de konbini.',
-    stage: 'vivir',
-    street: true,
-    badge: '🍜 Guía Callejera',
-  },
-  {
-    href: '/trabajo',
-    icon: '💼',
-    title: 'Trabajo en Japón',
-    description: 'Rubros sin japonés avanzado, rangos por hora, Resort Baito, fábricas Yakin, Rirekisho y portales.',
-    stage: 'trabajo',
-  },
-  {
-    href: '/working-holiday-japon',
-    icon: '✈️',
-    title: 'Working Holiday Japón 2027',
-    description: 'Requisitos 18–30 años, solvencia económica, cupos trimestrales 4×100 en Argentina y entrada única.',
-    stage: 'antes',
-    badge: '✈️ Cupos 2027',
-  },
-  {
-    href: '/primeros-tramites-japon',
-    icon: '📋',
-    title: 'Primeros Trámites y Visit Japan Web',
-    description: 'QR gratuito antes de volar, registro obligatorio en Kuyakusho (14 días), NHI, pensión y Yucho Bank.',
-    stage: 'antes',
-    badge: '📋 Primeros 14 Días',
-  },
-  {
-    href: '/internet-chip-japon',
-    icon: '📱',
-    title: 'Internet y Chip en Japón',
-    description: 'eSIM turística vs. chip con número japonés 070/080/090 (Mobal, Sakura, Rakuten) para bancos y Uber Eats.',
-    stage: 'antes',
-    badge: '📱 070/080/090',
-  },
-  {
-    href: '/tax-free-compras-japon',
-    icon: '🛍️',
-    title: 'Tax-Free y Compras 2026–2027',
-    description: 'Reforma desde nov 2026 (reembolso en aeropuerto), qué hacer antes de despachar y dónde comprar barato.',
-    stage: 'vivir',
-    badge: '🛍️ Reforma Nov 2026',
-  },
-  {
-    href: '/alojamiento-sharehouse-japon',
-    icon: '🏠',
-    title: 'Alojamiento y Sharehouses',
-    description: 'Sharehouses sin garante ni key money (GG House, Oakhouse, Sakura), costos reales y Zairyu Card.',
-    stage: 'vivir',
-  },
-  {
-    href: '/presupuesto',
-    icon: '💰',
-    title: 'Presupuesto y Costo de Vida',
-    description: 'Calculadora interactiva de presupuesto, súper Hangaku y ahorro real en Japón.',
-    stage: 'vivir',
-  },
-  {
-    href: '/impuestos',
-    icon: '🧾',
-    title: 'Impuestos y Pensión',
-    description: 'Retención 20.42%, Juminzei Año 2, Uber Eats (Kakutei Shinkoku) y Furusato Nozei.',
-    stage: 'trabajo',
-  },
-  {
-    href: '/transporte',
-    icon: '🚇',
-    title: 'Transporte en Japón',
-    description: 'Dominá el tren, la Suica en iPhone y viajá barato entre ciudades.',
-    stage: 'vivir',
-  },
-  {
-    href: '/salud',
-    icon: '🏥',
-    title: 'Salud y Hospitales',
-    description: 'Hospitales con staff en español y Seguro Nacional de Salud (NHI 70/30).',
-    stage: 'vivir',
-  },
-  {
-    href: '/irse-de-japon',
-    icon: '🧳',
-    title: 'Irse de Japón',
-    description: 'Checklist de salida definitiva: Tenshutsu, bancos, Zairyu Card y reembolso de pensión.',
-    stage: 'vivir',
-  },
-  {
-    href: '/wh-alemania',
-    icon: '🗺️',
-    title: 'Próximo: Alemania',
-    description: '¿Se termina tu visa? Te explico cómo aplicar a la WH Alemania desde Tokio.',
-    stage: 'vivir',
-    highlight: true,
-  },
-];
-
-const countryGuides: { href: string; flag: FlagCode; name: string; summary: string }[] = [
-  {
-    href: '/working-holiday-japon?pais=argentina',
-    flag: 'ar',
-    name: 'Argentina (2027)',
-    summary: '400 cupos (4×100 trimestral), turno CABA y envío >300 km.',
-  },
-  {
-    href: '/working-holiday/chile',
-    flag: 'cl',
-    name: 'Chile (2027)',
-    summary: '200 cupos, CLP 94.000 al retirar, cartolas o aval de padres.',
-  },
-  {
-    href: '/working-holiday/espana',
-    flag: 'es',
-    name: 'España (2027)',
-    summary: '700 cupos, Anexos A–D, saldo 15 días y médico 3 semanas.',
-  },
-  {
-    href: '/working-holiday/uruguay',
-    flag: 'uy',
-    name: 'Uruguay',
-    summary: '100 cupos/año en Montevideo, Anexo 2 en inglés y Anexo 3 NHI.',
-  },
-  {
-    href: '/working-holiday/panama',
-    flag: 'pa',
-    name: 'Panamá',
-    summary: '100 cupos/año desde nov. 2026, orden de llegada y B/. 4.200 o B/. 2.200 con pasaje.',
-  },
-  {
-    href: '/visas-sin-convenio',
-    flag: 'latam',
-    name: 'Países sin convenio',
-    summary: 'Colombia, México, Perú, Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
-  },
-];
+const defaultCountry = COUNTRIES.find((c) => c.code === DEFAULT_COUNTRY_CODE) ?? COUNTRIES[0];
+const guidesByStage = JOURNEY_STAGES.map((stage) => ({
+  stage,
+  guides: JOURNEY_GUIDES.filter((g) => g.stageId === stage.id),
+}));
 ---
 
 <BaseLayout
-  title="Working Holiday Japón 2027 y Vivir en Japón | TeAyudoJapón"
-  description="Guías reales en español para España y Latinoamérica: Working Holiday Japón 2027, trámites, trabajo, Uber Eats, presupuesto y salto a Alemania sin humo."
+  title="Working Holiday Japón 2027: Trabajo, Hospedaje y Guías | TeAyudoJapón"
+  description="Guía práctica de Working Holiday Japón 2027 en español: requisitos por país, trabajo desde la semana 1 (Uber Eats y baito), sharehouses, presupuesto y trámites reales desde Tokio."
   canonicalPath="/"
 >
   <main>
+    <!-- 1. HERO WORKING HOLIDAY 2027 + ADAPTACIÓN AUTOMÁTICA POR PAÍS -->
     <header
-      class="py-16 sm:py-24 text-center px-6"
-      style="background: radial-gradient(circle at top right, rgba(120, 149, 203, 0.15), transparent 60%);"
+      class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 border-b border-slate-200/80"
+      style="background: radial-gradient(circle at 85% 15%, rgba(200, 16, 46, 0.08), transparent 52%), #FFFFFF;"
     >
-      <div class="max-w-[1100px] mx-auto">
-        <span class="inline-flex items-center w-fit bg-[#FFF8D6] text-[#B78900] border border-[#FFEBA4] px-5 py-2 rounded-full text-sm font-bold mb-6">
-          👋 Desde Tokio, en español, para España y Latinoamérica
-        </span>
-        <h1 class="text-4xl sm:text-6xl font-extrabold text-primary leading-tight tracking-tight mb-5">
-          Vivir en Japón <br />ahora es simple
-        </h1>
-        <p class="text-lg sm:text-xl max-w-[760px] mx-auto mb-9 text-ink-muted">
-          Guías paso a paso en español para viajeros de Argentina, Chile, España, Uruguay, Panamá y toda la comunidad hispanohablante (España y Latinoamérica). Sin vueltas ni sobreprecios.
-        </p>
-        <a
-          href="#guias"
-          class="inline-block bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-xl font-bold shadow-sm hover:-translate-y-0.5"
-        >
-          Ver las Guías
-        </a>
-      </div>
-    </header>
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <span class="inline-flex items-center gap-2 bg-rose-50 text-primary border border-rose-200/80 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span>Desde Tokio · Working Holiday Japón 2027</span>
+          </span>
 
-    <section class="px-6 -mt-4 pb-8">
-      <div class="max-w-[1100px] mx-auto">
-        <div
-          class="rounded-[26px] p-7 sm:p-10 text-white shadow-[0_18px_45px_rgba(6,78,59,0.18)] border border-emerald-400/40 relative overflow-hidden"
-          style="background: linear-gradient(135deg, #064E3B 0%, #047857 52%, #0F766E 100%);"
-        >
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-2xl">
-              <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-emerald-50 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
-                🔥 Acompañamiento 1 a 1 Gratis · Sin compromiso
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3 text-white">
-                ¿Recién llegaste a Japón y querés empezar a facturar esta semana?
-              </h2>
-              <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed">
-                Te guiamos paso a paso y sin costo para activar tu cuenta de <strong>Uber Eats, Rocket Now y Wolt</strong> sin rechazos de verificación, elegir la bicicleta eléctrica correcta y generar ingresos semanales desde los primeros días sin necesitar japonés avanzado.
-              </p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <a
-                href="/uber-eats-japon#calificador"
-                data-wa-cta="home-banner-uber-gratis"
-                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-7 py-4 rounded-xl shadow-lg text-sm sm:text-base text-center hover:-translate-y-0.5"
+          <button
+            type="button"
+            id="homeCountryBadge"
+            onclick="window.__tajOpenCountrySwitcher && window.__tajOpenCountrySwitcher()"
+            class="inline-flex items-center gap-2 bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold text-ink transition-colors cursor-pointer"
+          >
+            {COUNTRIES.map((c) => (
+              <span
+                data-home-badge-flag={c.code}
+                class={c.code === defaultCountry.code ? 'inline-flex' : 'hidden'}
               >
-                <span>Activar Uber Eats 1 a 1 Gratis →</span>
+                <FlagIcon code={c.flag} size="xs" />
+              </span>
+            ))}
+            <span>
+              Viendo info para <strong data-home-badge-name class="text-ink">{defaultCountry.name}</strong>
+            </span>
+            <span class="text-primary font-extrabold">· Cambiar</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7">
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-ink leading-[1.08] tracking-tight mb-4">
+              Working Holiday <span class="text-primary">Japón 2027</span>:<br class="hidden sm:inline" />
+              tu guía real de calle
+            </h1>
+            <p class="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed mb-7">
+              Todo lo que necesitás para aplicar a tu visa, aterrizar con colchón real, conseguir hospedaje sin garante y empezar a trabajar en Japón desde la primera semana. Cero agencias, cero humo.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                href="#super-ctas"
+                class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-extrabold px-7 py-3.5 rounded-xl shadow-sm text-sm sm:text-base hover:-translate-y-0.5"
+              >
+                <span>Ver Trabajo y Hospedaje →</span>
               </a>
               <a
-                href="/primeros-tramites-japon"
-                class="inline-flex items-center justify-center gap-2 bg-emerald-950/45 hover:bg-emerald-950/65 text-white border border-white/30 font-bold px-6 py-3 rounded-xl text-xs sm:text-sm text-center"
+                href="#guias"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-ink border border-slate-300 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
               >
-                ¿Todavía sin banco o SIM? Ver Trámites Día 1
+                <span>Explorar las 5 etapas ↓</span>
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="guias" class="py-14 sm:py-20 px-4 sm:px-6">
-      <div class="max-w-[1100px] mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-ink mb-6 sm:mb-8">
-          📚 Todo lo que necesitás saber
-        </h2>
-
-        <div
-          class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-6 sm:mb-8 sm:justify-center -mx-1 px-1"
-          role="group"
-          aria-label="Filtrar guías por etapa"
-        >
-          {stageFilters.map((tab, idx) => (
-            <button
-              type="button"
-              data-stage-filter={tab.id}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-              class:list={[
-                'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer whitespace-nowrap',
-                idx === 0
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-white text-ink-muted border-slate-200 hover:border-primary/50 hover:text-primary',
-              ]}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div id="guidesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-6">
-          {guides.map((guide) => (
-            <a
-              href={guide.href}
-              data-guide-card
-              data-stage={guide.stage}
-              class:list={[
-                'group rounded-2xl md:rounded-[20px] p-3.5 md:p-7 flex flex-row md:flex-col items-center md:items-start gap-3.5 md:gap-0 text-inherit transition-all duration-300 md:hover:-translate-y-1.5 hover:shadow-lg relative',
-                guide.featured
-                  ? 'border-2 border-emerald-500 bg-gradient-to-br from-emerald-50/80 via-white to-white shadow-sm hover:border-emerald-600'
-                  : guide.street
-                    ? 'border-2 border-primary bg-gradient-to-br from-indigo-50/80 via-white to-white shadow-sm hover:border-primary-dark'
-                    : guide.highlight
-                      ? 'border-2 border-[#FFCE00] bg-gradient-to-br from-white to-[#FFFDF0] hover:border-primary'
-                      : 'bg-white border border-slate-200/80 hover:border-primary',
-              ]}
-            >
-              <div
+          <!-- Panel adaptativo al país detectado -->
+          <div class="lg:col-span-5">
+            {COUNTRIES.map((c) => (
+              <aside
+                data-home-country-panel={c.code}
+                aria-label={`Resumen Working Holiday para ${c.name}`}
                 class:list={[
-                  'w-11 h-11 md:w-16 md:h-16 shrink-0 text-2xl md:text-4xl flex items-center justify-center rounded-xl md:rounded-2xl md:mb-4',
-                  guide.featured ? 'bg-emerald-100' : 'bg-[#EEF2FF]',
+                  'rounded-2xl border border-slate-200 bg-surface p-5 sm:p-6 shadow-xs',
+                  c.code === defaultCountry.code ? 'block' : 'hidden',
                 ]}
-                aria-hidden="true"
               >
-                {guide.icon}
-              </div>
-
-              <div class="min-w-0 flex-1 md:w-full">
-                <div class="flex flex-wrap items-center gap-1.5 md:flex-col md:items-start md:gap-2 mb-0.5 md:mb-2">
-                  {guide.badge && (
-                    <span
-                      class:list={[
-                        'inline-flex items-center gap-1 text-white text-[10px] md:text-[11px] font-extrabold px-2 md:px-3 py-0.5 md:py-1 rounded-full shadow-xs md:order-first order-last',
-                        guide.street ? 'bg-primary' : guide.featured ? 'bg-emerald-600' : 'bg-primary/90',
-                      ]}
-                    >
-                      {guide.badge}
-                    </span>
-                  )}
-                  <h3 class="text-[15px] sm:text-base md:text-xl font-bold text-ink group-hover:text-primary leading-snug">
-                    {guide.title}
-                  </h3>
-                </div>
-                <p class="text-ink-muted text-xs sm:text-sm leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none">
-                  {guide.description}
-                </p>
-              </div>
-
-              <svg
-                class="w-5 h-5 text-slate-400 group-hover:text-primary shrink-0 md:hidden transition-transform group-hover:translate-x-0.5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          ))}
-        </div>
-        <div class="mt-12 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-            <div>
-              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
-                <FlagIcon code="latam" size="xs" />
-                <span>Guías por País y Embajada</span>
-              </span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-ink">
-                Requisitos explícitos según tu pasaporte
-              </h3>
-            </div>
-            <a
-              href="/working-holiday-japon"
-              class="text-sm font-bold text-primary hover:text-primary-dark underline underline-offset-4"
-            >
-              Abrir selector comparativo →
-            </a>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {countryGuides.map((cg) => (
-              <a
-                href={cg.href}
-                class="group bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-primary/40 rounded-2xl p-4 transition-all flex items-start gap-3"
-              >
-                <FlagIcon code={cg.flag} size="md" class="mt-0.5" />
-                <div class="min-w-0">
-                  <div class="font-extrabold text-sm sm:text-base text-ink group-hover:text-primary">
-                    {cg.name}
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <FlagIcon code={c.flag} size="md" />
+                    <div class="min-w-0">
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 m-0">
+                        {c.whStatus}
+                      </p>
+                      <p class="text-base font-extrabold text-ink truncate m-0">
+                        {c.name}
+                      </p>
+                    </div>
                   </div>
-                  <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">{cg.summary}</p>
+                  <span
+                    class:list={[
+                      'text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0',
+                      c.hasWhAgreement
+                        ? 'bg-emerald-100 text-emerald-900'
+                        : 'bg-amber-100 text-amber-900',
+                    ]}
+                  >
+                    {c.hasWhAgreement ? 'WH Activa' : 'Sin Convenio'}
+                  </span>
                 </div>
-              </a>
+
+                <p class="text-sm font-bold text-ink leading-snug mb-2">
+                  {c.heroHeadline}
+                </p>
+                <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed mb-4">
+                  {c.heroNote}
+                </p>
+
+                <div class="rounded-xl bg-white border border-slate-200/80 p-3 mb-4 text-xs">
+                  <div class="font-extrabold text-ink mb-0.5">{c.quotaBadge}</div>
+                  <div class="text-ink-muted">{c.fundsSummary}</div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={c.route}
+                    class="inline-flex items-center justify-center gap-1.5 bg-ink hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
+                  >
+                    <span>{c.ctaLabel}</span>
+                  </a>
+                  <a
+                    href="/working-holiday-japon#selector-pais"
+                    class="text-xs font-bold text-primary hover:text-primary-dark underline underline-offset-4"
+                  >
+                    Comparar países
+                  </a>
+                </div>
+              </aside>
             ))}
           </div>
         </div>
       </div>
+    </header>
+
+    <!-- 2. SUPER CTAs DIFERENCIALES: TRABAJO + HOSPEDAJE -->
+    <section id="super-ctas" aria-label="Pilares del portal: Trabajo y Hospedaje" class="py-10 sm:py-12 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary">
+              Nuestra columna vertebral en Japón
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              Las 2 decisiones que definen tu año en Japón
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted m-0">
+            Ingresos desde la semana 1 y techo sin contratos trampa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+          <!-- SUPER CTA #1: TRABAJO EN JAPÓN -->
+          <article class="rounded-[24px] bg-ink text-white p-6 sm:p-8 shadow-lg border border-slate-800 relative overflow-hidden flex flex-col justify-between">
+            <div
+              class="absolute -right-12 -top-12 w-48 h-48 rounded-full pointer-events-none"
+              style="background: radial-gradient(circle, rgba(200, 16, 46, 0.35), transparent 70%);"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="inline-flex items-center gap-1.5 bg-primary/25 border border-primary/50 text-rose-200 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
+                  Guía Estrella #1 · Trabajo
+                </span>
+                <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-3">
+                Trabajo en Japón: facturá desde la semana 1
+              </h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Mapa real de rubros sin japonés avanzado (Uber Eats, Resort Baito, fábricas Yakin, hotelería), sueldos por hora, Rirekisho gratis y cómo evitar rechazos en el alta de delivery.
+              </p>
+
+              <div class="grid grid-cols-3 gap-2.5 mb-6 text-center">
+                <div class="rounded-xl bg-white/8 border border-white/10 p-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-white">¥1.200–1.800/h</div>
+                  <div class="text-[11px] text-slate-300">Rango base</div>
+                </div>
+                <div class="rounded-xl bg-white/8 border border-white/10 p-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-emerald-300">Semana 1</div>
+                  <div class="text-[11px] text-slate-300">Alta Uber Eats</div>
+                </div>
+                <div class="rounded-xl bg-white/8 border border-white/10 p-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-white">Sin N2</div>
+                  <div class="text-[11px] text-slate-300">Opciones reales</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative flex flex-col sm:flex-row gap-3">
+              <a
+                href="/trabajo"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-sm"
+              >
+                <span>Ver Guía de Trabajo →</span>
+              </a>
+              <a
+                href="/uber-eats-japon#calificador"
+                data-wa-cta="home-banner-uber-gratis"
+                class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm whitespace-nowrap"
+              >
+                <span>Alta Uber Eats 1 a 1 Gratis</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- SUPER CTA #2: HOSPEDAJE Y SHAREHOUSES -->
+          <article class="rounded-[24px] bg-white text-ink p-6 sm:p-8 shadow-sm border-2 border-primary/25 relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-primary px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
+                  Guía Estrella #2 · Hospedaje
+                </span>
+                <span class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center justify-center text-primary shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-ink leading-tight mb-3">
+                Hospedaje y Sharehouses sin garante ni key money
+              </h3>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+                Dónde vivir apenas aterrizás sin perder 3 meses de depósito ni quedar trabado con inmobiliarias tradicionales. Comparativa real (GG House, Oakhouse, Sakura) apta para registrar tu Zairyu Card.
+              </p>
+
+              <div class="grid grid-cols-3 gap-2.5 mb-6 text-center">
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-ink">¥45k–75k/mes</div>
+                  <div class="text-[11px] text-ink-muted">Habitación Tokio</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-primary">¥0 Key Money</div>
+                  <div class="text-[11px] text-ink-muted">Sin garante</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                  <div class="text-xs sm:text-sm font-extrabold text-ink">Zairyu Card</div>
+                  <div class="text-[11px] text-ink-muted">Apto Kuyakusho</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a
+                href="/alojamiento-sharehouse-japon"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-sm"
+              >
+                <span>Ver Guía de Hospedaje →</span>
+              </a>
+              <a
+                href="/vida-barata-japon"
+                class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200/80 text-ink font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm whitespace-nowrap"
+              >
+                <span>Vida Barata en Calle</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section aria-label="Calculadoras interactivas" class="py-5 sm:py-7 px-4 sm:px-6">
-      <div class="max-w-[1100px] mx-auto">
-        <div class="rounded-2xl bg-white border border-slate-200/90 shadow-xs px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+    <!-- 3. HUB DE GUÍAS POR 5 ETAPAS DEL VIAJE -->
+    <section id="guias" class="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-slate-200/80">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-primary bg-rose-50 border border-rose-200/80 px-3 py-1 rounded-full mb-2.5">
+            Recorrido Paso a Paso · 5 Etapas
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-2">
+            Todo el viaje ordenado por etapas
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted">
+            Elegí tu etapa actual o recorré el mapa completo sin perderte entre trámites.
+          </p>
+        </div>
+
+        <!-- Filtros por etapa -->
+        <div
+          class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-8 sm:justify-center -mx-1 px-1"
+          role="group"
+          aria-label="Filtrar guías por etapa del viaje"
+        >
+          <button
+            type="button"
+            data-stage-filter="todas"
+            aria-pressed="true"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border bg-primary text-white border-primary shadow-xs cursor-pointer whitespace-nowrap"
+          >
+            Todas las etapas
+          </button>
+          {JOURNEY_STAGES.map((st) => (
+            <button
+              type="button"
+              data-stage-filter={String(st.id)}
+              aria-pressed="false"
+              class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border bg-white text-ink-muted border-slate-200 hover:border-primary/50 hover:text-primary cursor-pointer whitespace-nowrap"
+            >
+              {st.id}. {st.shortLabel}
+            </button>
+          ))}
+        </div>
+
+        <!-- 5 Bloques de Etapa -->
+        <div class="space-y-8">
+          {guidesByStage.map(({ stage, guides }) => (
+            <div
+              id={`etapa-${stage.id}`}
+              data-stage-section={String(stage.id)}
+              class:list={[
+                'rounded-3xl p-5 sm:p-7 border transition-all',
+                stage.featured
+                  ? 'bg-gradient-to-br from-rose-50/50 via-surface to-white border-primary/25'
+                  : 'bg-surface/80 border-slate-200/90',
+              ]}
+            >
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-200/80">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span
+                      class:list={[
+                        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider',
+                        stage.featured ? 'bg-primary text-white' : 'bg-ink text-white',
+                      ]}
+                    >
+                      Etapa {stage.id} de 5
+                    </span>
+                    {stage.featured && (
+                      <span class="text-[11px] font-extrabold text-primary uppercase tracking-wider">
+                        ★ Etapa clave del portal
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="text-lg sm:text-2xl font-extrabold text-ink m-0">
+                    {stage.label}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-ink-muted mt-1 mb-0">
+                    {stage.description}
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-slate-500 shrink-0">
+                  {guides.length} {guides.length === 1 ? 'guía' : 'guías'}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                {guides.map((guide) => (
+                  <a
+                    href={guide.slug}
+                    class:list={[
+                      'group rounded-2xl p-4 sm:p-5 bg-white border flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
+                      guide.featured
+                        ? 'border-2 border-primary/40 shadow-xs'
+                        : 'border-slate-200/90 hover:border-primary/60',
+                    ]}
+                  >
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary bg-rose-50 px-2.5 py-0.5 rounded-full">
+                          Etapa {stage.id}
+                          {guide.badge ? ` · ${guide.badge}` : ''}
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">
+                          {guide.readTime}
+                        </span>
+                      </div>
+
+                      <div class="flex items-start gap-3">
+                        <span
+                          class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-rose-50 flex items-center justify-center text-xl shrink-0 transition-colors"
+                          aria-hidden="true"
+                        >
+                          {guide.icon}
+                        </span>
+                        <div class="min-w-0">
+                          <h4 class="text-base font-extrabold text-ink group-hover:text-primary leading-snug mb-1">
+                            {guide.title}
+                          </h4>
+                          <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed m-0">
+                            {guide.summary}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-end text-xs font-bold text-primary opacity-80 group-hover:opacity-100">
+                      <span>Leer guía →</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CALCULADORAS INTERACTIVAS + BLOQUES AFILIADOS LISTOS -->
+    <section aria-label="Calculadoras interactivas y herramientas" class="py-10 sm:py-12 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto space-y-5">
+        <div class="rounded-2xl bg-white border border-slate-200/90 shadow-xs px-5 py-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center bg-indigo-50 text-primary border border-indigo-200/80 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+            <span class="inline-flex items-center bg-rose-50 text-primary border border-rose-200/80 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shrink-0">
               Calculadoras Interactivas
             </span>
             <p class="text-xs sm:text-sm font-medium text-ink-muted m-0">
-              Hacé tus números reales antes de viajar o al organizar tu trabajo:
+              Hacé tus números reales antes de volar o al planificar tu semana laboral:
             </p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
             <a
               href="/presupuesto#colchon-aterrizaje"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100/80 hover:border-emerald-400 text-emerald-900 font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
             >
               <span>🧮 Calcular colchón para aterrizar →</span>
             </a>
             <a
               href="/trabajo#simulador-ingresos"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100/80 hover:border-primary text-primary-dark font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-ink font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
             >
-              <span>💴 Simular cuánto podés ganar por hora y semana →</span>
+              <span>💴 Simular ingresos por hora y semana →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bloque editorial no invasivo listo para recomendaciones/afiliados -->
+        <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-ink m-0">
+              🧰 Stack recomendado para aterrizar sin trabas
+            </h2>
+            <span class="text-[11px] font-semibold text-slate-500">
+              Herramientas filtradas por uso real en Tokio
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <a
+              href="/internet-chip-japon"
+              data-affiliate="home-chip-japones"
+              class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
+            >
+              <div class="text-xs font-extrabold text-primary mb-1">📱 Telefonía · 070/080/090</div>
+              <p class="text-sm font-bold text-ink group-hover:text-primary mb-1">
+                Chip con número japonés vs. eSIM
+              </p>
+              <p class="text-xs text-ink-muted m-0">
+                Comparativa Mobal, Sakura Mobile y Rakuten para abrir banco y apps.
+              </p>
+            </a>
+
+            <a
+              href="/alojamiento-sharehouse-japon"
+              data-affiliate="home-sharehouses"
+              class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
+            >
+              <div class="text-xs font-extrabold text-primary mb-1">🏠 Vivienda · Sin Garante</div>
+              <p class="text-sm font-bold text-ink group-hover:text-primary mb-1">
+                Sharehouses verificadas en Tokio
+              </p>
+              <p class="text-xs text-ink-muted m-0">
+                GG House, Oakhouse y Sakura House con registro válido en Kuyakusho.
+              </p>
+            </a>
+
+            <a
+              href="/primeros-tramites-japon"
+              data-affiliate="home-wise-yucho"
+              class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
+            >
+              <div class="text-xs font-extrabold text-primary mb-1">🏦 Finanzas · Día 1</div>
+              <p class="text-sm font-bold text-ink group-hover:text-primary mb-1">
+                Yucho Bank, Wise y cajeros 7-Bank
+              </p>
+              <p class="text-xs text-ink-muted m-0">
+                Cómo mover tus fondos sin perder en comisiones bancarias ni trabas de katakana.
+              </p>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="acompanamiento" class="py-16 sm:py-20 px-6">
-      <div class="max-w-[1100px] mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+    <!-- 5. ACOMPAÑAMIENTO 1 A 1 -->
+    <section id="acompanamiento" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-9">
           <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide mb-3">
             🤝 Acompañamiento par a par · Agus · Equipo TeAyudoJapón
           </span>
@@ -414,9 +516,9 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="rounded-2xl border-2 border-emerald-400/80 bg-gradient-to-br from-emerald-50/70 via-white to-white p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+          <article class="rounded-2xl border-2 border-emerald-500/75 bg-white p-7 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
-              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold mb-4">
+              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold mb-4">
                 100 % Gratis · Con Link de Referido
               </span>
               <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-3">
@@ -431,7 +533,7 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
               <a
                 href="/uber-eats-japon#calificador"
                 data-wa-cta="home-uber-gratis"
-                class="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base text-center"
+                class="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base text-center"
               >
                 <span>Activar mi cuenta 1 a 1 gratis →</span>
               </a>
@@ -457,7 +559,7 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
                 target="_blank"
                 rel="noopener noreferrer"
                 data-wa-cta="home-charla-1a1"
-                class="inline-flex items-center justify-center gap-2 w-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-6 py-3.5 rounded-xl text-sm sm:text-base text-center"
+                class="inline-flex items-center justify-center gap-2 w-full border border-slate-300 bg-white hover:bg-slate-50 text-ink font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base text-center"
               >
                 <span>Coordinar charla 1 a 1 por WhatsApp ↗</span>
               </a>
@@ -467,9 +569,10 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
       </div>
     </section>
 
-    <section id="comunidad" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#EEF2FF]/75">
-      <div class="max-w-[1100px] mx-auto">
-        <div class="bg-white rounded-[28px] border border-indigo-100 shadow-[0_14px_38px_rgba(74,85,162,0.08)] p-6 sm:p-10 lg:p-12">
+    <!-- 6. COMUNIDAD WHATSAPP -->
+    <section id="comunidad" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-white rounded-[28px] border border-slate-200/90 shadow-sm p-6 sm:p-10 lg:p-12">
           <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-3.5">
               <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
@@ -506,9 +609,9 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
                 </p>
               </article>
 
-              <article class="rounded-2xl bg-indigo-50/55 border border-indigo-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <article class="rounded-2xl bg-rose-50/55 border border-rose-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary-dark bg-indigo-100 px-2.5 py-0.5 rounded-full">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary-dark bg-rose-100 px-2.5 py-0.5 rounded-full">
                     🏦 Trámites en vivo
                   </span>
                   <span class="text-[11px] text-slate-400 font-semibold">Hoy</span>
@@ -559,11 +662,43 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
 
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll('[data-stage-filter]'));
-      const cards = Array.from(document.querySelectorAll('[data-guide-card]'));
-      if (!buttons.length || !cards.length) return;
+      // Sincronización con CountrySwitcher (auto-detección y cambio manual)
+      const badgeName = document.querySelector('[data-home-badge-name]');
+      const badgeFlags = Array.from(document.querySelectorAll('[data-home-badge-flag]'));
+      const countryPanels = Array.from(document.querySelectorAll('[data-home-country-panel]'));
 
-      const setActive = (filter) => {
+      const syncHomeCountry = (country) => {
+        if (!country || !country.code) return;
+        if (badgeName) badgeName.textContent = country.name;
+
+        badgeFlags.forEach((el) => {
+          const match = el.getAttribute('data-home-badge-flag') === country.code;
+          el.classList.toggle('inline-flex', match);
+          el.classList.toggle('hidden', !match);
+        });
+
+        countryPanels.forEach((panel) => {
+          const match = panel.getAttribute('data-home-country-panel') === country.code;
+          panel.classList.toggle('block', match);
+          panel.classList.toggle('hidden', !match);
+        });
+      };
+
+      if (window.__tajCountry) {
+        syncHomeCountry(window.__tajCountry);
+      }
+      window.addEventListener('taj:country-change', (ev) => {
+        if (ev?.detail?.country) {
+          syncHomeCountry(ev.detail.country);
+        }
+      });
+
+      // Filtro de las 5 etapas del recorrido
+      const buttons = Array.from(document.querySelectorAll('[data-stage-filter]'));
+      const stageSections = Array.from(document.querySelectorAll('[data-stage-section]'));
+      if (!buttons.length || !stageSections.length) return;
+
+      const setActiveStage = (filter) => {
         buttons.forEach((btn) => {
           const isActive = btn.getAttribute('data-stage-filter') === filter;
           btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
@@ -576,17 +711,16 @@ const countryGuides: { href: string; flag: FlagCode; name: string; summary: stri
           btn.classList.toggle('border-slate-200', !isActive);
         });
 
-        cards.forEach((card) => {
-          const stage = card.getAttribute('data-stage');
-          const show = filter === 'todas' || stage === filter;
-          card.classList.toggle('hidden', !show);
+        stageSections.forEach((sec) => {
+          const stageId = sec.getAttribute('data-stage-section');
+          const show = filter === 'todas' || stageId === filter;
+          sec.classList.toggle('hidden', !show);
         });
       };
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-stage-filter') || 'todas';
-          setActive(filter);
+          setActiveStage(btn.getAttribute('data-stage-filter') || 'todas');
         });
       });
     })();
