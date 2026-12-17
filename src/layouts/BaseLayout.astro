@@ -2,7 +2,9 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
+import Analytics from '@vercel/analytics/astro';
 
 export interface BreadcrumbItem {
   name: string;
@@ -211,6 +213,7 @@ if (extraJsonLd) {
 }
 
 const serializeJsonLd = (data: Record<string, unknown>) => JSON.stringify(data).replace(/</g, '\\u003c');
+const isProd = import.meta.env.PROD;
 ---
 
 <!DOCTYPE html>
@@ -271,14 +274,86 @@ const serializeJsonLd = (data: Record<string, unknown>) => JSON.stringify(data).
       <script type="application/ld+json" set:html={serializeJsonLd(entry)} />
     ))}
 
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-C0P26WTETJ"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <Analytics />
 
-      gtag('config', 'G-C0P26WTETJ');
+    <!-- GA4 Consent Mode v2 (Basic Mode, production host only) -->
+    <script is:inline define:vars={{ isProd }}>
+      (() => {
+        const CONSENT_KEY = 'taj_cookie_consent';
+        const GA_ID = 'G-C0P26WTETJ';
+        const host = window.location.hostname;
+        const isProdHost = Boolean(isProd) && (host === 'teayudojapon.com' || host === 'www.teayudojapon.com');
+
+        const clearGaCookies = () => {
+          try {
+            const cookies = document.cookie ? document.cookie.split(';') : [];
+            const rootDomain = '.' + host.replace(/^www\./, '');
+            const domains = ['', host, rootDomain];
+            for (const raw of cookies) {
+              const name = raw.split('=')[0].trim();
+              if (name === '_ga' || name.startsWith('_ga_') || name === '_gid') {
+                for (const d of domains) {
+                  const domainPart = d ? `; domain=${d}` : '';
+                  document.cookie = `${name}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax${domainPart}`;
+                }
+              }
+            }
+          } catch (_) {}
+        };
+
+        let gaLoaded = false;
+        const loadGa4Once = () => {
+          if (!isProdHost || gaLoaded || document.querySelector('script[data-taj-ga4]')) return;
+          gaLoaded = true;
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+          s.dataset.tajGa4 = '1';
+          document.head.appendChild(s);
+          window.gtag('js', new Date());
+          window.gtag('config', GA_ID);
+        };
+
+        if (isProdHost) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function () {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+
+          let saved = null;
+          try {
+            saved = window.localStorage.getItem(CONSENT_KEY);
+          } catch (_) {}
+
+          if (saved === 'granted') {
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
+            loadGa4Once();
+          }
+        }
+
+        window.__tajSetConsent = function (state) {
+          if (state !== 'granted' && state !== 'denied') return;
+          try {
+            window.localStorage.setItem(CONSENT_KEY, state);
+          } catch (_) {}
+
+          if (state === 'granted' && isProdHost) {
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
+            loadGa4Once();
+          } else if (state === 'denied') {
+            if (isProdHost && typeof window.gtag === 'function') {
+              window.gtag('consent', 'update', { analytics_storage: 'denied' });
+            }
+            clearGaCookies();
+          }
+        };
+      })();
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-surface text-ink">
@@ -288,40 +363,73 @@ const serializeJsonLd = (data: Record<string, unknown>) => JSON.stringify(data).
       <slot />
     </div>
     <Footer />
+    <CookieBanner />
     <script is:inline>
       (() => {
+        const hasGaConsent = () => {
+          try {
+            return (
+              window.localStorage.getItem('taj_cookie_consent') === 'granted' &&
+              typeof window.gtag === 'function'
+            );
+          } catch (_) {
+            return false;
+          }
+        };
+
         document.addEventListener(
           'click',
           (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
 
-            const trigger = target.closest('[data-wa-cta], a[href*="wa.me"]');
-            if (!trigger) return;
+            const page_path = window.location.pathname || '/';
 
-            const cta =
-              trigger.getAttribute('data-wa-cta') ||
-              (trigger.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) ||
-              'whatsapp-link';
-            const path = window.location.pathname || '/';
+            const waTrigger = target.closest('[data-wa-cta], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+            if (waTrigger) {
+              const cta_label =
+                waTrigger.getAttribute('data-wa-cta') ||
+                (waTrigger.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) ||
+                'whatsapp-link';
 
-            try {
-              if (typeof window.va === 'function') {
-                window.va('event', { name: 'whatsapp_cta_click', data: { cta, path } });
-              }
-            } catch (_) {}
+              try {
+                window.va?.('event', { name: 'whatsapp_cta_click', data: { page_path, cta_label } });
+              } catch (_) {}
 
-            try {
-              if (Array.isArray(window.dataLayer)) {
-                window.dataLayer.push({ event: 'whatsapp_cta_click', cta, path });
-              }
-              if (typeof window.gtag === 'function') {
-                window.gtag('event', 'whatsapp_cta_click', {
-                  cta_label: cta,
-                  page_path: path,
+              try {
+                if (hasGaConsent()) {
+                  window.gtag('event', 'whatsapp_cta_click', { page_path, cta_label });
+                }
+              } catch (_) {}
+            }
+
+            const affTrigger = target.closest('[data-affiliate]');
+            if (affTrigger) {
+              const affiliate_name =
+                affTrigger.getAttribute('data-affiliate') ||
+                (affTrigger.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) ||
+                'affiliate-link';
+              const linkEl = affTrigger.matches('a') ? affTrigger : affTrigger.closest('a');
+              const link_url =
+                affTrigger.getAttribute('href') || (linkEl && linkEl.getAttribute('href')) || '';
+
+              try {
+                window.va?.('event', {
+                  name: 'affiliate_click',
+                  data: { page_path, affiliate_name, link_url },
                 });
-              }
-            } catch (_) {}
+              } catch (_) {}
+
+              try {
+                if (hasGaConsent()) {
+                  window.gtag('event', 'affiliate_click', {
+                    page_path,
+                    affiliate_name,
+                    link_url,
+                  });
+                }
+              } catch (_) {}
+            }
           },
           { passive: true }
         );

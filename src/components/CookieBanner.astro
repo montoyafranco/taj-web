@@ -1,0 +1,73 @@
+<div
+  id="taj-cookie-banner"
+  role="region"
+  aria-label="Preferencias de cookies"
+  class="hidden fixed inset-x-0 bottom-0 z-50 bg-footer-bg/95 backdrop-blur-md text-slate-100 border-t border-white/15 shadow-2xl"
+>
+  <div class="max-w-[1100px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <p class="text-xs sm:text-sm text-slate-200 leading-snug">
+      Usamos analítica opcional para mejorar nuestras guías. Podés aceptarla o rechazarla cuando quieras.{' '}
+      <a href="/privacidad" class="text-white underline underline-offset-2 hover:text-slate-200 font-semibold">
+        Política de Privacidad
+      </a>
+      .
+    </p>
+    <div class="flex items-center gap-2.5 shrink-0">
+      <button
+        type="button"
+        data-cookie-action="denied"
+        class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300/60 bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+      >
+        Rechazar
+      </button>
+      <button
+        type="button"
+        data-cookie-action="granted"
+        class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300/60 bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+      >
+        Aceptar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const banner = document.getElementById('taj-cookie-banner');
+    if (!banner) return;
+
+    const CONSENT_KEY = 'taj_cookie_consent';
+    let saved = null;
+    try {
+      saved = window.localStorage.getItem(CONSENT_KEY);
+    } catch (_) {}
+
+    if (saved !== 'granted' && saved !== 'denied') {
+      banner.classList.remove('hidden');
+    }
+
+    window.__tajOpenCookieBanner = () => {
+      banner.classList.remove('hidden');
+    };
+
+    banner.querySelectorAll('[data-cookie-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-cookie-action');
+        if (action === 'granted' || action === 'denied') {
+          if (typeof window.__tajSetConsent === 'function') {
+            window.__tajSetConsent(action);
+          }
+        }
+        banner.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('[data-cookie-preferences]')) {
+        window.__tajOpenCookieBanner();
+      }
+    });
+  })();
+</script>
