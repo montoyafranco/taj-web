@@ -22,7 +22,7 @@ const faqItems = [
   {
     question: '¿Cuántas horas puedo trabajar con la Visa de Estudiante (Ryūgaku) en Japón?',
     answer:
-      'Con la Visa de Estudiante necesitás solicitar primero el permiso de actividad fuera de estatus (Shikakugai Katsudō) en inmigración o en el aeropuerto al llegar. Ese permiso habilita un tope legal estricto de 28 horas semanales durante el período de clases (y hasta 8 horas diarias / 40 semanales solo en vacaciones escolares oficiales). A diferencia de la WHV, pasarse de las 28 horas semanales es causal de no renovación o deportación.',
+      'Con la Visa de Estudiante necesitás solicitar primero el permiso de actividad fuera de estatus (Shikakugai Katsudō) en inmigración o en el aeropuerto al llegar. Ese permiso general habilita un tope legal estricto de 28 horas semanales durante el período de clases (y hasta 8 horas diarias / 40 semanales solo en vacaciones escolares oficiales) y suele aplicar a trabajo en relación de dependencia (baito / koyo keiyaku con control horario). Las apps de reparto (Uber Eats, Wolt, Rocket Now) suelen operar como trabajo independiente (gyomu itaku), por lo que en general no están cubiertas por ese permiso estándar y suelen requerir permiso individual de Migraciones. A diferencia de la WHV, pasarse de las 28 horas o trabajar fuera de lo autorizado es causal de no renovación o deportación.',
   },
   {
     question: '¿Qué necesito para acceder a la Visa de Trabajo profesional o Tokutei Ginou (SSW)?',
@@ -140,7 +140,7 @@ const faqItems = [
             <tr>
               <td><strong>1. Estudiante (Ryūgaku)</strong></td>
               <td>COE tramitado por escuela de japonés/universidad, matrícula, historial académico, certificado bancario (~¥1.5M–¥2M), garante/patrocinador y formulario.</td>
-              <td>Solo con permiso <strong>Shikakugai Katsudō</strong>: tope estricto de <strong>28 horas semanales</strong>.</td>
+              <td>Solo con permiso <strong>Shikakugai Katsudō</strong>: tope estricto de <strong>28 h/sem</strong> en <em>baito</em> tradicional (en general no cubre apps de reparto independientes).</td>
               <td>Asistencia mínima obligatoria (normalmente &ge;80%); ideal para aprender idioma y luego saltar a trabajo.</td>
             </tr>
             <tr>
@@ -165,9 +165,9 @@ const faqItems = [
         </table>
       </div>
 
-      <CalloutBox type="trampa" title="Diferencia crítica: 28 horas en Estudiante vs. Working Holiday">
+      <CalloutBox type="trampa" title="Diferencia crítica: 28 horas y tipo de trabajo en Estudiante vs. Working Holiday">
         <p>
-          A diferencia de la Working Holiday (que no impone un límite fijo de 28 horas semanales mientras el trabajo sea secundario al viaje), la <strong>Visa de Estudiante (Ryūgaku)</strong> con permiso <em>Shikakugai Katsudō</em> tiene un <strong>tope legal estricto de 28 horas por semana</strong> (sumando todos tus trabajos, incluido Uber Eats o <em>baito</em>). Superar ese tope puede provocar la cancelación inmediata de tu visa al intentar renovarla.
+          Con <strong>Working Holiday</strong> no tenés el límite fijo de 28 h semanales y sí suele estar permitido trabajar en apps de reparto (Uber Eats, Wolt, Rocket Now) como contratista independiente, además de <em>baito</em> tradicional. En cambio, la <strong>Visa de Estudiante (Ryūgaku)</strong> con permiso general <em>Shikakugai Katsudō</em> tiene un <strong>tope legal estricto de 28 horas por semana</strong> y suele aplicar solo a trabajo en relación de dependencia (<em>baito</em> / <em>koyo keiyaku</em> donde un empleador controla tus horarios). Como las apps de reparto suelen operar como trabajo independiente (<em>gyomu itaku</em>), en general <strong>no están cubiertas por el permiso estándar de 28 h</strong> (suelen requerir permiso individual de Migraciones y las plataformas suelen restringir el alta). Para estudiantes recomendamos <em>baito</em> tradicional (konbini, restaurante, hotel, fábricas, limpieza o enseñanza) y confirmar siempre con Migraciones o tu escuela antes de hacer actividades independientes.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -237,8 +237,7 @@ const faqItems = [
           <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de presupuesto y colchón para aterrizar</a>.
         </li>
         <li>
-          <strong>Trabajo legal dentro de tus límites:</strong> Con permiso <em>Shikakugai Katsudō</em> (máx. 28 h/semana en estudiante) podés complementar tus estudios haciendo delivery en{' '}
-          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a>, simular tus 28 h en el{' '}
+          <strong>Trabajo legal dentro de tus límites:</strong> Con permiso general <em>Shikakugai Katsudō</em> (máx. 28 h/semana en estudiante) apuntá a <em>baito</em> tradicional en relación de dependencia (konbini, restaurante, hotel, fábricas, limpieza o enseñanza), ya que las apps de reparto independientes (Uber Eats, Wolt, Rocket Now) en general no están cubiertas por ese permiso estándar salvo autorización individual de Migraciones (confirmalo siempre con Migraciones o tu escuela). Podés simular tus 28 h en modo Baito en el{' '}
           <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">simulador de ingresos de Trabajo en Japón</a> y revisar tus impuestos anuales en la{' '}
           <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de Impuestos y Pensión</a>.
         </li>

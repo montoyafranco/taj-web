@@ -100,9 +100,35 @@ const monthPresets = [3, 6, 12, 24];
             <span class="inline-flex items-center w-fit shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Hasta ~¥3.000/h c/Quests</span>
           </span>
           <span class="block text-xs text-slate-600 mt-1">
-            Cobro semanal + bonos progresivos por volumen (Quests).
+            Cobro semanal + Quests · Perfil Working Holiday / habilitados.
           </span>
         </button>
+      </div>
+
+      <!-- Aviso no bloqueante cuando se elige Visa de Estudiante -->
+      <div
+        id="incomeSimStudentUberAlert"
+        class="hidden mt-3 rounded-xl border border-amber-400 bg-amber-50 p-3.5 text-xs sm:text-sm text-amber-950 space-y-2.5"
+      >
+        <p id="incomeSimStudentUberAlertText" class="m-0 leading-relaxed">
+          <strong>⚠️ Visa de Estudiante y apps de reparto:</strong> Con visa de estudiante, el permiso estándar de 28 h suele aplicar solo a <strong>baito</strong> (relación de dependencia / <em>koyo keiyaku</em>); las apps de reparto (Uber Eats, Wolt, Rocket Now) suelen operar como trabajo independiente (<em>gyomu itaku</em>) y en general no están habilitadas. Confirmá siempre con Migraciones o tu escuela.
+        </p>
+        <div id="incomeSimStudentUberActions" class="hidden flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="incomeSimOnlyBaitoBtn"
+            class="px-3 py-1.5 rounded-lg bg-amber-900 hover:bg-amber-950 text-white text-xs font-extrabold cursor-pointer"
+          >
+            Solo baito (Uber ¥0)
+          </button>
+          <button
+            type="button"
+            id="incomeSimZeroUberBtn"
+            class="px-3 py-1.5 rounded-lg border border-amber-700 bg-white hover:bg-amber-100 text-amber-950 text-xs font-extrabold cursor-pointer"
+          >
+            Poner Uber en 0 h
+          </button>
+        </div>
       </div>
     </div>
 
@@ -570,6 +596,11 @@ const monthPresets = [3, 6, 12, 24];
     const hourButtons = Array.from(root.querySelectorAll('.sim-hours-btn'));
     const monthButtons = Array.from(root.querySelectorAll('.sim-months-btn'));
 
+    const studentUberAlertEl = document.getElementById('incomeSimStudentUberAlert');
+    const studentUberActionsEl = document.getElementById('incomeSimStudentUberActions');
+    const onlyBaitoBtn = document.getElementById('incomeSimOnlyBaitoBtn');
+    const zeroUberBtn = document.getElementById('incomeSimZeroUberBtn');
+
     const hoursCard = document.getElementById('incomeSimHoursCard');
     const hoursBadgeNum = document.getElementById('incomeSimHoursBadgeNum');
     const hoursSlider = document.getElementById('incomeSimHoursSlider');
@@ -696,9 +727,21 @@ const monthPresets = [3, 6, 12, 24];
       if (state.hours === 0) {
         hoursInsightEl.classList.add('border-slate-300', 'bg-white', 'text-ink');
         hoursInsightPillEl.classList.add('bg-slate-700');
-        hoursInsightPillEl.textContent = '🧭 0 horas · Mes sin ingresos';
+        if (state.visa === 'student' && state.mode === 'uber') {
+          hoursInsightPillEl.textContent = '🧭 Uber en 0 h · Modo estudiante';
+          hoursInsightTextEl.innerHTML =
+            'Uber en <strong>0 h/sem</strong>. Usá el botón <strong>Solo baito (Uber ¥0)</strong> para simular tu tope de 28 h en <em>baito</em> tradicional.';
+        } else {
+          hoursInsightPillEl.textContent = '🧭 0 horas · Mes sin ingresos';
+          hoursInsightTextEl.innerHTML =
+            'Con <strong>0 h/sem</strong> podés simular un mes de adaptación, viaje o búsqueda inicial sin ingresos laborales.';
+        }
+      } else if (state.visa === 'student' && state.mode === 'uber') {
+        hoursInsightEl.classList.add('border-amber-300', 'bg-amber-50/80', 'text-amber-950');
+        hoursInsightPillEl.classList.add('bg-amber-600');
+        hoursInsightPillEl.textContent = '⚠️ Reparto con Visa de Estudiante';
         hoursInsightTextEl.innerHTML =
-          'Con <strong>0 h/sem</strong> podés simular un mes de adaptación, viaje o búsqueda inicial sin ingresos laborales.';
+          'El permiso estándar de <strong>28 h/sem</strong> suele aplicar solo a <strong>baito</strong> en relación de dependencia (no a apps de reparto independientes). El slider sigue libre para comparar, pero te recomendamos pasar a <strong>Solo baito (Uber ¥0)</strong> o poner Uber en <strong>0 h</strong>.';
       } else if (state.mode === 'uber' && state.hours >= 35) {
         const pctLabel = Math.round(questPct * 100);
         hoursInsightEl.classList.add('border-emerald-400', 'bg-emerald-50', 'text-emerald-950');
@@ -712,11 +755,11 @@ const monthPresets = [3, 6, 12, 24];
         if (state.visa === 'student') {
           hoursInsightPillEl.textContent = '🎓 Dentro del tope legal (≤28 h)';
           hoursInsightTextEl.innerHTML =
-            '<strong>Hasta 28 h/sem</strong> estás dentro del tope legal permitido para <strong>Visa de Estudiante</strong> (con permiso <em>Shikakugai Katsudō</em> sellado al dorso).';
+            '<strong>Hasta 28 h/sem</strong> estás dentro del tope legal permitido para <strong>Visa de Estudiante</strong> en <em>baito</em> tradicional (konbini, restaurante, hotel, fábricas, limpieza o enseñanza) con permiso <em>Shikakugai Katsudō</em>.';
         } else {
           hoursInsightPillEl.textContent = 'Part-time relajado (≤28 h)';
           hoursInsightTextEl.innerHTML =
-            'Carga part-time liviana para combinar trabajo con viaje o estudio (si además viajás con Visa de Estudiante, <strong>28 h/sem</strong> es el máximo legal permitido).';
+            'Carga part-time liviana para combinar trabajo con viaje o estudio (si además viajás con Visa de Estudiante, <strong>28 h/sem</strong> en <em>baito</em> es el máximo legal permitido).';
         }
       } else if (state.mode === 'uber') {
         hoursInsightEl.classList.add('border-teal-300', 'bg-teal-50/80', 'text-teal-950');
@@ -724,6 +767,12 @@ const monthPresets = [3, 6, 12, 24];
         hoursInsightPillEl.textContent = '🚴 Cerca del salto de Quests';
         hoursInsightTextEl.innerHTML =
           'Subiendo la barra a <strong>35 h/sem o más</strong> empezás a destrabar los escalones altos de Quests semanales y de fin de semana que multiplican tu promedio por hora.';
+      } else if (state.visa === 'student') {
+        hoursInsightEl.classList.add('border-amber-300', 'bg-amber-50/80', 'text-amber-950');
+        hoursInsightPillEl.classList.add('bg-amber-600');
+        hoursInsightPillEl.textContent = '🎓 Sobre el tope estándar de 28 h';
+        hoursInsightTextEl.innerHTML =
+          'En <strong>Visa de Estudiante</strong> el permiso general permite hasta <strong>28 h/sem</strong> en <em>baito</em> durante clases (hasta 40 h solo en vacaciones escolares oficiales). La barra queda libre para comparar escenarios.';
       } else {
         hoursInsightEl.classList.add('border-amber-300', 'bg-amber-50/80', 'text-amber-950');
         hoursInsightPillEl.classList.add('bg-amber-600');
@@ -769,6 +818,16 @@ const monthPresets = [3, 6, 12, 24];
           hoursCard.classList.add('border-primary/25', 'bg-slate-50/90');
           hoursBadgeNum.classList.add('bg-primary');
           hoursValEl.classList.add('text-primary');
+        }
+      }
+
+      if (studentUberAlertEl) {
+        const isStudent = state.visa === 'student';
+        studentUberAlertEl.classList.toggle('hidden', !isStudent);
+        if (studentUberActionsEl) {
+          const showActions = isStudent && state.mode === 'uber';
+          studentUberActionsEl.classList.toggle('hidden', !showActions);
+          studentUberActionsEl.classList.toggle('flex', showActions);
         }
       }
 
@@ -822,23 +881,32 @@ const monthPresets = [3, 6, 12, 24];
       }
 
       if (uberCtaWrapEl && defaultUberWrapEl) {
+        const isStudent = state.visa === 'student';
         const isUber = state.mode === 'uber';
-        uberCtaWrapEl.classList.toggle('hidden', !isUber);
-        defaultUberWrapEl.classList.toggle('hidden', isUber);
+        uberCtaWrapEl.classList.toggle('hidden', isStudent || !isUber);
+        defaultUberWrapEl.classList.toggle('hidden', isStudent || isUber);
       }
 
       if (monthlyNoteEl) {
         if (state.hours === 0) {
           monthlyNoteEl.innerHTML = 'Con <strong>0 h/sem</strong> el ingreso laboral proyectado es ¥0.';
+        } else if (state.visa === 'student') {
+          if (state.mode === 'uber') {
+            monthlyNoteEl.innerHTML =
+              'Referencia libre de cálculo (no bloqueada). Con Visa de Estudiante las apps de reparto independientes no suelen estar cubiertas por el permiso estándar de 28 h; cambiá a <strong>Solo baito (Uber ¥0)</strong> o poné <strong>0 h</strong> para proyectar tu presupuesto real.';
+          } else if (state.hours <= 28) {
+            monthlyNoteEl.innerHTML =
+              'Con <strong>≤28 h/semana</strong> en <em>baito</em> tradicional (konbini, restaurante, hotel, fábricas, limpieza o enseñanza) respetás el tope legal de Visa Estudiante.';
+          } else {
+            monthlyNoteEl.innerHTML =
+              'Calculado sobre ~4,33 semanas por mes sin bloquear el slider. Recordá que con Visa de Estudiante el tope legal en clases es <strong>28 h/sem</strong> en <em>baito</em> (hasta 40 h solo en vacaciones oficiales).';
+          }
         } else if (state.mode === 'uber' && state.hours >= 45) {
           monthlyNoteEl.innerHTML =
             'Calculado sobre ~4,33 semanas por mes sumando Quests progresivos. Con semanas intensivas de 45–55 h podés alcanzar <strong>~¥350.000–¥400.000+/mes</strong>.';
         } else if (state.mode === 'uber' && state.hours >= 35) {
           monthlyNoteEl.innerHTML =
             'Incluye el salto progresivo de Quests por volumen. Si estirás hacia 45–50+ h/sem (incluyendo finde), podés rozar o superar los <strong>~¥350.000–¥400.000+/mes</strong>.';
-        } else if (state.hours <= 28 && state.visa === 'student') {
-          monthlyNoteEl.innerHTML =
-            'Con <strong>≤28 h/semana</strong> respetás el tope legal de Visa Estudiante. En Uber Eats podés concentrarlas en almuerzos, cenas y fines de semana.';
         } else {
           monthlyNoteEl.innerHTML =
             'Calculado sobre ~4,33 semanas por mes. Combinar baito fijo o pasarte a reparto en Uber Eats suele subir el promedio mensual y darte liquidez semanal.';
@@ -894,6 +962,21 @@ const monthPresets = [3, 6, 12, 24];
       reset28Btn.addEventListener('click', () => {
         state.hours = 28;
         if (hoursSlider) hoursSlider.value = '28';
+        render();
+      });
+    }
+
+    if (onlyBaitoBtn) {
+      onlyBaitoBtn.addEventListener('click', () => {
+        applyModeConfig('baito');
+        render();
+      });
+    }
+
+    if (zeroUberBtn) {
+      zeroUberBtn.addEventListener('click', () => {
+        state.hours = 0;
+        if (hoursSlider) hoursSlider.value = '0';
         render();
       });
     }

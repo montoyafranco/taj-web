@@ -16,9 +16,9 @@ const faqItems = [
       'Sí, funciona sin problema. El rechazo suele pasar cuando cargás los números tal como aparecen en la tapa de la libreta (Kigo y Bango) en vez de convertirlos al formato interbancario (Furikomi: sucursal de 3 dígitos + cuenta de 7 dígitos) o cuando el nombre en Katakana no coincide exactamente con el registrado en el correo/banco.',
   },
   {
-    question: '¿Puedo hacer Uber Eats con Working Holiday y también con visa de estudiante?',
+    question: '¿Puedo hacer Uber Eats con Working Holiday? ¿Y qué pasa con visa de estudiante?',
     answer:
-      'Sí en ambos casos. Con Working Holiday podés trabajar sin tope de horas semanales. Con visa de estudiante necesitás tener el permiso de actividad fuera de estatus (Shikakugai Katsudo) estampado en tu Zairyu Card y respetar el límite legal de 28 horas semanales entre todos tus trabajos.',
+      'Con Working Holiday sí suele estar permitido trabajar en apps de reparto (Uber Eats, Wolt, Rocket Now) como contratista independiente (gyomu itaku), además de baito tradicional, sin el límite de 28 horas semanales. En cambio, con Visa de Estudiante el permiso general de 28 h (Shikakugai Katsudo) suele aplicar a trabajo en relación de dependencia (baito / koyo keiyaku con control horario): como las apps de reparto suelen operar como trabajo independiente, en general no están cubiertas por ese permiso estándar (suelen requerir permiso individual de Migraciones y las plataformas suelen restringir el alta). Para estudiantes recomendamos baito tradicional y confirmar siempre con Migraciones o la escuela antes de hacer actividades independientes.',
   },
   {
     question: '¿Necesito hablar japonés para repartir en Uber Eats en Japón?',
@@ -38,7 +38,7 @@ const faqItems = [
   {
     question: '¿Es obligatorio ir presencialmente al Uber Eats Partner Center siendo extranjero?',
     answer:
-      'Sí. Aunque subas toda la documentación desde el celular, quienes tienen Zairyu Card (Working Holiday o visa de estudiante) deben presentarse presencialmente en el Uber Eats Partner Center que les corresponde según la zona de su domicilio registrado (no podés elegir cualquier sucursal al azar). La atención es sin turno previo y por orden de llegada, pero los centros abren únicamente en días específicos de la semana (por ejemplo, en Tokio atienden solo jueves y viernes). En todos los centros te piden obligatoriamente en mano: tu cash card (tarjeta bancaria), tu Suica card, tu pasaporte y tu Zairyu Card vigente (con domicilio sellado y permiso laboral si tenés visa de estudiante).',
+      'Sí. Aunque subas toda la documentación desde el celular, quienes tienen Zairyu Card (como Working Holiday u otro estatus habilitado para actividad independiente) deben presentarse presencialmente en el Uber Eats Partner Center que les corresponde según la zona de su domicilio registrado (no podés elegir cualquier sucursal al azar). La atención es sin turno previo y por orden de llegada, pero los centros abren únicamente en días específicos de la semana (por ejemplo, en Tokio atienden solo jueves y viernes). En todos los centros te piden obligatoriamente en mano: tu cash card (tarjeta bancaria), tu Suica card, tu pasaporte y tu Zairyu Card vigente (con domicilio sellado al dorso).',
   },
   {
     question: '¿Cuándo se habilitan los pedidos de supermercado y tiendas en Uber Eats Japón?',
@@ -62,7 +62,7 @@ const strategies = [
     accentClass: 'bg-indigo-50/70 border-indigo-200/90',
     badgeClass: 'bg-indigo-100 text-primary-dark',
     title: 'Solo Fines de Semana vs. Semana Completa',
-    body: 'Si ya tenés un baito o estás estudiando, un sprint bien armado de viernes noche + sábado y domingo (aprovechando multiplicadores de cena y lluvia) rinde muchísimo sin quemarte. Y si tenés una meta fuerte de ahorro —como pagar pasajes o financiar un viaje— una semana intensiva completa permite apuntar a picos de hasta ~¥400.000/mes.',
+    body: 'Si ya tenés un baito con Working Holiday u otra visa habilitada, un sprint bien armado de viernes noche + sábado y domingo (aprovechando multiplicadores de cena y lluvia) rinde muchísimo sin quemarte. Y si tenés una meta fuerte de ahorro —como pagar pasajes o financiar un viaje— una semana intensiva completa permite apuntar a picos de hasta ~¥400.000/mes.',
   },
   {
     badge: 'Estrategia 03 · Equipamiento Clave',
@@ -88,7 +88,7 @@ const strategies = [
 <BaseLayout
   title="Uber Eats en Japón 2027: Alta y Ganancias | TeAyudoJapón"
   description="Cómo trabajar en Uber Eats en Japón sin rechazos: Partner Center, Zairyu Card, Yucho Bank en katakana, bici eléctrica, simulador y guía 1 a 1 gratis."
-  keywords="trabajar en uber eats japon 2027, uber eats japon working holiday, uber eats japon estudiantes, yucho bank uber eats katakana, bici electrica delivery tokio, alta uber eats japon sin rechazos"
+  keywords="trabajar en uber eats japon 2027, uber eats japon working holiday, uber eats japon requisitos visa, yucho bank uber eats katakana, bici electrica delivery tokio, alta uber eats japon sin rechazos"
   canonicalPath="/uber-eats-japon"
   isGuide={true}
   articleTitle="Trabajar en Uber Eats en Japón 2027: Guía Real, Alta sin Rechazos y Estrategias"
@@ -149,7 +149,7 @@ const strategies = [
 
     <!-- Sección 2: La Verdad sobre el Alta -->
     <ContentSection id="la-verdad-alta">
-      <h2>¿Se puede trabajar en Uber Eats con Working Holiday o Estudiante? La verdad sobre el alta</h2>
+      <h2>¿Quién puede trabajar en Uber Eats en Japón? Working Holiday vs. Visa de Estudiante</h2>
       <div class="flex flex-wrap gap-2.5 mb-2">
         <SourceBadge
           type="official"
@@ -162,15 +162,21 @@ const strategies = [
         />
       </div>
       <p>
-        Sí: podés trabajar en Uber Eats en Japón con <strong>Working Holiday</strong> (sin tope fijo de 28 h) y con <strong>Visa de Estudiante</strong> (con permiso <em>Shikakugai Katsudō</em> y tope estricto de 28 h/semana), teniendo Zairyu Card con domicilio sellado, chip 070/080/090, cuenta bancaria japonesa y paso presencial por el Partner Center correspondiente.
+        Con <strong>Working Holiday</strong> sí suele estar permitido trabajar en apps de reparto (Uber Eats, Wolt, Rocket Now) como contratista independiente (<em>gyomu itaku</em>), además de <em>baito</em> tradicional, sin el límite de 28 horas semanales, teniendo Zairyu Card con domicilio sellado, chip 070/080/090, cuenta bancaria japonesa y paso presencial por el Partner Center correspondiente.
       </p>
+      <CalloutBox type="trampa" title="Importante si venís con Visa de Estudiante (permiso estándar de 28 h)">
+        <p>
+          Con <strong>Visa de Estudiante</strong>, el permiso general de 28 horas (<em>Shikakugai Katsudō</em>) suele aplicar a trabajo en relación de dependencia (<em>baito</em> / <em>koyo keiyaku</em> donde un empleador controla tus horarios). Como las apps de reparto suelen operar como trabajo independiente (<em>gyomu itaku</em>), en general <strong>no están cubiertas por ese permiso estándar</strong> (suelen requerir permiso individual de Migraciones y las plataformas suelen restringir el alta). Si estudiás en Japón, te recomendamos buscar{' '}
+          <a href="/trabajo" class="font-bold underline hover:text-primary">baito tradicional (konbini, restaurante, hotel, fábricas, limpieza o enseñanza)</a> y confirmar siempre con Migraciones o tu escuela antes de hacer actividades independientes.
+        </p>
+      </CalloutBox>
       <p>
         La mayoría de los bloqueos no pasan porque te falte un requisito imposible, sino por mandar una foto o un dato bancario en el formato equivocado antes de tiempo. El filtro automático en Japón es rígido: si algo no coincide al 100%, te frena el alta.
       </p>
 
       <ul class="check-list">
         <li>
-          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener sí o sí la dirección sellada en el reverso por el municipio (<em>Kuyakusho</em>). Si todavía está en blanco o la foto tiene reflejos o bordes cortados, el sistema la rebota. Si tenés visa de estudiante, también tiene que figurar el sello de permiso laboral (<em>Shikakugai Katsudō</em>, hasta 28h/semana). Podés revisar el orden exacto en{' '}
+          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener sí o sí la dirección sellada en el reverso por el municipio (<em>Kuyakusho</em>). Si todavía está en blanco o la foto tiene reflejos o bordes cortados, el sistema la rebota. Verificá también que tu estatus migratorio habilite trabajo independiente (como Working Holiday; el permiso estándar de 28 h de Visa de Estudiante no suele cubrir apps de reparto). Podés revisar el orden exacto en{' '}
           <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites (14 días)</a> y validar tu línea 070/080/090 en{' '}
           <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a>.
         </li>
@@ -202,7 +208,7 @@ const strategies = [
           Mucha gente cree que subiendo los papeles en la app ya queda lista para salir a repartir desde su casa, pero para extranjeros en Japón no funciona así: aunque cargues todo bien online, <strong>los repartidores con Zairyu Card deben asistir presencialmente al Uber Eats Partner Center</strong>. La atención es <strong>sin turno previo (vas directo por orden de llegada)</strong>, pero los centros abren únicamente en días específicos de la semana —por ejemplo, <strong>en Tokio atienden solo jueves y viernes</strong>— y <strong>no podés elegir cualquier sucursal al azar</strong>: te corresponde el centro asignado según la zona donde tenés registrado tu domicilio.
         </p>
         <p>
-          <strong>Documentación obligatoria que te piden en mano en todos los centros:</strong> tu <strong>cash card</strong> (tarjeta bancaria), tu <strong>Suica card</strong>, tu <strong>pasaporte</strong> y tu <strong>Zairyu Card vigente</strong> (con el domicilio sellado al dorso y, si tenés visa de estudiante, el sello de permiso de trabajo <em>Shikakugai Katsudō</em>) para completar la validación final antes de que te habiliten la cuenta.
+          <strong>Documentación obligatoria que te piden en mano en todos los centros:</strong> tu <strong>cash card</strong> (tarjeta bancaria), tu <strong>Suica card</strong>, tu <strong>pasaporte</strong> y tu <strong>Zairyu Card vigente</strong> (con el domicilio sellado al dorso y estatus habilitado, como Working Holiday) para completar la validación final antes de que te habiliten la cuenta.
         </p>
       </CalloutBox>
 
