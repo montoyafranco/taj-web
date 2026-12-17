@@ -1,4 +1,5 @@
 import type { CountryCode } from './countries';
+import type { FlagCode } from '../components/FlagIcon.astro';
 
 export type StageNumber = 1 | 2 | 3 | 4 | 5;
 
@@ -18,6 +19,7 @@ export interface JourneyGuide {
   readTime: string;
   summary: string;
   icon: string;
+  flag?: FlagCode;
   badge?: string;
   featured?: boolean;
   isCountryGuide?: boolean;
@@ -68,8 +70,9 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     shortTitle: 'Visa Working Holiday 2027',
     stageId: 1,
     readTime: '9 min',
-    summary: 'Cupos 2027 por país (4×100 en Argentina), fondos, anexos oficiales y regla de entrada única.',
+    summary: 'Cupos 2027 por país, fondos exigidos, anexos oficiales y regla de entrada única.',
     icon: '✈️',
+    flag: 'jp',
     badge: 'Cupos 2027',
   },
   {
@@ -80,6 +83,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '7 min',
     summary: '200 cupos/año, arancel CLP 94.000 al retirar, cartolas 3 meses o aval de padres.',
     icon: '🇨🇱',
+    flag: 'cl',
     isCountryGuide: true,
     applicableCountries: ['CL'],
     countryNote: 'Solo pasaporte Chile',
@@ -92,6 +96,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '7 min',
     summary: '700 cupos, Anexos A–D, certificado saldo 15 días y médico de últimas 3 semanas.',
     icon: '🇪🇸',
+    flag: 'es',
     isCountryGuide: true,
     applicableCountries: ['ES'],
     countryNote: 'Solo pasaporte España',
@@ -104,6 +109,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '6 min',
     summary: '100 cupos/año en Montevideo, Anexo 2 en inglés y declaración NHI (Anexo 3).',
     icon: '🇺🇾',
+    flag: 'uy',
     isCountryGuide: true,
     applicableCountries: ['UY'],
     countryNote: 'Solo pasaporte Uruguay',
@@ -116,6 +122,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '6 min',
     summary: '100 cupos/año vigentes desde nov. 2026 por orden de llegada y B/. 4.200 o B/. 2.200.',
     icon: '🇵🇦',
+    flag: 'pa',
     isCountryGuide: true,
     applicableCountries: ['PA'],
     countryNote: 'Solo pasaporte Panamá',
@@ -128,6 +135,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '8 min',
     summary: 'Alternativas reales para México, Colombia, Perú y Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
     icon: '🌎',
+    flag: 'latam',
     isCountryGuide: true,
     applicableCountries: ['MX', 'OTHER'],
     countryNote: 'Países sin convenio WH',
@@ -266,6 +274,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '9 min',
     summary: 'Cómo encadenar y aplicar a la Working Holiday Alemania directamente desde Tokio.',
     icon: '🗺️',
+    flag: 'de',
     applicableCountries: ['AR', 'CL', 'UY'],
     countryNote: 'Aplica AR / CL / UY',
   },

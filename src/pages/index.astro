@@ -5,6 +5,9 @@ import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
 import { JOURNEY_STAGES, JOURNEY_GUIDES } from '../data/journey';
 
 const defaultCountry = COUNTRIES.find((c) => c.code === DEFAULT_COUNTRY_CODE) ?? COUNTRIES[0];
+const defaultStage1Visible = new Set(['/working-holiday-japon']);
+const stage1Guides = JOURNEY_GUIDES.filter((g) => g.stageId === 1);
+const stage5CountryGuides = JOURNEY_GUIDES.filter((g) => g.stageId === 5 && g.applicableCountries);
 const guidesByStage = JOURNEY_STAGES.map((stage) => ({
   stage,
   guides: JOURNEY_GUIDES.filter((g) => g.stageId === stage.id),
@@ -356,23 +359,38 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                     {stage.description}
                   </p>
                 </div>
-                <span class="text-xs font-bold text-slate-500 shrink-0">
-                  {guides.length} {guides.length === 1 ? 'guía' : 'guías'}
+                <span data-stage-counter={String(stage.id)} class="text-xs font-bold text-slate-500 shrink-0">
+                  {stage.id === 1
+                    ? '1 guía para Argentina · +5 otros países'
+                    : `${guides.length} ${guides.length === 1 ? 'guía' : 'guías'}`}
                 </span>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              <div
+                class:list={[
+                  'grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4',
+                  stage.id !== 1 && 'lg:grid-cols-3',
+                ]}
+              >
                 {guides.map((guide) => {
                   const hasCountryNote = Boolean(guide.countryNote) || guide.slug === '/working-holiday-japon';
+                  const isDefaultHiddenStage1 = stage.id === 1 && !defaultStage1Visible.has(guide.slug);
+                  const isDefaultWhJp = guide.slug === '/working-holiday-japon';
+                  const cardSummary = isDefaultWhJp
+                    ? '400 cupos 2027 en 4 ventanas de 100, fondos exigidos, anexos oficiales y regla de entrada única.'
+                    : guide.summary;
                   return (
                     <a
                       href={guide.slug}
                       data-guide-card={guide.slug}
                       class:list={[
                         'group rounded-2xl p-4 sm:p-5 bg-white border flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
+                        isDefaultHiddenStage1 && 'hidden',
                         guide.featured
                           ? 'border-2 border-primary/40 shadow-xs'
-                          : 'border-slate-200/90 hover:border-primary/60',
+                          : isDefaultWhJp
+                            ? 'border-2 border-primary/50 shadow-sm'
+                            : 'border-slate-200/90 hover:border-primary/60',
                       ]}
                     >
                       <div>
@@ -391,14 +409,17 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                             class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-rose-50 flex items-center justify-center text-xl shrink-0 transition-colors"
                             aria-hidden="true"
                           >
-                            {guide.icon}
+                            {guide.flag ? <FlagIcon code={guide.flag} size="md" /> : guide.icon}
                           </span>
                           <div class="min-w-0">
                             <h4 class="text-base font-extrabold text-ink group-hover:text-primary leading-snug mb-1">
                               {guide.title}
                             </h4>
-                            <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed m-0">
-                              {guide.summary}
+                            <p
+                              data-guide-summary={guide.slug}
+                              class="text-xs sm:text-[13px] text-ink-muted leading-relaxed m-0"
+                            >
+                              {cardSummary}
                             </p>
                           </div>
                         </div>
@@ -408,9 +429,14 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                         {hasCountryNote ? (
                           <span
                             data-guide-country-note={guide.slug}
-                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 truncate"
+                            class:list={[
+                              'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] truncate',
+                              isDefaultWhJp
+                                ? 'font-extrabold bg-emerald-100 text-emerald-900'
+                                : 'font-bold bg-slate-100 text-slate-600',
+                            ]}
                           >
-                            {guide.countryNote ?? 'Convenios WH activos'}
+                            {isDefaultWhJp ? '★ Tu país · 400 cupos (4×100)' : guide.countryNote}
                           </span>
                         ) : (
                           <span></span>
@@ -421,6 +447,74 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                   );
                 })}
               </div>
+
+              {stage.id === 1 && (
+                <details
+                  data-stage-other-details="1"
+                  class="mt-3.5 rounded-xl border border-slate-200/90 bg-white/90 min-w-0 overflow-hidden"
+                >
+                  <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[40px] cursor-pointer list-none select-none text-xs sm:text-[13px] font-bold text-ink-muted hover:text-primary transition-colors min-w-0">
+                    <span class="truncate min-w-0">
+                      ¿Buscás otro pasaporte? Ver otras guías (<span data-stage-other-count="1">{stage1Guides.length - defaultStage1Visible.size}</span>)
+                    </span>
+                    <span class="other-passports-chevron shrink-0 text-slate-400 transition-transform duration-150" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="px-3 pb-3 pt-2 border-t border-slate-100">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {stage1Guides.map((g) => (
+                        <a
+                          href={g.slug}
+                          data-other-guide-link={g.slug}
+                          class:list={[
+                            'flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200/80 bg-surface/70 hover:bg-rose-50/70 hover:border-primary/40 text-xs font-bold text-ink hover:text-primary transition-colors min-w-0',
+                            defaultStage1Visible.has(g.slug) ? 'hidden' : '',
+                          ]}
+                        >
+                          <FlagIcon code={g.flag ?? 'jp'} size="sm" />
+                          <span class="truncate min-w-0">{g.shortTitle}</span>
+                          <span class="text-primary/70 shrink-0 ml-auto" aria-hidden="true">→</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </details>
+              )}
+
+              {stage.id === 5 && stage5CountryGuides.length > 0 && (
+                <details
+                  data-stage-other-details="5"
+                  class="hidden mt-3.5 rounded-xl border border-slate-200/90 bg-white/90 min-w-0 overflow-hidden"
+                >
+                  <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[40px] cursor-pointer list-none select-none text-xs sm:text-[13px] font-bold text-ink-muted hover:text-primary transition-colors min-w-0">
+                    <span class="truncate min-w-0">
+                      ¿Tenés otro pasaporte (AR / CL / UY)? Ver guía adicional ({stage5CountryGuides.length})
+                    </span>
+                    <span class="other-passports-chevron shrink-0 text-slate-400 transition-transform duration-150" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="px-3 pb-3 pt-2 border-t border-slate-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {stage5CountryGuides.map((g) => (
+                        <a
+                          href={g.slug}
+                          data-other-guide-link={g.slug}
+                          class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg border border-slate-200/80 bg-surface/70 hover:bg-rose-50/70 hover:border-primary/40 text-xs font-bold text-ink hover:text-primary transition-colors min-w-0"
+                        >
+                          <span class="flex items-center gap-2 min-w-0">
+                            <FlagIcon code={g.flag ?? 'de'} size="sm" />
+                            <span class="truncate min-w-0">WH Alemania 2027</span>
+                          </span>
+                          <span class="flex items-center gap-2 shrink-0">
+                            <span data-stage5-other-note class="text-[11px] font-semibold text-slate-500 truncate">
+                              Aplica AR / CL / UY
+                            </span>
+                            <span class="text-primary/70" aria-hidden="true">→</span>
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </details>
+              )}
             </div>
           ))}
         </div>
@@ -705,10 +799,155 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
         }
       };
 
+      const STAGE1_SLUGS = [
+        '/working-holiday-japon',
+        '/working-holiday/chile',
+        '/working-holiday/espana',
+        '/working-holiday/uruguay',
+        '/working-holiday/panama',
+        '/visas-sin-convenio',
+      ];
+      const WH_JP_GENERAL_SUMMARY =
+        'Guía general 2027: comparativa entre convenios, regla de entrada única, anexos base y re-entry permit.';
+      const STAGE1_CONFIG = {
+        AR: {
+          visible: ['/working-holiday-japon'],
+          primary: '/working-holiday-japon',
+          counter: '1 guía para Argentina · +5 otros países',
+          primaryNote: '★ Tu país · 400 cupos (4×100)',
+          whJpSummary:
+            '400 cupos 2027 en 4 ventanas de 100, fondos exigidos, anexos oficiales y regla de entrada única.',
+          whJpNote: '★ Tu país · 400 cupos (4×100)',
+          whJpVariant: 'highlight',
+        },
+        CL: {
+          visible: ['/working-holiday/chile', '/working-holiday-japon'],
+          primary: '/working-holiday/chile',
+          counter: '2 guías para Chile · +4 otros países',
+          primaryNote: '★ Tu país · 200 cupos/año',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Guía general · Convenio activo',
+          whJpVariant: 'neutral',
+        },
+        ES: {
+          visible: ['/working-holiday/espana', '/working-holiday-japon'],
+          primary: '/working-holiday/espana',
+          counter: '2 guías para España · +4 otros países',
+          primaryNote: '★ Tu país · 700 cupos/año',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Guía general · Convenio activo',
+          whJpVariant: 'neutral',
+        },
+        UY: {
+          visible: ['/working-holiday/uruguay', '/working-holiday-japon'],
+          primary: '/working-holiday/uruguay',
+          counter: '2 guías para Uruguay · +4 otros países',
+          primaryNote: '★ Tu país · 100 cupos/año',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Guía general · Convenio activo',
+          whJpVariant: 'neutral',
+        },
+        PA: {
+          visible: ['/working-holiday/panama', '/working-holiday-japon'],
+          primary: '/working-holiday/panama',
+          counter: '2 guías para Panamá · +4 otros países',
+          primaryNote: '★ Tu país · 100 cupos/año',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Guía general · Convenio activo',
+          whJpVariant: 'neutral',
+        },
+        MX: {
+          visible: ['/visas-sin-convenio'],
+          primary: '/visas-sin-convenio',
+          counter: '1 guía para México · +5 otros países',
+          primaryNote: '★ Recomendada para México',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Requiere país con convenio WH',
+          whJpVariant: 'warn',
+        },
+        OTHER: {
+          visible: ['/visas-sin-convenio'],
+          primary: '/visas-sin-convenio',
+          counter: '1 guía para tu país · +5 otros países',
+          primaryNote: '★ Recomendada para tu país',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Requiere país con convenio WH',
+          whJpVariant: 'warn',
+        },
+      };
+
+      const COUNTRY_NAMES = {
+        AR: 'Argentina',
+        CL: 'Chile',
+        ES: 'España',
+        MX: 'México',
+        UY: 'Uruguay',
+        PA: 'Panamá',
+        OTHER: 'Otros países sin convenio',
+      };
+
+      const inferCountryFallback = () => {
+        try {
+          const fromAttr = document.documentElement.dataset.country || '';
+          if (COUNTRY_NAMES[fromAttr]) return fromAttr;
+          const saved = window.localStorage.getItem('taj_country') || '';
+          if (COUNTRY_NAMES[saved]) return saved;
+        } catch (_) {}
+
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (/^America\/Argentina\//i.test(tz) || tz === 'America/Buenos_Aires') return 'AR';
+          if (tz === 'America/Santiago' || tz === 'America/Punta_Arenas' || tz === 'Pacific/Easter') return 'CL';
+          if (tz === 'Europe/Madrid' || tz === 'Atlantic/Canary') return 'ES';
+          if (
+            tz === 'America/Mexico_City' ||
+            tz === 'America/Monterrey' ||
+            tz === 'America/Tijuana' ||
+            tz === 'America/Cancun' ||
+            tz === 'America/Merida' ||
+            tz === 'America/Chihuahua' ||
+            tz === 'America/Hermosillo' ||
+            tz === 'America/Mazatlan' ||
+            tz === 'America/Bahia_Banderas' ||
+            tz === 'America/Matamoros' ||
+            tz === 'America/Ojinaga'
+          ) {
+            return 'MX';
+          }
+          if (tz === 'America/Montevideo') return 'UY';
+          if (tz === 'America/Panama') return 'PA';
+          const otherLatamZones = [
+            'America/Bogota',
+            'America/Lima',
+            'America/Guayaquil',
+            'America/Caracas',
+            'America/La_Paz',
+            'America/Asuncion',
+            'America/Costa_Rica',
+            'America/Guatemala',
+            'America/Santo_Domingo',
+            'America/El_Salvador',
+            'America/Tegucigalpa',
+            'America/Managua',
+          ];
+          if (otherLatamZones.includes(tz)) return 'OTHER';
+        } catch (_) {}
+
+        return 'AR';
+      };
+
+      const stage1CounterEl = document.querySelector('[data-stage-counter="1"]');
+      const stage1OtherCountEl = document.querySelector('[data-stage-other-count="1"]');
+      const stage5CounterEl = document.querySelector('[data-stage-counter="5"]');
+      const stage5OtherDetails = document.querySelector('[data-stage-other-details="5"]');
+      const stage5OtherNoteEl = document.querySelector('[data-stage5-other-note]');
+      const whJpSummaryEl = document.querySelector('[data-guide-summary="/working-holiday-japon"]');
+
       const syncHomeCountry = (country) => {
         if (!country || !country.code) return;
-        const code = country.code;
-        if (badgeName) badgeName.textContent = country.name;
+        const code = COUNTRY_NAMES[country.code] ? country.code : 'AR';
+        const countryName = country.name || COUNTRY_NAMES[code];
+        if (badgeName) badgeName.textContent = countryName;
 
         badgeFlags.forEach((el) => {
           const match = el.getAttribute('data-home-badge-flag') === code;
@@ -722,63 +961,82 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
           panel.classList.toggle('hidden', !match);
         });
 
-        const countrySlugMap = {
-          CL: '/working-holiday/chile',
-          ES: '/working-holiday/espana',
-          UY: '/working-holiday/uruguay',
-          PA: '/working-holiday/panama',
-        };
+        const cfg = STAGE1_CONFIG[code] || STAGE1_CONFIG.AR;
         const countryLabels = {
           '/working-holiday/chile': 'Solo pasaporte Chile',
           '/working-holiday/espana': 'Solo pasaporte España',
           '/working-holiday/uruguay': 'Solo pasaporte Uruguay',
           '/working-holiday/panama': 'Solo pasaporte Panamá',
+          '/visas-sin-convenio': 'Países sin convenio WH',
         };
 
-        Object.entries(countryLabels).forEach(([slug, defaultLabel]) => {
+        STAGE1_SLUGS.forEach((slug) => {
+          const isVisible = cfg.visible.includes(slug);
+          const isPrimary = slug === cfg.primary;
+          const cardEl = document.querySelector(`[data-guide-card="${slug}"]`);
+          if (cardEl) {
+            cardEl.classList.toggle('hidden', !isVisible);
+            cardEl.classList.toggle('order-first', isPrimary);
+          }
+
+          const otherLinkEl = document.querySelector(`[data-other-guide-link="${slug}"]`);
+          if (otherLinkEl) {
+            otherLinkEl.classList.toggle('hidden', isVisible);
+          }
+
+          setCardEmphasis(slug, isPrimary ? 'highlight' : 'normal');
+
           const noteEl = document.querySelector(`[data-guide-country-note="${slug}"]`);
-          const isMine = countrySlugMap[code] === slug;
-          setCardEmphasis(slug, isMine ? 'highlight' : 'normal');
-          setNoteStyle(noteEl, isMine ? '★ Tu país' : defaultLabel, isMine ? 'highlight' : 'neutral');
+          if (slug === '/working-holiday-japon') {
+            setNoteStyle(noteEl, cfg.whJpNote, cfg.whJpVariant);
+          } else {
+            const label = isPrimary ? cfg.primaryNote : countryLabels[slug] || '';
+            setNoteStyle(noteEl, label, isPrimary ? 'highlight' : 'neutral');
+          }
         });
 
-        const whJpNote = document.querySelector('[data-guide-country-note="/working-holiday-japon"]');
-        const noConvNote = document.querySelector('[data-guide-country-note="/visas-sin-convenio"]');
-        const whDeNote = document.querySelector('[data-guide-country-note="/wh-alemania"]');
-
-        if (code === 'MX' || code === 'OTHER') {
-          setCardEmphasis('/visas-sin-convenio', 'highlight');
-          setNoteStyle(noConvNote, '★ Recomendada para tu país', 'highlight');
-          setCardEmphasis('/working-holiday-japon', 'normal');
-          setNoteStyle(whJpNote, 'Requiere país con convenio WH', 'warn');
-          setCardEmphasis('/wh-alemania', 'muted');
-          setNoteStyle(whDeNote, 'No aplica a tu pasaporte', 'muted');
-        } else if (code === 'ES') {
-          setCardEmphasis('/visas-sin-convenio', 'normal');
-          setNoteStyle(noConvNote, 'Países sin convenio WH', 'neutral');
-          setCardEmphasis('/working-holiday-japon', 'highlight');
-          setNoteStyle(whJpNote, '★ Activa para España (700 cupos)', 'highlight');
-          setCardEmphasis('/wh-alemania', 'muted');
-          setNoteStyle(whDeNote, 'No necesitás visa (UE)', 'muted');
-        } else if (code === 'PA') {
-          setCardEmphasis('/visas-sin-convenio', 'normal');
-          setNoteStyle(noConvNote, 'Países sin convenio WH', 'neutral');
-          setCardEmphasis('/working-holiday-japon', 'highlight');
-          setNoteStyle(whJpNote, '★ Activa para Panamá (100 cupos)', 'highlight');
-          setCardEmphasis('/wh-alemania', 'muted');
-          setNoteStyle(whDeNote, 'No aplica a tu pasaporte', 'muted');
-        } else {
-          setCardEmphasis('/visas-sin-convenio', 'normal');
-          setNoteStyle(noConvNote, 'Países sin convenio WH', 'neutral');
-          setCardEmphasis('/working-holiday-japon', 'highlight');
-          setNoteStyle(whJpNote, '★ Convenio WH activo', 'highlight');
-          setCardEmphasis('/wh-alemania', 'normal');
-          setNoteStyle(whDeNote, 'Aplica AR / CL / UY · Validar requisitos', 'neutral');
+        if (whJpSummaryEl) {
+          whJpSummaryEl.textContent = cfg.whJpSummary;
         }
+        if (stage1CounterEl) {
+          stage1CounterEl.textContent = cfg.counter;
+        }
+        if (stage1OtherCountEl) {
+          stage1OtherCountEl.textContent = String(STAGE1_SLUGS.length - cfg.visible.length);
+        }
+
+        // Etapa 5: WH Alemania aplica solo a AR / CL / UY
+        const whDeApplies = code === 'AR' || code === 'CL' || code === 'UY';
+        const whDeCard = document.querySelector('[data-guide-card="/wh-alemania"]');
+        const whDeNote = document.querySelector('[data-guide-country-note="/wh-alemania"]');
+        if (whDeCard) {
+          whDeCard.classList.toggle('hidden', !whDeApplies);
+        }
+        if (stage5OtherDetails) {
+          stage5OtherDetails.classList.toggle('hidden', whDeApplies);
+        }
+        if (stage5CounterEl) {
+          if (whDeApplies) {
+            stage5CounterEl.textContent = '6 guías';
+          } else if (code === 'OTHER') {
+            stage5CounterEl.textContent = '5 guías · +1 otros pasaportes';
+          } else {
+            stage5CounterEl.textContent = `5 guías para ${countryName} · +1 otros pasaportes`;
+          }
+        }
+        if (stage5OtherNoteEl) {
+          stage5OtherNoteEl.textContent =
+            code === 'ES' ? 'No necesitás visa (UE) · Aplica AR/CL/UY' : 'Aplica AR / CL / UY';
+        }
+        setCardEmphasis('/wh-alemania', 'normal');
+        setNoteStyle(whDeNote, 'Aplica AR / CL / UY · Validar requisitos', 'neutral');
       };
 
       if (window.__tajCountry) {
         syncHomeCountry(window.__tajCountry);
+      } else {
+        const fallbackCode = inferCountryFallback();
+        syncHomeCountry({ code: fallbackCode, name: COUNTRY_NAMES[fallbackCode] });
       }
       window.addEventListener('taj:country-change', (ev) => {
         if (ev?.detail?.country) {
@@ -818,4 +1076,13 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
       });
     })();
   </script>
+
+  <style>
+    details[data-stage-other-details] > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[data-stage-other-details][open] .other-passports-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
 </BaseLayout>
