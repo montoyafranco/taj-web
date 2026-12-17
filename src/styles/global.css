@@ -1,15 +1,24 @@
 @import "tailwindcss";
 
+/* PALETA OFICIAL TE AYUDO JAPÓN - NO ALTERAR */
 @theme {
   --color-primary: #C8102E;
   --color-primary-dark: #9B0D24;
   --color-accent-soft: #FEF2F2;
+  --color-blush: #FFF1F2;
   --color-surface: #F8FAFC;
+  --color-surface-card: #FFFFFF;
   --color-ink: #0F172A;
   --color-ink-muted: #334155;
+  --color-needle: #111827;
+  --color-border: #E2E8F0;
+  --color-border-subtle: #F1F5F9;
   --color-footer-bg: #0F172A;
   --color-whatsapp: #25D366;
   --color-whatsapp-dark: #1EBE5D;
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
   --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -114,7 +123,99 @@ main [id] {
 .guide-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 520px;
+  min-width: 560px;
+}
+
+.guide-table-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748B;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  margin-top: 1rem;
+  margin-bottom: -0.75rem;
+}
+
+@media (min-width: 768px) {
+  .guide-table-scroll-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .guide-table.guide-table-cards {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+
+  .guide-table.guide-table-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .guide-table.guide-table-cards tbody {
+    display: block;
+  }
+
+  .guide-table.guide-table-cards tbody tr {
+    display: block;
+    padding: 0.85rem 0.95rem;
+    border-bottom: 1px solid #CBD5E1;
+  }
+
+  .guide-table.guide-table-cards tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .guide-table.guide-table-cards tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .guide-table.guide-table-cards tbody td:first-child {
+    padding-top: 0;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+
+  .guide-table.guide-table-cards tbody td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .guide-table.guide-table-cards tbody td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748B;
+  }
+
+  .guide-table.guide-table-cards tbody tr[class*="!bg-"] td,
+  .guide-table.guide-table-cards tbody td[class*="!bg-"] {
+    padding: 0.45rem 0.5rem;
+    border-radius: 0.5rem;
+  }
 }
 
 .guide-table th {
@@ -139,9 +240,19 @@ main [id] {
   border-bottom: none;
 }
 
-/* Wayfinding Desktop Layout en páginas de guía */
+/* Wayfinding Layout en páginas de guía */
 .guide-layout [data-toc-root] {
   display: none;
+}
+
+.guide-layout > main {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -158,13 +269,6 @@ main [id] {
 
   .guide-layout > main {
     grid-column: 1;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
-    min-width: 0;
   }
 
   .guide-layout > aside[data-guide-desktop-toc] {

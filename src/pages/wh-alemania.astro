@@ -93,6 +93,81 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <!-- Aviso contextual liviano según país activo (taj_country / taj:country-change) -->
+    <aside
+      id="deCountryNotice"
+      data-toc-ignore
+      aria-label="Aplicabilidad de Working Holiday Alemania según tu pasaporte"
+      class="mb-6"
+    >
+      <div
+        data-de-notice="ES"
+        class="hidden rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4 sm:p-5 text-xs sm:text-sm text-emerald-950"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 font-extrabold text-emerald-900">
+            <FlagIcon code="es" size="xs" />
+            <span>Pasaporte Español / UE: NO necesitás visa Working Holiday para Alemania</span>
+          </span>
+          <button
+            type="button"
+            onclick="window.__tajOpenCountrySwitcher && window.__tajOpenCountrySwitcher()"
+            class="text-xs font-extrabold text-primary hover:text-primary-dark underline underline-offset-2 cursor-pointer"
+          >
+            Cambiar país
+          </button>
+        </div>
+        <p class="m-0 leading-relaxed text-emerald-900/95">
+          Por libre circulación dentro de la Unión Europea, con DNI o pasaporte español podés entrar, vivir y trabajar en Alemania sin tramitar visa en Tokio u Osaka (solo realizás el empadronamiento <em>Anmeldung</em> al instalarte).
+        </p>
+      </div>
+
+      <div
+        data-de-notice="NO_AGREEMENT"
+        class="hidden rounded-2xl border border-amber-300 bg-amber-50/90 p-4 sm:p-5 text-xs sm:text-sm text-amber-950"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 font-extrabold text-amber-950">
+            ⚠️ Este convenio Working Holiday Alemania no aplica a tu pasaporte activo
+          </span>
+          <button
+            type="button"
+            onclick="window.__tajOpenCountrySwitcher && window.__tajOpenCountrySwitcher()"
+            class="text-xs font-extrabold text-primary hover:text-primary-dark underline underline-offset-2 cursor-pointer"
+          >
+            Cambiar país
+          </button>
+        </div>
+        <p class="m-0 leading-relaxed text-amber-900/95">
+          México y otros países sin acuerdo bilateral con Alemania no acceden a esta visa puntual (salvo que cuentes con doble ciudadanía elegible como AR, CL, UY o pasaporte UE). Si buscás vías migratorias regulares para Japón sin convenio WH, revisá{' '}
+          <a href="/visas-sin-convenio" class="font-bold text-primary underline hover:text-primary-dark">
+            alternativas legales y visas sin convenio →
+          </a>
+        </p>
+      </div>
+
+      <div
+        data-de-notice="LATAM_WH"
+        class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 text-xs sm:text-sm text-ink-muted shadow-2xs"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 font-extrabold text-ink">
+            ℹ️ Pasaportes AR / CL / UY: convenio vigente con reglas propias
+          </span>
+          <button
+            type="button"
+            onclick="window.__tajOpenCountrySwitcher && window.__tajOpenCountrySwitcher()"
+            class="text-xs font-extrabold text-primary hover:text-primary-dark underline underline-offset-2 cursor-pointer"
+          >
+            Cambiar país
+          </button>
+        </div>
+        <p class="m-0 leading-relaxed">
+          Aunque Argentina, Chile y Uruguay tienen convenio Working Holiday con Alemania, detalles como <strong>cupos/turnos, fondos, seguro obligatorio, límite laboral de 6 meses</strong> y la aceptación desde la Embajada en Tokio u Osaka varían según tu nacionalidad. Validá siempre la convocatoria vigente de tu pasaporte antes de sacar pasajes o citas.
+        </p>
+      </div>
+    </aside>
+
     <QuickSummaryCard
       title="Ficha Técnica: Visa WH Alemania desde Japón (2027)"
       badge="TL;DR • Encadenamiento Tokio → Berlín"
@@ -899,4 +974,37 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
       officialSourceUrl="https://japan.diplo.de/ja-en"
     />
   </main>
+
+  <script is:inline>
+    (() => {
+      const noticeRoot = document.getElementById('deCountryNotice');
+      if (!noticeRoot) return;
+      const panels = Array.from(noticeRoot.querySelectorAll('[data-de-notice]'));
+
+      const syncGermanyNotice = (country) => {
+        const code = country?.code || document.documentElement.dataset.country || 'AR';
+        const target =
+          code === 'ES'
+            ? 'ES'
+            : code === 'MX' || code === 'PA' || code === 'OTHER'
+              ? 'NO_AGREEMENT'
+              : 'LATAM_WH';
+
+        panels.forEach((panel) => {
+          const match = panel.getAttribute('data-de-notice') === target;
+          panel.classList.toggle('hidden', !match);
+        });
+      };
+
+      if (window.__tajCountry) {
+        syncGermanyNotice(window.__tajCountry);
+      } else {
+        syncGermanyNotice(null);
+      }
+
+      window.addEventListener('taj:country-change', (ev) => {
+        syncGermanyNotice(ev?.detail?.country || null);
+      });
+    })();
+  </script>
 </BaseLayout>

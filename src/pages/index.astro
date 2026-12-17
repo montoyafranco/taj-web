@@ -23,30 +23,30 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
       style="background: radial-gradient(circle at 85% 15%, rgba(200, 16, 46, 0.08), transparent 52%), #FFFFFF;"
     >
       <div class="max-w-6xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <span class="inline-flex items-center gap-2 bg-rose-50 text-primary border border-rose-200/80 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
-            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
-            <span>Desde Tokio · Working Holiday Japón 2027</span>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6">
+          <span class="inline-flex items-center gap-2 bg-rose-50 text-primary border border-rose-200/80 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap max-w-full">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span>Desde Tokio · Vivir en Japón 2027</span>
           </span>
 
           <button
             type="button"
             id="homeCountryBadge"
             onclick="window.__tajOpenCountrySwitcher && window.__tajOpenCountrySwitcher()"
-            class="inline-flex items-center gap-2 bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold text-ink transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200 px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold text-ink transition-colors cursor-pointer max-w-full min-w-0 text-left"
           >
             {COUNTRIES.map((c) => (
               <span
                 data-home-badge-flag={c.code}
-                class={c.code === defaultCountry.code ? 'inline-flex' : 'hidden'}
+                class={c.code === defaultCountry.code ? 'inline-flex shrink-0' : 'hidden shrink-0'}
               >
                 <FlagIcon code={c.flag} size="xs" />
               </span>
             ))}
-            <span>
+            <span class="truncate">
               Viendo info para <strong data-home-badge-name class="text-ink">{defaultCountry.name}</strong>
             </span>
-            <span class="text-primary font-extrabold">· Cambiar</span>
+            <span class="text-primary font-extrabold shrink-0">· Cambiar</span>
           </button>
         </div>
 
@@ -57,7 +57,7 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
               tu guía real de calle
             </h1>
             <p class="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed mb-7">
-              Todo lo que necesitás para aplicar a tu visa, aterrizar con colchón real, conseguir hospedaje sin garante y empezar a trabajar en Japón desde la primera semana. Cero agencias, cero humo.
+              Tu <strong>guía completa para vivir en Japón</strong> —útil tanto para <strong>Working Holiday</strong> como para <strong>estudiantes y residentes recién llegados</strong>: trámites reales, hospedaje sin garante, trabajo desde la semana 1 y día a día desde Tokio. Cero agencias, cero humo.
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -163,7 +163,7 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
           <!-- SUPER CTA #1: TRABAJO EN JAPÓN -->
-          <article class="rounded-[24px] bg-ink text-white p-6 sm:p-8 shadow-lg border border-slate-800 relative overflow-hidden flex flex-col justify-between">
+          <article class="rounded-[24px] bg-ink text-white p-5 sm:p-8 shadow-lg border border-slate-800 relative overflow-hidden flex flex-col justify-between">
             <div
               class="absolute -right-12 -top-12 w-48 h-48 rounded-full pointer-events-none"
               style="background: radial-gradient(circle, rgba(200, 16, 46, 0.35), transparent 70%);"
@@ -189,18 +189,18 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                 Mapa real de rubros sin japonés avanzado (Uber Eats, Resort Baito, fábricas Yakin, hotelería), sueldos por hora, Rirekisho gratis y cómo evitar rechazos en el alta de delivery.
               </p>
 
-              <div class="grid grid-cols-3 gap-2.5 mb-6 text-center">
-                <div class="rounded-xl bg-white/8 border border-white/10 p-2.5">
-                  <div class="text-xs sm:text-sm font-extrabold text-white">¥1.200–1.800/h</div>
-                  <div class="text-[11px] text-slate-300">Rango base</div>
+              <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 mb-6 text-center">
+                <div class="rounded-xl bg-white/8 border border-white/10 p-2 sm:p-2.5 min-w-0">
+                  <div class="text-[11px] sm:text-sm font-extrabold text-white leading-tight break-words">¥1.200–1.800/h</div>
+                  <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">Rango base</div>
                 </div>
-                <div class="rounded-xl bg-white/8 border border-white/10 p-2.5">
-                  <div class="text-xs sm:text-sm font-extrabold text-emerald-300">Semana 1</div>
-                  <div class="text-[11px] text-slate-300">Alta Uber Eats</div>
+                <div class="rounded-xl bg-white/8 border border-white/10 p-2 sm:p-2.5 min-w-0">
+                  <div class="text-[11px] sm:text-sm font-extrabold text-emerald-300 leading-tight break-words">Semana 1</div>
+                  <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">Alta Uber Eats</div>
                 </div>
-                <div class="rounded-xl bg-white/8 border border-white/10 p-2.5">
-                  <div class="text-xs sm:text-sm font-extrabold text-white">Sin N2</div>
-                  <div class="text-[11px] text-slate-300">Opciones reales</div>
+                <div class="rounded-xl bg-white/8 border border-white/10 p-2 sm:p-2.5 min-w-0">
+                  <div class="text-[11px] sm:text-sm font-extrabold text-white leading-tight break-words">Sin N2</div>
+                  <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">Opciones reales</div>
                 </div>
               </div>
             </div>
@@ -208,14 +208,14 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
             <div class="relative flex flex-col sm:flex-row gap-3">
               <a
                 href="/trabajo"
-                class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-sm"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-sm text-center"
               >
                 <span>Ver Guía de Trabajo →</span>
               </a>
               <a
                 href="/uber-eats-japon#calificador"
                 data-wa-cta="home-banner-uber-gratis"
-                class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm whitespace-nowrap"
+                class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm text-center sm:whitespace-nowrap"
               >
                 <span>Alta Uber Eats 1 a 1 Gratis</span>
               </a>
@@ -223,7 +223,7 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
           </article>
 
           <!-- SUPER CTA #2: HOSPEDAJE Y SHAREHOUSES -->
-          <article class="rounded-[24px] bg-white text-ink p-6 sm:p-8 shadow-sm border-2 border-primary/25 relative overflow-hidden flex flex-col justify-between">
+          <article class="rounded-[24px] bg-white text-ink p-5 sm:p-8 shadow-sm border-2 border-primary/25 relative overflow-hidden flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
                 <span class="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-primary px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
@@ -243,18 +243,18 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                 Dónde vivir apenas aterrizás sin perder 3 meses de depósito ni quedar trabado con inmobiliarias tradicionales. Comparativa real (GG House, Oakhouse, Sakura) apta para registrar tu Zairyu Card.
               </p>
 
-              <div class="grid grid-cols-3 gap-2.5 mb-6 text-center">
-                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
-                  <div class="text-xs sm:text-sm font-extrabold text-ink">¥45k–75k/mes</div>
-                  <div class="text-[11px] text-ink-muted">Habitación Tokio</div>
+              <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 mb-6 text-center">
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5 min-w-0">
+                  <div class="text-[11px] sm:text-sm font-extrabold text-ink leading-tight break-words">¥45k–75k/mes</div>
+                  <div class="text-[10px] sm:text-[11px] text-ink-muted mt-0.5">Habitación Tokio</div>
                 </div>
-                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
-                  <div class="text-xs sm:text-sm font-extrabold text-primary">¥0 Key Money</div>
-                  <div class="text-[11px] text-ink-muted">Sin garante</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5 min-w-0">
+                  <div class="text-[11px] sm:text-sm font-extrabold text-primary leading-tight break-words">¥0 Key Money</div>
+                  <div class="text-[10px] sm:text-[11px] text-ink-muted mt-0.5">Sin garante</div>
                 </div>
-                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
-                  <div class="text-xs sm:text-sm font-extrabold text-ink">Zairyu Card</div>
-                  <div class="text-[11px] text-ink-muted">Apto Kuyakusho</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5 min-w-0">
+                  <div class="text-[11px] sm:text-sm font-extrabold text-ink leading-tight break-words">Zairyu Card</div>
+                  <div class="text-[10px] sm:text-[11px] text-ink-muted mt-0.5">Apto Kuyakusho</div>
                 </div>
               </div>
             </div>
@@ -262,13 +262,13 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
             <div class="flex flex-col sm:flex-row gap-3">
               <a
                 href="/alojamiento-sharehouse-japon"
-                class="flex-1 inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-sm"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-sm text-center"
               >
                 <span>Ver Guía de Hospedaje →</span>
               </a>
               <a
                 href="/vida-barata-japon"
-                class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200/80 text-ink font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm whitespace-nowrap"
+                class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200/80 text-ink font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm text-center sm:whitespace-nowrap"
               >
                 <span>Vida Barata en Calle</span>
               </a>
@@ -362,50 +362,64 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-                {guides.map((guide) => (
-                  <a
-                    href={guide.slug}
-                    class:list={[
-                      'group rounded-2xl p-4 sm:p-5 bg-white border flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
-                      guide.featured
-                        ? 'border-2 border-primary/40 shadow-xs'
-                        : 'border-slate-200/90 hover:border-primary/60',
-                    ]}
-                  >
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary bg-rose-50 px-2.5 py-0.5 rounded-full">
-                          Etapa {stage.id}
-                          {guide.badge ? ` · ${guide.badge}` : ''}
-                        </span>
-                        <span class="text-[11px] font-semibold text-slate-500">
-                          {guide.readTime}
-                        </span>
-                      </div>
+                {guides.map((guide) => {
+                  const hasCountryNote = Boolean(guide.countryNote) || guide.slug === '/working-holiday-japon';
+                  return (
+                    <a
+                      href={guide.slug}
+                      data-guide-card={guide.slug}
+                      class:list={[
+                        'group rounded-2xl p-4 sm:p-5 bg-white border flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
+                        guide.featured
+                          ? 'border-2 border-primary/40 shadow-xs'
+                          : 'border-slate-200/90 hover:border-primary/60',
+                      ]}
+                    >
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary bg-rose-50 px-2.5 py-0.5 rounded-full">
+                            Etapa {stage.id}
+                            {guide.badge ? ` · ${guide.badge}` : ''}
+                          </span>
+                          <span class="text-[11px] font-semibold text-slate-500 shrink-0">
+                            {guide.readTime}
+                          </span>
+                        </div>
 
-                      <div class="flex items-start gap-3">
-                        <span
-                          class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-rose-50 flex items-center justify-center text-xl shrink-0 transition-colors"
-                          aria-hidden="true"
-                        >
-                          {guide.icon}
-                        </span>
-                        <div class="min-w-0">
-                          <h4 class="text-base font-extrabold text-ink group-hover:text-primary leading-snug mb-1">
-                            {guide.title}
-                          </h4>
-                          <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed m-0">
-                            {guide.summary}
-                          </p>
+                        <div class="flex items-start gap-3">
+                          <span
+                            class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-rose-50 flex items-center justify-center text-xl shrink-0 transition-colors"
+                            aria-hidden="true"
+                          >
+                            {guide.icon}
+                          </span>
+                          <div class="min-w-0">
+                            <h4 class="text-base font-extrabold text-ink group-hover:text-primary leading-snug mb-1">
+                              {guide.title}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed m-0">
+                              {guide.summary}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-end text-xs font-bold text-primary opacity-80 group-hover:opacity-100">
-                      <span>Leer guía →</span>
-                    </div>
-                  </a>
-                ))}
+                      <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold">
+                        {hasCountryNote ? (
+                          <span
+                            data-guide-country-note={guide.slug}
+                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 truncate"
+                          >
+                            {guide.countryNote ?? 'Convenios WH activos'}
+                          </span>
+                        ) : (
+                          <span></span>
+                        )}
+                        <span class="text-primary opacity-80 group-hover:opacity-100 shrink-0">Leer guía →</span>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -429,13 +443,13 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
             <a
               href="/presupuesto#colchon-aterrizaje"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold px-4 py-2.5 text-xs sm:text-sm text-center sm:whitespace-nowrap"
             >
               <span>🧮 Calcular colchón para aterrizar →</span>
             </a>
             <a
               href="/trabajo#simulador-ingresos"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-ink font-bold px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-ink font-bold px-4 py-2.5 text-xs sm:text-sm text-center sm:whitespace-nowrap"
             >
               <span>💴 Simular ingresos por hora y semana →</span>
             </a>
@@ -650,7 +664,7 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
               target="_blank"
               rel="noopener noreferrer"
               data-wa-cta="home-comunidad"
-              class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-8 py-4 rounded-xl shadow-sm text-sm sm:text-base whitespace-nowrap hover:-translate-y-0.5"
+              class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-5 sm:px-8 py-4 rounded-xl shadow-sm text-sm sm:text-base text-center sm:whitespace-nowrap hover:-translate-y-0.5"
             >
               <span>Sumarme gratis al Grupo de WhatsApp ↗</span>
             </a>
@@ -667,21 +681,100 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
       const badgeFlags = Array.from(document.querySelectorAll('[data-home-badge-flag]'));
       const countryPanels = Array.from(document.querySelectorAll('[data-home-country-panel]'));
 
+      const setNoteStyle = (el, text, variant) => {
+        if (!el) return;
+        el.textContent = text;
+        el.className =
+          variant === 'highlight'
+            ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 truncate'
+            : variant === 'warn'
+              ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 truncate'
+              : variant === 'muted'
+                ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 truncate'
+                : 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 truncate';
+      };
+
+      const setCardEmphasis = (slug, mode) => {
+        const card = document.querySelector(`[data-guide-card="${slug}"]`);
+        if (!card) return;
+        card.classList.remove('border-2', 'border-primary/50', 'shadow-sm', 'opacity-75');
+        if (mode === 'highlight') {
+          card.classList.add('border-2', 'border-primary/50', 'shadow-sm');
+        } else if (mode === 'muted') {
+          card.classList.add('opacity-75');
+        }
+      };
+
       const syncHomeCountry = (country) => {
         if (!country || !country.code) return;
+        const code = country.code;
         if (badgeName) badgeName.textContent = country.name;
 
         badgeFlags.forEach((el) => {
-          const match = el.getAttribute('data-home-badge-flag') === country.code;
+          const match = el.getAttribute('data-home-badge-flag') === code;
           el.classList.toggle('inline-flex', match);
           el.classList.toggle('hidden', !match);
         });
 
         countryPanels.forEach((panel) => {
-          const match = panel.getAttribute('data-home-country-panel') === country.code;
+          const match = panel.getAttribute('data-home-country-panel') === code;
           panel.classList.toggle('block', match);
           panel.classList.toggle('hidden', !match);
         });
+
+        const countrySlugMap = {
+          CL: '/working-holiday/chile',
+          ES: '/working-holiday/espana',
+          UY: '/working-holiday/uruguay',
+          PA: '/working-holiday/panama',
+        };
+        const countryLabels = {
+          '/working-holiday/chile': 'Solo pasaporte Chile',
+          '/working-holiday/espana': 'Solo pasaporte España',
+          '/working-holiday/uruguay': 'Solo pasaporte Uruguay',
+          '/working-holiday/panama': 'Solo pasaporte Panamá',
+        };
+
+        Object.entries(countryLabels).forEach(([slug, defaultLabel]) => {
+          const noteEl = document.querySelector(`[data-guide-country-note="${slug}"]`);
+          const isMine = countrySlugMap[code] === slug;
+          setCardEmphasis(slug, isMine ? 'highlight' : 'normal');
+          setNoteStyle(noteEl, isMine ? '★ Tu país' : defaultLabel, isMine ? 'highlight' : 'neutral');
+        });
+
+        const whJpNote = document.querySelector('[data-guide-country-note="/working-holiday-japon"]');
+        const noConvNote = document.querySelector('[data-guide-country-note="/visas-sin-convenio"]');
+        const whDeNote = document.querySelector('[data-guide-country-note="/wh-alemania"]');
+
+        if (code === 'MX' || code === 'OTHER') {
+          setCardEmphasis('/visas-sin-convenio', 'highlight');
+          setNoteStyle(noConvNote, '★ Recomendada para tu país', 'highlight');
+          setCardEmphasis('/working-holiday-japon', 'normal');
+          setNoteStyle(whJpNote, 'Requiere país con convenio WH', 'warn');
+          setCardEmphasis('/wh-alemania', 'muted');
+          setNoteStyle(whDeNote, 'No aplica a tu pasaporte', 'muted');
+        } else if (code === 'ES') {
+          setCardEmphasis('/visas-sin-convenio', 'normal');
+          setNoteStyle(noConvNote, 'Países sin convenio WH', 'neutral');
+          setCardEmphasis('/working-holiday-japon', 'highlight');
+          setNoteStyle(whJpNote, '★ Activa para España (700 cupos)', 'highlight');
+          setCardEmphasis('/wh-alemania', 'muted');
+          setNoteStyle(whDeNote, 'No necesitás visa (UE)', 'muted');
+        } else if (code === 'PA') {
+          setCardEmphasis('/visas-sin-convenio', 'normal');
+          setNoteStyle(noConvNote, 'Países sin convenio WH', 'neutral');
+          setCardEmphasis('/working-holiday-japon', 'highlight');
+          setNoteStyle(whJpNote, '★ Activa para Panamá (100 cupos)', 'highlight');
+          setCardEmphasis('/wh-alemania', 'muted');
+          setNoteStyle(whDeNote, 'No aplica a tu pasaporte', 'muted');
+        } else {
+          setCardEmphasis('/visas-sin-convenio', 'normal');
+          setNoteStyle(noConvNote, 'Países sin convenio WH', 'neutral');
+          setCardEmphasis('/working-holiday-japon', 'highlight');
+          setNoteStyle(whJpNote, '★ Convenio WH activo', 'highlight');
+          setCardEmphasis('/wh-alemania', 'normal');
+          setNoteStyle(whDeNote, 'Aplica AR / CL / UY · Validar requisitos', 'neutral');
+        }
       };
 
       if (window.__tajCountry) {

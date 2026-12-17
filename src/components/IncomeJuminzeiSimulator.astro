@@ -17,42 +17,46 @@ const resolvedHeading =
 const resolvedSubtitle =
   subtitle ??
   (isUberDefault
-    ? 'Mové la barra de horas semanales para ver tu base por pedidos, el salto progresivo de Quests desde las 35 h/sem, tu rendimiento efectivo por hora y tu proyección mensual y total.'
-    : 'Mové la barra de horas semanales para comparar cuánto podés generar entre un baito tradicional y Uber Eats (con bonos progresivos por Quests desde las 35 h/sem) según tu tarifa y meses trabajados.');
+    ? 'Mové la barra de horas semanales (de 0 h a 65 h) para ver tu base por pedidos, el salto progresivo de Quests desde las 35 h/sem, tu rendimiento efectivo por hora y tu proyección mensual.'
+    : 'Mové la barra de horas semanales (de 0 h a 65 h) para comparar entre baito tradicional y Uber Eats (con bonos progresivos por Quests desde las 35 h/sem) sin bloqueos ocultos.');
 
 const hourPresets = [
-  { hours: 28, title: '28 h · Tope Estudiante', sub: 'Máximo legal c/permiso', kind: '28' },
+  { hours: 28, title: '28 h · Referencia Est.', sub: 'Tope legal Visa Estudiante', kind: '28' },
   { hours: 38, title: '38 h · Semana estándar', sub: 'Arranca saltos de Quests', kind: '38' },
-  { hours: 52, title: '50 h+ · Sprint ahorro intenso', sub: 'Quests altos + finde', kind: '50+' },
+  { hours: 52, title: '52 h · Sprint ahorro', sub: 'Quests altos + finde', kind: '50+' },
 ];
 
-const monthPresets = [3, 6, 9, 12];
+const monthPresets = [3, 6, 12, 24];
 ---
 
 <section
   id="simulador-ingresos"
   data-toc-ignore
-  class="bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(74,85,162,0.10)] overflow-hidden mb-8"
+  class="bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden mb-8"
 >
   <div
-    class="px-6 py-6 sm:px-9 sm:py-7 text-white"
-    style="background: linear-gradient(135deg, #37408A 0%, #4A55A2 55%, #047857 100%);"
+    class="px-4 py-5 sm:px-8 sm:py-7 text-white"
+    style={
+      isUberDefault
+        ? 'background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);'
+        : 'background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #9B0D24 100%);'
+    }
   >
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-extrabold tracking-wide">
         📊 Simulador Interactivo · Horas, Tarifa &amp; Quests
       </span>
-      <span class="text-xs text-indigo-100 font-semibold">Cálculo en JPY y ref. USD en tiempo real</span>
+      <span class="text-xs text-rose-100 font-semibold">Cálculo en JPY y ref. USD en tiempo real</span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
       {resolvedHeading}
     </h2>
-    <p class="text-sm sm:text-base text-indigo-50/95 max-w-3xl leading-relaxed">
+    <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
       {resolvedSubtitle}
     </p>
   </div>
 
-  <div class="p-6 sm:p-9 space-y-6" id="incomeSimRoot" data-default-mode={defaultMode}>
+  <div class="p-4 sm:p-8 space-y-6" id="incomeSimRoot" data-default-mode={defaultMode}>
     <!-- 1. Modalidad de trabajo -->
     <div>
       <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
@@ -65,18 +69,18 @@ const monthPresets = [3, 6, 9, 12];
           data-sim-mode="baito"
           aria-pressed={isUberDefault ? 'false' : 'true'}
           class:list={[
-            'sim-mode-btn text-left rounded-2xl p-4 border-2 transition-all cursor-pointer',
+            'sim-mode-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 transition-all cursor-pointer min-w-0',
             isUberDefault
               ? 'border-slate-200 bg-slate-50/70 hover:border-primary/50'
-              : 'border-primary bg-indigo-50/80 ring-2 ring-indigo-200',
+              : 'border-primary bg-rose-50/80 ring-2 ring-primary/20',
           ]}
         >
-          <span class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-sm sm:text-base text-ink">🏪 Baito tradicional (por hora)</span>
-            <span class="inline-flex items-center w-fit shrink-0 text-xs font-bold text-primary bg-white px-2.5 py-0.5 rounded-full border border-indigo-200">¥1.280–¥1.900/h</span>
+          <span class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-ink">🏪 Baito / Trabajo por hora</span>
+            <span class="inline-flex items-center w-fit shrink-0 text-xs font-bold text-primary bg-white px-2.5 py-0.5 rounded-full border border-rose-200">¥1.000–¥3.500/h</span>
           </span>
           <span class="block text-xs text-slate-600 mt-1">
-            Konbini, gastronomía, limpieza o fábrica (cobro a mes vencido).
+            Konbini, gastronomía, fábrica Yakin, hotelería o enseñanza.
           </span>
         </button>
 
@@ -85,15 +89,15 @@ const monthPresets = [3, 6, 9, 12];
           data-sim-mode="uber"
           aria-pressed={isUberDefault ? 'true' : 'false'}
           class:list={[
-            'sim-mode-btn text-left rounded-2xl p-4 border-2 transition-all cursor-pointer',
+            'sim-mode-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 transition-all cursor-pointer min-w-0',
             isUberDefault
               ? 'border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-200'
               : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400',
           ]}
         >
-          <span class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-sm sm:text-base text-ink">🚴 Uber Eats / Reparto independiente</span>
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Hasta ~¥2.400+/h c/Quests</span>
+          <span class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-ink">🚴 Uber Eats / Reparto</span>
+            <span class="inline-flex items-center w-fit shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Hasta ~¥3.000/h c/Quests</span>
           </span>
           <span class="block text-xs text-slate-600 mt-1">
             Cobro semanal + bonos progresivos por volumen (Quests).
@@ -102,11 +106,11 @@ const monthPresets = [3, 6, 9, 12];
       </div>
     </div>
 
-    <!-- 2. Protagonista: Horas por semana -->
+    <!-- 2. Protagonista: Horas por semana + Selector explícito de visa -->
     <div
       id="incomeSimHoursCard"
       class:list={[
-        'rounded-2xl border-2 p-5 sm:p-6 space-y-4 transition-colors',
+        'rounded-2xl border-2 p-4 sm:p-6 space-y-4 transition-colors',
         isUberDefault ? 'border-emerald-500/60 bg-emerald-50/35' : 'border-primary/25 bg-slate-50/90',
       ]}
     >
@@ -136,24 +140,47 @@ const monthPresets = [3, 6, 9, 12];
         </div>
       </div>
 
+      <!-- Perfil de visa explícito (no bloquea el slider) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button
+          type="button"
+          data-sim-visa="wh"
+          aria-pressed="true"
+          class="sim-visa-btn text-left rounded-xl px-3.5 py-2 border-2 border-primary bg-rose-50/80 text-xs font-extrabold text-ink transition-all cursor-pointer"
+        >
+          <span class="block">✈️ Working Holiday / Trabajo</span>
+          <span class="block text-[11px] font-semibold text-slate-600">Sin tope de 28 h/sem (hasta full / doble turno)</span>
+        </button>
+
+        <button
+          type="button"
+          data-sim-visa="student"
+          aria-pressed="false"
+          class="sim-visa-btn text-left rounded-xl px-3.5 py-2 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
+        >
+          <span class="block">🎓 Visa Estudiante (máx. legal 28 h/sem)</span>
+          <span class="block text-[11px] font-semibold text-slate-600">Avisa si superás 28 h sin bloquear la barra</span>
+        </button>
+      </div>
+
       <div class="pt-1 pb-0.5">
         <input
           id="incomeSimHoursSlider"
           type="range"
-          min="10"
-          max="60"
+          min="0"
+          max="65"
           step="1"
           value="38"
-          style={isUberDefault ? '--range-pct: 56%; --range-color: #059669;' : undefined}
+          style={isUberDefault ? '--range-pct: 58.46%; --range-color: #059669;' : '--range-pct: 58.46%; --range-color: #C8102E;'}
           class="sim-range-protagonist w-full cursor-pointer"
           aria-label="Horas por semana"
         />
         <div class="flex justify-between items-center text-[11px] sm:text-xs font-semibold text-slate-500 mt-2">
-          <span>10 h</span>
-          <span class="text-primary font-bold">28 h · Estudiante</span>
+          <span>0 h</span>
+          <span class="text-primary font-bold">28 h</span>
           <span>38 h</span>
-          <span class="hidden sm:inline text-emerald-700 font-bold">50 h+ · Sprint</span>
-          <span>60 h</span>
+          <span class="hidden sm:inline text-emerald-700 font-bold">52 h · Sprint</span>
+          <span>65 h</span>
         </div>
       </div>
 
@@ -165,11 +192,11 @@ const monthPresets = [3, 6, 9, 12];
             data-sim-hour-kind={p.kind}
             aria-pressed={idx === 1 ? 'true' : 'false'}
             class:list={[
-              'sim-hours-btn rounded-xl px-3.5 py-2.5 border text-left transition-all cursor-pointer',
+              'sim-hours-btn rounded-xl px-3.5 py-2.5 border text-left transition-all cursor-pointer min-w-0',
               idx === 1
                 ? isUberDefault
                   ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-400'
-                  : 'border-primary bg-indigo-50 text-primary-dark ring-1 ring-primary/40'
+                  : 'border-primary bg-rose-50 text-primary-dark ring-1 ring-primary/40'
                 : 'border-slate-200 bg-white text-ink hover:border-primary/50',
             ]}
           >
@@ -177,6 +204,23 @@ const monthPresets = [3, 6, 9, 12];
             <span class="block text-[11px] text-slate-600 leading-tight mt-0.5">{p.sub}</span>
           </button>
         ))}
+      </div>
+
+      <!-- Aviso explícito Visa Estudiante si supera 28 h (nunca bloquea el slider) -->
+      <div
+        id="incomeSimStudentCapAlert"
+        class="hidden rounded-xl border border-amber-400 bg-amber-50 p-3 text-xs sm:text-sm text-amber-950 flex-wrap items-center justify-between gap-2"
+      >
+        <span>
+          <strong>⚠️ Límite legal Visa Estudiante:</strong> En período lectivo el permiso <em>Shikakugai Katsudō</em> permite como máximo <strong>28 h/sem</strong> (hasta 40 h solo en vacaciones oficiales).
+        </span>
+        <button
+          type="button"
+          id="incomeSimReset28Btn"
+          class="px-3 py-1 rounded-lg bg-amber-900 hover:bg-amber-950 text-white text-xs font-extrabold cursor-pointer shrink-0"
+        >
+          Volver a 28 h
+        </button>
       </div>
 
       <!-- Badge / Tarjeta dinámica debajo de la barra -->
@@ -208,7 +252,7 @@ const monthPresets = [3, 6, 9, 12];
 
     <!-- 3. Valor hora base + 4. Meses trabajados -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="incomeSimRateSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
@@ -217,33 +261,33 @@ const monthPresets = [3, 6, 9, 12];
             </span>
           </label>
           <span id="incomeSimRateVal" class="text-xl font-extrabold text-primary tabular-nums">
-            {isUberDefault ? '¥1.500 / h' : '¥1.300 / h'}
+            {isUberDefault ? '¥1.500 / h' : '¥1.350 / h'}
           </span>
         </div>
 
         <input
           id="incomeSimRateSlider"
           type="range"
-          min={isUberDefault ? '1250' : '1150'}
-          max={isUberDefault ? '2100' : '1800'}
+          min="1000"
+          max={isUberDefault ? '3000' : '3500'}
           step="50"
-          value={isUberDefault ? '1500' : '1300'}
+          value={isUberDefault ? '1500' : '1350'}
           class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
         />
 
         <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500">
-          <span id="incomeSimRateMinLabel">{isUberDefault ? '¥1.250/h' : '¥1.150/h'}</span>
-          <span id="incomeSimRateMidLabel">{isUberDefault ? '¥1.650/h' : '¥1.450/h'}</span>
-          <span id="incomeSimRateMaxLabel">{isUberDefault ? '¥2.100/h' : '¥1.800/h'}</span>
+          <span id="incomeSimRateMinLabel">¥1.000/h</span>
+          <span id="incomeSimRateMidLabel">{isUberDefault ? '¥2.000/h' : '¥2.250/h'}</span>
+          <span id="incomeSimRateMaxLabel">{isUberDefault ? '¥3.000/h' : '¥3.500/h'}</span>
         </div>
         <p id="incomeSimRateHint" class="text-xs text-slate-600 leading-relaxed pt-1">
           {isUberDefault
             ? 'Base por pedidos antes de sumar incentivos. Desde 35–40+ h/sem los Quests semanales y de fin de semana elevan tu rendimiento hacia ~¥350.000–¥400.000+/mes.'
-            : 'En Tokio el salario mínimo legal subió a ¥1.280/h (oct. 2026); los baitos diurnos arrancan en ¥1.280–¥1.550/h y el turno noche (Yakin) o fábricas suben a ¥1.600–¥1.900/h.'}
+            : 'En Tokio el salario mínimo legal subió a ¥1.280/h (oct. 2026); los baitos diurnos arrancan en ¥1.280–¥1.550/h, turno noche Yakin llega a ¥1.950/h y enseñanza de idiomas hasta ¥3.500/h.'}
         </p>
       </div>
 
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="incomeSimMonthsSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
@@ -274,15 +318,15 @@ const monthPresets = [3, 6, 9, 12];
           id="incomeSimMonthsSlider"
           type="range"
           min="1"
-          max="12"
+          max="24"
           step="1"
           value="6"
           class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
         />
         <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500">
           <span>1 mes</span>
-          <span>6 meses</span>
           <span>12 meses</span>
+          <span>24 meses</span>
         </div>
       </div>
     </div>
@@ -292,8 +336,8 @@ const monthPresets = [3, 6, 9, 12];
       <div
         id="incomeSimMonthlyCard"
         class:list={[
-          'rounded-2xl border p-5 sm:p-6 transition-colors',
-          isUberDefault ? 'bg-emerald-50/80 border-emerald-300' : 'bg-indigo-50/75 border-indigo-200',
+          'rounded-2xl border p-4 sm:p-6 transition-colors',
+          isUberDefault ? 'bg-emerald-50/80 border-emerald-300' : 'bg-rose-50/70 border-rose-200',
         ]}
       >
         <span
@@ -306,12 +350,12 @@ const monthPresets = [3, 6, 9, 12];
           💴 Ingreso mensual bruto estimado
         </span>
         <div id="incomeSimMonthlyJpy" class="text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">
-          {isUberDefault ? '¥284.000' : '¥214.000'}
+          {isUberDefault ? '¥284.000' : '¥222.000'}
         </div>
         <div id="incomeSimMonthlyUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">
           {isUberDefault
             ? '≈ $1,893 USD / mes (ref. 1 USD ≈ ¥150)'
-            : '≈ $1,427 USD / mes (ref. 1 USD ≈ ¥150)'}
+            : '≈ $1,480 USD / mes (ref. 1 USD ≈ ¥150)'}
         </div>
 
         <!-- Desglose dinámico modo Uber Eats -->
@@ -323,18 +367,18 @@ const monthPresets = [3, 6, 9, 12];
           ]}
         >
           <div class="flex items-center justify-between gap-2 text-slate-700">
-            <span>Base por pedidos (<span id="incomeSimBaseRateTag">{isUberDefault ? '¥1.500/h' : '¥1.300/h'}</span>)</span>
-            <strong id="incomeSimUberBaseVal" class="tabular-nums text-ink">{isUberDefault ? '¥247.000' : '¥0'}</strong>
+            <span>Base por pedidos (<span id="incomeSimBaseRateTag">{isUberDefault ? '¥1.500/h' : '¥1.350/h'}</span>)</span>
+            <strong id="incomeSimUberBaseVal" class="tabular-nums text-ink shrink-0">{isUberDefault ? '¥247.000' : '¥0'}</strong>
           </div>
           <div class="flex items-center justify-between gap-2 text-slate-700">
             <span>Extra estimado por Quests / incentivos</span>
-            <strong id="incomeSimUberQuestVal" class="tabular-nums text-emerald-700">
+            <strong id="incomeSimUberQuestVal" class="tabular-nums text-emerald-700 shrink-0">
               {isUberDefault ? '+¥37.000 (+15%)' : '¥0'}
             </strong>
           </div>
           <div class="pt-2 border-t border-emerald-100 flex items-center justify-between gap-2">
             <span class="font-bold text-ink">Rendimiento efectivo por hora</span>
-            <strong id="incomeSimUberEffectiveRate" class="tabular-nums text-emerald-700 font-extrabold">
+            <strong id="incomeSimUberEffectiveRate" class="tabular-nums text-emerald-700 font-extrabold shrink-0">
               {isUberDefault ? '≈ ¥1.726 / h' : '¥0 / h'}
             </strong>
           </div>
@@ -347,31 +391,31 @@ const monthPresets = [3, 6, 9, 12];
         </p>
       </div>
 
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-6 flex flex-col justify-between">
         <div>
           <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
             📆 Proyección total acumulada (<span id="incomeSimMonthsBadge">6 meses</span>)
           </span>
           <div id="incomeSimAnnualJpy" class="text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">
-            {isUberDefault ? '¥1.704.000' : '¥1.284.000'}
+            {isUberDefault ? '¥1.704.000' : '¥1.332.000'}
           </div>
           <div id="incomeSimAnnualUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">
             {isUberDefault
               ? '≈ $11,360 USD en 6 meses (ref. 1 USD ≈ ¥150)'
-              : '≈ $8,560 USD en 6 meses (ref. 1 USD ≈ ¥150)'}
+              : '≈ $8,880 USD en 6 meses (ref. 1 USD ≈ ¥150)'}
           </div>
         </div>
 
         <div class="mt-4 rounded-xl bg-white border border-slate-200/90 p-3.5 space-y-2 text-xs sm:text-sm">
           <div class="flex items-center justify-between gap-2 text-slate-700">
             <span>Promedio semanal estimado</span>
-            <strong id="incomeSimWeeklyJpy" class="tabular-nums text-ink">
-              {isUberDefault ? '¥65.600 / sem' : '¥49.400 / sem'}
+            <strong id="incomeSimWeeklyJpy" class="tabular-nums text-ink shrink-0">
+              {isUberDefault ? '¥65.600 / sem' : '¥51.300 / sem'}
             </strong>
           </div>
           <div class="flex items-center justify-between gap-2 text-slate-700">
             <span>Carga horaria mensual aprox.</span>
-            <strong id="incomeSimMonthlyHours" class="tabular-nums text-ink">165 h / mes</strong>
+            <strong id="incomeSimMonthlyHours" class="tabular-nums text-ink shrink-0">165 h / mes</strong>
           </div>
         </div>
       </div>
@@ -381,7 +425,7 @@ const monthPresets = [3, 6, 9, 12];
     <div
       id="incomeSimUberCtaWrap"
       class:list={[
-        'rounded-2xl border-2 border-emerald-500 bg-gradient-to-r from-emerald-50 via-white to-teal-50 p-5 sm:p-6',
+        'rounded-2xl border-2 border-emerald-500 bg-gradient-to-r from-emerald-50 via-white to-teal-50 p-4 sm:p-6',
         { hidden: !isUberDefault },
       ]}
     >
@@ -433,8 +477,8 @@ const monthPresets = [3, 6, 9, 12];
     border-radius: 9999px;
     background: linear-gradient(
       to right,
-      var(--range-color, #4a55a2) var(--range-pct, 56%),
-      #e2e8f0 var(--range-pct, 56%)
+      var(--range-color, #C8102E) var(--range-pct, 58.46%),
+      #e2e8f0 var(--range-pct, 58.46%)
     );
     outline: none;
     touch-action: pan-y;
@@ -447,7 +491,7 @@ const monthPresets = [3, 6, 9, 12];
     height: 28px;
     border-radius: 9999px;
     background: #ffffff;
-    border: 3.5px solid var(--range-color, #4a55a2);
+    border: 3.5px solid var(--range-color, #C8102E);
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
     cursor: grab;
     transition: transform 0.15s ease, border-color 0.15s ease;
@@ -463,7 +507,7 @@ const monthPresets = [3, 6, 9, 12];
     height: 28px;
     border-radius: 9999px;
     background: #ffffff;
-    border: 3.5px solid var(--range-color, #4a55a2);
+    border: 3.5px solid var(--range-color, #C8102E);
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
     cursor: grab;
   }
@@ -476,21 +520,29 @@ const monthPresets = [3, 6, 9, 12];
 
     const USD_RATE = 150;
     const WEEKS_PER_MONTH = 4.33;
+    const MIN_HOURS = 0;
+    const MAX_HOURS = 65;
+
+    const parseFinite = (raw, fallback) => {
+      if (raw === '' || raw === null || raw === undefined) return fallback;
+      const n = Number(raw);
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    };
 
     const modeConfig = {
       baito: {
-        min: 1150,
-        max: 1800,
-        defaultRate: 1300,
-        midLabel: '¥1.450/h',
+        min: 1000,
+        max: 3500,
+        defaultRate: 1350,
+        midLabel: '¥2.250/h',
         rateTitle: 'Valor hora estimado',
-        hint: 'En Tokio el salario mínimo legal subió a ¥1.280/h (oct. 2026); los baitos diurnos arrancan en ¥1.280–¥1.550/h y el turno noche (Yakin) o fábricas suben a ¥1.600–¥1.900/h.',
+        hint: 'En Tokio el salario mínimo legal subió a ¥1.280/h (oct. 2026); los baitos diurnos arrancan en ¥1.280–¥1.550/h, turno noche Yakin llega a ¥1.950/h y enseñanza de idiomas hasta ¥3.500/h.',
       },
       uber: {
-        min: 1250,
-        max: 2100,
+        min: 1000,
+        max: 3000,
         defaultRate: 1500,
-        midLabel: '¥1.650/h',
+        midLabel: '¥2.000/h',
         rateTitle: 'Tarifa base por pedidos (sin Quests)',
         hint: 'Base por pedidos antes de sumar incentivos. Desde 35–40+ h/sem los Quests semanales y de fin de semana elevan tu rendimiento hacia ~¥350.000–¥400.000+/mes.',
       },
@@ -500,19 +552,21 @@ const monthPresets = [3, 6, 9, 12];
       if (hours < 35) return 0;
       if (hours < 40) return 0.12 + (hours - 35) * 0.01;
       if (hours < 50) return 0.18 + (hours - 40) * 0.01;
-      return 0.28 + Math.min(hours - 50, 10) * 0.005;
+      return 0.28 + Math.min(hours - 50, 15) * 0.005;
     };
 
     const initialMode = root.getAttribute('data-default-mode') === 'uber' ? 'uber' : 'baito';
 
     const state = {
       mode: initialMode,
+      visa: 'wh',
       rate: modeConfig[initialMode].defaultRate,
       hours: 38,
       months: 6,
     };
 
     const modeButtons = Array.from(root.querySelectorAll('.sim-mode-btn'));
+    const visaButtons = Array.from(root.querySelectorAll('.sim-visa-btn'));
     const hourButtons = Array.from(root.querySelectorAll('.sim-hours-btn'));
     const monthButtons = Array.from(root.querySelectorAll('.sim-months-btn'));
 
@@ -520,6 +574,8 @@ const monthPresets = [3, 6, 9, 12];
     const hoursBadgeNum = document.getElementById('incomeSimHoursBadgeNum');
     const hoursSlider = document.getElementById('incomeSimHoursSlider');
     const hoursValEl = document.getElementById('incomeSimHoursVal');
+    const studentCapAlertEl = document.getElementById('incomeSimStudentCapAlert');
+    const reset28Btn = document.getElementById('incomeSimReset28Btn');
     const hoursInsightEl = document.getElementById('incomeSimHoursInsight');
     const hoursInsightPillEl = document.getElementById('incomeSimHoursInsightPill');
     const hoursInsightTextEl = document.getElementById('incomeSimHoursInsightText');
@@ -559,11 +615,11 @@ const monthPresets = [3, 6, 9, 12];
     const fmtJpy = (n) => `¥${Math.round(n).toLocaleString('es-AR')}`;
     const fmtUsd = (n) => `$${Math.round(n / USD_RATE).toLocaleString('en-US')} USD`;
 
-    const modeActiveBaito = ['border-primary', 'bg-indigo-50/80', 'ring-2', 'ring-indigo-200'];
+    const modeActiveBaito = ['border-primary', 'bg-rose-50/80', 'ring-2', 'ring-primary/20'];
     const modeActiveUber = ['border-emerald-600', 'bg-emerald-50/80', 'ring-2', 'ring-emerald-200'];
     const modeInactive = ['border-slate-200', 'bg-slate-50/70'];
 
-    const hourActivePrimary = ['border-primary', 'bg-indigo-50', 'text-primary-dark', 'ring-1', 'ring-primary/40'];
+    const hourActivePrimary = ['border-primary', 'bg-rose-50', 'text-primary-dark', 'ring-1', 'ring-primary/40'];
     const hourActiveEmerald = ['border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'ring-1', 'ring-emerald-400'];
     const hourInactive = ['border-slate-200', 'bg-white', 'text-ink'];
 
@@ -581,6 +637,13 @@ const monthPresets = [3, 6, 9, 12];
         } else {
           btn.classList.add(...modeInactive);
         }
+      });
+
+      visaButtons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-sim-visa') === state.visa;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove('border-primary', 'bg-rose-50/80', 'border-slate-200', 'bg-white');
+        btn.classList.add(...(isSelected ? ['border-primary', 'bg-rose-50/80'] : ['border-slate-200', 'bg-white']));
       });
 
       const useEmerald = state.mode === 'uber' && state.hours >= 35;
@@ -617,32 +680,44 @@ const monthPresets = [3, 6, 9, 12];
         'bg-emerald-50',
         'text-emerald-950',
         'border-primary/40',
-        'bg-indigo-50/90',
+        'bg-rose-50/80',
         'text-ink',
         'border-teal-300',
         'bg-teal-50/80',
         'text-teal-950',
         'border-amber-300',
         'bg-amber-50/80',
-        'text-amber-950'
+        'text-amber-950',
+        'border-slate-300',
+        'bg-white'
       );
-      hoursInsightPillEl.classList.remove('bg-emerald-600', 'bg-primary', 'bg-teal-600', 'bg-amber-600');
+      hoursInsightPillEl.classList.remove('bg-emerald-600', 'bg-primary', 'bg-teal-600', 'bg-amber-600', 'bg-slate-700');
 
-      if (state.mode === 'uber' && state.hours >= 35) {
+      if (state.hours === 0) {
+        hoursInsightEl.classList.add('border-slate-300', 'bg-white', 'text-ink');
+        hoursInsightPillEl.classList.add('bg-slate-700');
+        hoursInsightPillEl.textContent = '🧭 0 horas · Mes sin ingresos';
+        hoursInsightTextEl.innerHTML =
+          'Con <strong>0 h/sem</strong> podés simular un mes de adaptación, viaje o búsqueda inicial sin ingresos laborales.';
+      } else if (state.mode === 'uber' && state.hours >= 35) {
         const pctLabel = Math.round(questPct * 100);
         hoursInsightEl.classList.add('border-emerald-400', 'bg-emerald-50', 'text-emerald-950');
         hoursInsightPillEl.classList.add('bg-emerald-600');
         hoursInsightPillEl.textContent = `⚡ Quests altos destrabados (+${pctLabel}%)`;
         hoursInsightTextEl.innerHTML =
-          'A partir de <strong>35–40 h/sem</strong> se destraban los escalones altos de <strong>Quests</strong> (incentivos semanales y de fin de semana por cantidad de entregas). A diferencia de los <em>baito</em> tradicionales —donde te recortan turnos para evitar horas extra o cargas sociales—, en <strong>Uber Eats con Working Holiday</strong> tenés libertad total para trabajar los <strong>7 días de la semana</strong>.';
+          'A partir de <strong>35–40 h/sem</strong> se destraban los escalones altos de <strong>Quests</strong> (incentivos semanales y de fin de semana por cantidad de entregas). En <strong>Uber Eats con Working Holiday</strong> trabajás los días y horarios que quieras.';
       } else if (state.hours <= 28) {
-        hoursInsightEl.classList.add('border-primary/40', 'bg-indigo-50/90', 'text-ink');
+        hoursInsightEl.classList.add('border-primary/40', 'bg-rose-50/80', 'text-ink');
         hoursInsightPillEl.classList.add('bg-primary');
-        hoursInsightPillEl.textContent = '🎓 Tope legal Visa Estudiante (28 h)';
-        hoursInsightTextEl.innerHTML =
-          state.mode === 'uber'
-            ? '<strong>28 h/sem</strong> es el tope legal máximo permitido para quienes tienen <strong>Visa de Estudiante</strong> (con permiso <em>Shikakugai Katsudo Kyoka</em> sellado al dorso). En Uber Eats conviene concentrarlas en almuerzos, cenas y fines de semana.'
-            : '<strong>28 h/sem</strong> es el tope legal máximo permitido para quienes tienen <strong>Visa de Estudiante</strong> (con permiso <em>Shikakugai Katsudo Kyoka</em> sellado al dorso de la Zairyu Card).';
+        if (state.visa === 'student') {
+          hoursInsightPillEl.textContent = '🎓 Dentro del tope legal (≤28 h)';
+          hoursInsightTextEl.innerHTML =
+            '<strong>Hasta 28 h/sem</strong> estás dentro del tope legal permitido para <strong>Visa de Estudiante</strong> (con permiso <em>Shikakugai Katsudō</em> sellado al dorso).';
+        } else {
+          hoursInsightPillEl.textContent = 'Part-time relajado (≤28 h)';
+          hoursInsightTextEl.innerHTML =
+            'Carga part-time liviana para combinar trabajo con viaje o estudio (si además viajás con Visa de Estudiante, <strong>28 h/sem</strong> es el máximo legal permitido).';
+        }
       } else if (state.mode === 'uber') {
         hoursInsightEl.classList.add('border-teal-300', 'bg-teal-50/80', 'text-teal-950');
         hoursInsightPillEl.classList.add('bg-teal-600');
@@ -652,30 +727,32 @@ const monthPresets = [3, 6, 9, 12];
       } else {
         hoursInsightEl.classList.add('border-amber-300', 'bg-amber-50/80', 'text-amber-950');
         hoursInsightPillEl.classList.add('bg-amber-600');
-        hoursInsightPillEl.textContent = '🏪 Ojo con el recorte de turnos';
+        hoursInsightPillEl.textContent = '🏪 Jornada completa / doble turno';
         hoursInsightTextEl.innerHTML =
-          'En <em>baitos</em> tradicionales muchas veces te topan o recortan turnos para no pagar horas extra ni cargas sociales. Probá cambiar a <strong>Uber Eats</strong> arriba para ver el salto con Quests y libertad los 7 días.';
+          'En <em>baitos</em> tradicionales algunas empresas recortan horas para evitar cargas; con Working Holiday podés combinar dos trabajos o sumar <strong>Uber Eats</strong> sin tope de 28 h.';
       }
     };
 
     const render = () => {
-      const monthlyBase = Math.round((state.rate * state.hours * WEEKS_PER_MONTH) / 1000) * 1000;
-      const questPct = state.mode === 'uber' ? getUberQuestBonusRate(state.hours) : 0;
+      const rawMonthlyBase = state.rate * state.hours * WEEKS_PER_MONTH;
+      const monthlyBase = state.hours === 0 ? 0 : Math.round(rawMonthlyBase / 1000) * 1000;
+      const questPct = state.mode === 'uber' && state.hours > 0 ? getUberQuestBonusRate(state.hours) : 0;
       const monthlyQuestBonus = questPct > 0 ? Math.round((monthlyBase * questPct) / 1000) * 1000 : 0;
       const monthlyTotal = monthlyBase + monthlyQuestBonus;
-      const effectiveHourly = Math.round(monthlyTotal / (state.hours * WEEKS_PER_MONTH));
+      const effectiveHourly =
+        state.hours > 0 ? Math.round(monthlyTotal / (state.hours * WEEKS_PER_MONTH)) : 0;
 
       const annual = monthlyTotal * state.months;
-      const weeklyTotal = Math.round(monthlyTotal / WEEKS_PER_MONTH / 100) * 100;
+      const weeklyTotal = state.hours === 0 ? 0 : Math.round(monthlyTotal / WEEKS_PER_MONTH / 100) * 100;
       const monthlyHours = Math.round(state.hours * WEEKS_PER_MONTH);
       const monthLabel = state.months === 1 ? '1 mes' : `${state.months} meses`;
 
       const isUberHigh = state.mode === 'uber' && state.hours >= 35;
-      const rangePct = ((state.hours - 10) / (60 - 10)) * 100;
-      const rangeColor = isUberHigh ? '#059669' : '#4A55A2';
+      const rangePct = ((state.hours - MIN_HOURS) / (MAX_HOURS - MIN_HOURS)) * 100;
+      const rangeColor = isUberHigh ? '#059669' : '#C8102E';
 
       if (hoursSlider) {
-        hoursSlider.style.setProperty('--range-pct', `${rangePct}%`);
+        hoursSlider.style.setProperty('--range-pct', `${rangePct.toFixed(2)}%`);
         hoursSlider.style.setProperty('--range-color', rangeColor);
       }
 
@@ -695,21 +772,27 @@ const monthPresets = [3, 6, 9, 12];
         }
       }
 
+      if (studentCapAlertEl) {
+        const showCapAlert = state.visa === 'student' && state.hours > 28;
+        studentCapAlertEl.classList.toggle('hidden', !showCapAlert);
+        studentCapAlertEl.classList.toggle('flex', showCapAlert);
+      }
+
       if (rateValEl) rateValEl.textContent = `${fmtJpy(state.rate)} / h`;
-      if (hoursValEl) hoursValEl.textContent = state.hours >= 60 ? '60 h / sem' : `${state.hours} h / sem`;
+      if (hoursValEl) hoursValEl.textContent = `${state.hours} h / sem`;
       if (monthsValEl) monthsValEl.textContent = monthLabel;
       if (monthsBadgeEl) monthsBadgeEl.textContent = monthLabel;
 
       updateHoursInsight(questPct);
 
       if (monthlyCardEl && monthlyBadgeEl) {
-        monthlyCardEl.classList.remove('bg-indigo-50/75', 'border-indigo-200', 'bg-emerald-50/80', 'border-emerald-300');
+        monthlyCardEl.classList.remove('bg-rose-50/70', 'border-rose-200', 'bg-emerald-50/80', 'border-emerald-300');
         monthlyBadgeEl.classList.remove('text-primary', 'text-emerald-800');
         if (isUberHigh) {
           monthlyCardEl.classList.add('bg-emerald-50/80', 'border-emerald-300');
           monthlyBadgeEl.classList.add('text-emerald-800');
         } else {
-          monthlyCardEl.classList.add('bg-indigo-50/75', 'border-indigo-200');
+          monthlyCardEl.classList.add('bg-rose-50/70', 'border-rose-200');
           monthlyBadgeEl.classList.add('text-primary');
         }
       }
@@ -745,15 +828,17 @@ const monthPresets = [3, 6, 9, 12];
       }
 
       if (monthlyNoteEl) {
-        if (state.mode === 'uber' && state.hours >= 45) {
+        if (state.hours === 0) {
+          monthlyNoteEl.innerHTML = 'Con <strong>0 h/sem</strong> el ingreso laboral proyectado es ¥0.';
+        } else if (state.mode === 'uber' && state.hours >= 45) {
           monthlyNoteEl.innerHTML =
             'Calculado sobre ~4,33 semanas por mes sumando Quests progresivos. Con semanas intensivas de 45–55 h podés alcanzar <strong>~¥350.000–¥400.000+/mes</strong>.';
         } else if (state.mode === 'uber' && state.hours >= 35) {
           monthlyNoteEl.innerHTML =
             'Incluye el salto progresivo de Quests por volumen. Si estirás hacia 45–50+ h/sem (incluyendo finde), podés rozar o superar los <strong>~¥350.000–¥400.000+/mes</strong>.';
-        } else if (state.hours <= 28) {
+        } else if (state.hours <= 28 && state.visa === 'student') {
           monthlyNoteEl.innerHTML =
-            'Con <strong>28 h/semana</strong> respetás el tope legal de Visa Estudiante. En Uber Eats podés concentrarlas en almuerzos, cenas y fines de semana.';
+            'Con <strong>≤28 h/semana</strong> respetás el tope legal de Visa Estudiante. En Uber Eats podés concentrarlas en almuerzos, cenas y fines de semana.';
         } else {
           monthlyNoteEl.innerHTML =
             'Calculado sobre ~4,33 semanas por mes. Combinar baito fijo o pasarte a reparto en Uber Eats suele subir el promedio mensual y darte liquidez semanal.';
@@ -795,16 +880,34 @@ const monthPresets = [3, 6, 9, 12];
       });
     });
 
+    visaButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextVisa = btn.getAttribute('data-sim-visa');
+        if (nextVisa === 'wh' || nextVisa === 'student') {
+          state.visa = nextVisa;
+          render();
+        }
+      });
+    });
+
+    if (reset28Btn) {
+      reset28Btn.addEventListener('click', () => {
+        state.hours = 28;
+        if (hoursSlider) hoursSlider.value = '28';
+        render();
+      });
+    }
+
     if (rateSlider) {
       rateSlider.addEventListener('input', () => {
-        state.rate = Number(rateSlider.value || 1300);
+        state.rate = parseFinite(rateSlider.value, state.rate);
         render();
       });
     }
 
     hourButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.hours = Number(btn.getAttribute('data-sim-hours') || 38);
+        state.hours = parseFinite(btn.getAttribute('data-sim-hours'), 38);
         if (hoursSlider) hoursSlider.value = String(state.hours);
         render();
       });
@@ -812,14 +915,14 @@ const monthPresets = [3, 6, 9, 12];
 
     if (hoursSlider) {
       hoursSlider.addEventListener('input', () => {
-        state.hours = Number(hoursSlider.value || 38);
+        state.hours = parseFinite(hoursSlider.value, 0);
         render();
       });
     }
 
     monthButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.months = Number(btn.getAttribute('data-sim-months') || 6);
+        state.months = parseFinite(btn.getAttribute('data-sim-months'), 6);
         if (monthsSlider) monthsSlider.value = String(state.months);
         render();
       });
@@ -827,7 +930,7 @@ const monthPresets = [3, 6, 9, 12];
 
     if (monthsSlider) {
       monthsSlider.addEventListener('input', () => {
-        state.months = Number(monthsSlider.value || 6);
+        state.months = parseFinite(monthsSlider.value, 1);
         render();
       });
     }

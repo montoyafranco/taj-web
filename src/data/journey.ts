@@ -1,3 +1,5 @@
+import type { CountryCode } from './countries';
+
 export type StageNumber = 1 | 2 | 3 | 4 | 5;
 
 export interface JourneyStage {
@@ -19,6 +21,8 @@ export interface JourneyGuide {
   badge?: string;
   featured?: boolean;
   isCountryGuide?: boolean;
+  countryNote?: string;
+  applicableCountries?: CountryCode[];
 }
 
 export const JOURNEY_STAGES: JourneyStage[] = [
@@ -77,6 +81,8 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     summary: '200 cupos/año, arancel CLP 94.000 al retirar, cartolas 3 meses o aval de padres.',
     icon: '🇨🇱',
     isCountryGuide: true,
+    applicableCountries: ['CL'],
+    countryNote: 'Solo pasaporte Chile',
   },
   {
     slug: '/working-holiday/espana',
@@ -87,6 +93,8 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     summary: '700 cupos, Anexos A–D, certificado saldo 15 días y médico de últimas 3 semanas.',
     icon: '🇪🇸',
     isCountryGuide: true,
+    applicableCountries: ['ES'],
+    countryNote: 'Solo pasaporte España',
   },
   {
     slug: '/working-holiday/uruguay',
@@ -97,6 +105,8 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     summary: '100 cupos/año en Montevideo, Anexo 2 en inglés y declaración NHI (Anexo 3).',
     icon: '🇺🇾',
     isCountryGuide: true,
+    applicableCountries: ['UY'],
+    countryNote: 'Solo pasaporte Uruguay',
   },
   {
     slug: '/working-holiday/panama',
@@ -107,6 +117,8 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     summary: '100 cupos/año vigentes desde nov. 2026 por orden de llegada y B/. 4.200 o B/. 2.200.',
     icon: '🇵🇦',
     isCountryGuide: true,
+    applicableCountries: ['PA'],
+    countryNote: 'Solo pasaporte Panamá',
   },
   {
     slug: '/visas-sin-convenio',
@@ -117,6 +129,8 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     summary: 'Alternativas reales para México, Colombia, Perú y Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
     icon: '🌎',
     isCountryGuide: true,
+    applicableCountries: ['MX', 'OTHER'],
+    countryNote: 'Países sin convenio WH',
   },
 
   // Etapa 2: Presupuesto y Preparativos
@@ -252,6 +266,8 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     readTime: '9 min',
     summary: 'Cómo encadenar y aplicar a la Working Holiday Alemania directamente desde Tokio.',
     icon: '🗺️',
+    applicableCountries: ['AR', 'CL', 'UY'],
+    countryNote: 'Aplica AR / CL / UY',
   },
 ];
 

@@ -20,16 +20,23 @@ const showStarStrip =
     {prev ? (
       <a
         href={prev.slug}
+        data-nextprev-wh-jp-prev={prev.slug === '/working-holiday-japon' ? 'true' : undefined}
         class="group rounded-2xl bg-white border border-slate-200/90 hover:border-primary/60 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-all hover:-translate-y-0.5"
       >
         <div>
           <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 group-hover:text-primary mb-2">
             ← Paso anterior · Etapa {prev.stageId}
           </span>
-          <p class="text-base sm:text-lg font-extrabold text-ink group-hover:text-primary leading-snug mb-1">
+          <p
+            data-nextprev-prev-title={prev.slug === '/working-holiday-japon' ? 'true' : undefined}
+            class="text-base sm:text-lg font-extrabold text-ink group-hover:text-primary leading-snug mb-1"
+          >
             {prev.icon} {prev.shortTitle}
           </p>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
+          <p
+            data-nextprev-prev-desc={prev.slug === '/working-holiday-japon' ? 'true' : undefined}
+            class="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2"
+          >
             {prev.summary}
           </p>
         </div>
@@ -54,22 +61,71 @@ const showStarStrip =
     )}
 
     {next ? (
-      <a
-        href={next.slug}
-        class="group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
-      >
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2">
-            Siguiente paso en tu viaje · Etapa {next.stageId} →
-          </span>
-          <p class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1">
-            {next.icon} {next.shortTitle}
-          </p>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
-            {next.summary}
-          </p>
-        </div>
-      </a>
+      next.slug === '/wh-alemania' ? (
+        <>
+          <a
+            href={next.slug}
+            data-nextprev-wh-de="default"
+            class="group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+          >
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2">
+                Opcional (AR / CL / UY) · Etapa {next.stageId} →
+              </span>
+              <p class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1">
+                {next.icon} {next.shortTitle}
+              </p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
+                {next.summary}
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="/#guias"
+            data-nextprev-wh-de="fallback"
+            class="hidden group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+          >
+            <div>
+              <span
+                data-nextprev-fallback-eyebrow
+                class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2"
+              >
+                Recorrido completado →
+              </span>
+              <p
+                data-nextprev-fallback-title
+                class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1"
+              >
+                📚 Volver al Hub de Guías
+              </p>
+              <p
+                data-nextprev-fallback-desc
+                class="text-xs sm:text-sm text-slate-300 leading-relaxed"
+              >
+                Revisá cualquier otra guía de las 5 etapas o sumate a la comunidad en Tokio.
+              </p>
+            </div>
+          </a>
+        </>
+      ) : (
+        <a
+          href={next.slug}
+          class="group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+        >
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2">
+              Siguiente paso en tu viaje · Etapa {next.stageId} →
+            </span>
+            <p class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1">
+              {next.icon} {next.shortTitle}
+            </p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
+              {next.summary}
+            </p>
+          </div>
+        </a>
+      )
     ) : (
       <a
         href="/#guias"
@@ -115,3 +171,63 @@ const showStarStrip =
     </div>
   )}
 </section>
+
+<script is:inline>
+  (() => {
+    const defaultWhDe = document.querySelector('[data-nextprev-wh-de="default"]');
+    const fallbackWhDe = document.querySelector('[data-nextprev-wh-de="fallback"]');
+    const fallbackEyebrow = document.querySelector('[data-nextprev-fallback-eyebrow]');
+    const fallbackTitle = document.querySelector('[data-nextprev-fallback-title]');
+    const fallbackDesc = document.querySelector('[data-nextprev-fallback-desc]');
+    const whJpPrev = document.querySelector('[data-nextprev-wh-jp-prev]');
+    const whJpPrevTitle = document.querySelector('[data-nextprev-prev-title]');
+    const whJpPrevDesc = document.querySelector('[data-nextprev-prev-desc]');
+
+    if (!defaultWhDe && !whJpPrev) return;
+
+    const syncNextPrev = (country) => {
+      const code = country?.code || document.documentElement.dataset.country || 'AR';
+
+      if (defaultWhDe && fallbackWhDe) {
+        const showFallback = code === 'ES' || code === 'MX' || code === 'PA' || code === 'OTHER';
+        defaultWhDe.classList.toggle('hidden', showFallback);
+        defaultWhDe.classList.toggle('flex', !showFallback);
+        fallbackWhDe.classList.toggle('hidden', !showFallback);
+        fallbackWhDe.classList.toggle('flex', showFallback);
+
+        if (showFallback && fallbackEyebrow && fallbackTitle && fallbackDesc) {
+          if (code === 'ES') {
+            fallbackEyebrow.textContent = 'Recorrido completado · Pasaporte UE →';
+            fallbackTitle.textContent = '📚 Volver al Hub de Guías';
+            fallbackDesc.textContent =
+              'Con pasaporte español/UE tenés libre circulación en Alemania sin visa WH. Volvé al Hub de Guías o a la comunidad.';
+          } else {
+            fallbackEyebrow.textContent = 'Recorrido completado · Siguiente paso →';
+            fallbackTitle.textContent = '📚 Volver al Hub de Guías';
+            fallbackDesc.textContent =
+              'El convenio WH Alemania no aplica a tu pasaporte. Explorá las demás guías del portal o volvé al índice.';
+          }
+        }
+      }
+
+      if (whJpPrev && whJpPrevTitle && whJpPrevDesc) {
+        const isNoWh = code === 'MX' || code === 'OTHER';
+        whJpPrev.setAttribute('href', isNoWh ? '/visas-sin-convenio' : '/working-holiday-japon');
+        whJpPrevTitle.textContent = isNoWh ? '🌎 Visas sin Convenio' : '✈️ Visa Working Holiday 2027';
+        whJpPrevDesc.textContent = isNoWh
+          ? 'Alternativas reales para México, Colombia, Perú y Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.'
+          : 'Cupos 2027 por país (4×100 en Argentina), fondos, anexos oficiales y regla de entrada única.';
+      }
+    };
+
+    if (window.__tajCountry) {
+      syncNextPrev(window.__tajCountry);
+    } else {
+      syncNextPrev(null);
+    }
+
+    window.addEventListener('taj:country-change', (ev) => {
+      syncNextPrev(ev?.detail?.country || null);
+    });
+  })();
+</script>
