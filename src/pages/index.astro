@@ -47,70 +47,15 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
     <!-- 1. HERO WORKING HOLIDAY 2027 + ADAPTACIÓN AUTOMÁTICA POR PAÍS -->
     <header
       data-home-hero
-      class="relative overflow-x-clip overflow-y-clip pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 border-b border-slate-200/80"
-      style="background: radial-gradient(circle at 12% 14%, rgba(200, 16, 46, 0.055), transparent 46%), radial-gradient(circle at 28% 8%, rgba(217, 119, 6, 0.055), transparent 42%), radial-gradient(circle at 88% 86%, rgba(15, 118, 110, 0.045), transparent 48%), linear-gradient(180deg, #FFFDF9 0%, #FFF8F5 100%);"
+      class="relative overflow-x-clip pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 border-b border-slate-200/80"
+      style="background: radial-gradient(circle at 86% 12%, rgba(200, 16, 46, 0.03), transparent 46%), #FFFFFF;"
     >
-      <svg
-        aria-hidden="true"
-        class="pointer-events-none select-none absolute inset-0 w-full h-full z-0"
-        viewBox="0 0 1200 520"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-      >
-        <path
-          d="M-30 410 C 190 300, 380 465, 620 265 S 960 115, 1230 220"
-          stroke="#9B0D24"
-          stroke-opacity="0.08"
-          stroke-width="1.5"
-          stroke-dasharray="5 7"
-        />
-        <path
-          d="M80 95 C 290 190, 520 55, 760 195 S 1020 430, 1220 355"
-          stroke="#0F766E"
-          stroke-opacity="0.07"
-          stroke-width="1.4"
-          stroke-dasharray="4 8"
-        />
-        <circle cx="192" cy="148" r="4" fill="#C8102E" fill-opacity="0.38" />
-        <circle cx="585" cy="432" r="3.5" fill="#D97706" fill-opacity="0.40" />
-        <circle cx="712" cy="166" r="3.5" fill="#0F766E" fill-opacity="0.36" />
-        <circle cx="1012" cy="382" r="4" fill="#D97706" fill-opacity="0.35" />
-        <g transform="translate(1095 96)" opacity="0.12">
-          <circle r="48" stroke="#9B0D24" stroke-width="1.5" stroke-dasharray="4 4" />
-          <circle r="39" stroke="#0F172A" stroke-width="1" />
-          <text
-            x="0"
-            y="-4"
-            text-anchor="middle"
-            fill="#9B0D24"
-            font-size="11"
-            font-weight="800"
-            letter-spacing="2.2"
-          >TYO</text>
-          <text
-            x="0"
-            y="12"
-            text-anchor="middle"
-            fill="#0F172A"
-            font-size="10"
-            font-weight="700"
-            letter-spacing="1.6"
-          >· 2027 ·</text>
-        </g>
-      </svg>
-
-      <div class="max-w-6xl mx-auto relative z-10">
+      <div class="max-w-6xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6">
-          <div class="inline-flex items-center gap-2 max-w-full">
-            <span class="inline-flex items-center gap-2 bg-rose-50/90 text-primary border border-rose-200/80 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap max-w-full">
-              <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
-              <span>Desde Tokio · Vivir en Japón 2027</span>
-            </span>
-            <span
-              aria-hidden="true"
-              class="stage-kanji inline-flex items-center justify-center w-7 h-7 rounded-[6px] border border-[#C8102E]/55 bg-[#FFFDF9]/80 text-[#C8102E]/80 text-sm font-extrabold leading-none -rotate-4 shrink-0 select-none"
-            >旅</span>
-          </div>
+          <span class="inline-flex items-center gap-2 bg-rose-50/90 text-primary border border-rose-200/80 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap max-w-full">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span>Desde Tokio · Japón 2027</span>
+          </span>
 
           <button
             type="button"
@@ -135,18 +80,12 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div class="lg:col-span-7 min-w-0">
-            <p
-              aria-hidden="true"
-              class="stage-kanji text-xs tracking-[0.22em] text-slate-500/80 font-medium mb-2 select-none"
-            >
-              日本で、暮らす。
-            </p>
-            <h1 class="text-4xl sm:text-5xl lg:text-[2.95rem] xl:text-[3.25rem] font-extrabold text-ink leading-[1.12] tracking-[-0.03em] mb-4">
-              Working Holiday <span class="text-[#9B0D24] sm:whitespace-nowrap">Japón 2027</span>:<br class="hidden sm:inline" />{' '}
-              <span class="taj-marker taj-marker--hero"><span class="taj-ink-gradient">tu guía real de calle</span></span>
+            <h1 class="text-[2rem] sm:text-[2.45rem] lg:text-[2.25rem] xl:text-[2.6rem] font-extrabold text-ink leading-[1.1] tracking-[-0.025em] mb-4">
+              Working Holiday Japón,<br class="hidden sm:inline" />{' '}
+              <span class="taj-marker taj-marker--hero"><span class="taj-ink-gradient">vive y trabaja por tu cuenta.</span></span>
             </h1>
-            <p class="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed mb-7">
-              Tu <strong>guía completa para vivir en Japón</strong> —útil tanto para <strong>Working Holiday</strong> como para <strong>estudiantes y residentes recién llegados</strong>: trámites reales, hospedaje sin garante, trabajo desde la semana 1 y día a día desde Tokio. Cero agencias, cero humo.
+            <p class="text-base sm:text-lg text-[#475569] font-normal max-w-xl leading-relaxed mb-7">
+              Guías prácticas para Working Holiday y estudiantes: visa, trámites al llegar, hospedaje y trabajo contados desde Tokio.
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -172,15 +111,10 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 data-home-country-panel={c.code}
                 aria-label={`Resumen Working Holiday para ${c.name}`}
                 class:list={[
-                  'relative overflow-hidden rounded-2xl border border-slate-200/75 bg-white/92 backdrop-blur-sm p-5 sm:p-6 shadow-[0_14px_40px_-16px_rgba(15,23,42,0.12)]',
+                  'rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm',
                   c.code === defaultCountry.code ? 'block' : 'hidden',
                 ]}
               >
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-                  style="background: linear-gradient(90deg, rgba(200, 16, 46, 0.45) 0%, rgba(217, 119, 6, 0.38) 50%, rgba(15, 118, 110, 0.35) 100%);"
-                ></span>
                 <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80">
                   <div class="flex items-center gap-2.5 min-w-0">
                     <FlagIcon code={c.flag} size="md" />
@@ -212,7 +146,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                   {c.heroNote}
                 </p>
 
-                <div class="rounded-xl bg-[#FFFDF9]/90 border border-slate-200/80 p-3 mb-4 text-xs">
+                <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3 mb-4 text-xs">
                   <div class="font-extrabold text-ink mb-0.5">{c.quotaBadge}</div>
                   <div class="text-ink-muted">{c.fundsSummary}</div>
                 </div>
