@@ -19,6 +19,14 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
   stage,
   guides: JOURNEY_GUIDES.filter((g) => g.stageId === stage.id),
 }));
+
+const STAGE_VISUAL: Record<number, { kanji: string; color: string; dark: string; tint: string; border: string }> = {
+  1: { kanji: '証', color: '#C8102E', dark: '#9B0D24', tint: '#FEF2F2', border: '#FECACA' },
+  2: { kanji: '円', color: '#D97706', dark: '#B45309', tint: '#FFFBEB', border: '#FDE68A' },
+  3: { kanji: '印', color: '#0369A1', dark: '#075985', tint: '#F0F9FF', border: '#BAE6FD' },
+  4: { kanji: '住', color: '#0F766E', dark: '#115E59', tint: '#F0FDFA', border: '#99F6E4' },
+  5: { kanji: '働', color: '#EA580C', dark: '#C2410C', tint: '#FFF7ED', border: '#FED7AA' },
+};
 ---
 
 <BaseLayout
@@ -333,42 +341,68 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
 
         <!-- 5 Bloques de Etapa -->
         <div class="space-y-8">
-          {guidesByStage.map(({ stage, guides }) => (
+          {guidesByStage.map(({ stage, guides }) => {
+            const sv = STAGE_VISUAL[stage.id] ?? STAGE_VISUAL[1];
+            return (
             <div
               id={`etapa-${stage.id}`}
               data-stage-section={String(stage.id)}
-              class:list={[
-                'scroll-mt-[120px] rounded-3xl p-5 sm:p-7 border transition-all',
-                stage.featured
-                  ? 'bg-gradient-to-br from-rose-50/50 via-surface to-white border-primary/25'
-                  : 'bg-surface/80 border-slate-200/90',
-              ]}
+              class="scroll-mt-[132px] rounded-3xl p-5 sm:p-7 border transition-all bg-white shadow-xs"
+              style={`border-color:${sv.border};`}
             >
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-200/80">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <span
-                      class:list={[
-                        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider',
-                        stage.featured ? 'bg-primary text-white' : 'bg-ink text-white',
-                      ]}
-                    >
-                      Etapa {stage.id} de 5
-                    </span>
-                    {stage.featured && (
-                      <span class="text-[11px] font-extrabold text-primary uppercase tracking-wider">
-                        ★ Etapa clave del portal
+              <div
+                class="relative overflow-hidden rounded-2xl border p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                style={`background: linear-gradient(125deg, ${sv.tint} 0%, #FFFFFF 78%); border-color:${sv.border};`}
+              >
+                <!-- Cuña diagonal decorativa estilo Wahori -->
+                <span
+                  class="pointer-events-none absolute -top-9 -right-9 w-24 h-24 rotate-45 opacity-15 sm:opacity-20"
+                  style={`background-color:${sv.color};`}
+                  aria-hidden="true"
+                ></span>
+                <!-- Kanji marca de agua sutil -->
+                <span
+                  class="stage-kanji pointer-events-none select-none absolute right-2.5 sm:right-5 -bottom-3 sm:-bottom-4 text-[68px] sm:text-[86px] font-extrabold leading-none opacity-[0.09]"
+                  style={`color:${sv.color};`}
+                  aria-hidden="true"
+                >{sv.kanji}</span>
+
+                <div class="relative flex items-start gap-3.5 min-w-0">
+                  <span
+                    class="stage-kanji w-10 h-10 sm:w-11 sm:h-11 rounded-xl inline-flex items-center justify-center text-[20px] sm:text-[22px] font-extrabold leading-none text-white shrink-0 shadow-xs mt-0.5"
+                    style={`background-color:${sv.color}; box-shadow: 0 4px 12px -2px color-mix(in srgb, ${sv.color} 35%, transparent);`}
+                    aria-hidden="true"
+                  >{sv.kanji}</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-white"
+                        style={`background-color:${sv.color};`}
+                      >
+                        Etapa {stage.id} de 5
                       </span>
-                    )}
+                      {stage.featured && (
+                        <span
+                          class="text-[11px] font-extrabold uppercase tracking-wider"
+                          style={`color:${sv.dark};`}
+                        >
+                          ★ Etapa clave del portal
+                        </span>
+                      )}
+                    </div>
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-ink m-0 leading-snug">
+                      {stage.label}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-ink-muted mt-1 mb-0">
+                      {stage.description}
+                    </p>
                   </div>
-                  <h3 class="text-lg sm:text-2xl font-extrabold text-ink m-0">
-                    {stage.label}
-                  </h3>
-                  <p class="text-xs sm:text-sm text-ink-muted mt-1 mb-0">
-                    {stage.description}
-                  </p>
                 </div>
-                <span data-stage-counter={String(stage.id)} class="text-xs font-bold text-slate-500 shrink-0">
+                <span
+                  data-stage-counter={String(stage.id)}
+                  class="relative self-start sm:self-center text-xs font-bold shrink-0 px-2.5 py-1 rounded-full bg-white/85 border"
+                  style={`color:${sv.dark}; border-color:${sv.border};`}
+                >
                   {stage.id === 1
                     ? '1 guía para Argentina · +5 otros países'
                     : `${guides.length} ${guides.length === 1 ? 'guía' : 'guías'}`}
@@ -525,7 +559,8 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
                 </details>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -1097,6 +1132,9 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
   </script>
 
   <style>
+    .stage-kanji {
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
     details[data-stage-other-details] > summary::-webkit-details-marker {
       display: none;
     }
