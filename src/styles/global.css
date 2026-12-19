@@ -285,3 +285,97 @@ main [id] {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* Editorial japonesa: tinta degradada + franja pastel (SIEMPRE 2 <span> anidados) */
+.taj-marker {
+  display: inline;
+  padding-inline: 0.12em;
+  border-radius: 3px;
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 36%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.taj-marker--hero {
+  background-image: linear-gradient(
+    90deg,
+    rgba(200, 16, 46, 0.16) 0%,
+    rgba(217, 119, 6, 0.22) 48%,
+    rgba(15, 118, 110, 0.20) 100%
+  );
+}
+
+.taj-marker--etapa1 {
+  background-image: linear-gradient(90deg, rgba(200, 16, 46, 0.18), rgba(200, 16, 46, 0.18));
+}
+
+.taj-marker--etapa2 {
+  background-image: linear-gradient(90deg, rgba(217, 119, 6, 0.22), rgba(217, 119, 6, 0.22));
+}
+
+.taj-marker--etapa3 {
+  background-image: linear-gradient(90deg, rgba(3, 105, 161, 0.18), rgba(3, 105, 161, 0.18));
+}
+
+.taj-marker--etapa4 {
+  background-image: linear-gradient(90deg, rgba(15, 118, 110, 0.20), rgba(15, 118, 110, 0.20));
+}
+
+.taj-marker--etapa5 {
+  background-image: linear-gradient(90deg, rgba(234, 88, 12, 0.20), rgba(234, 88, 12, 0.20));
+}
+
+.taj-ink-gradient,
+.taj-ink--etapa1,
+.taj-ink--etapa2,
+.taj-ink--etapa3,
+.taj-ink--etapa4,
+.taj-ink--etapa5 {
+  color: #0F172A;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .taj-ink-gradient {
+    background-image: linear-gradient(96deg, #9B0D24 0%, #334155 52%, #9A3412 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .taj-ink--etapa1 {
+    background-image: linear-gradient(96deg, #9B0D24 0%, #0F172A 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .taj-ink--etapa2 {
+    background-image: linear-gradient(96deg, #B45309 0%, #0F172A 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .taj-ink--etapa3 {
+    background-image: linear-gradient(96deg, #0369A1 0%, #0F172A 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .taj-ink--etapa4 {
+    background-image: linear-gradient(96deg, #0F766E 0%, #0F172A 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .taj-ink--etapa5 {
+    background-image: linear-gradient(96deg, #C2410C 0%, #0F172A 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
