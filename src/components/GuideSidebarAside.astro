@@ -31,7 +31,7 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
 
     <ol
       data-desktop-toc-list
-      class="space-y-1 list-none p-0 m-0 max-h-[55vh] overflow-y-auto pr-1 text-[13px]"
+      class="space-y-1 list-none p-0 m-0 max-h-[55vh] overflow-y-auto scroll-auto pr-1 text-[13px]"
     ></ol>
   </div>
 
@@ -211,12 +211,53 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
       });
     };
 
-    let lastActiveId = items[0].id;
-    setActive(items[0]);
+    let lastManualTocInput = 0;
+    const markManualTocInput = () => {
+      lastManualTocInput = Date.now();
+    };
+
+    if (desktopList) {
+      desktopList.addEventListener('wheel', markManualTocInput, { passive: true });
+      desktopList.addEventListener('touchstart', markManualTocInput, { passive: true });
+      desktopList.addEventListener('pointerdown', markManualTocInput, { passive: true });
+    }
+
+    const scrollTocToActive = (tocScrollEl, activeLink, isInitial = false) => {
+      if (!tocScrollEl || !activeLink) return;
+      if (tocScrollEl.scrollHeight <= tocScrollEl.clientHeight) return;
+
+      const cRect = tocScrollEl.getBoundingClientRect();
+      const aRect = activeLink.getBoundingClientRect();
+      if (cRect.height === 0 || aRect.height === 0) return;
+
+      const padding = 28;
+      const isAbove = aRect.top < cRect.top + padding;
+      const isBelow = aRect.bottom > cRect.bottom - padding;
+      if (!isAbove && !isBelow) return;
+
+      const itemTopInScroll = (aRect.top - cRect.top) + tocScrollEl.scrollTop;
+      const fitsWithPadding = aRect.height <= (tocScrollEl.clientHeight - padding * 2);
+      const rawTarget = fitsWithPadding
+        ? itemTopInScroll - (tocScrollEl.clientHeight / 2) + (aRect.height / 2)
+        : itemTopInScroll - padding;
+
+      const maxScroll = Math.max(0, tocScrollEl.scrollHeight - tocScrollEl.clientHeight);
+      const targetTop = Math.max(0, Math.min(maxScroll, rawTarget));
+      const bigJump = Math.abs(targetTop - tocScrollEl.scrollTop) > tocScrollEl.clientHeight * 0.8;
+
+      tocScrollEl.scrollTo({
+        top: targetTop,
+        behavior: (isInitial || bigJump) ? 'auto' : 'smooth',
+      });
+    };
+
+    let lastActiveId = '';
 
     let ticking = false;
-    const updateScrollState = () => {
+    const updateScrollState = (options = {}) => {
       ticking = false;
+      const isInitial = Boolean(options.isInitial);
+      const forceTocCheck = Boolean(options.forceTocCheck);
       const docEl = document.documentElement;
       const scrollTop = window.scrollY || docEl.scrollTop || 0;
       const maxScroll = docEl.scrollHeight - window.innerHeight;
@@ -240,22 +281,34 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
         }
       }
 
-      if (activeItem.id !== lastActiveId) {
+      const changed = activeItem.id !== lastActiveId;
+      if (changed) {
         lastActiveId = activeItem.id;
         setActive(activeItem);
       }
-    };
 
-    const onScrollOrResize = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateScrollState);
+      if (changed || forceTocCheck || isInitial) {
+        const activeLink = desktopLinks.get(activeItem.id);
+        const manualRecent = !isInitial && (Date.now() - lastManualTocInput < 1800);
+        if (desktopList && activeLink && !manualRecent) {
+          scrollTocToActive(desktopList, activeLink, isInitial);
+        }
       }
     };
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
-    window.addEventListener('hashchange', onScrollOrResize, { passive: true });
-    updateScrollState();
+    const scheduleUpdate = (options = {}) => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => updateScrollState(options));
+      }
+    };
+
+    const onScroll = () => scheduleUpdate();
+    const onResizeOrHash = () => scheduleUpdate({ forceTocCheck: true });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResizeOrHash, { passive: true });
+    window.addEventListener('hashchange', onResizeOrHash, { passive: true });
+    window.requestAnimationFrame(() => updateScrollState({ isInitial: true }));
   })();
 </script>
