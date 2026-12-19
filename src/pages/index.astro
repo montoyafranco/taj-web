@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import HomeJourneySticky from '../components/HomeJourneySticky.astro';
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
 import { JOURNEY_STAGES, JOURNEY_GUIDES } from '../data/journey';
 import { AFFILIATE_REL, getAffiliateHref } from '../data/affiliates';
@@ -25,9 +26,11 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
   description="Guía práctica de Working Holiday Japón 2027 en español: requisitos por país, trabajo desde la semana 1 (Uber Eats y baito), sharehouses, presupuesto y trámites reales desde Tokio."
   canonicalPath="/"
 >
+  <HomeJourneySticky />
   <main>
     <!-- 1. HERO WORKING HOLIDAY 2027 + ADAPTACIÓN AUTOMÁTICA POR PAÍS -->
     <header
+      data-home-hero
       class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 border-b border-slate-200/80"
       style="background: radial-gradient(circle at 85% 15%, rgba(200, 16, 46, 0.08), transparent 52%), #FFFFFF;"
     >
@@ -335,7 +338,7 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
               id={`etapa-${stage.id}`}
               data-stage-section={String(stage.id)}
               class:list={[
-                'rounded-3xl p-5 sm:p-7 border transition-all',
+                'scroll-mt-[120px] rounded-3xl p-5 sm:p-7 border transition-all',
                 stage.featured
                   ? 'bg-gradient-to-br from-rose-50/50 via-surface to-white border-primary/25'
                   : 'bg-surface/80 border-slate-200/90',
