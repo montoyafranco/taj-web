@@ -1,10 +1,14 @@
 ---
+export type MarkerVariant = 'hero' | 'etapa1' | 'etapa2' | 'etapa3' | 'etapa4' | 'etapa5';
+
 export interface Props {
   title: string;
   subtitle?: string;
   badge?: string;
   backHref?: string;
   backLabel?: string;
+  highlight?: string;
+  variant?: MarkerVariant;
 }
 
 const {
@@ -13,7 +17,27 @@ const {
   badge,
   backHref = '/',
   backLabel = '← Volver al inicio',
+  highlight,
+  variant,
 } = Astro.props;
+
+let titleBefore = title;
+let titleHighlight = '';
+let titleAfter = '';
+let markerClass = '';
+let inkClass = '';
+
+if (highlight && variant) {
+  const idx = title.indexOf(highlight);
+  if (idx === -1) {
+    throw new Error(`GuideHeader: highlight "${highlight}" was not found inside title "${title}"`);
+  }
+  titleBefore = title.slice(0, idx);
+  titleHighlight = highlight;
+  titleAfter = title.slice(idx + highlight.length);
+  markerClass = `taj-marker taj-marker--${variant}`;
+  inkClass = variant === 'hero' ? 'taj-ink-gradient' : `taj-ink--${variant}`;
+}
 ---
 
 <header class="pt-6 pb-8 sm:pt-8 sm:pb-12 text-center px-4 sm:px-6 max-w-[920px] mx-auto">
@@ -30,8 +54,14 @@ const {
       <slot name="badge">{badge}</slot>
     </span>
   )}
-  <h1 class="text-3xl sm:text-5xl font-extrabold text-ink leading-tight tracking-tight mb-3">
-    {title}
+  <h1 class="text-3xl sm:text-5xl font-extrabold text-ink leading-[1.12] tracking-[-0.025em] mb-3">
+    {titleHighlight ? (
+      <>
+        {titleBefore}<span class={markerClass}><span class={inkClass}>{titleHighlight}</span></span>{titleAfter}
+      </>
+    ) : (
+      title
+    )}
   </h1>
   {subtitle && (
     <p class="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed">

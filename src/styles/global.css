@@ -390,4 +390,14 @@ main [id] {
     -webkit-background-clip: text;
     color: transparent;
   }
+
+  .taj-ink-gradient,
+  .taj-ink--etapa1,
+  .taj-ink--etapa2,
+  .taj-ink--etapa3,
+  .taj-ink--etapa4,
+  .taj-ink--etapa5 {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 }
