@@ -3,12 +3,13 @@ export type CalloutType = 'trampa' | 'hack' | 'tip';
 
 export interface Props {
   type?: CalloutType;
+  label?: string;
   title?: string;
   icon?: string;
   class?: string;
 }
 
-const { type = 'tip', title, icon, class: className = '' } = Astro.props;
+const { type = 'tip', label, title, icon, class: className = '' } = Astro.props;
 
 const config: Record<
   CalloutType,
@@ -38,6 +39,7 @@ const config: Record<
 };
 
 const current = config[type];
+const displayLabel = label ?? current.defaultLabel;
 const displayIcon = icon ?? current.defaultIcon;
 ---
 
@@ -59,7 +61,7 @@ const displayIcon = icon ?? current.defaultIcon;
           current.badge,
         ]}
       >
-        {current.defaultLabel}
+        {displayLabel}
       </span>
       {title && <strong class="text-base font-extrabold">{title}</strong>}
     </div>

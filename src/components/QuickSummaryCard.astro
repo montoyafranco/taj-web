@@ -11,6 +11,7 @@ export interface Props {
   badge?: string;
   costoOficial?: string;
   fondosDemostrables?: string;
+  fundsLabel?: string;
   tiempoTramite?: string;
   specs?: SpecItem[];
   ultimaVerificacion?: string;
@@ -24,6 +25,7 @@ const {
   badge = 'TL;DR • Datos Clave',
   costoOficial,
   fondosDemostrables,
+  fundsLabel = 'Fondos Demostrables',
   tiempoTramite,
   specs = [],
   ultimaVerificacion,
@@ -100,7 +102,7 @@ const hasDefault = Astro.slots.has('default');
         <div class="bg-slate-50/90 border-2 border-dashed border-slate-400/90 rounded-xl p-4">
           <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
             <span aria-hidden="true">🏦</span>
-            <span>Fondos Demostrables</span>
+            <span>{fundsLabel}</span>
           </div>
           <div class="text-sm sm:text-base font-bold text-ink leading-snug">
             <slot name="fondos">{fondosDemostrables}</slot>
