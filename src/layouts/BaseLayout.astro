@@ -430,24 +430,24 @@ const isProd = import.meta.env.PROD;
                 affTrigger.getAttribute('data-affiliate') ||
                 (affTrigger.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) ||
                 'affiliate-link';
+              const affiliate_category = affTrigger.getAttribute('data-affiliate-category') || '';
               const linkEl = affTrigger.matches('a') ? affTrigger : affTrigger.closest('a');
               const link_url =
                 affTrigger.getAttribute('href') || (linkEl && linkEl.getAttribute('href')) || '';
+              const payload = affiliate_category
+                ? { page_path, affiliate_name, affiliate_category, link_url }
+                : { page_path, affiliate_name, link_url };
 
               try {
                 window.va?.('event', {
                   name: 'affiliate_click',
-                  data: { page_path, affiliate_name, link_url },
+                  data: payload,
                 });
               } catch (_) {}
 
               try {
                 if (hasGaConsent()) {
-                  window.gtag('event', 'affiliate_click', {
-                    page_path,
-                    affiliate_name,
-                    link_url,
-                  });
+                  window.gtag('event', 'affiliate_click', payload);
                 }
               } catch (_) {}
             }

@@ -20,3 +20,8 @@ Desktop.ini
 node_modules/
 dist/
 .astro/
+
+# Auditorías y salidas temporales
+mobile_audit.mjs
+audit_out.json
+output.txt

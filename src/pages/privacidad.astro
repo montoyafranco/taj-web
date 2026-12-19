@@ -32,10 +32,10 @@ import ContentSection from '../components/ContentSection.astro';
 
       <h2>1. Cookies y analítica</h2>
       <p>
-        Utilizamos <strong>Vercel Web Analytics</strong> de forma permanente para obtener métricas estadísticas agregadas y <strong>sin cookies</strong> sobre el rendimiento técnico y editorial del sitio, de manera independiente a tus preferencias de consentimiento.
+        Utilizamos <strong>Vercel Web Analytics</strong> para obtener métricas técnicas y de tráfico agregadas <strong>sin cookies</strong> (páginas vistas, país aproximado, tipo de dispositivo/navegador y sitio referente), sin rastreo entre sitios y de forma independiente a tus preferencias de consentimiento. Esta medición es minimizada, aunque no implica prometer anonimato absoluto frente a la infraestructura de red estándar.
       </p>
       <p>
-        De forma opcional, empleamos <strong>Google Analytics 4</strong> (<code>G-C0P26WTETJ</code>) configurado en modo básico de consentimiento (<em>Consent Mode v2</em>): no carga scripts ni instala cookies salvo que aceptes expresamente en el banner. Podés aceptar, rechazar o modificar tu elección en cualquier momento desde el enlace <strong>Preferencias de cookies</strong> en el pie de página (guardado localmente en <code>taj_cookie_consent</code>). Algunos enlaces externos hacia terceros utilizan parámetros de referido/afiliado (ver sección 4) y al salir del sitio aplican las políticas de privacidad y cookies de cada proveedor.
+        De forma opcional, empleamos <strong>Google Analytics 4</strong> (<code>G-C0P26WTETJ</code>) configurado en <strong>Consent Mode v2 básico</strong>: su estado inicial es <code>denied</code> y no carga <code>gtag/js</code> ni instala cookies salvo que aceptes expresamente en el banner. Podés otorgar, cambiar o revocar tu consentimiento en cualquier momento desde el enlace <strong>Preferencias de cookies</strong> en el pie de página (almacenado localmente en <code>taj_cookie_consent</code>); al revocarlo, se actualiza el estado a <code>denied</code> y se eliminan las cookies <code>_ga</code>, <code>_ga_*</code> y <code>_gid</code>.
       </p>
 
       <h2>2. Almacenamiento local en tu navegador (localStorage)</h2>
@@ -62,8 +62,8 @@ import ContentSection from '../components/ContentSection.astro';
 
       <h2>4. Enlaces externos, redes y afiliados</h2>
       <p>
-        Nuestras guías enlazan a organismos oficiales (embajadas, municipios, NTA) y a servicios de terceros (seguros de viaje, transferencias internacionales como Wise, plataformas de reparto o alojamientos). Algunos de estos enlaces comerciales utilizan parámetros de referido/afiliado (marcados con <code>rel="sponsored noopener noreferrer"</code>). Una vez que salís de <code>teayudojapon.com</code>, rigen las políticas de privacidad de esos sitios externos. Más detalles en{' '}
-        <a href="/terminos" class="text-primary underline hover:text-primary-dark">
+        Nuestras guías enlazan a organismos oficiales (embajadas, municipios, NTA) y a servicios de terceros (seguros de viaje, transferencias internacionales como Wise, plataformas de reparto o alojamientos). El sitio puede incluir enlaces de afiliado claramente identificados (marcados con <code>rel="sponsored noopener noreferrer"</code>), que pueden generar una comisión sin costo extra para vos. Una vez que salís de <code>teayudojapon.com</code>, rigen las políticas de privacidad de esos sitios externos. Más detalles en{' '}
+        <a href="/terminos#transparencia" class="text-primary underline hover:text-primary-dark">
           Términos y Condiciones
         </a>
         .

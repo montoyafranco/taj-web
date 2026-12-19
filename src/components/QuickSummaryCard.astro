@@ -3,6 +3,7 @@ export interface SpecItem {
   label: string;
   value: string;
   icon?: string;
+  isFunds?: boolean;
 }
 
 export interface Props {
@@ -59,17 +60,27 @@ const hasDefault = Astro.slots.has('default');
 
   {hasSpecs ? (
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-      {specs.map((spec) => (
-        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-3.5 sm:p-4 min-w-0">
-          <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
-            {spec.icon && <span aria-hidden="true">{spec.icon}</span>}
-            <span>{spec.label}</span>
+      {specs.map((spec) => {
+        const isFundsCard = Boolean(spec.isFunds) || /solvencia|fondos/i.test(spec.label);
+        return (
+          <div
+            class:list={[
+              'bg-slate-50/90 rounded-xl p-3.5 sm:p-4 min-w-0',
+              isFundsCard
+                ? 'border-2 border-dashed border-slate-400/90'
+                : 'border border-slate-200/70',
+            ]}
+          >
+            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
+              {spec.icon && <span aria-hidden="true">{spec.icon}</span>}
+              <span>{spec.label}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-ink leading-snug break-words">
+              {spec.value}
+            </div>
           </div>
-          <div class="text-xs sm:text-sm font-bold text-ink leading-snug break-words">
-            {spec.value}
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   ) : (hasCosto || hasFondos || hasTiempo) && (
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -86,7 +97,7 @@ const hasDefault = Astro.slots.has('default');
       )}
 
       {hasFondos && (
-        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
+        <div class="bg-slate-50/90 border-2 border-dashed border-slate-400/90 rounded-xl p-4">
           <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
             <span aria-hidden="true">🏦</span>
             <span>Fondos Demostrables</span>

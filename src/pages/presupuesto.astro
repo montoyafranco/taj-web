@@ -12,6 +12,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 
 const faqItems = [
   {
@@ -179,6 +180,26 @@ const faqItems = [
         Antes de mirar el gasto mensual, acordate del escalón inicial que analizamos en detalle en la{' '}
         <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de alojamiento estratégico</a>: entrar a una sharehouse cuesta alrededor de <strong>¥85,000–¥100,000</strong> llave en mano, mientras que un departamento privado tradicional supera los <strong>¥420,000+</strong> entre <em>Shikikin</em>, <em>Reikin</em>, garante y muebles.
       </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5" data-toc-ignore>
+        <div class="bg-slate-50/90 border-2 border-dashed border-slate-500/80 rounded-2xl p-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+            🏦 Saldo / Fondos exigidos a demostrar (no se pagan)
+          </div>
+          <p class="text-sm text-ink-muted leading-relaxed !mb-0">
+            Es el respaldo bancario que verifica la embajada antes de emitir la visa (ej. USD 2.000–4.000 o €2.000–4.000 según país y pasajes). Ese dinero permanece en tu cuenta; <strong>no es un arancel ni un gasto perdido</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1.5">
+            🧾 Gastos reales que sí pagás al aterrizar
+          </div>
+          <p class="text-sm text-ink-muted leading-relaxed !mb-0">
+            Desembolso efectivo inicial: sharehouse llave en mano (~¥85.000–¥115.000) + primer mes de vida (~¥65.000–¥85.000) + kit de arranque (~¥20.000–¥25.000).
+          </p>
+        </div>
+      </div>
 
       <h3>Desglose mensual completo: 3 perfiles reales en Japón</h3>
       <div class="guide-table-wrap">
@@ -412,6 +433,8 @@ const faqItems = [
           </tbody>
         </table>
       </div>
+
+      <AffiliateDisclosure class="mt-4" />
 
       <CalloutBox type="hack" title="¿Cómo salir a comer, cantar y previa sin gastar de más?">
         <p>

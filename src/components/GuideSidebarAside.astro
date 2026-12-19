@@ -211,43 +211,51 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
       });
     };
 
+    let lastActiveId = items[0].id;
     setActive(items[0]);
 
-    if ('IntersectionObserver' in window) {
-      const byId = new Map(items.map((item) => [item.id, item]));
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.filter((entry) => entry.isIntersecting);
-          if (visible.length > 0) {
-            visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-            const matched = byId.get(visible[0].target.id);
-            if (matched) setActive(matched);
-          }
-        },
-        { rootMargin: '-115px 0px -65% 0px', threshold: 0.05 },
-      );
-      items.forEach((item) => observer.observe(item.el));
-    }
+    let ticking = false;
+    const updateScrollState = () => {
+      ticking = false;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const maxScroll = docEl.scrollHeight - window.innerHeight;
 
-    if (mobileProgressBar) {
-      let ticking = false;
-      const updateBar = () => {
-        ticking = false;
-        const docEl = document.documentElement;
-        const top = window.scrollY || docEl.scrollTop || 0;
-        const max = docEl.scrollHeight - window.innerHeight;
-        const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+      if (mobileProgressBar) {
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
         mobileProgressBar.style.width = `${pct.toFixed(2)}%`;
-      };
-      const onScroll = () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateBar);
+      }
+
+      const offset = window.innerWidth < 1024 ? 132 : 140;
+      let activeItem = items[0];
+      if (maxScroll > 0 && scrollTop + window.innerHeight >= docEl.scrollHeight - 4) {
+        activeItem = items[items.length - 1];
+      } else {
+        for (let i = 0; i < items.length; i += 1) {
+          if (items[i].el.getBoundingClientRect().top <= offset) {
+            activeItem = items[i];
+          } else {
+            break;
+          }
         }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      updateBar();
-    }
+      }
+
+      if (activeItem.id !== lastActiveId) {
+        lastActiveId = activeItem.id;
+        setActive(activeItem);
+      }
+    };
+
+    const onScrollOrResize = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    window.addEventListener('hashchange', onScrollOrResize, { passive: true });
+    updateScrollState();
   })();
 </script>

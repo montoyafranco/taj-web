@@ -1,8 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FlagIcon from '../components/FlagIcon.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
 import { JOURNEY_STAGES, JOURNEY_GUIDES } from '../data/journey';
+import { AFFILIATE_REL, getAffiliateHref } from '../data/affiliates';
+
+const esimHref = getAffiliateHref('esim-japon');
+const housingHref = getAffiliateHref('sharehouse-japon');
+const moneyHref = getAffiliateHref('transferencias-japon');
 
 const defaultCountry = COUNTRIES.find((c) => c.code === DEFAULT_COUNTRY_CODE) ?? COUNTRIES[0];
 const defaultStage1Visible = new Set(['/working-holiday-japon']);
@@ -563,8 +569,11 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <a
-              href="/internet-chip-japon"
-              data-affiliate="home-chip-japones"
+              href={esimHref ?? '/internet-chip-japon'}
+              data-affiliate={esimHref ? 'esim-japon' : 'home-chip-japones'}
+              data-affiliate-category="esim"
+              target={esimHref ? '_blank' : undefined}
+              rel={esimHref ? AFFILIATE_REL : undefined}
               class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
             >
               <div class="text-xs font-extrabold text-primary mb-1">📱 Telefonía · 070/080/090</div>
@@ -577,8 +586,11 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
             </a>
 
             <a
-              href="/alojamiento-sharehouse-japon"
-              data-affiliate="home-sharehouses"
+              href={housingHref ?? '/alojamiento-sharehouse-japon'}
+              data-affiliate={housingHref ? 'sharehouse-japon' : 'home-sharehouses'}
+              data-affiliate-category="housing"
+              target={housingHref ? '_blank' : undefined}
+              rel={housingHref ? AFFILIATE_REL : undefined}
               class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
             >
               <div class="text-xs font-extrabold text-primary mb-1">🏠 Vivienda · Sin Garante</div>
@@ -591,8 +603,11 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
             </a>
 
             <a
-              href="/primeros-tramites-japon"
-              data-affiliate="home-wise-yucho"
+              href={moneyHref ?? '/primeros-tramites-japon'}
+              data-affiliate={moneyHref ? 'transferencias-japon' : 'home-wise-yucho'}
+              data-affiliate-category="money"
+              target={moneyHref ? '_blank' : undefined}
+              rel={moneyHref ? AFFILIATE_REL : undefined}
               class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
             >
               <div class="text-xs font-extrabold text-primary mb-1">🏦 Finanzas · Día 1</div>
@@ -604,6 +619,7 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
               </p>
             </a>
           </div>
+          <AffiliateDisclosure class="mt-4" />
         </div>
       </div>
     </section>

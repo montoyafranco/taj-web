@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "audit": "node scripts/audit-dist.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

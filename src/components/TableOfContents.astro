@@ -160,7 +160,7 @@ const {
       }
 
       const links = Array.from(list.querySelectorAll('[data-toc-link]'));
-      if (!links.length || !('IntersectionObserver' in window)) return;
+      if (!links.length) return;
 
       const linkMap = new Map(links.map((a) => [a.getAttribute('data-toc-link'), a]));
       const targets = Array.from(linkMap.keys())
@@ -169,7 +169,10 @@ const {
 
       if (!targets.length) return;
 
+      let lastActiveId = '';
       const setActive = (activeId) => {
+        if (!activeId || activeId === lastActiveId) return;
+        lastActiveId = activeId;
         links.forEach((a) => {
           const isMatch = a.getAttribute('data-toc-link') === activeId;
           a.classList.toggle('text-primary', isMatch);
@@ -180,18 +183,41 @@ const {
         });
       };
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.filter((entry) => entry.isIntersecting);
-          if (visible.length > 0) {
-            visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-            setActive(visible[0].target.id);
-          }
-        },
-        { rootMargin: '-90px 0px -65% 0px', threshold: 0.1 },
-      );
+      let ticking = false;
+      const updateActive = () => {
+        ticking = false;
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || docEl.scrollTop || 0;
+        const maxScroll = docEl.scrollHeight - window.innerHeight;
+        const offset = 132;
+        let current = targets[0];
 
-      targets.forEach((el) => observer.observe(el));
+        if (maxScroll > 0 && scrollTop + window.innerHeight >= docEl.scrollHeight - 4) {
+          current = targets[targets.length - 1];
+        } else {
+          for (let i = 0; i < targets.length; i += 1) {
+            if (targets[i].getBoundingClientRect().top <= offset) {
+              current = targets[i];
+            } else {
+              break;
+            }
+          }
+        }
+
+        if (current && current.id) setActive(current.id);
+      };
+
+      const onScrollOrResize = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateActive);
+        }
+      };
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      window.addEventListener('hashchange', onScrollOrResize, { passive: true });
+      updateActive();
     });
   })();
 </script>

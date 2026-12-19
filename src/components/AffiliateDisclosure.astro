@@ -1,0 +1,32 @@
+---
+export interface Props {
+  text?: string;
+  showTermsLink?: boolean;
+  class?: string;
+}
+
+const {
+  text = 'Transparencia: comparación editorial independiente. Cuando incluimos enlaces de afiliado activos, pueden generar una comisión sin costo extra para vos.',
+  showTermsLink = true,
+  class: className = '',
+} = Astro.props;
+---
+
+<aside
+  aria-label="Aviso de transparencia comercial"
+  data-toc-ignore
+  class:list={[
+    'text-xs text-slate-600 bg-slate-50/90 border border-slate-200/90 rounded-xl px-3.5 py-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 leading-snug',
+    className,
+  ]}
+>
+  <span>{text}</span>
+  {showTermsLink && (
+    <a
+      href="/terminos#transparencia"
+      class="font-semibold text-slate-700 underline underline-offset-2 hover:text-ink whitespace-nowrap"
+    >
+      Ver política
+    </a>
+  )}
+</aside>
