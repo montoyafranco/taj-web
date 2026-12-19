@@ -12,390 +12,355 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
-    question: '¿Visit Japan Web es obligatorio o tiene algún costo?',
+    question: '¿Puedo abrir cuenta bancaria con una eSIM solo de datos?',
     answer:
-      'Es totalmente gratuito (¥0) y oficial del gobierno japonés. Generás dos códigos QR (Migraciones y Aduana) que agilizan muchísimo la fila al aterrizar en Narita, Haneda o Kansai. Si una página te pide tarjeta de crédito para tramitar Visit Japan Web, cerrala al instante porque es una web falsa o intermediaria.',
+      'No. Para abrir Yuucho Bank (y casi cualquier banco local) necesitás un número japonés real de voz y SMS (070, 080 o 090) para recibir códigos de verificación. Una eSIM turística de solo datos (Airalo, Ubigi, Holafly) solo sirve para moverte los primeros días.',
   },
   {
-    question: '¿Qué pasa si no registro mi dirección en el Kuyakusho dentro de los 14 días?',
+    question: '¿Necesito hanko (sello personal) para abrir Yuucho Bank?',
     answer:
-      'La ley japonesa (Immigration Control Act) exige registrar tu domicilio dentro de los 14 días posteriores a fijar residencia. Si te pasás por fuerza mayor (por ejemplo, tardaste en encontrar sharehouse), explicá la fecha en la que te mudaste a tu alojamiento estable. Dejar pasar semanas o meses sin motivo válido puede derivar en multas administrativas y problemas al renovar o cambiar de visa.',
+      'En la mayoría de las sucursales no es obligatorio: podés abrir la cuenta con tu firma manuscrita (especialmente iniciando por la app oficial ゆうちょ手続きアプリ). De todas formas, si querés ir sobre seguro ante una ventanilla tradicional, podés llevar un sello barato de tu apellido en Katakana de una tienda de 100 yenes o Don Quijote.',
   },
   {
-    question: '¿Puedo registrar la dirección de un hostel o Airbnb en mi Zairyu Card?',
+    question: 'Ya tengo seguro de viaje de mi país, ¿igual tengo que pagar el Seguro Nacional de Salud (NHI)?',
     answer:
-      'No es recomendable y la mayoría de los ayuntamientos rechazan alojamientos turísticos de pocos días salvo que tengas un contrato mensual o carta de estadía prolongada. Lo ideal es usar tus primeros días en hostel o Couchsurfing para visitar sharehouses y recién ir al Kuyakusho cuando tengas tu contrato de sharehouse o departamento firmado.',
+      'Sí. Todo residente con visa mayor a 3 meses (Working Holiday, estudiante o trabajo) está obligado por ley a afiliarse al NHI (o a Shakai Hoken si tiene empleo full-time). El seguro privado de viaje no reemplaza al sistema público japonés; para bajar la cuota fija inicial al 70% de descuento pedí la reducción (7割軽減) vía 所得申告.',
   },
   {
-    question: '¿Si tengo visa de estudiante puedo pedir el permiso de trabajo en el aeropuerto?',
+    question: 'Pedí la exención de pensión pero me siguieron llegando boletas por correo, ¿las pago?',
     answer:
-      'Sí. Al pasar por migraciones en Narita, Haneda o Kansai podés entregar el formulario de permiso de actividad fuera de estatus (Shikakugai Katsudo) junto con tu pasaporte y COE para que te sellen el permiso de hasta 28 horas semanales directamente al dorso de tu Zairyu Card el mismo día que aterrizás.',
+      'No pagues las boletas de los meses que incluiste en tu solicitud de exención total (全額免除) mientras esperás la resolución (tarda ~2 a 3 meses). Si pagás un mes ya pedido como exento, no te reembolsan el dinero. Guardá el acuse o foto de tu trámite hasta recibir la carta oficial de aprobación.',
   },
   {
-    question: '¿Cómo rompo el bucle de que el banco pide teléfono japonés y el teléfono pide banco japonés?',
+    question: 'Soy estudiante en una escuela de idioma japonés, ¿pido 学生納付特例 o 免除 / 納付猶予?',
     answer:
-      'Contratá primero una línea japonesa que acepte tarjeta de débito o crédito extranjera (Visa/Mastercard de Wise, Revolut o tu banco) junto con tu Zairyu Card con dirección registrada, como Rakuten Mobile, Mobal o GTN Mobile. Con tu número 070/080/090 activo y tus copias del Juminhyo, recién ahí abrí la cuenta en Yucho Bank (JP Post Bank).',
+      'Antes de marcar 学生納付特例 (exención especial de estudiante), confirmá que tu escuela figure en el listado oficial autorizado del Japan Pension Service. Muchas escuelas de idioma japonés no están incluidas; en ese caso te corresponde pedir exención común (全額免除) o aplazamiento (納付猶予, si sos menor de 50 años) por ingresos ¥0 del año previo.',
   },
   {
-    question: '¿Necesito obligatoriamente un sello Hanko para abrir Yucho Bank?',
+    question: 'Me voy a mudar de sharehouse a las 2 semanas, ¿registro domicilio igual?',
     answer:
-      'No. Hoy no es obligatorio ni un trámite de vida o muerte: casi todo (Yucho Bank en app o ventanilla, Kuyakusho, sharehouse y chip celular) se resuelve perfectamente con firma manuscrita. Solo si querés tener uno de recuerdo o justo te toca un trámite tradicional puntual, podés hacer un sello básico de tu apellido en Katakana por ~¥1,000 en Don Quijote o Hanko21.',
+      'Si estás en un hotel o Airbnb temporal de pocos días, no lo registres ahí: esperá a entrar a una sharehouse o departamento con contrato. Si ya tenés contrato de una primera sharehouse y te mudás luego a otra, registrá la primera dentro de los 14 días y cuando cambies hacé 転出届 (salida) + 転入届 (entrada) en el nuevo municipio también dentro de los 14 días.',
   },
   {
-    question: '¿Puedo recibir mi sueldo o pagos de Uber Eats en Wise en lugar de un banco japonés?',
+    question: '¿Cuánto tarda en llegar el My Number y necesito la tarjeta física?',
     answer:
-      'No. Casi todos los empleadores japoneses y todas las plataformas de delivery (Uber Eats, Rocket Now, Wolt) exigen una cuenta bancaria doméstica japonesa (código Zengin) a tu nombre, como Yucho Bank o Sony Bank. Wise se usa después para mover tus ahorros desde Yucho hacia dólares, euros o tu país con comisiones muy bajas.',
+      'El número de 12 dígitos se genera automáticamente al registrar tu domicilio y la carta de notificación (個人番号通知書) llega por correo en unas 2 a 4 semanas (también podés pedirlo en un 住民票 si lo necesitás antes). La tarjeta plástica física es opcional, pero resulta muy práctica como credencial de salud (マイナ保険証), para trámites online y para sacar certificados en konbini.',
   },
   {
-    question: '¿Tengo que pedir la exención de pensión (Menjo) y qué hago antes de irme de Japón?',
+    question: '¿Qué pasa si ignoro las boletas de pensión o seguro y me voy de Japón?',
     answer:
-      'Sí, tramitá el Menjo el mismo día que te registrás en el Kuyakusho para evitar boletas mensuales de ~¥17,000 de Kokumin Nenkin (pagás ¥0 por bajos ingresos previos en Japón). Y cuando te vayas definitivamente del país, entre 14 días antes y el día previo al vuelo hacé el Tenshutsu Todoke en el Kuyakusho, cerrá NHI/celular y entregá tu Zairyu Card en el aeropuerto como detallamos en nuestra guía de salida definitiva.',
+      'Dejar boletas sin pagar ni tramitar exención/baja deja deuda registrada (未納) a tu nombre. Además de intimaciones o bloqueos en cuentas locales, los impagos de seguro y pensión pueden complicar seriamente futuras renovaciones, cambios de estatus o una nueva visa si querés volver a Japón. Al irte definitivo, hacé siempre el 転出届 y cerrá el NHI.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Primeros Trámites en Japón (Día 1 a 14) 2027 | TeAyudoJapón"
-  description="Hoja de ruta Día 0 a 14 en Japón: Visit Japan Web gratis, Zairyu Card, Kuyakusho, NHI, exención Menjo, Yucho Bank, cambio de domicilio y Modo Ventanilla."
-  keywords="primeros tramites japon 2027, que hacer al llegar a japon, visit japan web gratis qr, dia 1 a 14 japon, zairyu card kuyakusho, juminhyo my number, kokumin nenkin menjo, sim japonesa rakuten mobal, abrir yucho bank, sony bank extranjeros"
+  title="Primeros trámites en Japón (2027): orden Día 0 a 14 | TeAyudoJapón"
+  description="Ruta maestra Día 0 a 14 en Japón: Zairyu Card, teléfono 070/080/090, Kuyakusho (domicilio, NHI con 7割軽減, pensión ¥17.920 con exención), Yuucho Bank, pagos y FAQs."
+  keywords="primeros tramites japon 2027, orden tramites japon dia 0 a 14, kuyakusho shiyakusho, tennyu todoke juminhyo, nhi 7割軽減 shotoku shinkoku, kokumin nenkin 17920 menjo, yuucho bank extranjeros, pagos konbini japon"
   canonicalPath="/primeros-tramites-japon"
   isGuide={true}
-  articleTitle="Primeros Trámites en Japón (Día 0 a 14) 2027: Visit Japan Web, Kuyakusho, SIM y Banco"
+  articleTitle="Primeros trámites en Japón (2027): el orden exacto de tus primeros 14 días"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-19"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
-    { name: 'Primeros Trámites al Llegar', url: 'https://teayudojapon.com/primeros-tramites-japon' },
+    { name: 'Primeros Trámites en Japón (Día 0 a 14)', url: 'https://teayudojapon.com/primeros-tramites-japon' },
   ]}
 >
   <GuideHeader
-    badge="📋 Burocracia Sin Errores • Ruta Día 0 a Día 14"
-    title="Qué Hacer al Llegar a Japón: Visit Japan Web y Trámites de los Primeros 14 Días"
-    subtitle="La secuencia exacta para aterrizar sin errores y no quedar atrapado en el bucle de dirección, teléfono y banco. De Visit Japan Web y Narita/Haneda a tener Zairyu Card, NHI, exención Menjo, línea 070/080/090 y Yucho Bank funcionando."
+    badge="📋 Guía Maestra Prioritaria • Ruta Día 0 a 14"
+    title="Primeros trámites en Japón (2027): el orden exacto de tus primeros 14 días"
+    subtitle="Zairyu Card, teléfono japonés, el combo del Kuyakusho (domicilio + seguro NHI con descuento + pensión con exención) y banco — qué hacer primero, dónde ir, cómo pagar y qué errores evitar."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Operativa: Antes de Volar y Tus Primeros 14 Días en Japón"
-      badge="TL;DR • Orden Obligatorio"
-      costoOficial="Visit Japan Web / Zairyu / NHI / Menjo / Yucho Bank: ¥0 · Juminhyo: ¥300 c/u · SIM: ~¥1,078–¥3,278/mes (Hanko: opcional, casi todo va con firma)"
-      fondosDemostrables="Llevá ¥50,000–¥80,000 en efectivo + tarjeta internacional (Wise/Mastercard) habilitada"
-      tiempoTramite="Plazo legal: 14 días para registrar domicilio en Kuyakusho desde que tenés vivienda estable"
+      title="Resumen Ejecutivo: Ruta Día 0 a 14 en Japón"
+      badge="TL;DR • Prioridad #1"
+      costoOficial="Trámites municipales y exención: ¥0 · 住民票: ~¥300 c/u · Pensión FY2026: ¥17.920/mes (¥0 con 全額免除)"
+      fondosDemostrables="Llevá ¥5.000–¥10.000 en efectivo al Kuyakusho (y ¥50.000–¥80.000 + tarjeta internacional para tu semana 1)"
+      tiempoTramite="Plazo legal: 14 días desde que fijás residencia para registrar domicilio en el Kuyakusho"
       ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Digital Agency Japan (Visit Japan Web) & ISA"
-      fuenteOficialUrl="https://services.digital.go.jp/en/visit-japan-web/"
+      fuenteOficial="Japan Pension Service (Nenkin) & Digital Agency"
+      fuenteOficialUrl="https://www.nenkin.go.jp/international/index.html"
     >
       <p>
-        <strong>Regla de oro del orden:</strong> Sin <strong>dirección fija</strong> no hay registro en el Kuyakusho; sin registro no hay <strong>Juminhyo</strong>; sin Juminhyo no hay <strong>línea 070/080/090</strong>; y sin número japonés no podés abrir <strong>banco</strong> ni trabajar en{' '}
-        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">delivery o baito</a>.{' '}
-        <strong>¿Ya estás en la ventanilla del municipio?</strong> Bajá directo al{' '}
-        <a href="#modo-ventanilla" class="text-primary font-semibold underline hover:text-primary-dark">Modo Ventanilla en japonés para mostrar en el celular ↓</a>
+        <strong>Orden de dependencias:</strong>{' '}
+        <strong>Zairyu Card</strong> → <strong>Teléfono 070/080/090</strong> (o eSIM temporal y SIM luego del sello) →{' '}
+        <strong>Kuyakusho</strong> (Domicilio + NHI con <code>7割軽減</code> + Nenkin con <code>全額免除</code>) →{' '}
+        <strong>Yuucho Bank</strong>. Saltá directo al{' '}
+        <a href="#orden-exacto" class="text-primary font-semibold underline hover:text-primary-dark">mapa maestro de dependencias ↓</a>{' '}
+        o si ya estás en ventanilla a las{' '}
+        <a href="#modo-ventanilla" class="text-primary font-semibold underline hover:text-primary-dark">frases en japonés listas para mostrar ↓</a>.
       </p>
     </QuickSummaryCard>
 
     <GuideBannerImage
       src="/images/guides/tokyo-street-night.webp"
       alt="Calle urbana iluminada en Tokio por la noche al comenzar la vida como residente en Japón"
-      caption="Completar el circuito Visit Japan Web → municipio → chip japonés 070/080/090 → Yucho Bank en los primeros días destraba toda tu estadía."
+      caption="Completar el orden exacto Zairyu → Teléfono → Kuyakusho → Banco te ahorra rechazos, viajes al pedo y boletas infladas."
     />
 
     <TableOfContents defaultOpen={false} />
 
-    <ContentSection id="antes-de-volar-visit-japan-web">
-      <h2>1. Antes de volar: QR gratuito en Visit Japan Web</h2>
-      <SourceBadge
-        type="official"
-        sourceName="Digital Agency Japan · Visit Japan Web"
-        sourceUrl="https://services.digital.go.jp/en/visit-japan-web/"
-      />
+    <!-- 1. #orden-exacto -->
+    <ContentSection id="orden-exacto">
+      <h2>1. Mapa Maestro de Dependencias (Por qué el orden importa)</h2>
       <p>
-        Dentro de los días previos a tu vuelo (hasta 6 horas antes de aterrizar) ingresá al portal oficial del gobierno japonés (<strong>services.digital.go.jp</strong>) para completar tu declaración de Migraciones y Aduana y generar tu <strong>código QR único</strong>. Te ahorra rellenar formularios en papel en el avión y acelera la fila al bajar en Narita, Haneda o Kansai.
+        En Japón los trámites no son independientes: <strong>cada papel desbloquea al siguiente</strong>. Si vas al banco sin el domicilio impreso atrás de la Zairyu Card o sin número japonés <code>070/080/090</code>, te volvés con las manos vacías. Esta es la ruta exacta de tus primeros 14 días:
       </p>
 
-      <AlertBox variant="danger" icon="🚨">
-        <p>
-          <strong>Cuidado con las webs falsas que cobran por Visit Japan Web:</strong> En Google suelen aparecer anuncios patrocinados de sitios truchos que imitan el diseño oficial y te piden USD 30–60 con tarjeta para &quot;procesar tu QR&quot;. <strong>Visit Japan Web es 100 % gratuito</strong> y nunca pide datos de tarjeta de crédito. Verificá siempre que el dominio termine en <code>.go.jp</code>.
-        </p>
-      </AlertBox>
-
-      <CalloutBox type="tip" icon="💊" title="¿Llevás medicación con receta, inhaladores o tratamiento para varios meses?">
-        <p>
-          Antes de completar la declaración de Aduana en Visit Japan Web y cerrar la valija (seas turista, estudiante o Working Holiday), revisá los{' '}
-          <a href="/salud#medicamentos-japon" class="font-bold underline hover:text-primary">
-            límites oficiales del MHLW, el permiso Yunyu Kakunin-sho y la realidad en aduana acá →
-          </a>
-        </p>
-      </CalloutBox>
-    </ContentSection>
-
-    <ContentSection id="modo-ventanilla">
-      <h2>Modo Ventanilla: Tarjetas en Japonés para Mostrar en el Celular</h2>
-      <p>
-        ¿Estás parado frente al mostrador del <em>Kuyakusho</em>, en la sucursal de Yucho Bank o te golpeó la puerta un cobrador de NHK? Subí el brillo del celular y mostrá la tarjeta que necesites: tienen contraste alto, kanji exacto, lectura fonética para pronunciarlo y botón de copia rápida.
-      </p>
-      <ModoVentanilla />
-    </ContentSection>
-
-    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
-          Ruta Cronológica Día 1 a Día 14
-        </span>
-        <span class="text-xs text-slate-500">El camino exacto para evitar rechazos en ventanilla</span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <svg
-          viewBox="0 0 960 280"
-          class="w-full min-w-[680px] h-auto"
-          role="img"
-          aria-label="Diagrama cronológico de trámites desde el Día 1 al Día 14 en Japón: aeropuerto, ayuntamiento, NHI y Menjo, My Number, línea móvil y cuenta bancaria"
-        >
-          <defs>
-            <linearGradient id="tramitesGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#4A55A2" />
-              <stop offset="50%" stop-color="#2563EB" />
-              <stop offset="100%" stop-color="#059669" />
-            </linearGradient>
-          </defs>
-
-          <rect x="0" y="0" width="960" height="280" rx="18" fill="#F8FAFC" />
-          <rect x="75" y="92" width="810" height="6" rx="3" fill="url(#tramitesGrad)" opacity="0.85" />
-
-          <g>
-            <rect x="25" y="24" width="110" height="26" rx="13" fill="#EEF2FF" />
-            <text x="80" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#4A55A2">DÍA 1</text>
-            <circle cx="80" cy="95" r="22" fill="#4A55A2" />
-            <text x="80" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">1</text>
-            <text x="80" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Narita / Haneda</text>
-            <text x="80" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Retirás Zairyu Card</text>
-            <text x="80" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Efectivo en 7-Bank</text>
-            <text x="80" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">y Suica en Apple Wallet</text>
-          </g>
-
-          <g>
-            <rect x="185" y="24" width="110" height="26" rx="13" fill="#EEF2FF" />
-            <text x="240" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#37408A">DÍAS 2–5</text>
-            <circle cx="240" cy="95" r="22" fill="#37408A" />
-            <text x="240" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">2</text>
-            <text x="240" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Kuyakusho</text>
-            <text x="240" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Registro dirección</text>
-            <text x="240" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">al dorso + 3 copias</text>
-            <text x="240" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">de Juminhyo</text>
-          </g>
-
-          <g>
-            <rect x="345" y="24" width="110" height="26" rx="13" fill="#DBEAFE" />
-            <text x="400" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">MISMO DÍA</text>
-            <circle cx="400" cy="95" r="22" fill="#2563EB" />
-            <text x="400" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">3</text>
-            <text x="400" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">NHI + Menjo</text>
-            <text x="400" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Alta Seguro Salud</text>
-            <text x="400" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">(70% cobertura) +</text>
-            <text x="400" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Exención Pensión ¥0</text>
-          </g>
-
-          <g>
-            <rect x="505" y="24" width="110" height="26" rx="13" fill="#FEF3C7" />
-            <text x="560" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B45309">DÍAS 5–7</text>
-            <circle cx="560" cy="95" r="22" fill="#D97706" />
-            <text x="560" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">4</text>
-            <text x="560" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">My Number</text>
-            <text x="560" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Número en Juminhyo</text>
-            <text x="560" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">+ solicitud tarjeta</text>
-            <text x="560" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">plástica (sobre correo)</text>
-          </g>
-
-          <g>
-            <rect x="665" y="24" width="110" height="26" rx="13" fill="#DCFCE7" />
-            <text x="720" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">DÍAS 5–10</text>
-            <circle cx="720" cy="95" r="22" fill="#0D9488" />
-            <text x="720" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">5</text>
-            <text x="720" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Línea 070/080/090</text>
-            <text x="720" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Rakuten Mobile,</text>
-            <text x="720" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Mobal o GTN con</text>
-            <text x="720" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">tarjeta extranjera</text>
-          </g>
-
-          <g>
-            <rect x="825" y="24" width="110" height="26" rx="13" fill="#DCFCE7" />
-            <text x="880" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">DÍAS 7–14</text>
-            <circle cx="880" cy="95" r="22" fill="#059669" />
-            <text x="880" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">6</text>
-            <text x="880" y="146" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Cuenta Bancaria</text>
-            <text x="880" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Yucho Bank /</text>
-            <text x="880" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Sony Bank +</text>
-            <text x="880" y="198" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#475569">Wise (remesas)</text>
-          </g>
-
-          <rect x="32" y="226" width="896" height="36" rx="10" fill="#EEF2FF" />
-          <text x="480" y="249" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#37408A">
-            META DÍA 14: Zairyu Card con dirección + NHI + Menjo + My Number + Teléfono 070/080/090 + Yucho Bank listo para cobrar
-          </text>
-        </svg>
-      </div>
-
-      <figcaption class="text-xs text-slate-500 mt-3 text-center">
-        Flujo secuencial para extranjeros recién llegados a Japón (Working Holiday, estudiante o trabajo) sin trabas administrativas.
-      </figcaption>
-    </figure>
-
-    <ContentSection id="aeropuerto-dia-1">
-      <h2>2. Día 1 en el Aeropuerto (Narita / Haneda): Zairyu Card y Permiso 28h</h2>
-      <p>
-        Si llegás a Japón con tu{' '}
-        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">visa Working Holiday aprobada</a> (o visa de estudiante/trabajo mayor a 3 meses) a través de Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima o Fukuoka, el trámite migratorio más importante ocurre antes de salir a buscar las valijas.
-      </p>
-      <ul class="check-list">
-        <li>
-          <strong>Emisión en cabina de la Zairyu Card (在留カード):</strong> En la fila de &quot;New Landing / Re-entry&quot; (no la de turistas), el oficial escanea tu visa y emite en el acto tu <strong>Zairyu Card</strong> (Tarjeta de Residencia). El frente queda completo, pero el casillero de dirección al dorso viene en blanco. Controlá en la ventanilla que tu nombre, fecha de nacimiento y vencimiento coincidan letra por letra con tu pasaporte.
-        </li>
-        <li>
-          <strong>Solo si venís con Visa de Estudiante:</strong> Entregá el formulario de permiso de actividad fuera de estatus (<em>Shikakugai Katsudō Kyoka</em>) junto con tu pasaporte y COE en el mismo mostrador para que te sellen el tope legal de <strong>28 horas semanales</strong> al dorso desde el día 1.
-        </li>
-        <li>
-          <strong>Portación obligatoria:</strong> En Japón es delito menor salir a la calle sin tu Zairyu Card original. La policía puede pedirla en cualquier control aleatorio (una foto en el celular no sirve).
-        </li>
-        <li>
-          <strong>Efectivo, conectividad y transporte inicial:</strong> Activá una eSIM temporal de datos para tus primeros días, sacá yenes en un cajero <strong>7-Bank (7-Eleven)</strong> si no trajiste efectivo, cargá la tarjeta Suica en Apple Wallet según nuestra{' '}
-          <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">guía de transporte y Mobile Suica</a> y tomá el tren hacia tu{' '}
-          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">sharehouse</a>.
-        </li>
-      </ul>
-
-      <CalloutBox type="tip" title="No vayas al Kuyakusho el Día 2 si todavía estás en un hostel temporal">
-        <p>
-          Primero asegurate una dirección estable siguiendo nuestra{' '}
-          <a href="/alojamiento-sharehouse-japon" class="font-bold underline hover:text-primary">guía de alojamiento y sharehouses para la semana 1</a> (por ejemplo, una sharehouse o departamento con contrato mensual). Recién ahí tenés tu dirección real para estampar al dorso de la Zairyu Card y no tener que hacer un doble cambio de domicilio a los cuatro días.
-        </p>
-      </CalloutBox>
-    </ContentSection>
-
-    <ContentSection id="dias-1-a-14-kuyakusho">
-      <h2>3. Días 2 a 14 (Obligatorio por Ley): La Mañana Maestra en el Kuyakusho</h2>
-      <p>
-        Una vez que tenés dirección estable, la ley exige presentarte en el ayuntamiento de tu barrio o ciudad (<em>Kuyakusho</em> en los 23 distritos de Tokio, o <em>Shiyakusho</em> en otras ciudades) <strong>dentro de los 14 días</strong>. Todo el núcleo burocrático del Estado japonés se resuelve en una misma mañana y bajo el mismo techo: llevá tu pasaporte, Zairyu Card, contrato de alquiler (o certificado de domicilio de la sharehouse) y efectivo en billetes chicos.
-      </p>
-
-      <ol class="space-y-4 my-5 list-none pl-0">
-        <li class="flex items-start gap-3.5">
-          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">1</span>
-          <div>
-            <strong>Registro de Dirección (<em>Tennyu Todoke</em>):</strong> Completás el formulario de mudanza entrante. El empleado imprime tu dirección oficial al dorso de la Zairyu Card y te da de alta en el padrón municipal.
+      <ol class="space-y-4 my-6 list-none pl-0">
+        <li class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-primary text-white font-extrabold flex items-center justify-center text-xs">
+            Día 0
+          </span>
+          <div class="min-w-0">
+            <h3 class="!mt-0 !mb-1 !text-base sm:!text-lg text-ink">Paso 0 · Antes de volar y Aeropuerto (Zairyu Card)</h3>
+            <p class="!mb-2 text-sm text-ink-muted">
+              Completá el QR gratuito en <strong>Visit Japan Web</strong> (dominio oficial <code>.go.jp</code>; cerrá cualquier web que pida tarjeta). Al pasar por migraciones en la fila de residentes (<em>New Landing</em>), te emiten tu <strong>Zairyu Card (在留カード)</strong> con el dorso todavía en blanco. Revisá que tu nombre y vencimiento coincidan letra por letra con tu pasaporte y llevala siempre encima (es obligatorio por ley).
+            </p>
+            <p class="!mb-0 text-sm text-ink-muted">
+              <strong>Solo Visa de Estudiante (Ryūgaku):</strong> pedí el sello de permiso de trabajo de hasta <strong>28 h/semana</strong> (<em>Shikakugai Katsudō Kyoka</em>) en el mismo mostrador del aeropuerto para ahorrar un viaje extra a Inmigración. Si viajás con medicación con receta, chequeá antes{' '}
+              <a href="/salud#medicamentos-japon" class="text-primary font-semibold underline hover:text-primary-dark">límites y permiso Yunyu Kakunin-sho</a>.
+            </p>
           </div>
         </li>
-        <li class="flex items-start gap-3.5">
-          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">2</span>
-          <div>
-            <strong>Pedí 3 copias del <em>Juminhyo</em> (2 con My Number + 1 sin My Number):</strong> En la misma ventanilla o en la máquina automática del hall, pedí 3 certificados de residencia (<em>Juminhyo</em>, ~¥300 c/u, sin omitir el campo de nacionalidad/estado de residencia) marcando en 2 copias que <strong>incluya tu My Number (<em>Kojin Bango</em>)</strong>. Una va para el banco/Wise, otra para empleador o delivery, y la copia sin My Number sirve para trámites que piden ocultarlo.
+
+        <li class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-ink text-white font-extrabold flex items-center justify-center text-xs">
+            D 1–3
+          </span>
+          <div class="min-w-0">
+            <h3 class="!mt-0 !mb-1 !text-base sm:!text-lg text-ink">Paso 1 · Alojamiento estable + Teléfono japonés (070 / 080 / 090)</h3>
+            <p class="!mb-2 text-sm text-ink-muted">
+              Necesitás una dirección residencial real (sharehouse o departamento, no hotel/Airbnb de turismo; mirá opciones en{' '}
+              <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a>) y un número japonés con voz y SMS. Acá aparece la famosa <strong>trampa del huevo y la gallina</strong> (el banco pide teléfono, pero muchas telefónicas piden dirección sellada). Resolvé así:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-primary !mb-1">Camino A · Más rápido</p>
+                <p class="text-sm text-ink-muted !mb-0">
+                  Contratás una SIM de voz/SMS pensada para recién llegados (<strong>Mobal</strong>, <strong>Sakura Mobile</strong> o <strong>GTN Mobile</strong>) que no exige domicilio previo ni banco japonés. Ya tenés número <code>070/080/090</code> desde el Día 1.
+                </p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 !mb-1">Camino B · Más barato</p>
+                <p class="text-sm text-ink-muted !mb-0">
+                  Aterrizás con una <strong>eSIM solo datos</strong> los primeros días → vas primero al Kuyakusho a sellar tu dirección atrás de la Zairyu → con la Zairyu sellada sacás SIM local con voz (<strong>Rakuten Mobile</strong>, <strong>povo2.0</strong>, <strong>LINEMO</strong>, etc.) → recién ahí abrís el banco.
+                </p>
+              </div>
+            </div>
+            <p class="text-sm text-ink-muted !mt-2.5 !mb-0">
+              Comparativa detallada de precios y requisitos en{' '}
+              <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón (070/080/090) →</a>
+            </p>
           </div>
         </li>
-        <li class="flex items-start gap-3.5">
-          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">3</span>
-          <div>
-            <strong>Inscripción en el Seguro Nacional de Salud (NHI / <em>Kokumin Kenko Hoken</em>):</strong> Pasás al mostrador de Hoken en el mismo edificio. Obligatorio para todos los residentes: como declarás ¥0 de ingresos en Japón durante el año calendario anterior, te asignan la cuota mínima (~¥1,800–¥2,500/mes) y te cubren el <strong>70 % de consultas, farmacia y odontología</strong> (pagás solo el 30 %) como explicamos en la{' '}
-            <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de salud y hospitales</a>.
+
+        <li class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-primary text-white font-extrabold flex items-center justify-center text-xs">
+            D 2–14
+          </span>
+          <div class="min-w-0">
+            <h3 class="!mt-0 !mb-1 !text-base sm:!text-lg text-ink">Paso 2 · Kuyakusho / Shiyakusho (1 sola mañana)</h3>
+            <p class="!mb-0 text-sm text-ink-muted">
+              Bajo el mismo techo resolvés el combo completo: <strong>Domicilio (<code>転入届</code>)</strong> → <strong>Seguro de Salud NHI (<code>国民健康保険</code> + <code>所得申告</code> para reducción <code>7割軽減</code>)</strong> → <strong>Pensión Nacional (<code>国民年金</code> + pedido de <code>全額免除</code> / <code>納付猶予</code> / <code>学生納付特例</code>)</strong> → alta automática de <strong>My Number</strong>. Detalle en <a href="#combo-kuyakusho" class="text-primary font-semibold underline hover:text-primary-dark">el combo del Kuyakusho ↓</a>.
+            </p>
           </div>
         </li>
-        <li class="flex items-start gap-3.5">
-          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-sm">4</span>
-          <div>
-            <strong>Exención Total de Pensión (<em>Kokumin Nenkin — Menjo</em>):</strong> Todos los residentes de 20 a 59 años quedan inscriptos en la pensión pública (~¥17,000/mes). Sin salir del Kuyakusho, pasá por la sección de <em>Kokumin Nenkin</em> y pedí el formulario de exención por bajos ingresos iniciales (<em>Menjo Shinseisho</em>). Te evita recibir boletas impagables sin generar deuda ni antecedentes negativos. Tenés el detalle técnico en nuestra{' '}
-            <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de impuestos y pensión</a>.
+
+        <li class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-ink text-white font-extrabold flex items-center justify-center text-xs">
+            D 4–14
+          </span>
+          <div class="min-w-0">
+            <h3 class="!mt-0 !mb-1 !text-base sm:!text-lg text-ink">Paso 3 · Banco (Yuucho Bank y alternativas)</h3>
+            <p class="!mb-0 text-sm text-ink-muted">
+              Con la <strong>Zairyu Card ya sellada atrás</strong> y tu <strong>número japonés <code>070/080/090</code></strong>, ya podés abrir cuenta en <strong>Japan Post Bank (<code>ゆうちょ銀行</code> / Yuucho)</strong> sin rebotes para cobrar sueldos de <em>baito</em> o apps de reparto. Detalle en <a href="#banco" class="text-primary font-semibold underline hover:text-primary-dark">cómo abrir tu banco ↓</a>.
+            </p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-emerald-700 text-white font-extrabold flex items-center justify-center text-xs">
+            Mes 1+
+          </span>
+          <div class="min-w-0">
+            <h3 class="!mt-0 !mb-1 !text-base sm:!text-lg text-ink">Paso 4 · Pagos, buzón y seguimiento</h3>
+            <p class="!mb-0 text-sm text-ink-muted">
+              Revisá tu buzón todos los días: pagás boletas en efectivo en el konbini (guardando siempre el talón sellado), esperás entre <strong>2 y 3 meses</strong> la resolución de la exención de pensión sin pagar los meses solicitados y no tirás ningún sobre oficial. Ver <a href="#pagos-retrasos" class="text-primary font-semibold underline hover:text-primary-dark">pagos, demoras y avisos ↓</a>.
+            </p>
           </div>
         </li>
       </ol>
 
-      <CalloutBox type="trampa" title="Cuidado al pedir el Juminhyo: sin My Number no te sirve para todo">
+      <AlertBox variant="danger" icon="🚨">
         <p>
-          Por defecto, si pedís un <em>Juminhyo</em> sin marcar nada, sale <strong>con el My Number oculto con asteriscos</strong>. Para verificar Wise, abrir ciertos bancos o registrarte en plataformas de trabajo, necesitás la versión que muestra los 12 dígitos (y además recordar que en algunas gestiones piden que NO figure el My Number). Pedí <strong>2 copias con My Number</strong> y <strong>1 copia sin My Number</strong>.
+          <strong>Ojo con webs falsas de Visit Japan Web:</strong> En Google suelen aparecer anuncios pagos que cobran USD 30–60 por generar tu QR. El portal oficial del gobierno japonés (<code>services.digital.go.jp</code>) es <strong>100 % gratuito</strong> y nunca pide tarjeta de crédito.
         </p>
-      </CalloutBox>
-
-      <CalloutBox type="tip" title="El bucle que tenés que resolver en orden">
-        <p>
-          Primero <strong>dirección en el Kuyakusho</strong> → segundo <strong>chip japonés 070/080/090</strong> (revisá comparativa completa en{' '}
-          <a href="/internet-chip-japon" class="font-bold underline">Internet y Chip en Japón</a>) → tercero <strong>cuenta bancaria</strong>. Si intentás ir al banco antes de tener número japonés y dirección sellada, te rechazan la solicitud.
-        </p>
-      </CalloutBox>
+      </AlertBox>
     </ContentSection>
 
-    <ContentSection id="my-number">
-      <h2>4. My Number: Notificación vs. Tarjeta Plástica (My Number Card)</h2>
+    <!-- 2. #donde-ir -->
+    <ContentSection id="donde-ir">
+      <h2>2. Dónde ir y cómo encontrar TU oficina exacta</h2>
       <p>
-        Al empadronarte en el Kuyakusho, el Estado te asigna automáticamente tu <strong>My Number</strong> (12 dígitos fiscales y de seguridad social). A las 2–3 semanas te llega por correo postal certificado una carta con tu aviso numérico (<em>Kojin Bango Tsuchisho</em>) y el formulario con código QR para solicitar la tarjeta plástica (<em>My Number Card</em>).
+        En Japón el registro de residencia y los trámites de NHI/Nenkin se hacen <strong>únicamente en el municipio donde vivís</strong> — no podés ir al ayuntamiento que te queda más cómodo o cerca del trabajo.
       </p>
+
       <ul class="bullet-list">
         <li>
-          <strong>Para qué necesitás los 12 dígitos desde la semana 1:</strong> Los exigen <strong>Wise</strong> (obligatorio para cuentas residentes en Japón), empleadores para las retenciones salariales, bancos y el trámite de <em>Kakutei Shinkoku</em> si hacés{' '}
-          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats</a> o Rocket Now. No hace falta esperar el plástico para tener el número: ya aparece en tu <em>Juminhyo</em>.
+          <strong><code>区役所</code> (<em>Kuyakusho</em> — Oficina de barrio):</strong> en los <strong>23 barrios especiales de Tokio</strong> (Shinjuku-ku, Shibuya-ku, Adachi-ku, etc.) y en ciudades designadas por ordenanza (Osaka, Yokohama, Kioto, Sapporo, Fukuoka, etc.).
         </li>
         <li>
-          <strong>Por qué igual conviene sacar la tarjeta plástica:</strong> Con la <em>My Number Card</em> (gratuita, tarda 3–4 semanas tras escanear el QR y sacarte una selfie) podés imprimir copias de tu <em>Juminhyo</em> en cualquier Konbini por ¥200 en 2 minutos, presentar impuestos por internet (e-Tax), usarla como credencial de salud integrada (<em>Myna Hokensho</em>) y verificar identidad al instante en apps financieras.
+          <strong><code>市役所</code> (<em>Shiyakusho</em> — Municipalidad):</strong> en ciudades fuera de los 23 barrios especiales de Tokio (ej. Kawasaki-shi, Chiba-shi, Musashino-shi).
         </li>
+        <li>
+          <strong><code>町村役場</code> (<em>Chōson Yakuba</em>):</strong> en pueblos o villas más chicas (típico en temporadas de ski o campos).
+        </li>
+      </ul>
+
+      <CalloutBox type="hack" icon="🗺️" title="Cómo encontrar tu oficina en Google Maps en 10 segundos">
+        <p>
+          Agarrá el barrio o ciudad de tu contrato de sharehouse o alquiler (ej. <code>Adachi-ku</code>, <code>Shinjuku-ku</code>, <code>Yokohama-shi Naka-ku</code>) y buscá en Google Maps: <strong><code>[Nombre del barrio] kuyakusho</code></strong>, <strong><code>[Nombre de la ciudad] shiyakusho</code></strong> o directamente <strong><code>[código postal] 区役所</code></strong>. Verificá que sea la sede principal (<em>honchōsha</em>) o una sucursal habilitada para <code>転入届</code>.
+        </p>
+      </CalloutBox>
+
+      <h3>Horarios reales de atención</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>Ayuntamiento (<em>Kuyakusho / Shiyakusho</em>):</strong> lunes a viernes aprox. <strong>8:30 a 17:00</strong> (cerrado feriados nacionales). Algunos municipios abren un día entre semana hasta más tarde o un domingo al mes para trámites básicos: chequeá siempre en Google Maps o la web de tu barrio antes de ir.
+        </li>
+        <li>
+          <strong>Banco (<code>ゆうちょ銀行</code> / Yuucho Bank):</strong> buscá <strong><code>ゆうちょ銀行</code></strong> cerca de tu domicilio. Conviene elegir una sucursal grande del correo (<em>Yūbinkyoku</em>) con ventanilla bancaria abierta de <strong>9:00 a 16:00</strong> (lunes a viernes), o adelantar la solicitud desde la app oficial <strong><code>ゆうちょ手続きアプリ</code></strong>.
+        </li>
+      </ul>
+
+      <h3>Checklist de mochila antes de salir de casa</h3>
+      <ul class="check-list">
+        <li><strong>Pasaporte original</strong> y <strong>Zairyu Card original</strong> (nunca fotos en el celular).</li>
+        <li><strong>Tu dirección exacta en japonés/kanji</strong> + código postal + nombre del edificio y número de habitación (copiada en Notas).</li>
+        <li><strong>Tu número japonés <code>070/080/090</code></strong> (si ya lo contrataste).</li>
+        <li><strong>Tu nombre completo en Katakana</strong> anotado igual que en tus contratos o futuras apps bancarias.</li>
+        <li><strong>Efectivo en mano (¥5.000–¥10.000):</strong> para copias de <code>住民票</code> (~¥300 c/u) y eventuales trámites o sellos.</li>
+        <li><strong>Birome negra</strong>, <strong>celular con batería cargada</strong> + Google Translate y Google Lens descargados.</li>
+        <li><strong>Constancia escolar o contrato/oferta de trabajo</strong> (si sos estudiante o ya tenés empleador confirmado).</li>
       </ul>
     </ContentSection>
 
-    <ContentSection id="linea-celular-japonesa">
-      <h2>5. Línea Celular Japonesa (070 / 080 / 090): Cómo Romper el Bucle del Banco</h2>
+    <!-- 3. #combo-kuyakusho -->
+    <ContentSection id="combo-kuyakusho">
+      <h2>3. El Combo del Kuyakusho: 4 ventanillas en una sola mañana</h2>
       <p>
-        Una eSIM turística de Holafly o Airalo te da internet para Google Maps, pero <strong>no te da un número de voz japonés (070, 080 o 090)</strong>. Sin ese número SMS/voz no podés abrir cuenta bancaria, validar apps de delivery, firmar ciertos contratos de sharehouse ni recibir llamadas de entrevistas laborales. Revisá también la guía dedicada de{' '}
-        <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a> para comparar eSIMs de entrada vs. líneas de residencia.
+        Al entrar al edificio, buscá el mostrador de información general (<em>sōgō annai</em>): decí que acabás de llegar a Japón y necesitás registrar domicilio, salud y pensión. Te dan la planilla inicial y un ticket con número (<em>seiri-ken</em>) para ir pasando ventanilla por ventanilla en este orden:
       </p>
 
+      <ol class="space-y-4 my-6 list-none pl-0">
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-xs">A</span>
+          <div>
+            <strong>Ventanilla A — Registro de domicilio (<code>転入届</code> <em>Tennyū-todoke</em>):</strong> plazo legal de <strong>14 días</strong> desde que fijás residencia. Te imprimen tu dirección en el reverso de la Zairyu Card. <em>Tip:</em> aprovechá ahí mismo o en la máquina del hall para sacar al menos <strong>1 copia de <code>住民票</code> (<em>Jūminhyō</em>, ~¥300)</strong> sin My Number (y una copia extra con My Number visible si te la pide Wise o un empleador).
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-xs">B</span>
+          <div>
+            <p class="!mb-2">
+              <strong>Ventanilla B — Seguro Nacional de Salud (<code>国民健康保険</code> / NHI) + Reducción (<code>7割軽減</code>):</strong> es <strong>obligatorio</strong> para todo residente mayor a 3 meses (Working Holiday y estudiantes, de cualquier nacionalidad) que no esté cubierto por <em>Shakai Hoken</em> de una empresa. El seguro de viaje privado <strong>NO lo reemplaza</strong>.
+            </p>
+            <p class="!mb-2">
+              <strong>Actualización credencial 2026/2027:</strong> las tarjetas de papel tradicionales terminaron su período transitorio el <strong>31/07/2026</strong>. Desde el <strong>01/08/2026</strong> te atendés con <strong><code>マイナ保険証</code></strong> (My Number Card vinculada) o con el <strong><code>資格確認書</code> (<em>Shikaku Kakuninsho</em>)</strong>, que se emite gratis sin necesidad de pedirla si no vinculaste My Number.
+            </p>
+            <p class="!mb-0">
+              <strong>El paso que te ahorra miles de yenes:</strong> en el NHI <strong>no existe &quot;exención total&quot;</strong>, sino una <strong>reducción (<code>軽減</code>) del 70%</strong> sobre la cuota fija (<em>kintōwari</em>) cuando tu renta del año previo en Japón fue ¥0 (tope de referencia <strong>FY2026 / 令和8年度: ¥430.000</strong> para el tramo del 70%; además existen tramos del 50% y 20% según la fórmula de integrantes del hogar). Para activarla tenés que hacer la <strong>declaración de ingresos en ¥0 (<code>所得申告</code> / <code>住民税申告</code>)</strong> ese mismo día (si vivís con otros familiares en el mismo hogar registrado, todos deben declarar). Ver más en{' '}
+              <a href="/salud#nhi-reduccion" class="text-primary font-semibold underline hover:text-primary-dark">Salud y NHI (reducción 7割軽減) →</a>.
+            </p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-xs">C</span>
+          <div>
+            <p class="!mb-2">
+              <strong>Ventanilla C — Pensión Nacional (<code>国民年金</code> / Kokumin Nenkin) + Exención (<code>全額免除</code> / <code>納付猶予</code>):</strong> obligatoria de <strong>20 a 59 años</strong> para todo residente (WH y estudiantes), salvo que aportes a <code>厚生年金</code> / <em>Shakai Hoken</em>. Valor oficial <strong>FY2026 / 令和8年度: ¥17.920/mes</strong> (~¥215.040/año).
+            </p>
+            <p class="!mb-1.5">En la misma ventanilla (o el mostrador contiguo de Nenkin) pedís la exención por ingresos ¥0 del año previo en Japón:</p>
+            <ul class="bullet-list !my-1.5">
+              <li>
+                <strong><code>全額免除</code> (<em>Zengaku Menjo</em> — Exención total, ¥0):</strong> también existen parciales (<strong>3/4: ¥4.480</strong> · <strong>1/2: ¥8.960</strong> · <strong>1/4: ¥13.440</strong> en FY2026). <em>Ojo:</em> si pedís parcial y no pagás la porción restante, figura como impago (<code>未納</code>).
+              </li>
+              <li>
+                <strong><code>納付猶予</code> (<em>Nōfu Yūyo</em> — Aplazamiento, menores de 50 años, no estudiantes):</strong> evalúa solo tus ingresos (y los de tu cónyuge si aplica, no los de un jefe de hogar).
+              </li>
+              <li>
+                <strong><code>学生納付特例</code> (<em>Gakusei Nōfu Tokurei</em> — Estudiantes):</strong> <strong>advertencia crítica:</strong> solo aplica a universidades e instituciones autorizadas en el listado oficial del <em>Japan Pension Service</em>. <strong>Muchas escuelas de idioma japonés NO están incluidas</strong>; en ese caso se pide <code>全額免除</code> o <code>納付猶予</code> común.
+              </li>
+            </ul>
+            <p class="!mb-0">
+              <strong>Trampa del ciclo anual:</strong> <code>免除</code> / <code>納付猶予</code> corre de <strong>julio a junio</strong> (si llegás en enero 2027, cubre hasta junio 2027 y en <strong>julio 2027</strong> toca renovar o marcar renovación automática <code>継続審査</code>, válida solo para exención total y aplazamiento); <code>学生納付特例</code> corre de <strong>abril a marzo</strong>. Detalle técnico en{' '}
+              <a href="/impuestos#nenkin-exencion" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión (exención Nenkin) →</a>. Recordá que los meses exentos en ¥0 te mantienen al día pero no generan reembolso (<code>脱退一時金</code>) al{' '}
+              <a href="/irse-de-japon" class="text-primary font-semibold underline hover:text-primary-dark">irte de Japón</a>.
+            </p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3.5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-extrabold flex items-center justify-center text-xs">D</span>
+          <div>
+            <strong>Ventanilla D — My Number (Notificación y tarjeta):</strong> tu número fiscal de 12 dígitos se genera automáticamente al registrar domicilio y la notificación (<code>個人番号通知書</code>) llega por correo semanas después. Opcionalmente podés solicitar la tarjeta plástica con foto (gratuita): sirve para trámites online, sacar certificados en konbini y usarla como <code>マイナ保険証</code>.
+          </div>
+        </li>
+      </ol>
+
+      <h3>Comparativa rápida: Seguro (NHI) vs. Pensión (Nenkin)</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Operadora</th>
-              <th>Pago Inicial Aceptado</th>
-              <th>Costo Mensual Aprox.</th>
-              <th>Pros y Contras para Recién Llegados</th>
+              <th>Sistema</th>
+              <th>Obligatoriedad</th>
+              <th>Beneficio real (Año 1 con renta ¥0)</th>
+              <th>Trámite clave y Plazo / Renovación</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Rakuten Mobile</strong></td>
-              <td>Tarjeta de crédito/débito extranjera (Visa/Mastercard) o Wise</td>
-              <td>¥1,078 (hasta 3 GB) · ¥2,178 (20 GB) · <strong>¥3,278 ilimitado</strong></td>
-              <td><strong>La favorita:</strong> eSIM activable rápido con Zairyu Card + dirección. Incluye datos ilimitados ideales si hacés delivery en la calle.</td>
+              <td><strong>Seguro Nacional de Salud (NHI / <code>国民健康保険</code>)</strong></td>
+              <td>Todo residente &gt;3 meses sin <em>Shakai Hoken</em> (el seguro privado no lo reemplaza).</td>
+              <td><strong>Reducción (<code>軽減</code>) del 70%</strong> sobre cuota fija (tope ref. FY2026: ¥430.000). <em>No existe exención total.</em></td>
+              <td>Declaración de ingresos ¥0 (<code>所得申告</code>) el mismo día. Credencial vigente: <code>マイナ保険証</code> o <code>資格確認書</code>.</td>
             </tr>
             <tr>
-              <td><strong>Mobal</strong></td>
-              <td>Tarjeta extranjera o PayPal (soporte 100% inglés)</td>
-              <td>¥1,650 (1 GB) a ¥4,380 (30 GB)</td>
-              <td>Podés reservarla incluso antes de viajar y retirarla en el aeropuerto. Más cara por GB, pero cero fricción burocrática.</td>
-            </tr>
-            <tr>
-              <td><strong>GTN Mobile</strong></td>
-              <td>Efectivo en Konbini o tarjeta extranjera</td>
-              <td>¥2,178 – ¥4,000+</td>
-              <td>Pensada específicamente para extranjeros recién llegados sin cuenta bancaria ni historial crediticio en Japón.</td>
-            </tr>
-            <tr>
-              <td><strong>LINEMO / povo2.0 / Ahamo</strong></td>
-              <td>Tarjeta japonesa o cuenta bancaria japonesa (en general)</td>
-              <td>¥990 – ¥2,970</td>
-              <td>Excelentes precios y cobertura SoftBank/au/Docomo, pero suelen rebotar tarjetas extranjeras al momento del alta inicial.</td>
+              <td><strong>Pensión Nacional (Nenkin / <code>国民年金</code>)</strong></td>
+              <td>Todo residente de 20 a 59 años sin <code>厚生年金</code>. FY2026: <strong>¥17.920/mes</strong>.</td>
+              <td><strong>Exención total (<code>全額免除</code>, ¥0)</strong>, aplazamiento (<code>納付猶予</code>) o parciales (¥4.480 / ¥8.960 / ¥13.440).</td>
+              <td>Ciclo <strong>julio–junio</strong> (<code>継続審査</code> en julio para total/aplazamiento). Estudiantes: abril–marzo (chequear listado oficial).</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <CalloutBox type="hack" title="El detalle de la letra chica en Rakuten Mobile">
+      <div id="modo-ventanilla" class="scroll-mt-24 pt-2">
+        <h3>Frases en japonés listas para mostrar en la ventanilla del Kuyakusho</h3>
         <p>
-          <strong>Tu nombre tiene que coincidir al 100%:</strong> Cuando te registrás en Rakuten Mobile, escribí tu nombre exactamente igual a como figura en tu Zairyu Card (respetando mayúsculas, segundo nombre y orden APELLIDO NOMBRE). Si ponés un orden distinto al de la tarjeta, la verificación automática eKYC la rechaza y te hace ir a una sucursal física.
+          Subí el brillo del celular y mostrá la tarjeta que necesites: incluye kanji exacto, lectura correcta (recordá decir <code>kanyū-todoke</code>, nunca <code>kakunyū</code>) y botón para copiar al instante.
         </p>
-      </CalloutBox>
+        <ModoVentanilla />
+      </div>
     </ContentSection>
 
-    <ContentSection id="cuenta-yucho-bank">
-      <h2>6. Apertura de Cuenta Bancaria: Yucho Bank (Japan Post), Sony Bank y Wise</h2>
+    <!-- 4. #banco -->
+    <ContentSection id="banco">
+      <h2>4. Abrir tu cuenta bancaria en Japón (Yuucho Bank y alternativas)</h2>
       <p>
-        En Japón existe la famosa <strong>regla de los 6 meses</strong> (<em>Foreign Exchange and Foreign Trade Act</em>): los megabancos tradicionales como MUFG, SMBC o Mizuho suelen rechazar a extranjeros que llevan menos de 6 meses en el país, salvo que trabajen en una corporación grande que firme de aval. Estas son las 3 herramientas reales que sí funcionan desde la semana 1–2:
+        Este paso va <strong>después</strong> del Kuyakusho y del teléfono: los bancos exigen tu <strong>Zairyu Card con el domicilio impreso atrás</strong> y un <strong>número japonés <code>070/080/090</code></strong> para validar SMS. Si vas antes, te rechazan el alta.
       </p>
 
       <div class="guide-table-wrap">
@@ -403,172 +368,154 @@ const faqItems = [
           <thead>
             <tr>
               <th>Entidad</th>
-              <th>¿Cuándo podés abrirla?</th>
-              <th>Qué te piden</th>
-              <th>Para qué usarla</th>
+              <th>¿Cuándo abrirla?</th>
+              <th>Qué te suelen pedir</th>
+              <th>Uso recomendado</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Yucho Bank (JP Post Bank)</strong></td>
-              <td><strong>Desde la semana 1–2</strong> (sin esperar 6 meses)</td>
-              <td>Zairyu Card con dirección, pasaporte, <em>Juminhyo</em>, teléfono 070/080/090 (con firma manuscrita alcanza; Hanko es opcional).</td>
-              <td><strong>Cuenta principal obligatoria:</strong> sucursales en todas las estaciones para cobrar sueldos de baito, Uber Eats, Rocket Now y pagar servicios por débito directo.</td>
+              <td><strong>Japan Post Bank (<code>ゆうちょ銀行</code> / Yuucho)</strong></td>
+              <td>Desde la semana 1–2 (ideal recién llegados &lt;6 meses, WH y estudiantes).</td>
+              <td>Zairyu Card sellada, pasaporte, teléfono <code>070/080/090</code> (firma aceptada; <em>hanko</em> opcional según sucursal).</td>
+              <td>Cuenta principal para cobrar <em>baito</em> o <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats</a> y pasar NHI a débito.</td>
             </tr>
             <tr>
-              <td><strong>Sony Bank</strong></td>
-              <td>Inmediato si tenés empleo fijo, o tras estabilizarte (app en inglés)</td>
-              <td>Zairyu Card + verificación app (Open Account) + teléfono japonés.</td>
-              <td>Excelente cuenta secundaria con <strong>tarjeta Visa Debit</strong> que funciona perfecto en Amazon, Apple Wallet y pagos online sin comisiones raras.</td>
+              <td><strong>Seven Bank / Sony Bank / Rakuten Bank</strong></td>
+              <td>Orientativo según tipo de visa, antigüedad o ingresos.</td>
+              <td>Zairyu Card, My Number/teléfono japonés; algunos piden &gt;6 meses o contrato laboral.</td>
+              <td>Excelente cuenta secundaria con tarjeta Visa/Mastercard Debit para compras online en Japón.</td>
             </tr>
             <tr>
-              <td><strong>Wise (TransferWise)</strong></td>
-              <td>Desde que tenés Zairyu Card + My Number</td>
-              <td>Zairyu Card + foto del <em>Juminhyo</em> o tarjeta con tu <strong>My Number</strong>.</td>
-              <td><strong>No sirve como banco para cobrar sueldo en Japón</strong>, pero es imbatible para traer plata desde afuera o enviar ahorros al exterior.</td>
+              <td><strong>Megabanks (MUFG, SMBC, Mizuho)</strong></td>
+              <td>Habitualmente tras 6 meses de residencia o con aval de empleador corporativo.</td>
+              <td>Zairyu Card, My Number, contrato de trabajo o carta escolar y teléfono japonés.</td>
+              <td>Cuenta de largo plazo para quienes ya tienen empleo fijo o permanecen más de un año.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>Checklist para abrir Yucho Bank sin rebotes</h3>
       <ul class="check-list">
-        <li><strong>Firma manuscrita alcanza (no te vuelvas loco con el Hanko):</strong> Hoy el sello personal (<em>Hanko</em> / <em>Inkan</em>) dejó de ser un trámite de vida o muerte. Para el 99 % de los casos, casi todo —Yucho Bank (por app <em>Yucho Tetsuzuki</em> o en ventanilla), el Kuyakusho, tu sharehouse y el chip celular— se resuelve perfectamente con <strong>firma manuscrita</strong>. Solo si te pinta tener uno o justo te lo piden en un contrato muy tradicional, podés hacer uno simple en Katakana por ~¥1,000 en Don Quijote o Hanko21.</li>
-        <li><strong>Tip clave para tu nombre en Katakana:</strong> Anotá exactamente cómo escribieron tu nombre en Katakana en la libreta/app de Yucho; después lo vas a necesitar idéntico para cobrar tu sueldo o vincular{' '}
-          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats sin rechazos</a>.</li>
-        <li><strong>Limitación de los primeros 6 meses:</strong> Durante tus primeros 6 meses en Japón, tu cuenta de Yucho opera en modo &quot;No Residente&quot; para giros internacionales (no te deja enviar/recibir transferencias SWIFT directas desde bancos extranjeros sin pagar comisiones altas o pasar por ventanilla). Para eso usás{' '}
-          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Wise o Revolut desde tu cuenta local</a>, combinándolo con{' '}
-          <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a> para estirar tu colchón hasta el primer cobro.</li>
-        <li><strong>Pedí la tarjeta de débito (Yucho Debit) o usá Cash Card + PayPay:</strong> La tarjeta común de Yucho (<em>Cash Card</em>) solo sirve en cajeros ATM y débitos <em>J-Debit</em>; no es Visa/Mastercard. Para comprar online en Japón vinculala a <strong>PayPay</strong> o abrí después <strong>Sony Bank</strong>.</li>
+        <li>
+          <strong>Dos vías para abrir Yuucho Bank:</strong> adelantar la solicitud en la app oficial <strong><code>ゆうちょ手続きアプリ</code></strong> (te ahorra carga manual y errores de escritura) o acercarte a una sucursal bancaria grande del correo (<strong>9:00–16:00</strong>).
+        </li>
+        <li>
+          <strong>Firma vs. hanko:</strong> muchos locales aceptan firma manuscrita sin problema, aunque llevar un sello simple de 100 yen shop con tu apellido en Katakana nunca sobra si te toca una sucursal tradicional.
+        </li>
+        <li>
+          <strong>Límites de los primeros 6 meses:</strong> durante tus primeros 6 meses en Japón suelen aplicarse restricciones para transferencias internacionales directas. Para traer tu plata inicial usá <strong>Wise</strong> o tus tarjetas, y reservá Yuucho para cobrar sueldos locales y pagar servicios (ver <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto y remesas con Wise →</a>).
+        </li>
+        <li>
+          <strong>Anotá tu Katakana exacto:</strong> guardá tal cual cómo quedó escrito tu nombre en Katakana en Yuucho; vas a necesitarlo idéntico para que no reboten los depósitos de tu empleador o de Uber Eats.
+        </li>
       </ul>
     </ContentSection>
 
-    <ContentSection id="burocracia-cotidiana">
-      <h2>7. Burocracia Cotidiana y Trámites Clave (NHK, Zairyu Card, Licencia, Basura, Re-entry y Tenshutsu)</h2>
+    <!-- 5. #pagos-retrasos -->
+    <ContentSection id="pagos-retrasos">
+      <h2>5. Cómo pagar boletas, demoras reales y qué hacer si te llegan avisos</h2>
       <p>
-        Más allá de la quincena inicial, la vida diaria en Japón tiene seis situaciones administrativas que tarde o temprano le tocan a todo extranjero:
+        En Japón casi todo lo fiscal y municipal llega por correo en sobres de papel con código de barras (<code>納付書</code> <em>Nōfusho</em>). Entender cómo se pagan y qué demoras son normales te ahorra sustos innecesarios.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-primary-dark !text-lg">1. Cobradores de NHK</h3>
-          <p class="!mb-0 text-sm">
-            El abono de la TV pública aplica solo si tenés televisor o receptor/sintonizador 1Seg. Si no contás con ninguno, estás legalmente exento: respondé <strong>&quot;Terebi arimasen&quot;</strong> (no tengo TV) y no firmes ninguna tablet ni entregues datos.
-          </p>
-        </div>
+      <h3>Cómo se pagan las boletas</h3>
+      <ul class="check-list">
+        <li>
+          <strong>Konbini (7-Eleven, Lawson, FamilyMart):</strong> llevás la boleta con código de barras y pagás <strong>en efectivo en la caja</strong> (casi ninguna boleta municipal, de NHI o de Nenkin acepta tarjeta extranjera en caja). <strong>Regla sagrada:</strong> guardá siempre el talón sellado que te devuelve el cajero — es tu comprobante legal de pago.
+        </li>
+        <li>
+          <strong>QR / Apps / Débito automático:</strong> algunos municipios permiten pagar escaneando el código desde PayPay u otras apps compatibles (revisá el dorso de la boleta). Apenas tengas Yuucho Bank, podés pasar las cuotas del NHI a débito automático (<code>口座振替</code>).
+        </li>
+      </ul>
 
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-primary-dark !text-lg">2. Licencia de Conducir</h3>
-          <p class="!mb-0 text-sm">
-            El registro internacional (IDP) sirve solo para estadías cortas y depende del convenio de tu país (Argentina no aplica al IDP de Ginebra 1949). Si querés manejar moto o auto como residente, traducí tu licencia vía <strong>JAF</strong> (~¥4,000) y rendí el canje <em>Gaimen Kirikae</em>.
-          </p>
-        </div>
+      <h3>Demoras reales y manejo de sobres (sin entrar en pánico)</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>La exención de pensión (Nenkin) tarda ~2 a 3 meses en aprobarse:</strong> mientras se evalúa, <strong>es normal que te sigan llegando boletas (<code>納付書</code>) o recordatorios por correo</strong>. Guardá el acuse o foto de tu solicitud y <strong>NO pagues los meses que pediste bajo exención total (<code>全額免除</code>)</strong>, porque lo pagado no se reembolsa. Además, la exención puede solicitarse de forma retroactiva hasta <strong>2 años y 1 mes</strong> siempre sobre meses impagos.
+        </li>
+        <li>
+          <strong>Boleta de seguro NHI sin descuento:</strong> si al mes siguiente te llega una boleta más alta de lo esperado (ej. ¥4.000–¥5.000+ por mes en vez de ~¥1.800–¥2.500 orientativos según municipio), suele ser porque faltó procesar tu <code>所得申告</code> de ¥0. Llevás la boleta al <em>kuyakusho</em>, hacés la declaración y te reemiten el talonario corregido.
+        </li>
+        <li>
+          <strong>¿Qué pasa si me pasé de los 14 días para registrar domicilio o se me venció una boleta?</strong> Andá igual cuanto antes a tu municipio. Demorar el registro sin causa justificada puede generar observación o multa administrativa, pero siempre se regulariza en ventanilla. Si una boleta venció, el lector del konbini suele rechazarla: pedí reemisión en el municipio (o pagala en ventanilla/banco autorizado). <strong>Nunca dejes acumular impagos (<code>未納</code>)</strong>, porque complican futuras renovaciones de visa.
+        </li>
+      </ul>
+    </ContentSection>
 
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-primary-dark !text-lg">3. Basura Pesada (Sodai Gomi)</h3>
-          <p class="!mb-0 text-sm">
-            No podés dejar un colchón, bici rota o escritorio en la vereda. Pedís turno en la web de <em>Sodai Gomi</em> de tu distrito, comprás el sticker de pago (¥400–¥2,000) en un Konbini y lo sacás pegado la mañana asignada. (O regalalo gratis en{' '}
-            <a href="/alojamiento-sharehouse-japon#jimoty-muebles-gratis" class="text-primary font-semibold underline hover:text-primary-dark">Jimoty</a>).
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-primary-dark !text-lg">4. Vacaciones (Re-entry Permit)</h3>
-          <p class="!mb-0 text-sm">
-            Si salís de Japón unos días de vacaciones (Corea, Tailandia, etc.) y pensás volver con tu visa vigente, completá en el aeropuerto el papel de embarque marcando la casilla <strong>Special Re-entry Permit (<em>Minashi Sainyukoku Kyoka</em>)</strong>. Si no la marcás, tu visa se cancela al salir.
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-primary-dark !text-lg">5. Mudanza Interna y Salida Definitiva (Tenshutsu Todoke)</h3>
-          <p class="!mb-0 text-sm">
-            Si te mudás a otro distrito dentro de Japón o te volvés definitivamente (o{' '}
-            <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">saltás a Alemania con otra Working Holiday</a>), tenés que tramitar el <strong>Tenshutsu Todoke</strong> en tu Kuyakusho actual antes de irte. En salida definitiva del país, este paso cierra tu NHI, evita que se genere un eventual{' '}
-            <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">impuesto municipal (Juminzei)</a> si seguías empadronado al 1 de enero siguiente y habilita el retiro de aportes de pensión.{' '}
-            <a href="/irse-de-japon" class="text-primary font-bold underline hover:text-primary-dark">Ver guía completa de salida definitiva de Japón →</a>
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-lg">6. Extravío o Robo de Zairyu Card</h3>
-          <p class="!mb-0 text-sm">
-            Hacé de inmediato la denuncia en la <strong>Koban</strong> más cercana y pedí el comprobante de extravío (<em>Ishitsu Todoke Juri Shomeisho</em>). Con ese papel, tu pasaporte y una foto carnet (3×4 cm), tramitá el <strong>duplicado presencial en la Oficina de Inmigración dentro de los 14 días</strong> (es gratuito).
-          </p>
-        </div>
-      </div>
+    <!-- 6. #tips-calle -->
+    <ContentSection id="tips-calle">
+      <h2>6. Tips de la calle (lo que solo sabés cuando ya hiciste la fila)</h2>
+      <ol class="space-y-3 my-5 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">1</span>
+          <span><strong>Llegá entre 8:30 y 8:45 AM:</strong> entre las 11:00 y las 15:00 las filas en el <em>kuyakusho</em> (especialmente en marzo–abril y septiembre–octubre) pueden duplicar tu tiempo de espera.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">2</span>
+          <span><strong>Llevá tu dirección y tu nombre en Katakana listos en Notas del celular:</strong> los formularios te los piden 5 veces seguidas y así evitás errores de transcripción en el banco.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">3</span>
+          <span><strong>Revisá el buzón todos los días y usá Google Lens:</strong> en Japón todo lo serio llega en papel. <strong>Nunca tires</strong> la notificación de pensión (<code>基礎年金番号通知書</code>), las cartas de aprobación de <code>免除</code> ni los talones sellados.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">4</span>
+          <span><strong>Sacale foto a todo antes de entregarlo:</strong> al formulario sellado de exención, al ticket de trámite y a ambos lados de tu Zairyu Card actualizada.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">5</span>
+          <span><strong>Preguntá por mostrador de idiomas o tablet traductora:</strong> muchos <em>kuyakusho</em> de Tokio y Osaka tienen intérprete por tablet o guías impresas en inglés/español si te trabás.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">6</span>
+          <span><strong>Ponete una alarma en el calendario para junio/julio:</strong> si pediste exención de Nenkin, revisá si la renovación automática (<code>継続審査</code>) quedó activa o si toca presentarla de nuevo para el ciclo siguiente.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">7</span>
+          <span><strong>No confundas un hotel o Airbnb temporal con residencia fija:</strong> los alojamientos turísticos no sirven para registrar domicilio; esperá a tener sharehouse o departamento confirmado (y si te mudás después, hacé <code>転出届</code> + <code>転入届</code> en 14 días).</span>
+        </li>
+      </ol>
 
       <div id="cambio-domicilio-post-mudanza" class="scroll-mt-24">
-        <CalloutBox type="trampa" icon="📦" title="¿Te mudaste dentro de Japón? No te olvides de actualizar tu dirección acá">
+        <CalloutBox type="trampa" icon="📦" title="¿Te mudaste después dentro de Japón? Actualizá tu dirección acá">
           <p>
-            Que hayas hecho el cambio de domicilio en el <strong>Kuyakusho</strong> no significa que el municipio le avise automáticamente a tu banco ni a tus apps. Si tu banco te manda una carta postal (renovación de tarjeta, clave o verificación) y rebota porque ya no vivís ahí, <strong>pueden congelarte o restringirte la cuenta</strong> hasta que regularices el domicilio:
+            El municipio no le avisa automáticamente a tu banco ni a tus apps cuando cambiás de dirección. Si una carta bancaria rebota, <strong>pueden congelarte la cuenta</strong>. Apenas tengas el nuevo domicilio atrás de la Zairyu Card, actualizalo en:
           </p>
-          <ul class="list-disc pl-5 space-y-1.5 my-2 text-left">
-            <li>
-              <strong>Yucho Bank (JP Post Bank):</strong> Actualizalo en minutos desde el celular con la app <strong>Yucho Tetsuzuki</strong> (o <strong>Yucho Direct</strong>) escaneando tu Zairyu Card con el nuevo domicilio ya impreso al dorso; o pasá por ventanilla con tu <strong>Zairyu Card actualizada</strong>, tu <strong>cash card / libreta</strong> y <strong>firma manuscrita</strong> (o hanko solo si abriste la cuenta con sello).
-            </li>
-            <li>
-              <strong>Bancos digitales (Sony Bank / Wise):</strong> Subí foto frente y dorso de la Zairyu Card actualizada directo desde la app (Wise a veces pide también un <em>Juminhyo</em> reciente).
-            </li>
-            <li>
-              <strong>Compañía de celular (Rakuten Mobile, Mobal, GTN, etc.):</strong> Cambiá la dirección en la app o portal de tu operadora para evitar bloqueos en facturas, envíos de SIM o validaciones de identidad.
-            </li>
-            <li>
-              <strong>Uber Eats (y apps de trabajo):</strong> Actualizá tu domicilio en la app o vía soporte para mantener tus datos alineados con la Zairyu Card ante controles y para el resumen anual de impuestos.
-            </li>
+          <ul class="list-disc pl-5 space-y-1 my-2 text-left">
+            <li><strong>Yuucho Bank:</strong> desde la app <code>ゆうちょ手続きアプリ</code> o en ventanilla con tu Zairyu Card actualizada.</li>
+            <li><strong>Bancos digitales / Wise / Sony Bank:</strong> subiendo foto frente y dorso de la Zairyu Card desde la app.</li>
+            <li><strong>Compañía de celular y apps de trabajo (Uber Eats, baitos):</strong> desde su portal o app para evitar bloqueos y errores fiscales.</li>
           </ul>
         </CalloutBox>
       </div>
     </ContentSection>
 
-    <section
-      id="primeros-yenes"
-      class="rounded-[24px] p-6 sm:p-10 mb-8 text-white shadow-[0_16px_42px_rgba(6,78,59,0.18)] border border-emerald-400/40"
-      style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
-    >
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-emerald-50 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
-          💴 Paso siguiente · Tu primera semana facturando
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3 text-white">
-          ¿Listo para generar tus primeros yenes?
-        </h2>
-        <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed mb-6">
-          Una vez que tenés tu Zairyu Card sellada, tu número 070/080/090 y tu cuenta de Yucho Bank, no hace falta esperar 45 días para cobrar el primer sueldo de un <em>baito</em>. Con nuestro <strong>acompañamiento 1 a 1 gratuito</strong> activás <strong>Uber Eats en Japón</strong> sin rebotes técnicos y cobrás todas las semanas, o podés revisar los mejores rubros pagos en nuestra guía laboral.
-        </p>
-
-        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
-          <a
-            href="/uber-eats-japon"
-            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#064E3B] font-extrabold px-6 py-3.5 rounded-xl shadow-md text-sm sm:text-base"
-          >
-            <span>Activar Uber Eats 1 a 1 Gratis →</span>
-          </a>
-          <a
-            href="/trabajo"
-            class="inline-flex items-center justify-center gap-2 bg-emerald-950/45 hover:bg-emerald-950/65 text-white border border-white/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
-          >
-            <span>Ver rubros y sueldos en Trabajo en Japón →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
+    <!-- 7. #faqs-tramites -->
     <FaqAccordion
-      title="Preguntas Frecuentes sobre los Primeros 14 Días en Japón"
-      subtitle="Respuestas prácticas sobre Visit Japan Web, Kuyakusho, Zairyu Card, líneas celulares y apertura de cuentas."
+      id="faqs-tramites"
+      title="7. Preguntas frecuentes reales (Primeros 14 días)"
+      subtitle="Respuestas directas sobre eSIM, hanko, seguro de viaje, boletas de pensión, escuelas de idioma, mudanzas y My Number."
       items={faqItems}
     />
 
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Japan Pension Service (nenkin.go.jp)"
+      officialSourceUrl="https://www.nenkin.go.jp/international/index.html"
+      extraNote="Nota editorial: los montos, formularios y criterios de 所得申告/軽減, los requisitos por sucursal bancaria y las políticas municipales pueden variar según cada municipio (区/市) y año fiscal. Confirmá siempre en la ventanilla de tu kuyakusho/shiyakusho y en las fuentes oficiales."
+    />
+
     <ContextualCta
-      topic="Primeros trámites en Japón y apertura de banco"
-      title="¿Te trabaste con el Kuyakusho, Rakuten Mobile o la apertura de Yucho Bank?"
-      description="Escribinos por WhatsApp desde Tokio: te orientamos con tus papeles iniciales, secuencia Día 1–14 o te ayudamos gratis 1 a 1 a dejar lista tu cuenta de Uber Eats."
+      topic="Primeros trámites en Japón (Día 0 a 14)"
+      title="¿Te trabaste con el Kuyakusho, el chip 070/080/090 o la apertura de Yuucho Bank?"
+      description="Escribinos por WhatsApp desde Tokio: te orientamos con el orden exacto de tus primeros 14 días o te ayudamos 1 a 1 gratis a activar Uber Eats una vez que tengas tus papeles."
       whatsappLabel="Resolver mis trámites por WhatsApp"
     />
 
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
-      note="Checklist validada en carne propia por Agus · Equipo TeAyudoJapón en el Kuyakusho de Adachi-ku y sucursales de Yucho Bank en Tokio."
+      note="Guía validada en carne propia por Agus · Equipo TeAyudoJapón en Kuyakusho y sucursales de Yuucho Bank en Tokio."
     />
   </main>
 </BaseLayout>

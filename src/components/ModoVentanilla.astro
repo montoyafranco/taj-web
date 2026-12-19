@@ -13,69 +13,59 @@ interface VentanillaCard {
 
 const cards: VentanillaCard[] = [
   {
-    id: 'jumin-toroku',
-    tag: 'Kuyakusho · Ventanilla 1',
-    title: 'Registro de domicilio (住民登録 / Jūmin tōroku)',
-    japaneseMain: '住民登録（転入届）をお願いします。',
-    romaji: 'Jūmin tōroku (Tennyū todoke) o onegaishimasu.',
-    japaneseExtra: 'マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
+    id: 'tennyu-todoke',
+    tag: 'Ventanilla A · Domicilio',
+    title: 'Registro de domicilio (転入届)',
+    japaneseMain: '転入届（住民登録）をお願いします。',
+    romaji: 'Tennyū-todoke o onegai shimasu.',
     spanishMeaning:
-      '“Quiero registrar mi domicilio (Tennyu Todoke). Por favor, deme 2 Juminhyo con My Number impreso y 1 sin My Number.”',
-    copyText:
-      '住民登録（転入届）をお願いします。マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
+      '“Quiero registrar mi domicilio entrante (Tennyū-todoke) dentro de los 14 días legales.”',
+    copyText: '転入届（住民登録）をお願いします。',
   },
   {
-    id: 'nhi',
-    tag: 'Kuyakusho · Ventanilla Salud',
-    title: 'Inscripción al Seguro Nacional de Salud (国民健康保険)',
-    japaneseMain: '国民健康保険に加入したいです。',
-    romaji: 'Kokumin Kenkō Hoken ni kanyū shitai desu.',
-    japaneseExtra: '去年は日本に住んでいなかったので、日本での収入はありません。',
+    id: 'juminhyo',
+    tag: 'Ventanilla A · Certificado',
+    title: 'Pedir Jūminhyō (住民票)',
+    japaneseMain: '住民票を1通お願いします。',
+    romaji: 'Jūminhyō o ittsū onegai shimasu.',
     spanishMeaning:
-      '“Quiero inscribirme en el Seguro Nacional de Salud (NHI). El año pasado no vivía en Japón, así que no tuve ingresos en Japón.”',
-    copyText:
-      '国民健康保険に加入したいです。去年は日本に住んでいなかったので、日本での収入はありません。',
+      '“Por favor, deme 1 copia del certificado de residencia (Jūminhyō, ~¥300). Si te lo pide Wise o un trabajo, podés pedir otra copia con My Number visible.”',
+    copyText: '住民票を1通お願いします。',
+  },
+  {
+    id: 'nhi-kanyu',
+    tag: 'Ventanilla B · Alta NHI',
+    title: 'Inscripción al Seguro Nacional de Salud (国民健康保険)',
+    japaneseMain: '国民健康保険の加入届（資格取得届）をお願いします。',
+    romaji: 'Kokumin Kenkō Hoken no kanyū-todoke o onegai shimasu.',
+    spanishMeaning:
+      '“Quiero tramitar el alta en el Seguro Nacional de Salud (NHI). Decí siempre kanyū-todoke (加入届), nunca kakunyū.”',
+    copyText: '国民健康保険の加入届（資格取得届）をお願いします。',
+  },
+  {
+    id: 'nhi-keigen',
+    tag: 'Ventanilla B · Reducción NHI 70%',
+    title: 'Declaración ¥0 para reducción 7割軽減 (所得申告)',
+    japaneseMain: '前年の所得がありませんので、所得申告（軽減の申請）をしたいです。',
+    romaji: 'Zen-nen no shotoku ga arimasen node, shotoku shinkoku (keigen no shinsei) o shitai desu.',
+    spanishMeaning:
+      '“No tuve ingresos en Japón el año pasado, así que quiero hacer la declaración de ingresos (¥0) para solicitar la reducción del seguro NHI.”',
+    copyText: '前年の所得がありませんので、所得申告（軽減の申請）をしたいです。',
   },
   {
     id: 'nenkin-menjo',
-    tag: 'Kuyakusho · Ventanilla Pensión',
-    title: 'Exención de pensión por bajos ingresos (国民年金免除申請)',
-    japaneseMain: '国民年金の免除申請をお願いします。',
-    romaji: 'Kokumin Nenkin no Menjo shinsei o onegaishimasu.',
-    japaneseExtra: '来日したばかりで、昨年の日本での所得がありません。',
+    tag: 'Ventanilla C · Pensión Nacional',
+    title: 'Exención total o aplazamiento de Nenkin (全額免除 / 納付猶予)',
+    japaneseMain: '国民年金保険料免除・納付猶予申請書で、全額免除（または納付猶予）を申請したいです。',
+    romaji: 'Kokumin Nenkin hokenryō menjo・nōfu yūyo shinseisho de, zengaku menjo (mata wa nōfu yūyo) o shinsei shitai desu.',
     spanishMeaning:
-      '“Solicito la exención de la Pensión Nacional (Menjo). Acabo de llegar y no tuve ingresos en Japón el año pasado.”',
-    copyText:
-      '国民年金の免除申請をお願いします。来日したばかりで、昨年の日本での所得がありません。',
-  },
-  {
-    id: 'yucho-bank',
-    tag: 'Sucursal Yucho Bank (JP Post)',
-    title: 'Apertura de cuenta bancaria en Yucho Bank (新規口座開設)',
-    japaneseMain: '新規口座開設をお願いします。',
-    romaji: 'Shinki kōza kaisetsu o onegaishimasu.',
-    japaneseExtra: 'ワーキングホリデーで、アルバイトや配達の給料受取用です。',
-    spanishMeaning:
-      '“Quiero abrir una cuenta bancaria nueva. Tengo Working Holiday y es para recibir pagos de baito o delivery.”',
-    copyText:
-      '新規口座開設をお願いします。ワーキングホリデーで、アルバイトや配達の給料受取用です。',
-  },
-  {
-    id: 'nhk',
-    tag: 'Puerta de tu casa · Cobrador NHK',
-    title: 'Respuesta ante cobradores de NHK (テレビはありません)',
-    japaneseMain: 'テレビはありません。契約しません。',
-    romaji: 'Terebi wa arimasen. Keiyaku shimasen.',
-    japaneseExtra: 'ワンセグ付きの機器もありません。失礼します。',
-    spanishMeaning:
-      '“No tengo televisor. No voy a firmar contrato. Tampoco tengo dispositivos con sintonizador 1Seg. Con permiso.”',
-    copyText: 'テレビはありません。契約しません。',
-    variant: 'alert',
+      '“Con el formulario de exención/aplazamiento de la Pensión Nacional, quiero solicitar exención total (全額免除) o aplazamiento (納付猶予).”',
+    copyText: '国民年金保険料免除・納付猶予申請書で、全額免除（または納付猶予）を申請したいです。',
   },
 ];
 ---
 
-<div id="modo-ventanilla-cards" class="space-y-4 mt-5">
+<div id="modo-ventanilla-cards" data-toc-ignore class="space-y-4 mt-5">
   {cards.map((card) => (
     <article
       class:list={[

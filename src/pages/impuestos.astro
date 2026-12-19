@@ -31,7 +31,7 @@ const faqItems = [
   {
     question: '¿Qué pasa si no pido la exención de pensión (Menjo) y simplemente no pago las boletas?',
     answer:
-      'Es un error grave. Si dejás acumular boletas impagas de Kokumin Nenkin (~¥17,000/mes) sin tramitar la exención legal (Menjo), figurás como moroso en el sistema. Eso puede derivar en intimaciones, embargo de cuentas bancarias japonesas y complicaciones serias si en el futuro querés renovar visa o pedir residencia permanente.',
+      'Es un error grave. Si dejás acumular boletas impagas de Kokumin Nenkin (¥17.920/mes en FY2026) sin tramitar la exención legal (全額免除 / 納付猶予), figurás como moroso (未納) en el sistema. Eso puede derivar en intimaciones, embargo de cuentas bancarias japonesas y complicaciones serias si en el futuro querés renovar visa o pedir residencia permanente.',
   },
   {
     question: '¿Puedo recuperar lo que aporté a la pensión cuando me voy de Japón?',
@@ -76,7 +76,7 @@ const faqItems = [
       title="Ficha Fiscal Rápida en Japón (2027)"
       badge="TL;DR • Mapa Impositivo"
       costoOficial="Renta: 20.42% (No Residente) / 5%–45% (Residente) · Juminzei: ¥0 Año 1 → ~10% Año 2"
-      fondosDemostrables="Ahorrá 10% mensual para Juminzei Año 2 · Pensión: ~¥17,000/mes (¥0 con Menjo)"
+      fondosDemostrables="Ahorrá 10% mensual para Juminzei Año 2 · Pensión FY2026: ¥17.920/mes (¥0 con 全額免除)"
       tiempoTramite="Kakutei Shinkoku: 16 Feb – 15 Mar · Menjo: en el día en Kuyakusho"
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="National Tax Agency (NTA) & Nenkin"
@@ -139,7 +139,7 @@ const faqItems = [
           <text x="46" y="258" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Pensión Nacional (Kokumin Nenkin)</text>
           <rect x="46" y="266" width="380" height="16" rx="8" fill="#E2E8F0" />
           <rect x="46" y="266" width="120" height="16" rx="8" fill="#059669" />
-          <text x="176" y="278" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">¥0 con Menjo (o ~¥17,000)</text>
+          <text x="176" y="278" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">¥0 con 全額免除 (o ¥17.920)</text>
 
           <!-- Panel Derecho: Año 2 -->
           <rect x="496" y="20" width="440" height="290" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
@@ -422,36 +422,36 @@ const faqItems = [
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection>
-      <h2>4. Pensión Nacional (Kokumin Nenkin), Exención (Menjo) y Reembolso</h2>
+    <ContentSection id="nenkin-exencion">
+      <h2>4. Pensión Nacional (Kokumin Nenkin), Exención (全額免除) y Reembolso</h2>
       <p>
-        Todo residente en Japón de 20 a 59 años (incluido Working Holiday) queda inscripto en el sistema público de pensiones: <strong>Kokumin Nenkin</strong> (si sos autónomo, estudiante o part-time sin seguro empresarial) o <strong>Kosei Nenkin</strong> (si trabajás full-time en empresa que aporta 50/50).
+        Todo residente en Japón de 20 a 59 años (Working Holiday y estudiantes) queda inscripto en el sistema público de pensiones: <strong>Kokumin Nenkin (<code>国民年金</code>)</strong> si no aporta a <strong>Kosei Nenkin (<code>厚生年金</code> / <em>Shakai Hoken</em>)</strong> en una empresa. El valor oficial vigente para <strong>FY2026 / 令和8年度 es ¥17.920/mes</strong> (~¥215.040/año).
       </p>
 
-      <h3>Cómo evitar deuda de ~¥17,000/mes con el Menjo</h3>
+      <h3>Cómo evitar deuda de ¥17.920/mes (FY2026): opciones de exención y ciclo anual</h3>
       <p>
-        Apenas registrás tu dirección en el <em>Kuyakusho</em>, te van a llegar boletas mensuales de pensión de alrededor de <strong>¥16,980 – ¥17,510 al mes</strong> (según año fiscal). Si recién llegaste y no tuviste ingresos en Japón el año previo, o ganás poco, <strong>no las dejes sin pagar</strong>:
+        Si recién llegaste y no tuviste ingresos en Japón el año calendario previo, <strong>no dejes las boletas sin pagar ni pagues los meses que pediste bajo exención total</strong>. En la ventanilla de Nenkin de tu municipio (mirá cómo hacer todo en una sola mañana en{' '}
+        <a href="/primeros-tramites-japon#combo-kuyakusho" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites → Combo del Kuyakusho</a>) podés solicitar:
       </p>
-      <ol class="space-y-3 my-4 list-none pl-0">
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">1</span>
-          <div>
-            Andá a la ventanilla de <strong>Nenkin</strong> de tu municipalidad con tu Zairyu Card, pasaporte y las boletas (o el sobre azul de aviso).
-          </div>
+      <ul class="bullet-list">
+        <li>
+          <strong>Exención total (<code>全額免除</code>, ¥0) o parciales FY2026:</strong> <strong>3/4 (¥4.480/mes)</strong>, <strong>1/2 (¥8.960/mes)</strong> o <strong>1/4 (¥13.440/mes)</strong>. <em>Cuidado:</em> si pedís una exención parcial y no abonás la parte restante, queda registrada como impago (<code>未納</code>).
         </li>
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">2</span>
-          <div>
-            Pedí el formulario de <strong>Exención por Bajos Ingresos (<em>Kokumin Nenkin Hokenryo Menjo Shinseisho</em>)</strong>.
-          </div>
+        <li>
+          <strong>Aplazamiento (<code>納付猶予</code>, menores de 50 años, no estudiantes):</strong> evalúa únicamente tus ingresos (y los de tu cónyuge si aplica), sin contar al jefe de hogar.
         </li>
-        <li class="flex items-start gap-3">
-          <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">3</span>
-          <div>
-            Al haber ganado ¥0 en Japón el año anterior, te aprueban la <strong>Exención Total (<em>Zengaku Menjo</em>)</strong>. No pagás nada y quedás 100% al día ante inmigración. (Recordá renovarlo en julio si seguís en Japón).
-          </div>
+        <li>
+          <strong>Exención especial para estudiantes (<code>学生納付特例</code>):</strong> solo aplica a universidades e instituciones del listado oficial del <em>Japan Pension Service</em>. <strong>Muchas escuelas de idioma japonés NO están incluidas</strong>, por lo que corresponde pedir <code>全額免除</code> o <code>納付猶予</code> común.
         </li>
-      </ol>
+        <li>
+          <strong>Ciclo anual y retroactividad:</strong> <code>免除</code> / <code>納付猶予</code> corre de <strong>julio a junio</strong> (si llegás en enero, en julio toca renovar o marcar <code>継続審査</code> — válido solo para total y aplazamiento); <code>学生納付特例</code> corre de <strong>abril a marzo</strong>. Además, podés solicitar la exención retroactiva hasta <strong>2 años y 1 mes</strong> sobre meses impagos. Mientras esperás aprobación (tarda ~2–3 meses), revisá{' '}
+          <a href="/primeros-tramites-japon#pagos-retrasos" class="text-primary font-semibold underline hover:text-primary-dark">qué hacer si siguen llegando boletas</a>.
+        </li>
+      </ul>
+      <p>
+        Y no olvides hacer el trámite paralelo del seguro médico (donde no hay exención total sino reducción <code>7割軽減</code>):{' '}
+        <a href="/salud#nhi-reduccion" class="text-primary font-semibold underline hover:text-primary-dark">ver Salud y NHI →</a>.
+      </p>
 
       <h3>Reembolso al irte de Japón: Lump-sum Withdrawal (Dattai Ichijikin)</h3>
       <p>
@@ -522,7 +522,7 @@ const faqItems = [
       <CalloutBox type="hack" title="Verificá tu simulador antes de donar">
         <p>
           <strong>No te pases del tope:</strong> Tanto Satoful como Rakuten tienen calculadoras gratuitas donde cargás tu sueldo bruto anual y estado civil. Donar por encima de tu límite sí sale de tu bolsillo. Y recordá: solo conviene cuando ya sos <strong>residente fiscal</strong> y vas a tener Juminzei en Japón al año siguiente. Si recién aterrizás, revisá primero la exención de pensión en{' '}
-          <a href="/primeros-tramites-japon" class="font-bold underline hover:text-primary">Primeros Trámites (14 días)</a> y recordá que siendo residente tampoco aplicás al{' '}
+          <a href="/primeros-tramites-japon#combo-kuyakusho" class="font-bold underline hover:text-primary">Primeros Trámites (Kuyakusho: NHI + Nenkin)</a> y recordá que siendo residente tampoco aplicás al{' '}
           <a href="/tax-free-compras-japon" class="font-bold underline hover:text-primary">Tax-Free turístico</a>.
         </p>
       </CalloutBox>

@@ -44,7 +44,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     id: 3,
     label: 'Llegada y Primeros Trámites',
     shortLabel: 'Llegada y Trámites',
-    description: 'Visit Japan Web, registro en Kuyakusho (14 días), NHI, pensión, Yucho Bank, transporte y salud.',
+    description: 'Orden Día 0–14: Zairyu → Teléfono → Kuyakusho (domicilio, NHI con 7割軽減 y Nenkin ¥0) → Banco, transporte y salud.',
   },
   {
     id: 4,
@@ -166,13 +166,14 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
   // Etapa 3: Llegada y Primeros Trámites
   {
     slug: '/primeros-tramites-japon',
-    title: 'Primeros Trámites al Llegar (14 días)',
+    title: 'Primeros Trámites en Japón (Día 0 a 14)',
     shortTitle: 'Primeros Trámites',
     stageId: 3,
-    readTime: '10 min',
-    summary: 'Visit Japan Web, registro obligatorio en Kuyakusho, NHI, pensión y cuenta Yucho Bank.',
+    readTime: '12 min',
+    summary: 'Orden Día 1–14: Zairyu → Teléfono → Kuyakusho (NHI 7割軽減 + Nenkin ¥0) → Banco, cómo pagar y FAQs.',
     icon: '📋',
-    badge: 'Primeros 14 Días',
+    badge: 'Prioridad #1 · Día 0–14',
+    featured: true,
   },
   {
     slug: '/transporte',
