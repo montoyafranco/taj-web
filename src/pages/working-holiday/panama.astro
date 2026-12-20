@@ -12,6 +12,9 @@ import ContextualCta from '../../components/ContextualCta.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
 import SourceBadge from '../../components/SourceBadge.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+import { COUNTRY_MAP } from '../../data/countries';
+
+const pa = COUNTRY_MAP.PA;
 
 const faqItems = [
   {
@@ -20,9 +23,14 @@ const faqItems = [
       'El convenio bilateral Panamá–Japón entró oficialmente en vigor el 1 de noviembre de 2026 con un cupo de 100 visas anuales, por lo que 2027 es su primer año calendario completo. La asignación en la Embajada de Japón en Ciudad de Panamá se realiza por orden de llegada cumpliendo íntegramente los requisitos documentales.',
   },
   {
+    question: '¿Cuánto cuesta la visa Working Holiday para Panamá y hace falta cita previa?',
+    answer:
+      'Según el FAQ oficial de la Embajada de Japón en Panamá (diciembre de 2026), la visa es gratuita (B/. 0). Se presenta presencialmente SIN cita previa en ventanilla, de lunes a viernes de 8:30 a 12:00 (excepto feriados), por orden de llegada hasta agotar los 100 cupos anuales, y demora aproximadamente 5 días hábiles.',
+  },
+  {
     question: '¿Cuántos fondos debo demostrar si aplico con pasaporte panameño?',
     answer:
-      'Debés acreditar al menos B/. 4.200 si no tenés pasaje comprado, o B/. 2.200 con pasaje de ida y vuelta emitido (cubriendo manutención inicial a partir de B/. 2.000), mediante extractos bancarios de los últimos 3 meses a tu nombre.',
+      'Debés acreditar al menos B/. 4.200 si no tenés pasaje comprado, o B/. 2.200 con pasaje de ida y vuelta emitido (cubriendo manutención inicial a partir de B/. 2.000), mediante extractos bancarios de los últimos 3 meses a tu nombre como titular o cotitular (NO se admite cuenta de padres ni tarjetas de crédito).',
   },
   {
     question: '¿Las fechas del Plan de Viaje de Panamá tienen que coincidir con los pasajes?',
@@ -84,15 +92,15 @@ const faqItems = [
         { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
         { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
         { icon: '🎟️', label: 'Cupos anuales', value: '100 visas/año por orden de llegada en Ciudad de Panamá' },
-        { icon: '💴', label: 'Costo de visa', value: 'Pendiente de confirmación en ventanilla (ver web oficial)' },
-        { icon: '🏦', label: 'Solvencia requerida', value: 'B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta (manutención desde B/. 2.000)' },
-        { icon: '🏥', label: 'Seguro obligatorio', value: 'Declaración NHI firmada a mano o póliza médica internacional' },
+        { icon: '💴', label: 'Costo de visa', value: 'Gratuita (B/. 0 · FAQ oficial dic. 2026)' },
+        { icon: '🏦', label: 'Solvencia requerida', value: 'B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta (cuenta propia)' },
+        { icon: '🏥', label: 'Seguro obligatorio', value: 'Declaración NHI firmada o póliza (no exige compra previa)' },
         { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige nacionalidad y residencia vigente en Panamá' },
-        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada de Japón en Ciudad de Panamá (verificado dic. 2026)' },
+        { icon: '🏛️', label: 'Embajada oficial', value: pa.embassyName },
       ]}
-      ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Embajada de Japón en Panamá"
-      fuenteOficialUrl="https://www.panama.emb-japan.go.jp/"
+      ultimaVerificacion="20 diciembre 2026"
+      fuenteOficial="Embajada de Japón en Panamá · Working Holiday"
+      fuenteOficialUrl={pa.officialUrl}
     >
       <p>
         <strong>Regla clave en Ciudad de Panamá:</strong> El programa cuenta con <strong>100 cupos anuales</strong> asignados <strong>por orden de llegada</strong> y exige coincidencia exacta entre las fechas de tus pasajes/reservas y tu Plan de Viaje. Compará otros convenios en nuestra{' '}
@@ -112,18 +120,21 @@ const faqItems = [
       <h2>1. Cómo Funciona el Convenio Panamá–Japón (Vigente desde Noviembre 2026 · Ciclo 2027)</h2>
       <SourceBadge
         type="official"
-        sourceName="Embajada de Japón en Panamá & MOFA"
-        sourceUrl="https://www.panama.emb-japan.go.jp/"
+        sourceName="Embajada de Japón en Panamá · Working Holiday"
+        sourceUrl={pa.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
-        El convenio bilateral Working Holiday Panamá–Japón está oficialmente vigente desde el <strong>1 de noviembre de 2026</strong>, con <strong>100 cupos anuales</strong> asignados por orden de llegada en Ciudad de Panamá para ciudadanos panameños de <strong>18 a 30 años inclusive</strong> residentes en el país. Permite viajar por 1 año con trabajo ocasional complementario.
+        El convenio bilateral Working Holiday Panamá–Japón está oficialmente vigente desde el <strong>1 de noviembre de 2026</strong>, con <strong>100 cupos anuales gratuitos (B/. 0)</strong> asignados por orden de llegada en Ciudad de Panamá para ciudadanos panameños de <strong>18 a 30 años inclusive</strong> residentes en el país. Permite viajar por 1 año con trabajo ocasional complementario.
       </p>
       <ul class="check-list">
-        <li><strong>Estado actual rumbo a 2027:</strong> 2027 marca el primer año calendario completo del convenio. El cupo remanente disponible y el arancel consular exacto al momento de presentar tu carpeta están sujetos a actualización en ventanilla: verificá siempre la sección <em>Visa Working Holiday</em> en{' '}
-          <a href="https://www.panama.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline hover:text-primary-dark">panama.emb-japan.go.jp ↗</a>.</li>
-        <li><strong>Edad y primera vez:</strong> Tener entre 18 y 30 años al presentar la carpeta (hasta el día previo a cumplir 31), residir en Panamá, no viajar con dependientes y no haber obtenido antes esta visa.</li>
-        <li><strong>Ventana de ingreso y entrada única:</strong> Una vez estampada la visa, disponés de 90 días (3 meses) para aterrizar en Japón. El año de estadía corre desde tu ingreso por migraciones.</li>
-        <li><strong>Trabajo ocasional permitido:</strong> Podés realizar trabajos temporales para apoyar tus gastos de viaje (siempre como complemento y prohibido en entretenimiento adulto o apuestas).</li>
+        <li><strong>Ventanilla sin cita y demora:</strong> Presentación presencial <strong>sin cita previa</strong>, lunes a viernes de <strong>8:30 a 12:00</strong> (excepto feriados). Si la carpeta está completa, la tramitación demora aprox. <strong>5 días hábiles</strong>. Verificá avisos actualizados en la{' '}
+          <a href={pa.officialUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="Embajada de Japón en Panamá" class="text-primary font-semibold underline hover:text-primary-dark">página oficial de Working Holiday en Panamá ↗</a>{' '}
+          y sus{' '}
+          <a href={pa.officialFaqUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="FAQ Working Holiday Panamá" class="text-primary font-semibold underline hover:text-primary-dark">Preguntas Frecuentes oficiales ↗</a>.</li>
+        <li><strong>Edad y primera vez:</strong> Tener entre 18 y 30 años inclusive al presentar la carpeta (podés viajar y cursar el año teniendo 31), residir en Panamá, no viajar con dependientes y no haber obtenido antes esta visa.</li>
+        <li><strong>Ventana de ingreso, seguro y entrada única:</strong> Disponés de 90 días (3 meses) tras la emisión para aterrizar en Japón. NO exige contratar seguro privado antes de viajar (podés presentar declaración jurada firmada de afiliarte al NHI al llegar, y al residir &gt; 3 meses rige el NHI obligatorio). Al regresar a Panamá, debés enviar el cuestionario de retroalimentación de la Embajada.</li>
+        <li><strong>Trabajo ocasional permitido:</strong> Podés realizar trabajos temporales para apoyar tus gastos de viaje (prohibido en entretenimiento adulto o apuestas).</li>
       </ul>
     </ContentSection>
 
@@ -291,8 +302,8 @@ const faqItems = [
 
     <LegalDisclaimer
       category="migratoria"
-      officialSourceName="Embajada de Japón en Panamá"
-      officialSourceUrl="https://www.panama.emb-japan.go.jp/"
+      officialSourceName="Embajada de Japón en Panamá · Working Holiday"
+      officialSourceUrl={pa.officialUrl}
     />
   </main>
 </BaseLayout>

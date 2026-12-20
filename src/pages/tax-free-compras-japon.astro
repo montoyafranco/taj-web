@@ -16,66 +16,71 @@ const faqItems = [
   {
     question: '¿Cómo funciona el nuevo Tax-Free en Japón desde el 1 de noviembre de 2026?',
     answer:
-      'Desde la reforma de noviembre de 2026 ya no te descuentan el 10 % en la caja del negocio. Pagás el precio completo con impuesto al consumo incluido, presentás tu pasaporte para que registren la compra y recibís el reembolso del 10 % recién al salir de Japón, tras validar tu pasaporte en el quiosco de aduana del aeropuerto antes de despachar las valijas.',
+      'Desde el 1 de noviembre de 2026 se eliminó el descuento inmediato en caja. Pagás el precio con impuesto incluido, presentás tu pasaporte para registrar la compra y recibís la devolución del importe equivalente al impuesto al consumo tras validar la exportación en Aduana antes de salir de Japón (en un plazo de 90 días). El medio y el tiempo de acreditación dependen de cada tienda o su operador de reembolso.',
+  },
+  {
+    question: '¿Cuánto me devuelven exactamente: es el 10 % del total del ticket?',
+    answer:
+      'No es el 10 % del total pagado, sino la devolución del importe equivalente al impuesto al consumo. Ejemplo exacto: un producto de ¥1.000 netos + 10 % de impuesto (¥100) cuesta ¥1.100 en caja; te devuelven ¥100, lo que equivale al 9,09 % del total pagado (100 ÷ 1.100). En bienes con tasa reducida del 8 % (alimentos/bebidas), equivale al 7,41 % del total pagado.',
   },
   {
     question: '¿Si voy con Working Holiday o visa de estudiante por un año puedo comprar Tax-Free?',
     answer:
-      'No. El beneficio Tax-Free aplica únicamente a visitantes temporales (estadía menor a 6 meses, como turistas). Si entrás con Zairyu Card por Working Holiday o visa de estudiante de más de 6 meses sos residente y pagás el 10 % de IVA japonés en todas tus compras.',
+      'No. Esta guía aplica únicamente a turistas y visitantes de corta estancia (Temporary Visitor menor a 6 meses). Si entrás con Zairyu Card por Working Holiday o visa de estudiante sos residente y pagás el impuesto al consumo en todas tus compras.',
   },
   {
     question: '¿Desaparecieron las bolsas plásticas selladas y el tope de ¥500.000 para consumibles?',
     answer:
-      'Sí. La reforma elimina el empaquetado obligatorio en bolsas selladas y unifica consumibles (cosméticos, snacks, medicamentos) con bienes generales (electrónica, ropa). Mantenés el mínimo de ¥5.000 antes de impuestos por tienda y día, y debés sacar los productos sin abrir fuera de Japón dentro de los 90 días.',
+      'Sí. La reforma elimina el empaquetado obligatorio en bolsas selladas y unifica consumibles con bienes generales. Mantenés el mínimo de ¥5.000 antes de impuestos por tienda y día, y debés exportar los productos sin usar ni consumir dentro de los 90 días.',
   },
   {
-    question: '¿Qué pasa si despacho la valija con compras Tax-Free antes de pasar por aduana?',
+    question: '¿Qué pasa si sale Resultado Rojo en Aduana o ya despaché la valija?',
     answer:
-      'Es un error que puede hacerte perder todo el reembolso. Tenés que escanear tu pasaporte (o el QR vinculado en Visit Japan Web) en los lectores de aduana ANTES de entregar tu equipaje en el mostrador de la aerolínea. Si sale luz verde, despachás normal; si sale luz roja, un inspector revisará físicamente todos los ítems de tus recibos.',
+      'Si el quiosco o Visit Japan Web arroja resultado rojo, se exige inspección física obligatoria de los productos en el mostrador aduanero. Por eso debés completar la validación ANTES del check-in / despacho de equipaje si tus compras van en valija despachada. Visit Japan Web solo funciona en los 7 aeropuertos habilitados conectándote al Wi-Fi dedicado de Aduana antes del control de seguridad.',
   },
   {
     question: '¿Dónde conviene comprar barato en Tokio si soy residente y no tengo Tax-Free?',
     answer:
-      'Si vivís en Japón con Working Holiday o estudio, ahorrás mucho más comprando en cadenas locales de descuento y segunda mano: Don Quijote (marcas propias y promos nocturnas), Matsumoto Kiyoshi o Sundrug para farmacia/cosmética, Bic Camera o Yodobashi con tarjeta de puntos (10 % en puntos) y Second Street o Book Off Super Bazaar para ropa, muebles y electrónica.',
+      'Si vivís en Japón con Working Holiday o estudio, ahorrás en cadenas locales de descuento y segunda mano: Don Quijote, Matsumoto Kiyoshi o Sundrug, Bic Camera / Yodobashi con tarjeta de puntos (sin Tax-Free) y Second Street o Book Off Super Bazaar.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Nuevo Tax-Free en Japón 2027: Reembolso | TeAyudoJapón"
-  description="Reforma Tax-Free Japón vigente desde nov. 2026: reembolso del 10% en aeropuerto antes de despachar, por qué Working Holiday no aplica y tiendas baratas."
-  keywords="tax free japon 2027, reforma tax free japon noviembre 2026, reembolso aeropuerto japon, tax free working holiday japon, don quijote bic camera second street japon"
+  title="Tax-Free Japón 2027 (Solo Turistas): Aduana | TeAyudoJapón"
+  description="Guía para turistas (NO residentes WH ni estudiantes): devolución del impuesto al consumo desde nov. 2026 (9,09 % efectivo), aduana y Visit Japan Web."
+  keywords="tax free japon 2027, reforma tax free japon noviembre 2026, devolucion impuesto consumo japon 9.09, aduana japon tax refund, visit japan web tax free, tax free working holiday japon"
   canonicalPath="/tax-free-compras-japon"
   isGuide={true}
-  articleTitle="Nuevo Tax-Free en Japón (2026–2027): Reembolso en Aeropuerto y Dónde Comprar Barato"
+  articleTitle="Nuevo Tax-Free en Japón (Solo Turistas · 2026–2027): Aduana y Devolución Real"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-20"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Tax-Free y Compras en Japón', url: 'https://teayudojapon.com/tax-free-compras-japon' },
   ]}
 >
   <GuideHeader
-    badge="🛍️ Reforma Vigente Nov 2026 • Compras Inteligentes"
-    title="Nuevo Tax-Free en Japón (2026–2027): Reembolso y Dónde Comprar Barato"
+    badge="🛍️ Solo Turistas • Reforma Vigente 1 Nov 2026"
+    title="Tax-Free en Japón (Turistas): Devolución del Impuesto al Consumo"
     highlight="Tax-Free en Japón"
     variant="etapa2"
-    subtitle="Cómo cambió el Tax-Free en Japón desde noviembre de 2026, cómo hacer el trámite obligatorio en el aeropuerto antes de despachar tu equipaje, quiénes quedan afuera del beneficio y en qué cadenas comprar al mejor precio."
+    subtitle="Guía exclusiva para turistas y visitantes de corta estancia (NO Working Holiday ni Visa de Estudiante): cómo funciona el nuevo sistema desde el 1 de noviembre de 2026, el cálculo real (9,09 % del total pagado) y el control de Aduana."
   />
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Rápida: Tax-Free Japón (2026–2027)"
+      title="Ficha Rápida: Tax-Free Japón (Solo Turistas · Nov 2026+)"
       badge="TL;DR • Reforma 1 Nov 2026"
-      costoOficial="Pagás precio con 10 % IVA en caja · Reembolso del 10 % al salir de Japón"
-      fondosDemostrables="Compra mínima: ¥5.000 antes de impuestos (misma tienda y día) · Plazo: 90 días"
-      tiempoTramite="Validación en aeropuerto ANTES de despachar valijas (Narita, Haneda, Kansai)"
-      ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Japan Tourism Agency (JTA) & National Tax Agency"
-      fuenteOficialUrl="https://www.mlit.go.jp/kankocho/tax-free/index_en.html"
+      costoOficial="Devolución del importe equivalente al impuesto al consumo (ej. ¥100 sobre ¥1.100 = 9,09 %)"
+      fondosDemostrables="Compra mínima: ¥5.000 sin impuesto (misma tienda y día) · Plazo: 90 días · NO residentes"
+      tiempoTramite="Validación en Aduana ANTES de despachar valijas (7 aeropuertos con VJW)"
+      ultimaVerificacion="20 diciembre 2026"
+      fuenteOficial="Japan Customs · Tax Exemption (Refund) Program"
+      fuenteOficialUrl="https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
     >
       <p>
-        <strong>Cambio clave desde el 1 de noviembre de 2026:</strong> Se terminó el descuento instantáneo en tienda y las bolsas plásticas selladas. Ahora pagás el total en caja y cobrás la devolución al salir del país —y ojo, si vivís en Japón con Working Holiday o estudiante, <strong>no calificás para Tax-Free</strong>.
+        <strong>Alcance clave:</strong> Esta guía aplica a <strong>turistas y visitantes de corta estancia</strong>, NO a residentes con Working Holiday o Visa de Estudiante. Desde el <strong>1 de noviembre de 2026</strong> pagás el total en caja y recibís la devolución del importe equivalente al impuesto al consumo tras pasar por Aduana al salir.
       </p>
     </QuickSummaryCard>
 
@@ -89,42 +94,49 @@ const faqItems = [
 
     <AlertBox variant="danger" icon="🚫">
       <p>
-        <strong>Aclaración crítica para Working Holiday y Estudiantes (&gt;6 meses):</strong> Si ingresaste a Japón con Zairyu Card por visa Working Holiday, estudiante o trabajo de más de 6 meses, <strong>NO calificás para compras Tax-Free</strong>. Usar el pasaporte para pedir devolución siendo residente es infracción fiscal y aduanera. Para estirar tus yenes viviendo allá, aprovechá nuestras guías de{' '}
+        <strong>Solo turistas y visitantes de corta estancia:</strong> Si ingresaste a Japón con Zairyu Card por <strong>Working Holiday, Visa de Estudiante o trabajo</strong>, <strong>NO calificás para compras Tax-Free</strong>. Usar el pasaporte para pedir devolución siendo residente es infracción fiscal y aduanera. Para ahorrar viviendo allá, mirá{' '}
         <a href="/vida-barata-japon" class="font-bold underline">Vida Barata en Japón</a> y{' '}
         <a href="/presupuesto" class="font-bold underline">Presupuesto Mensual</a>.
       </p>
     </AlertBox>
 
     <ContentSection id="reforma-noviembre-2026">
-      <h2>1. Qué cambió con la reforma Tax-Free de noviembre de 2026</h2>
+      <h2>1. Qué cambió con la reforma Tax-Free de noviembre de 2026 (y cuánto devuelven realmente)</h2>
       <SourceBadge
         type="official"
-        sourceName="Japan Tourism Agency (JTA) · Reforma Nov 2026"
-        sourceUrl="https://www.mlit.go.jp/kankocho/tax-free/index_en.html"
+        sourceName="Japan Customs · Tax Exemption (Refund) Program"
+        sourceUrl="https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
-        Durante años, comprar sin impuestos en Japón significaba pagar el precio neto en la caja del local y caminar por Tokio cargando bolsas transparentes selladas que no podías abrir hasta llegar a tu país. Desde el <strong>1 de noviembre de 2026</strong>, el gobierno japonés reemplazó ese sistema por un esquema de <strong>reembolso en salida (Airport Refund)</strong> para frenar la reventa ilegal dentro del país.
+        Desde el <strong>1 de noviembre de 2026</strong>, Japón pasó del descuento directo en caja a un sistema de <strong>devolución del importe equivalente al impuesto al consumo</strong> tras la verificación de Aduana al salir del país (Japan Customs).
       </p>
+
+      <CalloutBox type="hack" title="Ojo con la matemática: devolución equivalente al impuesto = 9,09 % del total pagado">
+        <p>
+          No te devuelven el "10 % del total del ticket". La devolución corresponde al <strong>importe equivalente al impuesto al consumo</strong>: si un producto cuesta <strong>¥1.000 netos</strong>, con el 10 % de impuesto pagás <strong>¥1.100</strong> en caja. La devolución es <strong>¥100</strong>, que equivale exactamente al <strong>9,09 %</strong> del total pagado (<code>100 ÷ 1.100 = 0,0909</code>). En artículos con tasa reducida del 8 % (alimentos/bebidas), la devolución equivale al <strong>7,41 %</strong> del total pagado.
+        </p>
+      </CalloutBox>
 
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
               <th>Regla</th>
-              <th>Sistema anterior (hasta oct 2026)</th>
-              <th>Nuevo sistema (desde 1 nov 2026)</th>
+              <th>Sistema anterior (hasta 31 oct. 2026)</th>
+              <th>Régimen vigente (desde 1 nov. 2026)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Momento de la devolución</strong></td>
-              <td>Descuento directo del 10 % en la caja de la tienda</td>
-              <td>Pagás el 100 % con impuesto en tienda y recibís el reembolso del 10 % al salir de Japón</td>
+              <td>Descuento directo en la caja de la tienda</td>
+              <td>Pagás el precio con impuesto incluido en tienda y recibís la devolución del importe equivalente al impuesto al consumo tras validar en Aduana al salir</td>
             </tr>
             <tr>
               <td><strong>Bolsas selladas</strong></td>
               <td>Obligatorias para cosméticos, snacks y remedios</td>
-              <td>Eliminadas: podés guardar tus compras libres en la valija</td>
+              <td>Eliminadas (pero consumir o usar los artículos dentro de Japón invalida la devolución)</td>
             </tr>
             <tr>
               <td><strong>Consumibles vs. Bienes generales</strong></td>
@@ -133,49 +145,56 @@ const faqItems = [
             </tr>
             <tr>
               <td><strong>Mínimo por compra</strong></td>
-              <td>¥5.000 sin impuestos (mismo día y tienda)</td>
-              <td>Se mantiene ¥5.000 antes de impuestos en misma tienda y día</td>
+              <td>¥5.000 sin impuesto (mismo día y tienda)</td>
+              <td>Se mantiene ¥5.000 sin impuesto en misma tienda y día</td>
             </tr>
             <tr>
-              <td><strong>Exportación</strong></td>
+              <td><strong>Plazo de exportación</strong></td>
               <td>Sin abrir consumibles en Japón</td>
-              <td>Sacar todos los productos sin usar/abrir dentro de los 90 días</td>
+              <td>Validar y sacar todos los bienes de Japón dentro de los <strong>90 días</strong> desde la compra</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <CalloutBox type="tip" title="¿Cómo cobrás el reembolso?">
+      <CalloutBox type="tip" title="Método y tiempos de acreditación">
         <p>
-          Al registrar la compra en el local con tu pasaporte (o el código QR de <strong>Visit Japan Web</strong>), elegís o vinculás tu método de reembolso: devolución a tu tarjeta de crédito/débito internacional, billetera electrónica admitida o retiro en mostrador habilitado en el aeropuerto tras la luz verde de aduana. Guardá siempre los comprobantes digitales o en papel hasta salir del país.
+          Tanto el <strong>método de pago de la devolución</strong> (tarjeta, billetera digital, transferencia o efectivo si aplica) como los <strong>tiempos de acreditación</strong> dependen exclusivamente de <strong>cada tienda o de su operador de reembolso</strong> (no de Aduana). Guardá tus comprobantes hasta ver acreditado el dinero.
         </p>
       </CalloutBox>
     </ContentSection>
 
     <ContentSection id="tramite-aeropuerto">
-      <h2>2. El trámite obligatorio en el aeropuerto ANTES de despachar valijas</h2>
+      <h2>2. Control en Aduana ANTES de despachar valijas (Resultado Verde vs. Rojo)</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Japan Customs · Procedimiento Online Visit Japan Web"
+        sourceUrl="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html"
+        verifiedDate="Verificado 20 dic. 2026"
+      />
       <p>
-        Este es el paso donde más viajeros pierden plata el día del vuelo de regreso. Con el nuevo sistema, <strong>la verificación aduanera se hace antes de entregar el equipaje en el mostrador de check-in</strong> si compraste cosas que van en la valija despachada.
+        Con el nuevo sistema, <strong>la confirmación aduanera se realiza antes de entregar el equipaje en el mostrador de check-in</strong> si compraste artículos que van en la valija despachada.
       </p>
 
       <ul class="check-list">
         <li>
-          <strong>Paso 1 — Llegá con 3 horas de anticipación a Narita, Haneda o Kansai:</strong> Empacá tus compras Tax-Free de forma accesible por si te toca revisión. No las uses ni abras las cajas/precintos originales dentro de Japón.
+          <strong>Paso 1 — Llegá con margen y compras accesibles:</strong> Tené a mano los artículos sin abrir/usar y dentro del plazo de <strong>90 días</strong> desde la fecha de compra.
         </li>
         <li>
-          <strong>Paso 2 — Escaneá tu pasaporte ANTES de despachar la valija:</strong> Acercate a los quioscos automáticos de Aduana (<em>Customs Tax-Free Kiosk</em>) en el hall de partidas y escaneá tu pasaporte físico (o código de Visit Japan Web si corresponde).
+          <strong>Paso 2 — Escaneá tu pasaporte o usá Visit Japan Web ANTES del check-in:</strong> Podés usar los quioscos automáticos (<em>Tax Refund Kiosk</em>) en cualquier aeropuerto/puerto habilitado. El trámite online por <strong>Visit Japan Web (VJW)</strong> solo aplica en <strong>7 aeropuertos habilitados</strong> (Narita, Haneda, Kansai, Chubu Centrair, Fukuoka, New Chitose y Naha) conectándote a la <strong>red Wi-Fi dedicada de Aduana en el hall de salidas internacionales antes del control de seguridad</strong> (<code>SSID: Customs_WiFi_For_TaxRefund</code>, según{' '}
+          <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="Japan Customs VJW" class="text-primary font-semibold underline hover:text-primary-dark">Japan Customs ↗</a>).
         </li>
         <li>
-          <strong>Paso 3 — Luz Verde vs. Luz Roja:</strong> Si la pantalla muestra <strong>luz verde</strong>, tu exportación queda aprobada automáticamente: ya podés despachar tu valija y el reembolso se procesa sin más vueltas. Si te toca <strong>luz roja</strong> (control aleatorio o compras de alto valor), pasás por el mostrador de inspección física donde el agente verifica cada ítem del recibo; si falta un producto, no se aprueba la devolución y pueden cobrarte el impuesto.
+          <strong>Paso 3 — Resultado Verde vs. Resultado Rojo:</strong> Si sale <strong>verde</strong>, no hace falta inspección física y ya podés despachar tu equipaje. Si sale <strong>rojo</strong>, la <strong>inspección física es obligatoria</strong>: tenés que llevar los productos al mostrador de Aduana para que verifiquen cada ítem antes de seguir.
         </li>
         <li>
-          <strong>Paso 4 — Compras en carry-on:</strong> Si llevás electrónica o relojes en el equipaje de mano, igual validás el pasaporte en los lectores antes o en el punto aduanero previo a seguridad según la señalización de tu terminal.
+          <strong>Paso 4 — Compras en carry-on:</strong> Validá igualmente tu pasaporte o VJW antes de entrar al control de seguridad según la señalización de tu terminal.
         </li>
       </ul>
 
       <CalloutBox type="trampa" title="No despaches la valija primero pensando que el trámite está después de seguridad">
         <p>
-          Si entregás tu valija en el check-in antes de pasar por el quiosco de aduana y te toca inspección física (luz roja), no vas a poder mostrar los productos que ya están en la bodega del avión. El resultado es automático: perdés el reembolso del 10 %.
+          Si entregás tu valija en el check-in antes de validar y te toca <strong>resultado rojo</strong> (inspección física obligatoria), no vas a poder mostrar los artículos despachados y perderás la devolución del importe equivalente al impuesto al consumo.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -187,7 +206,7 @@ const faqItems = [
       </p>
       <ul class="bullet-list">
         <li>
-          <strong>Tarjetas de puntos de tiendas (Point Cards):</strong> En cadenas de electrónica como Bic Camera o Yodobashi Camera, en vez del 10 % Tax-Free podés sacar su tarjeta/app de socio gratuita y acumular hasta un <strong>10 % en puntos</strong> para futuras compras (cables, pilas, electrodomésticos o regalos).
+          <strong>Tarjetas de puntos de tiendas (Point Cards):</strong> En cadenas de electrónica como Bic Camera o Yodobashi Camera, en vez del Tax-Free turístico podés sacar su tarjeta/app de socio gratuita y acumular hasta un <strong>10 % en puntos</strong> para futuras compras (cables, pilas, electrodomésticos o regalos).
         </li>
         <li>
           <strong>Supermercados con etiquetas <em>waribiki</em> y <em>hangaku</em>:</strong> Para el día a día, ahorrás muchísimo más comprando en Gyomu Super, OK Store o en horarios nocturnos con 50 % OFF que con cualquier descuento turístico. Mirá la guía completa de{' '}

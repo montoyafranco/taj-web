@@ -1,5 +1,6 @@
 ---
 import FlagIcon, { type FlagCode } from './FlagIcon.astro';
+import { COUNTRY_MAP, type CountryCode } from '../data/countries';
 
 interface CountryTab {
   slug: string;
@@ -10,434 +11,62 @@ interface CountryTab {
   badge: string;
   cupos: string;
   arancel: string;
+  edad: string;
   solvencia: string;
+  seguroConsular: string;
+  seguroNhi: string;
   modalidad: string;
   reglaFormal: string;
+  vigencia: string;
+  demora: string;
+  lastVerified: string;
   guideUrl: string;
   guideLabel: string;
   checklist: { id: string; label: string; detail: string }[];
   retirementItems?: string[];
 }
 
-const countries: CountryTab[] = [
+const TAB_CONFIG: { code: CountryCode; nameOverride?: string; embassyOverride?: string; guideUrl: string; guideLabel: string }[] = [
+  { code: 'AR', guideUrl: '#reglas-argentina-2027', guideLabel: 'Ver detalle completo de Argentina 2027 ↓' },
+  { code: 'CL', guideUrl: '/working-holiday/chile', guideLabel: 'Abrir Guía Completa Chile 2027 →' },
+  { code: 'ES', guideUrl: '/working-holiday/espana', guideLabel: 'Abrir Guía Completa España 2027 →' },
+  { code: 'UY', guideUrl: '/working-holiday/uruguay', guideLabel: 'Abrir Guía Completa Uruguay →' },
+  { code: 'PA', guideUrl: '/working-holiday/panama', guideLabel: 'Abrir Guía Completa Panamá →' },
   {
-    slug: 'argentina',
-    flag: 'ar',
-    name: 'Argentina',
-    embassy: 'Embajada del Japón en Buenos Aires (Reglas 2027)',
-    embassyUrl: 'https://www.ar.emb-japan.go.jp/',
-    badge: '400 cupos/año (4 × 100 trimestrales) · Gratuita',
-    cupos:
-      '400 visas/año en 4 períodos trimestrales de 100 cupos (ene-mar, abr-jun, jul-sep, oct-dic). Turnos habilitados para presentarse desde el 1er día hábil de cada trimestre.',
-    arancel: 'Gratuita (¥0 / ARS 0).',
-    solvencia:
-      'Cuenta propia (titular o cotitular) con extractos de los últimos 3 meses: USD 4.000 sin pasajes, USD 3.000 con pasaje de ida, o USD 2.000 con pasajes de ida y vuelta (o equivalente en ARS al tipo de cambio oficial).',
-    modalidad:
-      'Turno previo obligatorio para trámites presenciales en CABA (no se reciben carpetas sin turno). Residentes a >300 km de CABA pueden enviar por correo postal (bajo responsabilidad del solicitante) o presentar mediante apoderado con poder en formato libre firmado a mano y copia de DNI. En todos los casos el retiro del pasaporte con visa es personal y presencial.',
-    reglaFormal:
-      'NO abrochar ni engrapar ningún documento. Firmas siempre de puño y letra (sin firmas digitales o escaneadas). Campos vacíos del formulario se completan con "N/A".',
-    guideUrl: '#reglas-argentina-2027',
-    guideLabel: 'Ver detalle completo de Argentina 2027 ↓',
-    checklist: [
-      {
-        id: 'ar-pasaporte',
-        label: 'Pasaporte argentino vigente',
-        detail: 'Mínimo 1 año de vigencia y páginas libres disponibles.',
-      },
-      {
-        id: 'ar-dni',
-        label: 'DNI físico vigente',
-        detail: 'Original y fotocopia legible.',
-      },
-      {
-        id: 'ar-form',
-        label: 'Formulario de solicitud completo y firmado',
-        detail: 'Escribir "N/A" donde no corresponda y firmar de puño y letra (no firmas digitales/escaneadas).',
-      },
-      {
-        id: 'ar-foto',
-        label: '1 foto 4,5 × 3,5 cm fondo blanco',
-        detail: 'Impresa en papel fotográfico real y pegada en el formulario (no impresa digitalmente sobre la hoja).',
-      },
-      {
-        id: 'ar-cv',
-        label: 'Currículum Vitae (Anexo 1)',
-        detail: 'Formato oficial de la embajada completo sin huecos.',
-      },
-      {
-        id: 'ar-plan',
-        label: 'Plan de viaje estimado (Anexo 2)',
-        detail: 'Itinerario mes a mes priorizando turismo e intercambio cultural (80/20).',
-      },
-      {
-        id: 'ar-motivacion',
-        label: 'Nota de motivación',
-        detail: 'Formato libre explicando interés cultural y planes al regresar.',
-      },
-      {
-        id: 'ar-nhi',
-        label: 'Declaración jurada de inscripción al NHI (Anexo 5) o seguro médico',
-        detail: 'Anexo 5 firmado a mano o póliza de seguro médico internacional.',
-      },
-      {
-        id: 'ar-medico',
-        label: 'Certificado médico',
-        detail: 'Apto físico general emitido por médico matriculado.',
-      },
-      {
-        id: 'ar-penales',
-        label: 'Certificado nacional de antecedentes penales',
-        detail: 'Emitido por el Registro Nacional de Reincidencia dentro de su vigencia.',
-      },
-      {
-        id: 'ar-domicilio',
-        label: 'Certificado de domicilio (comisaría o Registro Civil)',
-        detail: 'NO se aceptan firmas digitales; si tu jurisdicción solo emite certificado digital, acompañalo con una factura de servicio a tu nombre, domicilio y fecha.',
-      },
-      {
-        id: 'ar-fondos',
-        label: 'Extractos bancarios (últimos 3 meses) + pasajes (si aplica)',
-        detail: 'Titular o cotitular: USD 4.000 s/ pasajes, USD 3.000 c/ ida o USD 2.000 c/ ida y vuelta (o equivalente ARS oficial).',
-      },
-    ],
-  },
-  {
-    slug: 'chile',
-    flag: 'cl',
-    name: 'Chile',
-    embassy: 'Embajada de Japón en Santiago (Ciclo 2027)',
-    embassyUrl: 'https://www.cl.emb-japan.go.jp/',
-    badge: '200 cupos/año · Arancel CLP 94.000 al retirar',
-    cupos:
-      '200 visas/año. Agendamiento exclusivamente mediante formulario online de cita previa de la Sección Consular.',
-    arancel:
-      'CLP 94.000 pagados únicamente en efectivo al momento de retirar el visado aprobado.',
-    solvencia:
-      'Cartolas o extractos bancarios de los últimos 3 meses (cuenta corriente, ahorro, Vista, RUT o depósito a plazo, con nombre y dirección; no se aceptan tarjetas de crédito ni préstamos). Admite aval económico de los padres adjuntando certificado de nacimiento, carta de garante notarial original y cartolas de los últimos 3 meses de los padres.',
-    modalidad:
-      'Presentación y retiro estrictamente personal en la Embajada de Japón en Santiago con cita previa online.',
-    reglaFormal:
-      'No engrapar ni corchetear los documentos. Firma manuscrita en tinta negra o azul ("N/A" o "Ninguno" en campos sin datos).',
-    guideUrl: '/working-holiday/chile',
-    guideLabel: 'Abrir Guía Completa Chile 2027 →',
-    checklist: [
-      {
-        id: 'cl-pasaporte',
-        label: 'Pasaporte chileno original',
-        detail: 'Mínimo 6 meses de vigencia y al menos 3 páginas en blanco.',
-      },
-      {
-        id: 'cl-form',
-        label: 'Formulario de solicitud en español',
-        detail: 'Con firma manuscrita en tinta negra o azul; escribir "N/A" o "Ninguno" donde corresponda.',
-      },
-      {
-        id: 'cl-foto',
-        label: '1 foto color 35 × 45 mm de estudio fotográfico',
-        detail: 'Impresa en papel fotográfico de calidad, tomada en los últimos 6 meses.',
-      },
-      {
-        id: 'cl-pasaje',
-        label: 'Comprobante de reserva de pasaje de ida',
-        detail: 'Con fechas de tránsito y llegada a Japón visibles.',
-      },
-      {
-        id: 'cl-cv',
-        label: 'Currículum Vitae actualizado',
-        detail: 'Formato oficial de la embajada redactado en español.',
-      },
-      {
-        id: 'cl-plan',
-        label: 'Resumen de actividades previstas mes a mes',
-        detail: 'Formato oficial de la embajada.',
-      },
-      {
-        id: 'cl-motivacion',
-        label: 'Declaración de intenciones / carta de motivación',
-        detail: 'Mínimo 1 página A4 redactada a computador.',
-      },
-      {
-        id: 'cl-penales',
-        label: 'Certificado de antecedentes penales',
-        detail: 'Para fines especiales o particulares (sin apostilla).',
-      },
-      {
-        id: 'cl-medico',
-        label: 'Certificado médico de aptitud física',
-        detail: 'Acreditando buena salud física general.',
-      },
-      {
-        id: 'cl-fondos',
-        label: 'Cartolas / extractos bancarios de los últimos 3 meses',
-        detail: 'Cuenta corriente, ahorro, Vista, RUT o depósito a plazo (o aval de padres con certificado de nacimiento + carta notarial original + cartolas 3 meses).',
-      },
-    ],
-    retirementItems: [
-      'Comprobante de retiro emitido al presentar la carpeta.',
-      'CLP 94.000 exactos en efectivo (único medio de pago aceptado).',
-      'Certificado de Seguro Internacional de Viaje contratado por 1 año completo.',
-    ],
-  },
-  {
-    slug: 'espana',
-    flag: 'es',
-    name: 'España',
-    embassy: 'Embajada en Madrid / Consulados Generales (Ciclo 2027)',
-    embassyUrl: 'https://www.es.emb-japan.go.jp/',
-    badge: '700 cupos/año · Gratuita',
-    cupos:
-      '700 visas/año distribuidas por demarcación consular (Madrid, Barcelona, Las Palmas).',
-    arancel: 'Gratuita (€0).',
-    solvencia:
-      '€4.000 sin billete de avión, €3.000 con billete de ida, o €2.000 con billete de ida y vuelta, mediante certificado de saldo bancario actual expedido en los últimos 15 días (con nombre del titular, banco, fecha y saldo).',
-    modalidad:
-      'Solicitud presencial con cita previa según demarcación, entre 3 meses y 3 semanas antes del viaje. Tramitación mínima de 5 días hábiles.',
-    reglaFormal:
-      'El certificado médico debe haber sido emitido en las últimas 3 semanas e incluir literalmente la fórmula exigida. Foto profesional en papel brillante (no fotomatón).',
-    guideUrl: '/working-holiday/espana',
-    guideLabel: 'Abrir Guía Completa España 2027 →',
-    checklist: [
-      {
-        id: 'es-pasaporte',
-        label: 'Pasaporte español válido',
-        detail: 'Mínimo 2 páginas en blanco y vigencia mínima de 1 año desde la llegada a Japón.',
-      },
-      {
-        id: 'es-form',
-        label: 'Formulario de solicitud (Anexo A)',
-        detail: 'Firmado a mano con bolígrafo negro o azul.',
-      },
-      {
-        id: 'es-foto',
-        label: '1 foto color 45 × 35 mm profesional',
-        detail: 'En papel fotográfico brillante (no fotomatón), tomada en los últimos 6 meses.',
-      },
-      {
-        id: 'es-cv',
-        label: 'Currículum Vitae actualizado (Anexo B)',
-        detail: 'Formato oficial de la embajada/consulado.',
-      },
-      {
-        id: 'es-plan',
-        label: 'Resumen de actividades previstas mes a mes (Anexo C)',
-        detail: 'Plan detallado con enfoque cultural y turístico.',
-      },
-      {
-        id: 'es-motivacion',
-        label: 'Escrito de motivación',
-        detail: 'Mínimo 1 página A4 explicando objetivos culturales en Japón.',
-      },
-      {
-        id: 'es-medico',
-        label: 'Documento médico expedido en las últimas 3 semanas',
-        detail: 'Debe incluir literalmente: "gozar de buena salud sin padecer enfermedad grave ni contagiosa que impida viajar a Japón".',
-      },
-      {
-        id: 'es-penales',
-        label: 'Declaración jurada sobre antecedentes penales (Anexo D)',
-        detail: 'Formulario oficial firmado por el solicitante.',
-      },
-      {
-        id: 'es-fondos',
-        label: 'Certificado de saldo bancario (expedido últimos 15 días)',
-        detail: 'Con nombre del titular, banco, fecha y saldo: €4.000 s/ billete, €3.000 c/ ida o €2.000 c/ ida y vuelta.',
-      },
-    ],
-  },
-  {
-    slug: 'uruguay',
-    flag: 'uy',
-    name: 'Uruguay',
-    embassy: 'Embajada del Japón en Montevideo',
-    embassyUrl: 'https://www.uy.emb-japan.go.jp/',
-    badge: '100 cupos/año · Gratuita',
-    cupos: '100 visas/año.',
-    arancel: 'Gratuita.',
-    solvencia:
-      'USD 2.000 para manutención inicial + pasaje de ida y vuelta comprado, o ~USD 2.200 adicionales para cubrir el pasaje, acreditado con extracto bancario a nombre del solicitante de los últimos 3 meses.',
-    modalidad:
-      'Solicitud presencial con turno previo ante la Embajada del Japón en Montevideo (con residencia vigente).',
-    reglaFormal:
-      'El Plan de Viaje (Anexo 2) debe redactarse en inglés detallando mes a mes actividades, destinos y motivos. No engrapar hojas.',
-    guideUrl: '/working-holiday/uruguay',
-    guideLabel: 'Abrir Guía Completa Uruguay →',
-    checklist: [
-      {
-        id: 'uy-pasaporte',
-        label: 'Pasaporte uruguayo vigente',
-        detail: 'Con páginas libres disponibles (verificá en la embajada las pautas vigentes sobre lugar de nacimiento en pasaportes emitidos recientemente).',
-      },
-      {
-        id: 'uy-ci',
-        label: 'Cédula de Identidad (CI) vigente',
-        detail: 'Original y fotocopia.',
-      },
-      {
-        id: 'uy-form',
-        label: 'Formulario de solicitud completo',
-        detail: 'Firmado de puño y letra.',
-      },
-      {
-        id: 'uy-foto',
-        label: '1 foto carnet 4,5 × 3,5 cm fondo blanco',
-        detail: 'Impresa en papel fotográfico de calidad.',
-      },
-      {
-        id: 'uy-cv',
-        label: 'Currículum Vitae (Anexo 1)',
-        detail: 'En formato oficial completo.',
-      },
-      {
-        id: 'uy-plan',
-        label: 'Plan de viaje detallado mes por mes en inglés (Anexo 2)',
-        detail: 'Explicando actividades, destinos y motivos de viaje.',
-      },
-      {
-        id: 'uy-motivacion',
-        label: 'Nota de motivación',
-        detail: 'Formato libre exponiendo interés cultural.',
-      },
-      {
-        id: 'uy-nhi',
-        label: 'Declaración jurada de inscripción al NHI (Anexo 3) o seguro internacional',
-        detail: 'Compromiso firmado de afiliación al NHI o póliza médica internacional.',
-      },
-      {
-        id: 'uy-medico',
-        label: 'Certificado médico',
-        detail: 'Apto físico general reciente.',
-      },
-      {
-        id: 'uy-penales',
-        label: 'Certificado de antecedentes penales',
-        detail: 'Emitido por autoridad uruguaya competente.',
-      },
-      {
-        id: 'uy-fondos',
-        label: 'Extracto bancario últimos 3 meses + pasajes (o fondos extra)',
-        detail: 'USD 2.000 manutención + pasaje ida y vuelta o ~USD 2.200 adicionales.',
-      },
-    ],
-  },
-  {
-    slug: 'panama',
-    flag: 'pa',
-    name: 'Panamá',
-    embassy: 'Embajada de Japón en Ciudad de Panamá (Vigente desde nov. 2026)',
-    embassyUrl: 'https://www.panama.emb-japan.go.jp/',
-    badge: '100 cupos/año · Vigente desde nov. 2026 · Orden de llegada',
-    cupos:
-      '100 cupos/año (convenio en vigor desde el 1 de noviembre de 2026). Asignación por orden de llegada en Ciudad de Panamá.',
-    arancel:
-      'Pendiente de verificación en ventanilla: consultar el arancel consular vigente en la web de la Embajada.',
-    solvencia:
-      'B/. 4.200 sin pasaje comprado, o B/. 2.200 con pasaje de ida y vuelta emitido (cubriendo manutención inicial desde B/. 2.000), acreditado con extracto bancario de los últimos 3 meses.',
-    modalidad:
-      'Presentación presencial por orden de llegada en la Embajada de Japón en Ciudad de Panamá cumpliendo íntegramente los requisitos documentales.',
-    reglaFormal:
-      'Las fechas del Plan de Viaje deben coincidir exactamente con las de tus pasajes o reservas. No engrapar hojas y firmar siempre de puño y letra.',
-    guideUrl: '/working-holiday/panama',
-    guideLabel: 'Abrir Guía Completa Panamá →',
-    checklist: [
-      {
-        id: 'pa-pasaporte',
-        label: 'Pasaporte panameño vigente',
-        detail: 'Original en buen estado, ideal con más de 1 año de vigencia y páginas libres.',
-      },
-      {
-        id: 'pa-cedula',
-        label: 'Cédula de identidad personal vigente',
-        detail: 'Original y fotocopia legible acreditando residencia en Panamá.',
-      },
-      {
-        id: 'pa-form',
-        label: 'Formulario de solicitud completo + foto carnet',
-        detail: 'Firmado de puño y letra con foto reciente fondo blanco en papel fotográfico.',
-      },
-      {
-        id: 'pa-cv',
-        label: 'Currículum Vitae (CV)',
-        detail: 'Trayectoria académica y laboral actualizada sin huecos cronológicos.',
-      },
-      {
-        id: 'pa-plan',
-        label: 'Plan de viaje coincidente con las fechas del pasaje',
-        detail: 'Itinerario mes a mes coherente con tus tickets o reservas aéreas.',
-      },
-      {
-        id: 'pa-motivacion',
-        label: 'Nota de motivación',
-        detail: 'Carta con enfoque turístico y cultural (regla 80/20) y planes al regresar.',
-      },
-      {
-        id: 'pa-nhi',
-        label: 'Declaración jurada NHI firmada a mano o seguro internacional',
-        detail: 'Compromiso de inscripción al NHI al llegar o póliza médica internacional.',
-      },
-      {
-        id: 'pa-medico',
-        label: 'Certificado médico de buena salud',
-        detail: 'Emitido por médico habilitado con fecha reciente.',
-      },
-      {
-        id: 'pa-penales',
-        label: 'Récord policivo / Certificado de antecedentes penales',
-        detail: 'Emitido por autoridad panameña competente dentro de su validez.',
-      },
-      {
-        id: 'pa-fondos',
-        label: 'Extracto bancario últimos 3 meses (B/. 4.200 o B/. 2.200 + pasaje)',
-        detail: 'B/. 4.200 sin pasaje o B/. 2.200 con pasaje ida y vuelta emitido (cubre manutención inicial desde B/. 2.000).',
-      },
-    ],
-  },
-  {
-    slug: 'sin-convenio',
-    flag: 'latam',
-    name: 'Sin convenio',
-    embassy: 'Ecuador, Colombia, México, Perú, Bolivia y resto de Latinoamérica',
-    embassyUrl: 'https://www.mofa.go.jp/j_info/visit/visa/index.html',
-    badge: 'Sin acuerdo WHV · 4 vías legales reales',
-    cupos: 'No existe cupo Working Holiday para estos pasaportes.',
-    arancel:
-      'Depende del visado alternativo (Estudiante, Trabajo, Tokutei Ginou o Nómada Digital).',
-    solvencia:
-      'Varía según visa: Escuela de idioma exige solvencia para matrícula + manutención (~¥1.5M–¥2M/año); Nómada Digital exige ingresos anuales de ¥10.000.000+ y seguro privado.',
-    modalidad:
-      'Si tenés doble nacionalidad de un país con convenio (ej. pasaporte español, italiano, argentino, chileno, uruguayo o panameño), podés aplicar con ese pasaporte cumpliendo la regla de residencia de su embajada. Si no, debés tramitar una de las visas regulares de Japón.',
-    reglaFormal:
-      'Cuidado con el tope de 28 horas: la Visa de Estudiante (Ryūgaku) permite trabajar solo con permiso Shikakugai Katsudō y hasta 28 horas semanales estrictas (a diferencia de la WHV que no tiene límite fijo de 28 h).',
+    code: 'OTHER',
+    nameOverride: 'Sin convenio',
+    embassyOverride: 'Ecuador, Colombia, México, Perú, Bolivia y resto de Latinoamérica',
     guideUrl: '/visas-sin-convenio',
     guideLabel: 'Ver Alternativas Legales sin Convenio →',
-    checklist: [
-      {
-        id: 'sc-doble',
-        label: 'Verificar si calificás por doble ciudadanía con convenio WHV',
-        detail: 'España, Italia, Francia, Alemania, Argentina, Chile, Uruguay, Panamá o Brasil permiten aplicar si cumplís sus reglas de residencia.',
-      },
-      {
-        id: 'sc-ryugaku',
-        label: 'Opción 1: Visa de Estudiante (Ryūgaku) + permiso Shikakugai Katsudō',
-        detail: 'Requiere COE tramitado por escuela de japonés o universidad. Tope legal estricto de 28 h/semana.',
-      },
-      {
-        id: 'sc-trabajo',
-        label: 'Opción 2: Visa de Trabajo Profesional (Engineer / Specialist in Humanities)',
-        detail: 'Exige título universitario o 10 años de experiencia acreditable + contrato con empresa japonesa.',
-      },
-      {
-        id: 'sc-ssw',
-        label: 'Opción 3: Specified Skilled Worker (Tokutei Ginou)',
-        detail: 'Sectores específicos (hotelería, gastronomía, cuidado, industria) aprobando examen técnico + idioma japonés (JLPT N4 / JFT-Basic).',
-      },
-      {
-        id: 'sc-nomada',
-        label: 'Opción 4: Visa Nómada Digital (hasta 6 meses)',
-        detail: 'Para trabajadores remotos con ingresos anuales ≥ ¥10 millones, país con acuerdo fiscal/exención y seguro médico internacional de ¥10 millones.',
-      },
-    ],
   },
 ];
+
+const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
+  const data = COUNTRY_MAP[cfg.code];
+  return {
+    slug: data.selectorSlug,
+    flag: data.flag,
+    name: cfg.nameOverride ?? data.name,
+    embassy: cfg.embassyOverride ?? data.embassyName,
+    embassyUrl: data.officialUrl,
+    badge: data.quotaBadge,
+    cupos: `${data.annualQuota}. ${data.quotaCycle}`,
+    arancel: data.visaFee,
+    edad: data.ageRule,
+    solvencia: `${data.funds.summary} ${data.funds.parentsGuarantorNote} ${data.funds.creditCardWarning}`,
+    seguroConsular: `${data.insurance.consularLabel}: ${data.insurance.consularDetail}`,
+    seguroNhi: data.insurance.nhiLegalNote,
+    modalidad: data.submissionMode,
+    reglaFormal: data.formalRule,
+    vigencia: data.entryValidity,
+    demora: data.processingTime,
+    lastVerified: data.lastVerified,
+    guideUrl: cfg.guideUrl,
+    guideLabel: cfg.guideLabel,
+    checklist: data.requiredDocs,
+    retirementItems: data.retirementItems,
+  };
+});
 ---
 
 <section
@@ -520,9 +149,11 @@ const countries: CountryTab[] = [
             href={c.embassyUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-source-link="1"
+            data-source-name={c.embassy}
             class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
           >
-            Web oficial Embajada ↗
+            Web oficial WH ↗
           </a>
         </div>
       </div>
@@ -534,16 +165,35 @@ const countries: CountryTab[] = [
           <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.cupos}</p>
         </div>
         <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Arancel</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.arancel}</p>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Arancel y plazo</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            <strong>{c.arancel}</strong> Demora: {c.demora} {c.vigencia}
+          </p>
         </div>
         <div class="bg-slate-50/90 border-2 border-dashed border-slate-400/90 rounded-xl p-4">
           <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Fondos exigidos</div>
           <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.solvencia}</p>
         </div>
         <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Modalidad de cita</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.modalidad}</p>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Edad y modalidad</div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            <strong>Edad:</strong> {c.edad}<br />
+            <strong>Presentación:</strong> {c.modalidad}
+          </p>
+        </div>
+        <div class="bg-indigo-50/60 border border-indigo-200/80 rounded-xl p-4 sm:col-span-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
+            Seguro médico consular vs. NHI obligatorio en Japón
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-1">
+            <strong>En embajada:</strong> {c.seguroConsular}
+          </p>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed m-0">
+            <strong>En Japón (obligación legal):</strong> {c.seguroNhi}
+          </p>
+          <p class="text-[11px] text-slate-500 mt-2 mb-0">
+            Última verificación oficial: {c.lastVerified}
+          </p>
         </div>
       </div>
 

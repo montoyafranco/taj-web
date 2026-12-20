@@ -14,6 +14,13 @@ import AuthorCard from '../components/AuthorCard.astro';
 import CountryVisaSelector from '../components/CountryVisaSelector.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+import { COUNTRY_MAP, MOFA_WH_URL } from '../data/countries';
+
+const ar = COUNTRY_MAP.AR;
+const cl = COUNTRY_MAP.CL;
+const es = COUNTRY_MAP.ES;
+const uy = COUNTRY_MAP.UY;
+const pa = COUNTRY_MAP.PA;
 
 const faqItems = [
   {
@@ -39,7 +46,7 @@ const faqItems = [
   {
     question: '¿Sirve el Anexo 5 en Argentina o tengo que pagar un seguro internacional antes de viajar?',
     answer:
-      'En Argentina no te exigen comprar una póliza internacional privada cara por adelantado: podés presentar el Anexo 5 firmado declarando que te vas a inscribir en el Seguro Nacional de Salud japonés (NHI) apenas llegues, o presentar un seguro médico internacional equivalente. En cambio, si aplicás con pasaporte de España o Chile, sus embajadas sí exigen póliza internacional paga desde el momento de la postulación o al retirar.',
+      'En Argentina no te exigen comprar una póliza internacional privada por adelantado: podés presentar el Anexo 5 firmado a mano declarando que te vas a inscribir en el Seguro Nacional de Salud japonés (NHI) al llegar, o presentar un seguro médico internacional. Chile sí exige seguro internacional por 1 año al retirar la visa aprobada; Uruguay y Panamá admiten declaración jurada NHI o póliza; y España (Madrid) no exige póliza en ventanilla, solo la recomienda (en todos los casos al residir > 3 meses rige el NHI obligatorio).',
   },
   {
     question: '¿Aceptan cuentas de bancos digitales como Brubank o Mercado Pago para demostrar fondos?',
@@ -49,7 +56,7 @@ const faqItems = [
   {
     question: '¿Hasta qué edad exacta puedo aplicar y qué pasa si me rechazan la carpeta?',
     answer:
-      'Podés presentar tu solicitud hasta el día anterior a cumplir 31 años (es decir, teniendo entre 18 y 30 años inclusive al momento de entregar la carpeta). Si te rechazan la visa, no podés volver a postularte durante 6 meses, y la causa más habitual es presentar un Plan de Viaje (Anexo 2) o nota de motivación que sugiere intención principal de trabajar o ahorrar en vez de vacacionar.',
+      'Podés presentar tu solicitud hasta el día anterior a cumplir 31 años (18 a 30 años inclusive al entregar la carpeta; podés ingresar a Japón y cursar el año teniendo 31). Las embajadas no revelan motivos de rechazo (art. 3.1.10 de la Ley de Procedimiento Administrativo de Japón), no devuelven los documentos entregados salvo el pasaporte, y en general no podés volver a postularte durante 6 meses.',
   },
   {
     question: '¿Puedo salir de Japón de vacaciones, trabajar sin límite de 28 horas y encadenar luego con Alemania?',
@@ -93,15 +100,15 @@ const faqItems = [
         { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
         { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 3 meses para entrar)' },
         { icon: '🎟️', label: 'Cupos anuales', value: 'AR 400 (4×100) · ES 700 · CL 200 · UY 100 · PA 100' },
-        { icon: '💴', label: 'Costo de visa', value: 'Gratuita en AR, ES y UY · CLP 94.000 en Chile · PA consultar en sede' },
+        { icon: '💴', label: 'Costo de visa', value: 'Gratuita en AR, ES, UY y PA · CLP 94.000 al retirar en CL' },
         { icon: '🏦', label: 'Solvencia (AR)', value: 'USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta' },
-        { icon: '🏥', label: 'Seguro médico', value: 'Anexo 5 NHI en AR (o póliza); varía en CL, ES, UY y PA' },
+        { icon: '🏥', label: 'Seguro médico', value: 'CL: al retirar (1 año) · AR/UY/PA: NHI o póliza · ES: solo recomendado' },
         { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige residencia legal vigente en tu país al aplicar' },
-        { icon: '🏛️', label: 'Fuente oficial', value: 'MOFA Japón y Embajadas por país (verificado dic. 2026)' },
+        { icon: '🏛️', label: 'Fuente oficial', value: 'MOFA Japón y Embajadas por país (verificado 20 dic. 2026)' },
       ]}
-      ultimaVerificacion="Diciembre 2026"
+      ultimaVerificacion="20 diciembre 2026"
       fuenteOficial="MOFA Japón & Embajada en Argentina"
-      fuenteOficialUrl="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html"
+      fuenteOficialUrl={MOFA_WH_URL}
     >
       <p>
         <strong>Cambio clave desde 2027 en Argentina:</strong> Se mantiene el cupo anual de <strong>400 visas</strong>, pero repartido en <strong>4 períodos trimestrales de 100 cupos</strong>, con <strong>turno previo obligatorio</strong> en CABA y opción de envío/apoderado a más de 300 km.{' '}
@@ -219,7 +226,8 @@ const faqItems = [
       <SourceBadge
         type="official"
         sourceName="MOFA Japón · Working Holiday Programmes"
-        sourceUrl="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html"
+        sourceUrl={MOFA_WH_URL}
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
         Para postular a la Working Holiday Japón 2027 debés tener entre <strong>18 y 30 años inclusive</strong>, pasaporte y residencia vigente de <strong>Argentina, Chile, España, Uruguay o Panamá</strong>, viajar sin dependientes y demostrar solvencia económica (desde USD 2.000 / €2.000 según pasajes). No se permite aplicar desde el exterior ni repetir el programa.
@@ -252,10 +260,10 @@ const faqItems = [
                 </strong>
               </td>
               <td>18–30 años · 1 año</td>
-              <td><strong>400 / año</strong> (4 × 100 trimestral 2027)</td>
+              <td><strong>{ar.annualQuota}</strong> (4 × 100 trimestral 2027)</td>
               <td>Gratuita</td>
-              <td><strong>Anexo 5</strong> (alta NHI al llegar) o seguro internacional</td>
-              <td>USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta</td>
+              <td><strong>{ar.insurance.consularLabel}</strong> (no exige póliza previa)</td>
+              <td>{ar.fundsSummary} (ARS al oficial BNA; NO padres ni tarjeta)</td>
               <td>No (residir en Argentina)</td>
             </tr>
             <tr>
@@ -268,10 +276,10 @@ const faqItems = [
                 </strong>
               </td>
               <td>18–30 años · 1 año</td>
-              <td><strong>200 / año</strong> (cita online)</td>
+              <td><strong>{cl.annualQuota}</strong> (cita online)</td>
               <td>CLP 94.000 en efectivo al retirar</td>
-              <td><strong>Seguro internacional</strong> por 1 año (al retirar)</td>
-              <td>Cartolas últimos 3 meses (admite aval notarial de padres)</td>
+              <td><strong>{cl.insurance.consularLabel}</strong></td>
+              <td>{cl.fundsSummary} (NO tarjeta de crédito)</td>
               <td>No (residir en Chile)</td>
             </tr>
             <tr>
@@ -284,10 +292,10 @@ const faqItems = [
                 </strong>
               </td>
               <td>18–30 años · 1 año</td>
-              <td><strong>700 / año</strong> (Madrid y Consulados)</td>
-              <td>Gratuita</td>
-              <td>Seguro médico internacional o cobertura según demarcación</td>
-              <td>€4.000 s/ billete · €3.000 c/ ida · €2.000 c/ ida y vuelta (certificado 15 días)</td>
+              <td><strong>{es.annualQuota}</strong> (Madrid y Consulados)</td>
+              <td>Gratuita (€0)</td>
+              <td><strong>{es.insurance.consularLabel}</strong> (solo recomendado)</td>
+              <td>{es.fundsSummary} (admite garante familiar)</td>
               <td>No (residir en España)</td>
             </tr>
             <tr>
@@ -300,10 +308,10 @@ const faqItems = [
                 </strong>
               </td>
               <td>18–30 años · 1 año</td>
-              <td><strong>100 / año</strong> (turno Montevideo)</td>
+              <td><strong>{uy.annualQuota}</strong> (turno Montevideo)</td>
               <td>Gratuita</td>
-              <td><strong>Anexo 3 (NHI)</strong> o seguro médico internacional</td>
-              <td>USD 2.000 + pasaje ida y vuelta o ~USD 2.200 adicionales</td>
+              <td><strong>{uy.insurance.consularLabel}</strong></td>
+              <td>{uy.fundsSummary} (NO tarjeta de crédito)</td>
               <td>No (residir en Uruguay)</td>
             </tr>
             <tr>
@@ -316,10 +324,10 @@ const faqItems = [
                 </strong>
               </td>
               <td>18–30 años · 1 año</td>
-              <td><strong>100 / año</strong> (nov. 2026, orden de llegada)</td>
-              <td>Consultar arancel consular vigente en sede</td>
-              <td>Declaración NHI firmada a mano o seguro internacional</td>
-              <td>B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta (manutención desde B/. 2.000)</td>
+              <td><strong>{pa.annualQuota}</strong> (nov. 2026, sin cita)</td>
+              <td>Gratuita (B/. 0)</td>
+              <td><strong>{pa.insurance.consularLabel}</strong></td>
+              <td>{pa.fundsSummary} (NO padres ni tarjeta)</td>
               <td>No (residir en Panamá)</td>
             </tr>
             <tr class="bg-slate-50/70">
@@ -373,7 +381,7 @@ const faqItems = [
 
       <CalloutBox type="tip" title="¿Tenés doble ciudadanía argentina + española o italiana?">
         <p>
-          <strong>Evaluá qué pasaporte conviene:</strong> Si tenés nacionalidad argentina y española, compará el esquema de cupos trimestrales en Argentina (donde no te obligan a pagar seguro privado de €700+ antes de viajar gracias al Anexo 5) contra los requisitos de la demarcación española correspondiente a tu domicilio. Además, recordá que cuando estés viviendo en Japón con Zairyu Card podés evaluar{' '}
+          <strong>Evaluá qué pasaporte conviene:</strong> Si tenés nacionalidad argentina y española, compará el esquema de cupos trimestrales en Argentina (donde no te obligan a pagar seguro privado antes de viajar gracias al Anexo 5) contra España (Madrid tampoco exige póliza en ventanilla, pero tiene certificado médico ≤3 semanas y saldo ≤15 días, además de admitir garante familiar). Además, recordá que cuando estés viviendo en Japón con Zairyu Card podés evaluar{' '}
           <a href="/wh-alemania" class="font-bold underline hover:text-primary">
             encadenar la Working Holiday Alemania desde Japón →
           </a>
@@ -385,8 +393,9 @@ const faqItems = [
       <h2>2. Novedades y cambios rumbo a 2027 en la Embajada de Japón en Argentina</h2>
       <SourceBadge
         type="official"
-        sourceName="Embajada del Japón en Argentina"
-        sourceUrl="https://www.ar.emb-japan.go.jp/"
+        sourceName="Embajada del Japón en Argentina · Working Holiday 2027"
+        sourceUrl={ar.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
         Si aplicás desde Argentina, el proceso dejó atrás las filas espontáneas de madrugada, los cupos agotados en enero y las entregas improvisadas sin cita. Estas son las <strong>reglas vigentes desde 2027</strong> en la Sección Consular de la Embajada de Japón en Buenos Aires (Bouchard 547, Piso 15, CABA); las fechas exactas de apertura de turnos de los próximos trimestres (Q2–Q4) quedan <strong>pendientes de publicación oficial en la web de la embajada</strong>:
@@ -464,13 +473,13 @@ const faqItems = [
 
       <CalloutBox type="hack" title="Cómo presentar los extractos de 3 meses sin rebotes">
         <p>
-          <strong>Regla de oro bancaria:</strong> Presentá los últimos <strong>3 resúmenes mensuales completos</strong> (no una sola captura del saldo de hoy) de una cuenta bancaria a tu nombre como titular. Si el dinero está en una cuenta en dólares en banco tradicional argentino, mucho mejor. Si usás cuentas digitales (Brubank, Reba, Mercado Pago), descargá el resumen mensual oficial en PDF donde figure tu CUIT/DNI y CBU. Y evitá recibir una transferencia gigante dos días antes de la cita sin movimiento previo: en ese caso, conviene tener historial o respaldo claro del origen (recibo de sueldo, venta declarada, factura).
+          <strong>Regla de oro bancaria:</strong> Presentá los últimos <strong>3 resúmenes mensuales completos</strong> (no una sola captura del saldo de hoy) de una cuenta a tu nombre como <strong>titular o cotitular</strong> (en Argentina NO se acepta cuenta de padres). Si el saldo está en pesos argentinos, la embajada toma el <strong>tipo de cambio oficial del Banco Nación (BNA)</strong>. Las <strong>tarjetas de crédito, líneas de crédito o préstamos NO sirven</strong> para acreditar fondos en Japón. Si usás cuentas digitales (Brubank, Reba, Mercado Pago), descargá el resumen mensual oficial en PDF con tu nombre, CUIT/DNI y CBU, y recordá que comprar pasajes antes no garantiza la aprobación de la visa.
         </p>
       </CalloutBox>
 
       <CalloutBox type="tip" title="Nota orientativa para Chile, España, Uruguay y Panamá">
         <p>
-          <strong>España</strong> exige €4.000 sin billete / €3.000 con ida / €2.000 con ida y vuelta (con certificado bancario emitido en los últimos 15 días). <strong>Uruguay</strong> pide USD 2.000 + pasaje ida y vuelta (o ~USD 2.200 adicionales). <strong>Panamá</strong> pide B/. 4.200 sin pasaje o B/. 2.200 con ida y vuelta (para manutención inicial desde B/. 2.000). <strong>Chile</strong> evalúa cartolas de los últimos 3 meses (incluyendo Cuenta RUT o aval notarial de padres). Revisá cada ficha en el{' '}
+          <strong>Regla clave de seguridad financiera:</strong> en todos los países las <strong>tarjetas de crédito, líneas de crédito o préstamos NO sirven</strong> para demostrar fondos. <strong>España</strong> (€4.000 / €3.000 / €2.000, saldo ≤15 días) y <strong>Chile</strong> (cartolas 3 meses) admiten garante/aval familiar; <strong>Argentina</strong> y <strong>Panamá</strong> exigen cuenta propia (titular o cotitular). Revisá cada ficha en el{' '}
           <a href="#selector-pais" class="font-bold underline">selector comparativo de arriba</a>.
         </p>
       </CalloutBox>
@@ -491,7 +500,8 @@ const faqItems = [
       <SourceBadge
         type="official"
         sourceName="Formularios Oficiales Working Holiday · Embajada del Japón en Argentina"
-        sourceUrl="https://www.ar.emb-japan.go.jp/itpr_ja/NuevoAvisoWorkingHoliday03112020.html"
+        sourceUrl={ar.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
         Descargá siempre las plantillas vigentes directamente desde la{' '}
@@ -750,9 +760,9 @@ const faqItems = [
 
     <LegalDisclaimer
       category="migratoria"
-      officialSourceName="Embajada del Japón en Argentina (MOFA)"
-      officialSourceUrl="https://www.ar.emb-japan.go.jp/"
-      extraNote="Las guías satélite de Chile, España, Uruguay y Panamá enlazan a sus respectivas sedes diplomáticas."
+      officialSourceName="Embajada del Japón en Argentina (Working Holiday 2027)"
+      officialSourceUrl={ar.officialUrl}
+      extraNote="Las guías satélite de Chile, España, Uruguay y Panamá enlazan a las páginas exactas de Working Holiday de cada embajada."
     />
   </main>
 </BaseLayout>

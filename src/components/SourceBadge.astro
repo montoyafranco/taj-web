@@ -1,6 +1,6 @@
 ---
 export interface Props {
-  type: 'official' | 'experience';
+  type: 'official' | 'estimate' | 'experience';
   sourceName?: string;
   sourceUrl?: string;
   verifiedDate?: string;
@@ -12,12 +12,13 @@ const {
   type,
   sourceName,
   sourceUrl,
-  verifiedDate = 'Verificado dic. 2026',
+  verifiedDate,
   note,
   class: className = '',
 } = Astro.props;
 
 const isOfficial = type === 'official';
+const isEstimate = type === 'estimate';
 ---
 
 <div
@@ -25,7 +26,9 @@ const isOfficial = type === 'official';
     'inline-flex flex-wrap items-center w-fit max-w-full gap-x-2 gap-y-1 px-3 py-1.5 rounded-xl text-xs leading-snug mb-4 border',
     isOfficial
       ? 'bg-indigo-50/90 text-primary-dark border-indigo-200/80'
-      : 'bg-amber-50/90 text-amber-950 border-amber-200/90',
+      : isEstimate
+        ? 'bg-slate-100/95 text-slate-800 border-slate-300/90'
+        : 'bg-amber-50/90 text-amber-950 border-amber-200/90',
     className,
   ]}
 >
@@ -33,7 +36,7 @@ const isOfficial = type === 'official';
     <>
       <span class="inline-flex items-center gap-1.5 font-extrabold">
         <span aria-hidden="true">🏛️</span>
-        <span>Verificado · Fuente Oficial</span>
+        <span>Fuente oficial</span>
       </span>
       {sourceName && (
         <>
@@ -43,6 +46,8 @@ const isOfficial = type === 'official';
               href={sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-source-link="1"
+              data-source-name={sourceName}
               class="font-bold text-primary hover:text-primary-dark underline underline-offset-2"
             >
               {sourceName} ↗
@@ -52,7 +57,22 @@ const isOfficial = type === 'official';
           )}
         </>
       )}
-      <span class="text-slate-600 font-medium">({verifiedDate})</span>
+      {verifiedDate && (
+        <span class="text-slate-600 font-medium">({verifiedDate})</span>
+      )}
+    </>
+  ) : isEstimate ? (
+    <>
+      <span class="inline-flex items-center gap-1.5 font-extrabold">
+        <span aria-hidden="true">📊</span>
+        <span>Estimación editorial / rango observado</span>
+      </span>
+      <span class="text-slate-700 font-medium">
+        {note ?? 'Valores orientativos de referencia — no constituyen normativa ni tarifa oficial'}
+      </span>
+      {verifiedDate && (
+        <span class="text-slate-500 font-medium">({verifiedDate})</span>
+      )}
     </>
   ) : (
     <>
@@ -63,6 +83,9 @@ const isOfficial = type === 'official';
       <span class="text-amber-900/90 font-medium">
         {note ?? 'Experiencia práctica de calle — no constituye normativa oficial'}
       </span>
+      {verifiedDate && (
+        <span class="text-amber-800/80 font-medium">({verifiedDate})</span>
+      )}
     </>
   )}
 </div>

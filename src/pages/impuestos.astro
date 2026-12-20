@@ -14,19 +14,19 @@ import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
-    question: '¿Por qué me descuentan el 20.42% fijo si recién llego con Working Holiday?',
+    question: '¿Por qué me descuentan el 20,42 % fijo si recién llego con Working Holiday?',
     answer:
-      'Porque la Agencia Tributaria japonesa (NTA) considera No Residente Fiscal (Hikyojusha) a quien tiene estadía prevista menor a un año (como la visa Working Holiday de 1 año, salvo que cambies a otra visa o contrato de más de 1 año). A los no residentes se les retiene una tasa fija del 20.42% sobre el sueldo bruto generado en Japón sin deducciones personales.',
+      'Porque según la Agencia Tributaria Nacional de Japón (NTA No. 12020), quien permanece menos de 1 año en Japón bajo Working Holiday es básicamente No Residente Fiscal (Hikyojusha). Sobre su salario rige una retención fija del 20,42 % (impuesto a la renta + recargo de reconstrucción) que liquida el impuesto salarial: no presenta declaración final salarial ni obtiene devolución de esa retención.',
   },
   {
     question: '¿El primer año pago Impuesto de Residencia (Juminzei)?',
     answer:
-      'No. El Juminzei se calcula sobre los ingresos netos del año calendario anterior (1 de enero al 31 de diciembre) y recién aplica si seguís empadronado en Japón el 1 de enero del año siguiente y además superaste el piso mínimo exento municipal (~¥930,000 a ¥1,000,000 anuales según el municipio). Por eso en tu Año 1 pagás ¥0 y muchos viajeros Working Holiday de un año nunca llegan a ver una boleta física en mano.',
+      'No. El Juminzei se calcula sobre los ingresos netos del año calendario anterior (1 de enero al 31 de diciembre) y recién aplica si seguís empadronado en Japón el 1 de enero del año siguiente y además superaste el piso mínimo exento municipal. Por eso en tu Año 1 pagás ¥0 y muchos viajeros Working Holiday de un año nunca llegan a ver una boleta física en mano.',
   },
   {
     question: 'Hago Uber Eats o Rocket Now en Japón, ¿tengo que presentar el Kakutei Shinkoku?',
     answer:
-      'Sí, en la mayoría de los casos. Al trabajar como repartidor independiente (Kojin Jigyonushi) nadie te retiene impuestos automáticamente. Si tu ganancia neta (ingresos menos gastos deducibles como bici, celular y mochila) supera ¥480,000 anuales como única actividad, o ¥200,000 anuales si además tenés un empleo principal con salario, debés declarar entre el 16 de febrero y el 15 de marzo.',
+      'Sí, si superás los pisos anuales aplicables. Al trabajar como repartidor independiente (Kojin Jigyonushi) nadie te retiene impuestos automáticamente y NO aplica la deducción salarial (Kyuyo Shotoku Kojo). En la declaración nacional (Kakutei Shinkoku, 16 feb–15 mar) cuenta tu ganancia neta (ingresos menos gastos deducibles reales): como única actividad si excede la deducción básica vigente (hasta ¥1.040.000 para residentes en 2026/2027 con renta ≤ ¥4,89M, o tope ¥620.000 para no residentes); como ingreso extra sumado a salario principal si supera ¥200.000 anuales. Aunque no obligue a declarar a nivel nacional, puede corresponder la declaración municipal (Juminzei Shinkoku) en tu Kuyakusho.',
   },
   {
     question: '¿Qué pasa si no pido la exención de pensión (Menjo) y simplemente no pago las boletas?',
@@ -52,14 +52,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Impuestos y Pensión en Japón 2027: Guía Real | TeAyudoJapón"
-  description="Entendé el 20,42% de retención Working Holiday, Juminzei sin pánico, Kakutei Shinkoku para Uber Eats, exención Menjo de pensión y reembolso al volver."
-  keywords="impuestos japon extranjeros 2027, retencion 20.42 japon, juminzei japon, kakutei shinkoku uber eats, exencion pension japon menjo, lump sum withdrawal japon, furusato nozei español"
+  title="Impuestos y Pensión en Japón 2027: NTA 20,42% | TeAyudoJapón"
+  description="Retención 20,42 % WH (NTA No. 12020), reforma fiscal 2026/2027 (¥740.000 y básica ¥1.040.000), Uber Eats, Juminzei y exención Menjo de pensión."
+  keywords="impuestos japon extranjeros 2027, retencion 20.42 japon, nta 12020 working holiday, reforma fiscal japon 2026 2027, juminzei japon, kakutei shinkoku uber eats, exencion pension japon menjo, furusato nozei español"
   canonicalPath="/impuestos"
   isGuide={true}
   articleTitle="Impuestos, Pensión y Finanzas Reales en Japón 2027"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-20"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Impuestos y Finanzas en Japón', url: 'https://teayudojapon.com/impuestos' },
@@ -80,9 +80,9 @@ const faqItems = [
       costoOficial="Renta: 20.42% (No Residente) / 5%–45% (Residente) · Juminzei: ¥0 Año 1 → ~10% Año 2"
       fondosDemostrables="Ahorrá 10% mensual para Juminzei Año 2 · Pensión FY2026: ¥17.920/mes (¥0 con 全額免除)"
       tiempoTramite="Kakutei Shinkoku: 16 Feb – 15 Mar · Menjo: en el día en Kuyakusho"
-      ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="National Tax Agency (NTA) & Nenkin"
-      fuenteOficialUrl="https://www.nta.go.jp/english/"
+      ultimaVerificacion="20 diciembre 2026"
+      fuenteOficial="NTA No. 12020 (Working Holiday)"
+      fuenteOficialUrl="https://www.nta.go.jp/english/taxes/individual/12020.htm"
     >
       <p>
         <strong>Nota de transparencia:</strong> Esta guía resume reglas vigentes de la NTA y municipalidades japonesas con fines educativos. Si manejás ingresos altos o estructuras societarias, validá siempre con un contador certificado (<em>Zeirishi</em>) o la oficina fiscal de tu distrito (<em>Zeimusho</em>).
@@ -179,74 +179,155 @@ const faqItems = [
     </figure>
 
     <ContentSection>
-      <h2>1. Residente vs. No Residente Fiscal (Por qué te retienen el 20.42%)</h2>
+      <h2>1. Los 3 Perfiles Fiscales y Reforma NTA 2026/2027 (Por qué te retienen el 20,42 %)</h2>
       <SourceBadge
         type="official"
-        sourceName="National Tax Agency (NTA)"
-        sourceUrl="https://www.nta.go.jp/english/"
+        sourceName="NTA Japón · No. 12020 (Working Holiday)"
+        sourceUrl="https://www.nta.go.jp/english/taxes/individual/12020.htm"
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
-        El primer shock al cobrar tu primer sueldo en Japón suele ser ver el recibo (<em>Kyuyo Meisai</em>) y notar que te descontaron exactamente un <strong>20.42%</strong> de impuesto a la renta (<em>Shotokuzei</em> + recargo de reconstrucción), incluso ganando el salario mínimo. No es un error de tu jefe: es la clasificación fiscal que hace la ley japonesa según cuánto tiempo vas a quedarte en el país.
+        El primer shock al cobrar tu primer sueldo en Japón suele ser ver el recibo (<em>Kyuyo Meisai</em>) y notar que te descontaron exactamente un <strong>20,42 %</strong> de impuesto a la renta (<em>Shotokuzei</em> + recargo de reconstrucción), incluso ganando el salario mínimo. Según la{' '}
+        <a
+          href="https://www.nta.go.jp/english/taxes/individual/12020.htm"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-source-link="1"
+          data-source-name="NTA No. 12020"
+          class="text-primary font-semibold underline hover:text-primary-dark"
+        >
+          guía oficial No. 12020 de la NTA ↗
+        </a>, quien permanece <strong>menos de 1 año en Japón bajo visa Working Holiday</strong> es básicamente <strong>No Residente Fiscal (<em>Hikyojusha</em>)</strong>: sobre su salario rige retención fija definitiva del <strong>20,42 %</strong> que liquida el impuesto salarial (no presenta declaración final ni obtiene devolución por salario).
       </p>
 
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Categoría NTA</th>
+              <th>Perfil Fiscal</th>
               <th>¿Cuándo aplica?</th>
-              <th>Cómo tributás sobre tu sueldo</th>
+              <th>Cómo tributás</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>No Residente Fiscal</strong> (<em>Hikyojusha</em>)</td>
-              <td>Estadía prevista <strong>menor a 1 año</strong> (típico caso de visa Working Holiday de 1 año sin extensión ni contrato de largo plazo).</td>
-              <td>Tasa plana del <strong>20.42% sobre el sueldo bruto</strong> ganado en Japón. No aplican deducciones personales ni devolución por ajuste anual.</td>
+              <td><strong>(a) Salario WH No Residente</strong> (<em>Hikyojusha</em>)</td>
+              <td>Estadía prevista <strong>menor a 1 año</strong> bajo Working Holiday (sin cambio a visa/contrato de largo plazo).</td>
+              <td>Retención plana definitiva del <strong>20,42 % sobre el salario bruto</strong> ganado en Japón. No aplican deducciones personales ni devolución salarial (NTA No. 12020).</td>
             </tr>
             <tr>
-              <td><strong>Residente Fiscal</strong> (<em>Kyojusha</em>)</td>
-              <td>Vivís en Japón hace <strong>más de 1 año</strong> o tenés visa/contrato que demuestra residencia continua superior a 1 año (ej. visa de trabajo, estudiante 2 años).</td>
-              <td>Escala progresiva (arranca en <strong>5.105%</strong>) después de restar deducción básica (¥480,000), deducción salarial y aportes de seguro/pensión.</td>
+              <td><strong>(b) Salario de Residente Fiscal</strong> (<em>Kyojusha</em>)</td>
+              <td>Vivís en Japón hace <strong>más de 1 año</strong> o tenés visa/domicilio permanente o contrato superior a 1 año (ej. trabajo, estudiante 2 años).</td>
+              <td>Escala progresiva (arranca en <strong>5,105 %</strong>) aplicando deducción salarial NTA 2026/2027 (mín. <strong>¥740.000</strong>), deducción básica reformada (hasta <strong>¥1.040.000</strong>) y aportes de seguro/pensión.</td>
+            </tr>
+            <tr>
+              <td><strong>(c) Actividad Autónoma</strong> (Uber Eats / freelance)</td>
+              <td>Ingresos independientes (<em>Kojin Jigyonushi</em>) sin empleador que retenga impuestos en origen.</td>
+              <td><strong>Ingresos brutos menos gastos deducibles reales (<em>Keihi</em>) = beneficio neto imponible.</strong> NO aplica deducción salarial (<em>Kyuyo Shotoku Kojo</em>). Se declara en <em>Kakutei Shinkoku</em> si supera los pisos legales.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>Ejemplo numérico real: Sueldo de ¥220,000/mes (¥2,640,000/año)</h3>
-      <ul class="bullet-list">
-        <li>
-          <strong>Como No Residente (20.42% plano):</strong> Te retienen <strong>¥44,924 todos los meses</strong> (¥539,088 en el año). No importa que hayas ganado poco ni que pagues seguro de salud: esa retención es definitiva sobre salarios.
-        </li>
-        <li>
-          <strong>Como Residente Fiscal:</strong> Al restar deducción salarial (~¥872,000), deducción básica (¥480,000) y seguro/pensión (~¥350,000), la base imponible baja a ~¥938,000, sobre la cual pagás 5.105% = <strong>~¥47,885 en todo el año (~¥3,990/mes)</strong>. La diferencia es gigante.
-        </li>
-      </ul>
-
-      <CalloutBox type="trampa" title="Cuidado con empleadores que retienen mal por desconocimiento">
+      <CalloutBox type="trampa" title="Advertencia técnica sobre errores de nómina (no usar como truco)">
         <p>
-          <strong>Dos errores frecuentes en baitos y fábricas:</strong> (1) Si tenés visa Working Holiday, algunos locales chicos te retienen como residente (3%–5%) y después tienen problemas con la NTA; (2) al revés, si ya pasaste a visa de trabajo de 1 o 3 años y te siguen reteniendo 20.42%, pediles que te pasen a la tabla de residente (<em>Kou-ran</em>) presentando tu nueva Zairyu Card y completando el formulario <em>Fuyō Kōjo-tō Shinkokusho</em>.
+          <strong>No es un beneficio fiscal ni una práctica recomendada:</strong> si un empleador chico retiene de menos por error de nómina a alguien con Working Holiday no residente (por ejemplo, cargándolo en la tabla de residente o Columna Kō en vez del 20,42 %), o al revés si ya sos residente fiscal (&gt;1 año) y te siguen reteniendo 20,42 %, se trata de un error administrativo que corresponde <strong>regularizar con el empleador, la oficina fiscal (<em>Zeimusho</em> / NTA) o un contador certificado (<em>Zeirishi</em>)</strong>. Nunca planifiques tu presupuesto contando con pagar ¥0 por un error de retención.
         </p>
       </CalloutBox>
 
-      <h3>La realidad en la calle: por qué muchos WHV bajo ¥1.5M–¥2M terminan pagando ¥0</h3>
+      <h3 id="reforma-nta-2026-2027">Reforma Fiscal NTA 2026/2027 (Reiwa 8 y 9, vigente desde diciembre 2026)</h3>
+      <SourceBadge
+        type="official"
+        sourceName="NTA · Reforma 2026/2027 (1410 / 1199 / 2026kiso)"
+        sourceUrl="https://www.nta.go.jp/users/gensen/2026kiso/index.htm"
+        verifiedDate="Vigente 1 dic. 2026"
+      />
       <p>
-        Una cosa es la norma estricta de la NTA en el papel (<strong>20.42%</strong> fijo sobre salarios de no residentes) y otra lo que ocurre todos los días en la calle con quienes tienen ingresos moderados durante su año Working Holiday:
+        La reforma tributaria japonesa de Reiwa 8 (vigente desde el <strong>1 de diciembre de 2026</strong> para los ejercicios fiscales 2026 y 2027) reemplazó los montos históricos anteriores (como la vieja deducción básica fija de ¥480.000). Revisá siempre las tablas oficiales:{' '}
+        <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="NTA No. 1410" class="text-primary font-semibold underline hover:text-primary-dark">No. 1410 Deducción Salarial ↗</a>,{' '}
+        <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm" target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="NTA No. 1199" class="text-primary font-semibold underline hover:text-primary-dark">No. 1199 Deducción Básica ↗</a>{' '}
+        y{' '}
+        <a href="https://www.nta.go.jp/users/gensen/2026kiso/index.htm" target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="NTA 2026kiso" class="text-primary font-semibold underline hover:text-primary-dark">resumen oficial 2026 ↗</a>.
       </p>
 
-      <CalloutBox type="hack" title="La realidad en la calle: por qué muchos WHV bajo ¥1.5M–¥2M terminan pagando ¥0">
-        <ul class="bullet-list !my-0 space-y-2 text-sm sm:text-base">
-          <li>
-            <strong>Baito cargado en nómina general (Columna Kō / 甲欄):</strong> En muchos empleos <em>part-time</em>, el empleador te hace firmar el formulario <em>Fuyō Kōjo-tō Shinkokusho</em> y te liquida en la nómina general (<strong>Columna Kō</strong>) en lugar de aplicarte el 20.42% de no residente. Bajo la tabla oficial de la Columna Kō, si tu salario mensual imponible es <strong>menor a ¥88,000</strong>, la retención mensual de impuesto a la renta es directamente <strong>¥0</strong>.
-          </li>
-          <li>
-            <strong>Uber Eats / delivery sin retención automática:</strong> Las plataformas no te retienen impuestos en cada pago semanal. Como autónomo, solo tributás impuesto a la renta si tu <strong>ganancia neta</strong> (ingresos brutos menos gastos deducibles reales: bicicleta, mantenimiento, internet, plan celular y porcentaje de vivienda cuando corresponda) supera los <strong>¥200,000 anuales</strong> adicionales a un empleo principal y excede tus deducciones personales anuales (<em>kyūyo shotoku kōjo</em> + <em>kiso kōjo</em>).
-          </li>
-          <li>
-            <strong>La regla del 1 de enero para el Juminzei:</strong> Aunque hayas trabajado en Japón, el impuesto municipal solo se liquida si seguís empadronado (<em>Juminhyo</em>) en un municipio japonés el <strong>1 de enero del año siguiente</strong> y además superaste el mínimo exento municipal del año previo.
-          </li>
-        </ul>
-      </CalloutBox>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+        <div class="guide-table-wrap !my-0">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Salario bruto anual (2026/2027)</th>
+                <th>Deducción salarial (No. 1410)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hasta <strong>¥2.200.000</strong></td>
+                <td><strong>¥740.000</strong> (mínimo)</td>
+              </tr>
+              <tr>
+                <td><strong>¥2.200.001 a ¥3.600.000</strong></td>
+                <td><strong>30 % + ¥80.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>¥3.600.001 a ¥6.600.000</strong></td>
+                <td><strong>20 % + ¥440.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>¥6.600.001 a ¥8.500.000</strong></td>
+                <td><strong>10 % + ¥1.100.000</strong></td>
+              </tr>
+              <tr>
+                <td>Más de <strong>¥8.500.000</strong></td>
+                <td><strong>¥1.950.000</strong> (tope)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-table-wrap !my-0">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Renta neta total (合計所得金額)</th>
+                <th>Deducción básica 2026/2027 (No. 1199)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Residentes ≤ <strong>¥4.890.000</strong></td>
+                <td><strong>¥1.040.000</strong></td>
+              </tr>
+              <tr>
+                <td>Residentes <strong>¥4.890.001–¥6.550.000</strong></td>
+                <td><strong>¥670.000</strong></td>
+              </tr>
+              <tr>
+                <td>Residentes <strong>¥6.550.001–¥23.500.000</strong></td>
+                <td><strong>¥620.000</strong></td>
+              </tr>
+              <tr>
+                <td>No residentes (cuando corresponda)</td>
+                <td>Tope <strong>¥620.000</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>Ejemplo numérico real: Sueldo de ¥220.000/mes (¥2.640.000/año)</h3>
+      <ul class="bullet-list">
+        <li>
+          <strong>(a) Como WH No Residente (20,42 % plano — NTA No. 12020):</strong> Te retienen <strong>¥44.924 todos los meses</strong> (¥539.088 en el año). Esa retención liquida el impuesto salarial sin devolución.
+        </li>
+        <li>
+          <strong>(b) Como Residente Fiscal (tablas NTA 2026/2027):</strong> Deducción salarial = <code>¥2.640.000 × 30 % + ¥80.000</code> = <strong>¥872.000</strong> (renta salarial neta ¥1.768.000). Al restar la deducción básica 2026/2027 (<strong>¥1.040.000</strong>) y aportes estimados de seguro/pensión (ej. ~¥350.000), la base imponible baja a ~<strong>¥378.000</strong>, sobre la cual el impuesto nacional (5,105 %) ronda los <strong>~¥19.300 al año (~¥1.608/mes)</strong>. <em>Cálculo orientativo; varía según seguros reales y otras deducciones.</em>
+        </li>
+      </ul>
+
+      <h3>Declaración nacional (NTA) vs. Declaración municipal (Kuyakusho)</h3>
+      <p>
+        No confundas ambos planos: el <strong><em>Kakutei Shinkoku</em></strong> es la declaración <strong>nacional</strong> ante la NTA (impuesto a la renta <em>Shotokuzei</em>, 16 feb–15 mar). En paralelo, existe la <strong>declaración municipal (<em>Juminzei Shinkoku</em>)</strong> ante tu ayuntamiento: el impuesto municipal mantiene sus propias deducciones locales (no se aplican automáticamente las subas temporales nacionales de Reiwa 8), por lo que aunque quedes exento a nivel nacional o tengas ingresos extra ≤ ¥200.000, puede corresponder declarar en tu municipio — además de ser el paso indispensable para activar la reducción <code>7割軽減</code> del NHI cuando tus ingresos previos fueron ¥0.
+      </p>
     </ContentSection>
 
     <ContentSection>
@@ -371,16 +452,16 @@ const faqItems = [
         Si hacés <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats</a>, Rocket Now o trabajos freelance de diseño/programación/clases, para la NTA sos un trabajador autónomo (<em>Kojin Jigyonushi</em>). Nadie te descuenta impuestos de cada viaje: <strong>tenés que presentar tu declaración anual (<em>Kakutei Shinkoku</em>) entre el 16 de febrero y el 15 de marzo</strong> de cada año por los ingresos del año anterior.
       </p>
 
-      <h3>¿Quiénes están obligados a declarar?</h3>
+      <h3>¿Quiénes están obligados a declarar (Nacional vs. Municipal)?</h3>
       <ul class="bullet-list">
         <li>
-          <strong>Solo hacés delivery / freelance:</strong> Si tu ganancia neta (ingresos brutos menos gastos deducibles) supera los <strong>¥480,000</strong> en el año calendario.
+          <strong>Solo hacés delivery / freelance (declaración nacional):</strong> Si tu ganancia neta (ingresos brutos menos gastos deducibles reales — SIN deducción salarial) supera la deducción básica aplicable vigente en 2026/2027 (<strong>¥1.040.000</strong> para residentes con renta total ≤ ¥4,89M, o tope <strong>¥620.000</strong> si corresponde como no residente; confirmá tu caso en el <em>Zeimusho</em>).
         </li>
         <li>
-          <strong>Tenés empleo fijo (baito/empresa) + Uber Eats:</strong> Si la ganancia neta de tus ingresos extra supera los <strong>¥200,000</strong> en el año.
+          <strong>Tenés empleo fijo (baito/empresa) + Uber Eats:</strong> Si la ganancia neta de tus ingresos extra supera los <strong>¥200.000</strong> en el año calendario, corresponde presentar <em>Kakutei Shinkoku</em> nacional (si es ≤ ¥200.000, suele corresponder igual la <strong>declaración municipal</strong> de Juminzei ante tu <em>Kuyakusho</em>).
         </li>
         <li>
-          <strong>Incluso si ganaste poco:</strong> Si en otro trabajo te retuvieron de más como residente, presentar el <em>Kakutei Shinkoku</em> sirve para pedir devolución.
+          <strong>Incluso si ganaste poco:</strong> Si ya sos <strong>residente fiscal</strong> y te retuvieron de más, el <em>Kakutei Shinkoku</em> permite pedir devolución; si sos WH no residente bajo retención salarial del 20,42 %, ese impuesto salarial es definitivo (NTA No. 12020).
         </li>
       </ul>
 
@@ -426,6 +507,12 @@ const faqItems = [
 
     <ContentSection id="nenkin-exencion">
       <h2>4. Pensión Nacional (Kokumin Nenkin), Exención (全額免除) y Reembolso</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Japan Pension Service · Exención de aportes"
+        sourceUrl="https://www.nenkin.go.jp/international/english/japanese-system/nationalpension/np_exemption.html"
+        verifiedDate="Verificado 20 dic. 2026"
+      />
       <p>
         Todo residente en Japón de 20 a 59 años (Working Holiday y estudiantes) queda inscripto en el sistema público de pensiones: <strong>Kokumin Nenkin (<code>国民年金</code>)</strong> si no aporta a <strong>Kosei Nenkin (<code>厚生年金</code> / <em>Shakai Hoken</em>)</strong> en una empresa. El valor oficial vigente para <strong>FY2026 / 令和8年度 es ¥17.920/mes</strong> (~¥215.040/año).
       </p>
@@ -547,8 +634,8 @@ const faqItems = [
 
     <LegalDisclaimer
       category="fiscal"
-      officialSourceName="Agencia Tributaria Nacional de Japón (NTA)"
-      officialSourceUrl="https://www.nta.go.jp/english/"
+      officialSourceName="NTA Japón · Working Holiday No. 12020 y Reforma 2026"
+      officialSourceUrl="https://www.nta.go.jp/english/taxes/individual/12020.htm"
     />
   </main>
 </BaseLayout>

@@ -1,4 +1,6 @@
 ---
+import { NHI_ORIENTATIVE_RANGE, SIM_MONTHLY_DEFAULT, USD_EXCHANGE_RATE, FISCAL_YEAR_LABEL } from '../lib/calculators';
+
 const zones = [
   {
     id: 'tokio-periferico',
@@ -54,25 +56,25 @@ const zones = [
   >
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
       <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-extrabold tracking-wide">
-        🧮 Calculadora Interactiva · Año 1 &amp; Juminzei
+        🧮 Estimador Mensual · Perfiles Fiscales NTA {FISCAL_YEAR_LABEL.split(' ')[0]}
       </span>
-      <span class="text-xs text-rose-100 font-semibold">Tipo de cambio orientativo: 1 USD ≈ ¥150</span>
+      <span class="text-xs text-rose-100 font-semibold">Tipo de cambio orientativo: 1 USD ≈ ¥{USD_EXCHANGE_RATE}</span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
-      Simulá tu Capital Inicial, Ahorro Mensual e Impuestos
+      Estimá tu Presupuesto Mensual, Impuestos y Reserva
     </h2>
     <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
-      Elegí zona y vivienda (o editá alquiler, comida y gastos libremente), seleccioná tu perfil de visa y probá cualquier nivel de ingresos desde ¥0 sin topes ocultos.
+      Separamos claramente los 3 perfiles fiscales de Japón (WH No Residente 20,42 %, Residente Salarial NTA 2026/2027 y Autónomo/Delivery) con NHI editable. Todos los valores son estimaciones orientativas.
     </p>
   </div>
 
   <div class="p-4 sm:p-8 space-y-6" id="budgetCalcRoot">
     <!-- 1. Zona -->
-    <div>
-      <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+    <fieldset class="border-0 p-0 m-0">
+      <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
         <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
-        <span>Zona donde vas a vivir (preset editable)</span>
-      </div>
+        <span>Zona donde pensás vivir (preset editable)</span>
+      </legend>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {zones.map((z, idx) => (
           <button
@@ -96,15 +98,15 @@ const zones = [
           </button>
         ))}
       </div>
-    </div>
+    </fieldset>
 
-    <!-- 2. Vivienda + 4. Permanencia 1 de enero -->
+    <!-- 2. Vivienda + 1 de enero -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div>
-        <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+      <fieldset class="border-0 p-0 m-0">
+        <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">2</span>
           <span>Tipo de vivienda</span>
-        </div>
+        </legend>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button
             type="button"
@@ -136,47 +138,44 @@ const zones = [
             <span class="block text-xs text-slate-600 mt-0.5">Vivienda incluida (¥0)</span>
           </button>
         </div>
-      </div>
+      </fieldset>
 
-      <div>
-        <div class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
-          <span>¿Seguís empadronado en Japón el 1 de enero?</span>
-        </div>
+      <fieldset class="border-0 p-0 m-0">
+        <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
+          <span>¿Seguís empadronado el 1 de enero siguiente?</span>
+        </legend>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             type="button"
             data-jan1-btn="yes"
-            aria-pressed="true"
-            class="calc-jan1-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 border-primary bg-rose-50/80 ring-2 ring-primary/20 transition-all cursor-pointer min-w-0"
+            aria-pressed="false"
+            class="calc-jan1-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-primary/50 transition-all cursor-pointer min-w-0"
           >
             <span class="block font-extrabold text-sm text-ink">📅 Sí, paso el 1 de enero</span>
-            <span class="block text-xs text-slate-600 mt-0.5">Me quedo al Año 2 (aplica Juminzei en junio)</span>
+            <span class="block text-xs text-slate-600 mt-0.5">Genera Juminzei desde junio siguiente (perfiles residentes)</span>
           </button>
 
           <button
             type="button"
             data-jan1-btn="no"
-            aria-pressed="false"
-            class="calc-jan1-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-primary/50 transition-all cursor-pointer min-w-0"
+            aria-pressed="true"
+            class="calc-jan1-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 border-primary bg-rose-50/80 ring-2 ring-primary/20 transition-all cursor-pointer min-w-0"
           >
-            <span class="block font-extrabold text-sm text-ink">✈️ Me voy antes del 31/12</span>
-            <span class="block text-xs text-slate-600 mt-0.5">Hago Tenshutsu antes de fin de año</span>
+            <span class="block font-extrabold text-sm text-ink">✈️ Salgo antes del 31/12</span>
+            <span class="block text-xs text-slate-600 mt-0.5">Baja Tenshutsu antes de fin de año</span>
           </button>
         </div>
-      </div>
+      </fieldset>
     </div>
 
-    <!-- Ajuste libre de gastos mensuales -->
-    <div class="rounded-2xl border border-slate-200 bg-slate-50/75 p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs sm:text-sm font-extrabold text-ink">
-          Ajustá tus gastos reales (opcional — los presets rellenan estos valores, pero podés moverlos libremente)
-        </span>
-        <span class="text-[11px] font-semibold text-slate-500">SIM ¥3.278 + NHI ¥2.000 fijos incluidos</span>
-      </div>
+    <!-- Ajuste libre de gastos mensuales (incl. NHI editable) -->
+    <fieldset class="border border-slate-200 bg-slate-50/75 rounded-2xl p-4 sm:p-5 space-y-4 m-0">
+      <legend class="px-2 text-xs sm:text-sm font-extrabold text-ink">
+        Gastos mensuales editables (SIM ¥{SIM_MONTHLY_DEFAULT.toLocaleString('es-AR')} + NHI editable)
+      </legend>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <label for="calcRentSlider" class="text-xs font-bold text-ink">Alquiler mensual</label>
@@ -239,53 +238,76 @@ const zones = [
             <span>¥150k</span>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- 3. Perfil de visa + Ingreso mensual libre (¥0 a ¥600.000+ sin bloqueos) -->
-    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <label for="calcIncomeSlider" class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
-          <span>Ingreso mensual estimado (¥0 a ¥600.000+)</span>
+        <div class="bg-white border border-indigo-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="calcNhiSlider" class="text-xs font-bold text-ink">NHI orientativo / mes</label>
+            <span id="calcNhiVal" class="text-sm font-extrabold text-primary tabular-nums">¥{NHI_ORIENTATIVE_RANGE.default.toLocaleString('es-AR')}</span>
+          </div>
+          <input
+            id="calcNhiSlider"
+            type="range"
+            min={NHI_ORIENTATIVE_RANGE.min}
+            max="25000"
+            step="200"
+            value={NHI_ORIENTATIVE_RANGE.default}
+            aria-describedby="calcNhiHelp"
+            class="w-full accent-primary h-2 bg-slate-200 rounded-lg cursor-pointer"
+          />
+          <p id="calcNhiHelp" class="text-[10px] leading-snug text-slate-500 m-0">
+            Año 1 sin ingresos previos: rango orientativo ¥{NHI_ORIENTATIVE_RANGE.min.toLocaleString('es-AR')}–¥{NHI_ORIENTATIVE_RANGE.max.toLocaleString('es-AR')}/mes. Varía según municipio, hogar y edad.
+          </p>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 4. Perfil fiscal (3 modos separados) + Ingreso mensual -->
+    <fieldset class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4 m-0">
+      <legend class="px-2 text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
+        <span>Perfil fiscal e ingreso mensual bruto estimado</span>
+      </legend>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button
+          type="button"
+          data-tax-profile="wh_non_resident"
+          aria-pressed="true"
+          class="calc-tax-btn text-left rounded-xl px-3.5 py-3 border-2 border-primary bg-rose-50/80 text-xs font-extrabold text-ink transition-all cursor-pointer"
+        >
+          <span class="block">✈️ WH No Residente (&lt;1 año)</span>
+          <span class="block text-[11px] font-semibold text-slate-600">Retención fija 20,42 % · NTA No. 12020</span>
+        </button>
+
+        <button
+          type="button"
+          data-tax-profile="resident_salary"
+          aria-pressed="false"
+          class="calc-tax-btn text-left rounded-xl px-3.5 py-3 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
+        >
+          <span class="block">🏢 Residente Salarial (&gt;1 año)</span>
+          <span class="block text-[11px] font-semibold text-slate-600">Tablas NTA 2026/2027 (¥740k / ¥1,04M)</span>
+        </button>
+
+        <button
+          type="button"
+          data-tax-profile="freelance_delivery"
+          aria-pressed="false"
+          class="calc-tax-btn text-left rounded-xl px-3.5 py-3 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
+        >
+          <span class="block">🚴 Autónomo / Uber Eats</span>
+          <span class="block text-[11px] font-semibold text-slate-600">Bruto − gastos deducibles (sin ded. salarial)</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <label for="calcIncomeSlider" class="text-xs sm:text-sm font-bold text-ink">
+          Ingreso mensual bruto estimado (¥0 a ¥600.000+)
         </label>
         <div class="flex flex-wrap items-center gap-2">
           <span id="calcIncomeJpy" class="text-xl sm:text-2xl font-extrabold text-primary tabular-nums">¥220.000</span>
           <span id="calcIncomeUsd" class="text-xs sm:text-sm font-bold text-slate-500 tabular-nums">(~$1,467 USD)</span>
         </div>
-      </div>
-
-      <!-- Selector explícito de perfil/visa (nunca bloquea el slider) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <button
-          type="button"
-          data-visa-mode="wh"
-          aria-pressed="true"
-          class="calc-visa-btn text-left rounded-xl px-3.5 py-2.5 border-2 border-primary bg-rose-50/80 text-xs font-extrabold text-ink transition-all cursor-pointer"
-        >
-          <span class="block">✈️ Working Holiday / Trabajo</span>
-          <span class="block text-[11px] font-semibold text-slate-600">Sin tope de 28 h/sem</span>
-        </button>
-
-        <button
-          type="button"
-          data-visa-mode="student"
-          aria-pressed="false"
-          class="calc-visa-btn text-left rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
-        >
-          <span class="block">🎓 Visa Estudiante (28 h)</span>
-          <span class="block text-[11px] font-semibold text-slate-600">Tope legal 28 h/sem</span>
-        </button>
-
-        <button
-          type="button"
-          data-visa-mode="zero"
-          aria-pressed="false"
-          class="calc-visa-btn text-left rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
-        >
-          <span class="block">🧭 Solo gastos (¥0 ingreso)</span>
-          <span class="block text-[11px] font-semibold text-slate-600">Simular mes sin trabajar</span>
-        </button>
       </div>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -300,14 +322,14 @@ const zones = [
             class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
           />
           <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500 mt-1.5">
-            <span>¥0 <span class="hidden sm:inline">(sin ingreso)</span></span>
-            <span>¥220k <span id="calcIncomeMidLabel" class="hidden sm:inline">(baito / delivery WH)</span></span>
-            <span>¥600k <span class="hidden sm:inline">(full / doble turno)</span></span>
+            <span>¥0</span>
+            <span>¥220k</span>
+            <span>¥600k</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <label for="calcIncomeInput" class="text-xs font-bold text-slate-600 whitespace-nowrap">Monto exacto (¥):</label>
+          <label for="calcIncomeInput" class="text-xs font-bold text-slate-600 whitespace-nowrap">Monto (¥):</label>
           <input
             id="calcIncomeInput"
             type="number"
@@ -321,31 +343,36 @@ const zones = [
         </div>
       </div>
 
-      <div
-        id="calcStudentNotice"
-        class="hidden rounded-xl border border-amber-300 bg-amber-50/90 px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed flex-wrap items-center justify-between gap-2"
-      >
-        <span id="calcStudentNoticeText"></span>
-        <button
-          type="button"
-          id="calcStudentBaitoBtn"
-          class="hidden px-3 py-1 rounded-lg bg-amber-900 hover:bg-amber-950 text-white text-xs font-extrabold cursor-pointer shrink-0"
-        >
-          Solo baito (ref. ¥165k)
-        </button>
+      <!-- Solo visible en perfil Autónomo / Delivery -->
+      <div id="calcExpensesWrap" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="calcExpensesSlider" class="text-xs font-bold text-emerald-950">
+            Gastos deducibles anuales estimados (bici, mantenimiento, móvil, mochila)
+          </label>
+          <span id="calcExpensesVal" class="text-sm font-extrabold text-emerald-800 tabular-nums">¥300.000/año</span>
+        </div>
+        <input
+          id="calcExpensesSlider"
+          type="range"
+          min="0"
+          max="1200000"
+          step="20000"
+          value="300000"
+          class="w-full accent-emerald-600 h-2 bg-emerald-200 rounded-lg cursor-pointer"
+        />
       </div>
-    </div>
+    </fieldset>
 
-    <!-- Resultados en tiempo real -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- Resultados orientativos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-live="polite">
       <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4 sm:p-5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
-          🔑 Capital Inicial "Llave en Mano"
+          🔑 Costo Inicial Estimado (Instalación + Mes 1)
         </div>
-        <div id="calcInitialJpy" class="text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">¥263.278</div>
-        <div id="calcInitialUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">~$1,755 USD</div>
+        <div id="calcInitialJpy" class="text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">¥253.478</div>
+        <div id="calcInitialUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">~$1,690 USD</div>
         <p id="calcInitialDetail" class="text-xs text-slate-600 mt-2 leading-relaxed">
-          Incluye ingreso vivienda + 1er mes de vida + ¥25.000 colchón llegada (SIM/Suica/bici).
+          Estimación de ingreso vivienda + 1er mes + kit básico ¥25.000.
         </p>
       </div>
 
@@ -353,61 +380,86 @@ const zones = [
         <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
           🧾 Gasto Mensual Estimado
         </div>
-        <div id="calcExpenseJpy" class="text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">¥141.278</div>
-        <div id="calcExpenseUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">~$942 USD / mes</div>
+        <div id="calcExpenseJpy" class="text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">¥141.478</div>
+        <div id="calcExpenseUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">~$943 USD / mes</div>
         <p id="calcExpenseDetail" class="text-xs text-slate-600 mt-2 leading-relaxed">
-          Vivienda + comida súper + SIM ¥3.278 + NHI ¥2.000 + transporte/ocio.
+          Vivienda + comida + transporte/ocio + SIM + NHI editable.
         </p>
       </div>
 
       <div id="calcSavingsCard" class="rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-4 sm:p-5">
         <div id="calcSavingsLabel" class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">
-          💰 Balance Mensual Estimado
+          💰 Balance Mensual Orientativo (después de impuestos est.)
         </div>
-        <div id="calcSavingsJpy" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 tabular-nums">+¥78.722</div>
-        <div id="calcSavingsUsd" class="text-xs sm:text-sm font-bold text-emerald-700 tabular-nums mt-0.5">~$525 USD / mes</div>
+        <div id="calcSavingsJpy" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 tabular-nums">+¥33.598</div>
+        <div id="calcSavingsUsd" class="text-xs sm:text-sm font-bold text-emerald-700 tabular-nums mt-0.5">~$224 USD / mes</div>
         <p id="calcSavingsDetail" class="text-xs text-emerald-900 mt-2 leading-relaxed">
-          Antes de eventuales retenciones / reserva fiscal.
+          Estimación orientativa tras renta mensual y reserva municipal.
         </p>
       </div>
     </div>
 
-    <!-- Alerta fiscal orientativa -->
-    <div id="calcTaxAlert" class="rounded-2xl border-l-[6px] border-amber-500 bg-amber-50/90 ring-1 ring-amber-200 p-4 sm:p-5 space-y-2.5 text-sm text-amber-950">
+    <!-- Desglose fiscal transparente -->
+    <div id="calcTaxAlert" class="rounded-2xl border-l-[6px] border-amber-500 bg-amber-50/90 ring-1 ring-amber-200 p-4 sm:p-5 space-y-2 text-sm text-amber-950">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center w-fit bg-amber-200/80 text-amber-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-          ⚠️ Alerta Fiscal Orientativa
+          Estimación Fiscal Orientativa
         </span>
-        <strong id="calcTaxHeadline">Reserva recomendada de Juminzei + Umbral ¥88.000/mes</strong>
+        <strong id="calcTaxHeadline">Perfil seleccionado</strong>
       </div>
-      <p id="calcTaxJan1Copy" class="leading-relaxed">
-        Calculando...
+      <p id="calcTaxBreakdown" class="leading-relaxed m-0"></p>
+      <p id="calcTaxExplanation" class="text-xs sm:text-sm leading-relaxed text-amber-900/95 m-0"></p>
+      <p class="text-xs m-0">
+        <a href="/impuestos" class="font-bold underline hover:text-primary">Ver guía fiscal NTA 2026/2027 completa →</a>
       </p>
-      <p class="text-xs sm:text-sm leading-relaxed text-amber-900/95">
-        <strong>Umbral ¥88.000/mes:</strong> En baitos cargados bajo la nómina general (<em>Columna Kō</em>), si tu sueldo imponible no llega a <strong>¥88.000/mes</strong> la retención mensual de renta es ¥0; en Working Holiday también existe la retención formal de No Residente (20.42%) y en Uber Eats (perfil WH/habilitado) declarás neto deduciendo gastos en el <em>Kakutei Shinkoku</em>.{' '}
-        <a href="/impuestos" class="font-bold underline hover:text-primary">Ver guía fiscal completa de Japón →</a>
-      </p>
+    </div>
+
+    <!-- Leyenda de supuestos visibles -->
+    <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+      <strong class="text-ink">Supuestos visibles de esta estimación:</strong>
+      <ul id="calcAssumptionsList" class="list-disc pl-5 mt-1 space-y-0.5 mb-0">
+        <li>Tipo de cambio referencial: 1 USD ≈ ¥{USD_EXCHANGE_RATE}.</li>
+        <li>SIM ¥{SIM_MONTHLY_DEFAULT.toLocaleString('es-AR')} + NHI editable (la tarifa exacta depende de tu municipio, hogar y edad).</li>
+        <li>Tablas fiscales NTA {FISCAL_YEAR_LABEL}; Juminzei municipal solo se estima para perfiles residentes empadronados al 1 de enero.</li>
+        <li>Los resultados son estimaciones orientativas y no sustituyen asesoría profesional de un <em>Zeirishi</em> o la NTA.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<script is:inline>
-  (() => {
-    const root = document.getElementById('budgetCalcRoot');
-    if (!root) return;
+<script>
+  import {
+    USD_EXCHANGE_RATE,
+    NHI_ORIENTATIVE_RANGE,
+    SIM_MONTHLY_DEFAULT,
+    ARRIVAL_KIT_DEFAULT,
+    calculateMonthlyBudget,
+    type HousingType,
+    type TaxProfile,
+  } from '../lib/calculators';
 
-    const USD_RATE = 150;
-    const SIM_COST = 3278;
-    const NHI_BASE = 2000;
-    const ARRIVAL_BUFFER = 25000;
-
-    const parseFinite = (raw, fallback) => {
+  const root = document.getElementById('budgetCalcRoot');
+  if (root) {
+    const parseFinite = (raw: string | null | undefined, fallback: number): number => {
       if (raw === '' || raw === null || raw === undefined) return fallback;
       const n = Number(raw);
       return Number.isFinite(n) && n >= 0 ? n : fallback;
     };
 
-    const state = {
+    const state: {
+      zoneId: string;
+      zoneRentShare: number;
+      zoneRent1k: number;
+      housing: HousingType;
+      rent: number;
+      food: number;
+      other: number;
+      nhi: number;
+      income: number;
+      annualExpenses: number;
+      taxProfile: TaxProfile;
+      stayJan1: boolean;
+    } = {
       zoneId: 'tokio-periferico',
       zoneRentShare: 62000,
       zoneRent1k: 72000,
@@ -415,29 +467,46 @@ const zones = [
       rent: 62000,
       food: 40000,
       other: 34000,
+      nhi: NHI_ORIENTATIVE_RANGE.default,
       income: 220000,
-      visaMode: 'wh',
-      stayJan1: true,
+      annualExpenses: 300000,
+      taxProfile: 'wh_non_resident',
+      stayJan1: false,
     };
 
-    const zoneButtons = Array.from(root.querySelectorAll('.calc-zone-btn'));
-    const housingButtons = Array.from(root.querySelectorAll('.calc-housing-btn'));
-    const jan1Buttons = Array.from(root.querySelectorAll('.calc-jan1-btn'));
-    const visaButtons = Array.from(root.querySelectorAll('.calc-visa-btn'));
+    let trackTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleTrack = () => {
+      if (trackTimer) clearTimeout(trackTimer);
+      trackTimer = setTimeout(() => {
+        (window as unknown as { __tajTrackEvent?: (name: string, params: Record<string, string>) => void }).__tajTrackEvent?.(
+          'calculator_complete',
+          {
+            calculator_id: 'budget_calculator',
+            mode: state.taxProfile,
+            zone: state.zoneId,
+          },
+        );
+      }, 1500);
+    };
 
-    const rentSlider = document.getElementById('calcRentSlider');
+    const zoneButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('.calc-zone-btn'));
+    const housingButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('.calc-housing-btn'));
+    const jan1Buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.calc-jan1-btn'));
+    const taxButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('.calc-tax-btn'));
+
+    const rentSlider = document.getElementById('calcRentSlider') as HTMLInputElement | null;
     const rentValEl = document.getElementById('calcRentVal');
-    const foodSlider = document.getElementById('calcFoodSlider');
+    const foodSlider = document.getElementById('calcFoodSlider') as HTMLInputElement | null;
     const foodValEl = document.getElementById('calcFoodVal');
-    const otherSlider = document.getElementById('calcOtherSlider');
+    const otherSlider = document.getElementById('calcOtherSlider') as HTMLInputElement | null;
     const otherValEl = document.getElementById('calcOtherVal');
-
-    const slider = document.getElementById('calcIncomeSlider');
-    const incomeInput = document.getElementById('calcIncomeInput');
-    const incomeMidLabelEl = document.getElementById('calcIncomeMidLabel');
-    const studentNoticeEl = document.getElementById('calcStudentNotice');
-    const studentNoticeTextEl = document.getElementById('calcStudentNoticeText');
-    const studentBaitoBtn = document.getElementById('calcStudentBaitoBtn');
+    const nhiSlider = document.getElementById('calcNhiSlider') as HTMLInputElement | null;
+    const nhiValEl = document.getElementById('calcNhiVal');
+    const incomeSlider = document.getElementById('calcIncomeSlider') as HTMLInputElement | null;
+    const incomeInput = document.getElementById('calcIncomeInput') as HTMLInputElement | null;
+    const expensesWrap = document.getElementById('calcExpensesWrap');
+    const expensesSlider = document.getElementById('calcExpensesSlider') as HTMLInputElement | null;
+    const expensesValEl = document.getElementById('calcExpensesVal');
 
     const incomeJpyEl = document.getElementById('calcIncomeJpy');
     const incomeUsdEl = document.getElementById('calcIncomeUsd');
@@ -452,42 +521,23 @@ const zones = [
     const savingsJpyEl = document.getElementById('calcSavingsJpy');
     const savingsUsdEl = document.getElementById('calcSavingsUsd');
     const savingsDetailEl = document.getElementById('calcSavingsDetail');
-    const taxAlertEl = document.getElementById('calcTaxAlert');
     const taxHeadlineEl = document.getElementById('calcTaxHeadline');
-    const taxJan1CopyEl = document.getElementById('calcTaxJan1Copy');
+    const taxBreakdownEl = document.getElementById('calcTaxBreakdown');
+    const taxExplanationEl = document.getElementById('calcTaxExplanation');
+    const assumptionsListEl = document.getElementById('calcAssumptionsList');
 
-    const fmtJpy = (n) => `¥${Math.round(n).toLocaleString('es-AR')}`;
-    const fmtUsd = (n) => `$${Math.round(Math.abs(n) / USD_RATE).toLocaleString('en-US')} USD`;
+    const fmtJpy = (n: number) => `¥${Math.round(n).toLocaleString('es-AR')}`;
+    const fmtUsd = (n: number) => `$${Math.round(Math.abs(n) / USD_EXCHANGE_RATE).toLocaleString('en-US')} USD`;
 
-    const styleToggleGroup = (btns, activeBtn) => {
+    const styleGroup = (btns: HTMLButtonElement[], activeBtn: HTMLButtonElement | undefined, inactiveBg = 'bg-slate-50/70') => {
       btns.forEach((btn) => {
         const isActive = btn === activeBtn;
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        btn.classList.remove(
-          'border-primary',
-          'bg-rose-50/80',
-          'ring-2',
-          'ring-primary/20',
-          'border-slate-200',
-          'bg-slate-50/70'
-        );
+        btn.classList.remove('border-primary', 'bg-rose-50/80', 'ring-2', 'ring-primary/20', 'border-slate-200', 'bg-slate-50/70', 'bg-white');
         if (isActive) {
           btn.classList.add('border-primary', 'bg-rose-50/80', 'ring-2', 'ring-primary/20');
         } else {
-          btn.classList.add('border-slate-200', 'bg-slate-50/70');
-        }
-      });
-    };
-
-    const syncVisaButtons = () => {
-      visaButtons.forEach((btn) => {
-        const isActive = btn.getAttribute('data-visa-mode') === state.visaMode;
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        btn.classList.remove('border-primary', 'bg-rose-50/80', 'border-slate-200', 'bg-white');
-        if (isActive) {
-          btn.classList.add('border-primary', 'bg-rose-50/80');
-        } else {
-          btn.classList.add('border-slate-200', 'bg-white');
+          btn.classList.add('border-slate-200', inactiveBg);
         }
       });
     };
@@ -496,110 +546,72 @@ const zones = [
       if (rentSlider) rentSlider.value = String(Math.min(200000, Math.max(0, state.rent)));
       if (foodSlider) foodSlider.value = String(Math.min(120000, Math.max(0, state.food)));
       if (otherSlider) otherSlider.value = String(Math.min(150000, Math.max(0, state.other)));
-      if (slider) slider.value = String(Math.min(600000, Math.max(0, state.income)));
+      if (nhiSlider) nhiSlider.value = String(Math.min(25000, Math.max(NHI_ORIENTATIVE_RANGE.min, state.nhi)));
+      if (incomeSlider) incomeSlider.value = String(Math.min(600000, Math.max(0, state.income)));
       if (incomeInput && document.activeElement !== incomeInput) {
         incomeInput.value = String(state.income);
       }
+      if (expensesSlider) expensesSlider.value = String(Math.min(1200000, Math.max(0, state.annualExpenses)));
     };
 
     const render = () => {
-      const is1k = state.housing === '1k';
-      const isIncluido = state.housing === 'incluido' || state.rent === 0;
-      const rent = state.rent;
-      const utilities = is1k && rent > 0 ? 12000 : 0;
-      const moveInFee = isIncluido ? 0 : is1k ? Math.round(rent * 4.2) + 85000 : rent + 30000;
+      const result = calculateMonthlyBudget({
+        housing: state.housing,
+        rentJpy: state.rent,
+        foodJpy: state.food,
+        otherJpy: state.other,
+        simJpy: SIM_MONTHLY_DEFAULT,
+        nhiMonthlyJpy: state.nhi,
+        incomeMonthlyJpy: state.income,
+        taxProfile: state.taxProfile,
+        annualDeductibleExpensesJpy: state.annualExpenses,
+        stayJan1: state.stayJan1,
+      });
 
-      const monthlyLiving = rent + utilities + state.food + state.other + SIM_COST + NHI_BASE;
-      const initialCapital = moveInFee + monthlyLiving + ARRIVAL_BUFFER;
-      const rawSavings = state.income - monthlyLiving;
-
-      // Estimación orientativa de Juminzei (~10% de base imponible anual tras deducciones estándar)
-      const estimatedAnnualGross = state.income * 12;
-      const estimatedTaxable = Math.max(0, estimatedAnnualGross * 0.55 - 430000);
-      const estimatedAnnualJuminzei =
-        estimatedTaxable > 0 ? Math.round(estimatedTaxable * 0.1 + 5000) : 0;
-      const monthlyJuminzeiReserve = state.stayJan1 ? Math.round(estimatedAnnualJuminzei / 12) : 0;
-      const netAfterReserve = rawSavings - monthlyJuminzeiReserve;
-
-      if (rentValEl) rentValEl.textContent = fmtJpy(rent);
+      if (rentValEl) rentValEl.textContent = fmtJpy(state.rent);
       if (foodValEl) foodValEl.textContent = fmtJpy(state.food);
       if (otherValEl) otherValEl.textContent = fmtJpy(state.other);
-
+      if (nhiValEl) nhiValEl.textContent = fmtJpy(state.nhi);
       if (incomeJpyEl) incomeJpyEl.textContent = fmtJpy(state.income);
       if (incomeUsdEl) incomeUsdEl.textContent = `(~${fmtUsd(state.income)})`;
-
-      if (incomeMidLabelEl) {
-        incomeMidLabelEl.textContent =
-          state.visaMode === 'student' ? '(ref. baito 28 h)' : '(baito / delivery WH)';
+      if (expensesValEl) expensesValEl.textContent = `${fmtJpy(state.annualExpenses)}/año`;
+      if (expensesWrap) {
+        expensesWrap.classList.toggle('hidden', state.taxProfile !== 'freelance_delivery');
       }
 
-      if (studentNoticeEl && studentNoticeTextEl) {
-        if (state.visaMode === 'student') {
-          studentNoticeEl.classList.remove('hidden');
-          studentNoticeEl.classList.add('flex');
-          if (state.income > 220000) {
-            studentNoticeTextEl.innerHTML =
-              `<strong>⚠️ Aviso Visa Estudiante (28 h/sem):</strong> Con <strong>${fmtJpy(state.income)}/mes</strong> probablemente superás el tope legal de 28 horas semanales en <em>baito</em> (salvo tarifas altas o vacaciones oficiales de hasta 40 h). Recordá que el permiso estándar de 28 h suele aplicar solo a trabajo en relación de dependencia (konbini, restaurante, hotel, fábricas, limpieza o enseñanza); las apps de reparto (Uber Eats, Wolt, Rocket Now) suelen ser independientes y no suelen estar habilitadas. El slider sigue libre para comparar.`;
-          } else {
-            studentNoticeTextEl.innerHTML =
-              '<strong>🎓 Modo Visa Estudiante (solo baito 28 h):</strong> El permiso estándar de <strong>28 h/semana</strong> (<em>Shikakugai Katsudō</em>) suele aplicar solo a <em>baito</em> en relación de dependencia (~¥140.000–¥210.000/mes); las apps de reparto independientes (Uber Eats, Wolt, Rocket Now) en general no están habilitadas (confirmalo con Migraciones o tu escuela). Podés mover el slider libremente.';
-          }
-          if (studentBaitoBtn) {
-            const showBaitoPreset = state.income > 210000 || state.income === 0;
-            studentBaitoBtn.classList.toggle('hidden', !showBaitoPreset);
-          }
-        } else {
-          studentNoticeEl.classList.add('hidden');
-          studentNoticeEl.classList.remove('flex');
-        }
-      }
-
-      if (initialJpyEl) initialJpyEl.textContent = fmtJpy(initialCapital);
-      if (initialUsdEl) initialUsdEl.textContent = `~${fmtUsd(initialCapital)}`;
+      if (initialJpyEl) initialJpyEl.textContent = fmtJpy(result.initialCapitalJpy);
+      if (initialUsdEl) initialUsdEl.textContent = `~${fmtUsd(result.initialCapitalJpy)}`;
       if (initialDetailEl) {
-        initialDetailEl.textContent = isIncluido
-          ? `Alojamiento incluido (¥0 ingreso) + 1er mes (${fmtJpy(monthlyLiving)}) + ${fmtJpy(ARRIVAL_BUFFER)} colchón.`
-          : is1k
-            ? `Depto 1K (${fmtJpy(moveInFee)} depósito/llave/muebles) + 1er mes + ${fmtJpy(ARRIVAL_BUFFER)} colchón.`
-            : `Sharehouse (${fmtJpy(moveInFee)} ingreso/depósito) + 1er mes + ${fmtJpy(ARRIVAL_BUFFER)} colchón.`;
+        initialDetailEl.textContent =
+          `Ingreso vivienda (${fmtJpy(result.moveInFeeJpy)}) + 1er mes (${fmtJpy(result.monthlyLivingJpy)}) + kit básico (${fmtJpy(ARRIVAL_KIT_DEFAULT)}).`;
       }
 
-      if (expenseJpyEl) expenseJpyEl.textContent = fmtJpy(monthlyLiving);
-      if (expenseUsdEl) expenseUsdEl.textContent = `~${fmtUsd(monthlyLiving)} / mes`;
+      if (expenseJpyEl) expenseJpyEl.textContent = fmtJpy(result.monthlyLivingJpy);
+      if (expenseUsdEl) expenseUsdEl.textContent = `~${fmtUsd(result.monthlyLivingJpy)} / mes`;
       if (expenseDetailEl) {
         expenseDetailEl.textContent =
-          rent === 0
-            ? `Vivienda ¥0 + comida ${fmtJpy(state.food)} + otros ${fmtJpy(state.other)} + SIM/NHI.`
-            : is1k
-              ? `Alquiler ${fmtJpy(rent)} + serv. ${fmtJpy(utilities)} + comida ${fmtJpy(state.food)} + otros ${fmtJpy(state.other)} + SIM/NHI.`
-              : `Sharehouse ${fmtJpy(rent)} (serv. incl.) + comida ${fmtJpy(state.food)} + otros ${fmtJpy(state.other)} + SIM/NHI.`;
+          `Alquiler ${fmtJpy(state.rent)}${result.utilitiesJpy > 0 ? ` + serv. ${fmtJpy(result.utilitiesJpy)}` : ''} + comida ${fmtJpy(state.food)} + otros ${fmtJpy(state.other)} + SIM ${fmtJpy(SIM_MONTHLY_DEFAULT)} + NHI ${fmtJpy(state.nhi)}.`;
       }
 
+      const bal = result.balanceAfterTaxesAndReserveJpy;
       if (savingsCardEl && savingsLabelEl && savingsJpyEl && savingsUsdEl && savingsDetailEl) {
-        savingsCardEl.classList.remove(
-          'bg-emerald-50',
-          'border-emerald-400',
-          'bg-rose-50',
-          'border-rose-400',
-          'bg-amber-50',
-          'border-amber-400'
-        );
-        savingsLabelEl.classList.remove('text-emerald-800', 'text-rose-800', 'text-amber-800');
-        savingsJpyEl.classList.remove('text-emerald-800', 'text-rose-800', 'text-amber-800');
-        savingsUsdEl.classList.remove('text-emerald-700', 'text-rose-700', 'text-amber-700');
-        savingsDetailEl.classList.remove('text-emerald-900', 'text-rose-900', 'text-amber-900');
+        savingsCardEl.classList.remove('bg-emerald-50', 'border-emerald-400', 'bg-amber-50', 'border-amber-400', 'bg-rose-50', 'border-rose-400');
+        savingsLabelEl.classList.remove('text-emerald-800', 'text-amber-800', 'text-rose-800');
+        savingsJpyEl.classList.remove('text-emerald-800', 'text-amber-800', 'text-rose-800');
+        savingsUsdEl.classList.remove('text-emerald-700', 'text-amber-700', 'text-rose-700');
+        savingsDetailEl.classList.remove('text-emerald-900', 'text-amber-900', 'text-rose-900');
 
-        const sign = rawSavings >= 0 ? '+' : '-';
-        savingsJpyEl.textContent = `${sign}${fmtJpy(Math.abs(rawSavings))}`;
-        savingsUsdEl.textContent = `${sign}~${fmtUsd(rawSavings)} / mes`;
+        const sign = bal >= 0 ? '+' : '-';
+        savingsJpyEl.textContent = `${sign}${fmtJpy(Math.abs(bal))}`;
+        savingsUsdEl.textContent = `${sign}~${fmtUsd(bal)} / mes`;
 
-        if (rawSavings >= 30000) {
+        if (bal >= 30000) {
           savingsCardEl.classList.add('bg-emerald-50', 'border-emerald-400');
           savingsLabelEl.classList.add('text-emerald-800');
           savingsJpyEl.classList.add('text-emerald-800');
           savingsUsdEl.classList.add('text-emerald-700');
           savingsDetailEl.classList.add('text-emerald-900');
-        } else if (rawSavings >= 0) {
+        } else if (bal >= 0) {
           savingsCardEl.classList.add('bg-amber-50', 'border-amber-400');
           savingsLabelEl.classList.add('text-amber-800');
           savingsJpyEl.classList.add('text-amber-800');
@@ -613,61 +625,30 @@ const zones = [
           savingsDetailEl.classList.add('text-rose-900');
         }
 
-        if (rawSavings < 0) {
-          savingsDetailEl.textContent =
-            state.income === 0
-              ? `Sin ingresos laborales consumís ${fmtJpy(Math.abs(rawSavings))}/mes de tu colchón inicial.`
-              : 'Con este ingreso no cubrís tus gastos fijos en esta configuración. Subí horas/tarifa o bajá alquiler.';
-        } else if (state.stayJan1 && monthlyJuminzeiReserve > 0) {
-          savingsDetailEl.textContent = `Ahorro neto real tras separar ~${fmtJpy(monthlyJuminzeiReserve)}/mes de Juminzei: ${netAfterReserve >= 0 ? '+' : '-'}${fmtJpy(Math.abs(netAfterReserve))}/mes.`;
-        } else {
-          savingsDetailEl.textContent =
-            'Capacidad mensual libre estimada antes de retenciones de renta.';
-        }
+        savingsDetailEl.textContent =
+          `Balance antes de impuestos: ${result.rawBalanceJpy >= 0 ? '+' : '-'}${fmtJpy(Math.abs(result.rawBalanceJpy))}/mes − renta est. ${fmtJpy(result.tax.monthlyNationalTaxJpy)} − reserva Juminzei ${fmtJpy(result.tax.monthlyJuminzeiReserveJpy)}.`;
       }
 
-      if (taxAlertEl && taxHeadlineEl && taxJan1CopyEl) {
-        taxAlertEl.classList.remove(
-          'border-amber-500',
-          'bg-amber-50/90',
-          'ring-amber-200',
-          'text-amber-950',
-          'border-emerald-500',
-          'bg-emerald-50/90',
-          'ring-emerald-200',
-          'text-emerald-950'
-        );
-
-        if (state.stayJan1) {
-          taxAlertEl.classList.add(
-            'border-amber-500',
-            'bg-amber-50/90',
-            'ring-amber-200',
-            'text-amber-950'
-          );
-          if (estimatedAnnualJuminzei === 0) {
-            taxHeadlineEl.textContent = 'Permanecés el 1 de enero: con este ingreso el Juminzei estimado es ¥0';
-            taxJan1CopyEl.innerHTML =
-              `Con un ingreso anual proyectado de ~${fmtJpy(estimatedAnnualGross)}, quedás por debajo del piso imponible estimado de Juminzei (≈ ¥0 municipal), aunque conviene verificar tu NHI mínimo en el municipio.`;
-          } else {
-            taxHeadlineEl.textContent = 'Permanecés el 1 de enero: separá reserva para el Juminzei de junio';
-            taxJan1CopyEl.innerHTML =
-              `Si figurás empadronado el <strong>1 de enero</strong>, en junio del Año 2 te liquidan el <strong>Juminzei (~10% municipal sobre la base imponible del año previo)</strong> más el recálculo del NHI. Con un ingreso como este (~${fmtJpy(estimatedAnnualGross)}/año), te conviene separar unos <strong>${fmtJpy(monthlyJuminzeiReserve)}/mes</strong> (~${fmtJpy(estimatedAnnualJuminzei)}/año orientativos) para no ahogarte en junio.`;
-          }
+      if (taxHeadlineEl && taxBreakdownEl && taxExplanationEl) {
+        if (state.taxProfile === 'wh_non_resident') {
+          taxHeadlineEl.textContent = `WH No Residente (<1 año): retención fija 20,42 % (${fmtJpy(result.tax.monthlyNationalTaxJpy)}/mes)`;
+          taxBreakdownEl.innerHTML =
+            `Salario bruto anual: <strong>${fmtJpy(result.tax.annualGrossJpy)}</strong> · Impuesto nacional definitivo (20,42 %): <strong>${fmtJpy(result.tax.annualNationalTaxJpy)}/año</strong> (~${fmtJpy(result.tax.monthlyNationalTaxJpy)}/mes).`;
+        } else if (state.taxProfile === 'resident_salary') {
+          taxHeadlineEl.textContent = `Residente Salarial NTA 2026/2027: renta est. ${fmtJpy(result.tax.monthlyNationalTaxJpy)}/mes`;
+          taxBreakdownEl.innerHTML =
+            `Bruto anual: <strong>${fmtJpy(result.tax.annualGrossJpy)}</strong> − ded. salarial No. 1410: <strong>${fmtJpy(result.tax.salaryDeductionJpy)}</strong> − ded. básica No. 1199: <strong>${fmtJpy(result.tax.basicDeductionJpy)}</strong> − NHI anual: <strong>${fmtJpy(result.tax.socialInsuranceDeductionJpy)}</strong> → base nacional <strong>${fmtJpy(result.tax.nationalTaxableIncomeJpy)}</strong>. Juminzei est.: <strong>${fmtJpy(result.tax.annualJuminzeiEstimateJpy)}/año</strong> (${state.stayJan1 ? `${fmtJpy(result.tax.monthlyJuminzeiReserveJpy)}/mes` : 'salís antes del 31/12'}).`;
         } else {
-          taxAlertEl.classList.add(
-            'border-emerald-500',
-            'bg-emerald-50/90',
-            'ring-emerald-200',
-            'text-emerald-950'
-          );
-          taxHeadlineEl.textContent = 'Salís antes del 31 de diciembre: evitás el Juminzei del año siguiente';
-          taxJan1CopyEl.innerHTML =
-            'Si tramitás tu baja municipal (<em>Tenshutsu Todoke</em>) y dejás Japón <strong>antes del 31 de diciembre</strong>, no figurás empadronado el 1 de enero y no quedás alcanzado por la factura municipal del junio siguiente. Revisá el paso a paso en la <a href="/irse-de-japon" class="font-bold underline hover:text-primary">guía de salida definitiva de Japón</a>.';
+          taxHeadlineEl.textContent = `Autónomo / Delivery: renta est. ${fmtJpy(result.tax.monthlyNationalTaxJpy)}/mes (sin deducción salarial)`;
+          taxBreakdownEl.innerHTML =
+            `Bruto anual: <strong>${fmtJpy(result.tax.annualGrossJpy)}</strong> − gastos deducibles: <strong>${fmtJpy(result.tax.deductibleExpensesJpy)}</strong> = beneficio neto <strong>${fmtJpy(result.tax.netIncomeBeforeBasicJpy)}</strong> − ded. básica No. 1199: <strong>${fmtJpy(result.tax.basicDeductionJpy)}</strong> − NHI anual: <strong>${fmtJpy(result.tax.socialInsuranceDeductionJpy)}</strong> → base nacional <strong>${fmtJpy(result.tax.nationalTaxableIncomeJpy)}</strong>. Juminzei est.: <strong>${fmtJpy(result.tax.annualJuminzeiEstimateJpy)}/año</strong>.`;
         }
+        taxExplanationEl.textContent = result.tax.explanation;
       }
 
-      syncVisaButtons();
+      if (assumptionsListEl) {
+        assumptionsListEl.innerHTML = result.assumptions.map((a) => `<li>${a}</li>`).join('');
+      }
     };
 
     zoneButtons.forEach((btn) => {
@@ -676,119 +657,68 @@ const zones = [
         state.zoneRentShare = parseFinite(btn.getAttribute('data-rent-share'), state.zoneRentShare);
         state.zoneRent1k = parseFinite(btn.getAttribute('data-rent-1k'), state.zoneRent1k);
         state.food = parseFinite(btn.getAttribute('data-food'), state.food);
-        const t = parseFinite(btn.getAttribute('data-transport'), 0);
-        const l = parseFinite(btn.getAttribute('data-leisure'), 0);
-        state.other = t + l;
-        state.rent =
-          state.housing === 'incluido'
-            ? 0
-            : state.housing === '1k'
-              ? state.zoneRent1k
-              : state.zoneRentShare;
-        styleToggleGroup(zoneButtons, btn);
+        state.other = parseFinite(btn.getAttribute('data-transport'), 0) + parseFinite(btn.getAttribute('data-leisure'), 0);
+        state.rent = state.housing === 'incluido' ? 0 : state.housing === '1k' ? state.zoneRent1k : state.zoneRentShare;
+        styleGroup(zoneButtons, btn);
         syncSliders();
         render();
+        scheduleTrack();
       });
     });
 
     housingButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.housing = btn.getAttribute('data-housing-btn') || 'sharehouse';
-        state.rent =
-          state.housing === 'incluido'
-            ? 0
-            : state.housing === '1k'
-              ? state.zoneRent1k
-              : state.zoneRentShare;
-        styleToggleGroup(housingButtons, btn);
+        state.housing = (btn.getAttribute('data-housing-btn') as HousingType) || 'sharehouse';
+        state.rent = state.housing === 'incluido' ? 0 : state.housing === '1k' ? state.zoneRent1k : state.zoneRentShare;
+        styleGroup(housingButtons, btn);
         syncSliders();
         render();
+        scheduleTrack();
       });
     });
 
     jan1Buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.stayJan1 = btn.getAttribute('data-jan1-btn') === 'yes';
-        styleToggleGroup(jan1Buttons, btn);
+        styleGroup(jan1Buttons, btn);
         render();
+        scheduleTrack();
       });
     });
 
-    visaButtons.forEach((btn) => {
+    taxButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-visa-mode') || 'wh';
-        state.visaMode = mode;
-        if (mode === 'zero') {
-          state.income = 0;
-          syncSliders();
-        } else if (mode === 'wh' && state.income === 0) {
-          state.income = 220000;
-          syncSliders();
-        } else if (mode === 'student' && state.income === 0) {
-          state.income = 175000;
-          syncSliders();
+        const next = btn.getAttribute('data-tax-profile') as TaxProfile | null;
+        if (next === 'wh_non_resident' || next === 'resident_salary' || next === 'freelance_delivery') {
+          state.taxProfile = next;
+          styleGroup(taxButtons, btn, 'bg-white');
+          render();
+          scheduleTrack();
         }
-        render();
       });
     });
 
-    if (studentBaitoBtn) {
-      studentBaitoBtn.addEventListener('click', () => {
-        state.income = 165000;
-        syncSliders();
-        render();
-      });
-    }
+    rentSlider?.addEventListener('input', () => { state.rent = parseFinite(rentSlider.value, state.rent); render(); scheduleTrack(); });
+    foodSlider?.addEventListener('input', () => { state.food = parseFinite(foodSlider.value, state.food); render(); scheduleTrack(); });
+    otherSlider?.addEventListener('input', () => { state.other = parseFinite(otherSlider.value, state.other); render(); scheduleTrack(); });
+    nhiSlider?.addEventListener('input', () => { state.nhi = parseFinite(nhiSlider.value, state.nhi); render(); scheduleTrack(); });
+    expensesSlider?.addEventListener('input', () => { state.annualExpenses = parseFinite(expensesSlider.value, state.annualExpenses); render(); scheduleTrack(); });
 
-    if (rentSlider) {
-      rentSlider.addEventListener('input', () => {
-        state.rent = parseFinite(rentSlider.value, state.rent);
-        render();
-      });
-    }
+    incomeSlider?.addEventListener('input', () => {
+      state.income = parseFinite(incomeSlider.value, 0);
+      if (incomeInput) incomeInput.value = String(state.income);
+      render();
+      scheduleTrack();
+    });
 
-    if (foodSlider) {
-      foodSlider.addEventListener('input', () => {
-        state.food = parseFinite(foodSlider.value, state.food);
-        render();
-      });
-    }
-
-    if (otherSlider) {
-      otherSlider.addEventListener('input', () => {
-        state.other = parseFinite(otherSlider.value, state.other);
-        render();
-      });
-    }
-
-    if (slider) {
-      slider.addEventListener('input', () => {
-        state.income = parseFinite(slider.value, 0);
-        if (state.income === 0 && state.visaMode === 'wh') {
-          state.visaMode = 'zero';
-        } else if (state.income > 0 && state.visaMode === 'zero') {
-          state.visaMode = 'wh';
-        }
-        if (incomeInput) incomeInput.value = String(state.income);
-        render();
-      });
-    }
-
-    if (incomeInput) {
-      incomeInput.addEventListener('input', () => {
-        const next = parseFinite(incomeInput.value, state.income);
-        state.income = Math.min(1500000, Math.max(0, next));
-        if (state.income === 0 && state.visaMode === 'wh') {
-          state.visaMode = 'zero';
-        } else if (state.income > 0 && state.visaMode === 'zero') {
-          state.visaMode = 'wh';
-        }
-        if (slider) slider.value = String(Math.min(600000, state.income));
-        render();
-      });
-    }
+    incomeInput?.addEventListener('input', () => {
+      state.income = Math.min(1500000, Math.max(0, parseFinite(incomeInput.value, state.income)));
+      if (incomeSlider) incomeSlider.value = String(Math.min(600000, state.income));
+      render();
+      scheduleTrack();
+    });
 
     syncSliders();
     render();
-  })();
+  }
 </script>

@@ -12,6 +12,9 @@ import ContextualCta from '../../components/ContextualCta.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
 import SourceBadge from '../../components/SourceBadge.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+import { COUNTRY_MAP } from '../../data/countries';
+
+const uy = COUNTRY_MAP.UY;
 
 const faqItems = [
   {
@@ -88,11 +91,11 @@ const faqItems = [
         { icon: '🏦', label: 'Solvencia requerida', value: 'USD 2.000 + pasaje ida y vuelta o ~USD 2.200 adicionales (3 meses)' },
         { icon: '🏥', label: 'Seguro obligatorio', value: 'Anexo 3 (compromiso NHI) o póliza médica internacional' },
         { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige ciudadanía y residencia vigente en Uruguay' },
-        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada del Japón en Montevideo (turno por email)' },
+        { icon: '🏛️', label: 'Embajada oficial', value: uy.embassyName },
       ]}
-      ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Embajada del Japón en Uruguay"
-      fuenteOficialUrl="https://www.uy.emb-japan.go.jp/"
+      ultimaVerificacion="20 diciembre 2026"
+      fuenteOficial="Embajada del Japón en Uruguay · Working Holiday"
+      fuenteOficialUrl={uy.officialUrl}
     >
       <p>
         <strong>Detalle clave de Uruguay:</strong> El <strong>Plan de Viaje (Anexo 2)</strong> debe presentarse redactado <strong>en inglés</strong> mes por mes, y podés usar el <strong>Anexo 3</strong> (compromiso de alta en NHI) en lugar de comprar un seguro privado costoso por adelantado. Revisá el panorama general en nuestra{' '}
@@ -112,19 +115,20 @@ const faqItems = [
       <h2>1. Cómo Funciona el Convenio Uruguay–Japón (2027)</h2>
       <SourceBadge
         type="official"
-        sourceName="Embajada del Japón en Uruguay"
-        sourceUrl="https://www.uy.emb-japan.go.jp/"
+        sourceName="Embajada del Japón en Uruguay · Working Holiday"
+        sourceUrl={uy.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
         El acuerdo Working Holiday Uruguay–Japón otorga <strong>100 visas anuales gratuitas</strong> a ciudadanos uruguayos de <strong>18 a 30 años inclusive</strong> residentes en Uruguay, para viajar hasta 1 año y trabajar de forma ocasional. La gestión es presencial con turno por correo electrónico en Montevideo hasta agotar el cupo.
       </p>
       <ul class="check-list">
-        <li><strong>Sede y disponibilidad 2027:</strong> Turno previo solicitado por email ante la Embajada del Japón en Montevideo (las solicitudes suelen recibirse de forma continua durante el año; la disponibilidad restante del ciclo 2027 debe consultarse directamente en{' '}
-          <a href="https://www.uy.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline hover:text-primary-dark">uy.emb-japan.go.jp ↗</a>).</li>
+        <li><strong>Sede y disponibilidad 2027:</strong> Turno previo solicitado por email ante la Embajada del Japón en Montevideo (Bulevar General Artigas 953; las solicitudes suelen recibirse de forma continua hasta agotar los 100 cupos anuales; consultá disponibilidad en{' '}
+          <a href={uy.officialUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="Embajada del Japón en Uruguay" class="text-primary font-semibold underline hover:text-primary-dark">página oficial de Working Holiday en Uruguay ↗</a>).</li>
         <li><strong>Costo:</strong> Totalmente <strong>gratuita</strong>.</li>
-        <li><strong>Edad y condiciones:</strong> Tener entre 18 y 30 años al momento de presentar la carpeta, no viajar con dependientes, no haber tenido antes esta visa y demostrar fondos suficientes.</li>
-        <li><strong>Nota sobre pasaportes uruguayos recientes:</strong> Si renovaste pasaporte recientemente, consultá por email a la sección consular los criterios vigentes sobre la indicación del lugar de nacimiento antes de tu turno.</li>
-        <li><strong>Plazo de ingreso:</strong> Tenés 90 días (3 meses) tras la emisión para aterrizar en Japón; al entrar por aeropuerto comienza tu año de estadía.</li>
+        <li><strong>Edad y condiciones:</strong> Tener entre 18 y 30 años inclusive al presentar la carpeta (podés ingresar a Japón y cursar el año teniendo 31), no viajar con dependientes, no haber tenido antes esta visa y demostrar fondos suficientes (NO tarjetas de crédito).</li>
+        <li><strong>Nota sobre pasaportes emitidos desde abril de 2025:</strong> Si tu pasaporte uruguayo fue emitido desde abril de 2025 y no especifica el lugar de nacimiento, consultá obligatoriamente por email a la Sección Consular antes de iniciar el trámite.</li>
+        <li><strong>Plazo de ingreso y seguro:</strong> Tenés 90 días (3 meses) tras la emisión para aterrizar en Japón. El Anexo 3 reemplaza comprar póliza privada por adelantado, pero al residir &gt; 3 meses sigue siendo obligatorio afiliarte al <strong>NHI</strong> en el municipio.</li>
       </ul>
     </ContentSection>
 
@@ -297,8 +301,8 @@ const faqItems = [
 
     <LegalDisclaimer
       category="migratoria"
-      officialSourceName="Embajada del Japón en Uruguay"
-      officialSourceUrl="https://www.uy.emb-japan.go.jp/"
+      officialSourceName="Embajada del Japón en Uruguay · Working Holiday"
+      officialSourceUrl={uy.officialUrl}
     />
   </main>
 </BaseLayout>

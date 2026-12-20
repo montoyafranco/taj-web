@@ -40,24 +40,31 @@ import ContentSection from '../components/ContentSection.astro';
 
       <h2>2. Almacenamiento local en tu navegador (localStorage)</h2>
       <p>
-        Para mejorar tu experiencia sin pedirte registro ni contraseñas, algunas herramientas interactivas del sitio —como el <strong>selector de país de Working Holiday</strong> (<code>taj_selected_country</code>) y el estado de las <strong>checklists documentales por embajada</strong> (<code>taj_wh_checklist_v1</code>)— guardan tus preferencias únicamente en el almacenamiento local (<code>localStorage</code>) de tu propio navegador.
+        Para mejorar tu experiencia sin pedirte registro ni contraseñas, algunas herramientas del sitio guardan preferencias únicamente en el almacenamiento local (<code>localStorage</code>) de tu propio navegador:
       </p>
+      <ul class="bullet-list">
+        <li><code>taj_cookie_consent</code>: recuerda tu elección en el banner de cookies (<code>granted</code> o <code>denied</code>) para activar o desactivar Google Analytics 4.</li>
+        <li><code>taj_country</code>: guarda el país de pasaporte seleccionado o detectado en el selector global (<code>CountrySwitcher</code>) para adaptar la portada y accesos rápidos.</li>
+        <li><code>taj_selected_country</code>: recuerda la pestaña elegida en el comparador consular de Working Holiday.</li>
+        <li><code>taj_wh_checklist_v1</code>: guarda los ítems marcados en las checklists documentales por embajada.</li>
+      </ul>
       <p>
         Esa información permanece exclusivamente en tu dispositivo, <strong>no se transmite a servidores propios ni se comparte con terceros</strong>, y podés borrarla en cualquier momento desde las opciones de limpieza de datos de tu navegador o usando el botón de reinicio dentro de cada checklist.
       </p>
 
       <h2>3. Datos enviados voluntariamente por email o WhatsApp</h2>
       <p>
-        El sitio no cuenta con formularios de captura masiva ni bases de datos de usuarios. Cuando decidís escribirnos voluntariamente por correo electrónico a{' '}
+        El sitio no cuenta con formularios de captura masiva ni bases de datos de usuarios. Cuando decidís escribirnos voluntariamente por <strong>correo electrónico</strong> (
         <a href="mailto:fmontoya.pro@gmail.com" class="text-primary underline hover:text-primary-dark">
           fmontoya.pro@gmail.com
-        </a>{' '}
-        o mediante WhatsApp directo para realizar una consulta gratuita o contratar una revisión de carpeta/CV o asesoría 1 a 1, tratamos los datos o borradores que nos envíes bajo estricta <strong>confidencialidad</strong>.
+        </a>
+        ) o mediante <strong>WhatsApp (Meta)</strong> —ambos servicios externos de terceros sujetos a sus propias políticas de privacidad— para realizar una consulta o revisión 1 a 1, tratamos los datos o borradores que nos envíes bajo estricta <strong>confidencialidad</strong>.
       </p>
       <ul class="bullet-list">
         <li><strong>Finalidad exclusiva:</strong> Usamos tu información únicamente para responder tu consulta, revisar tus documentos o coordinar la asesoría solicitada.</li>
         <li><strong>No cesión a terceros:</strong> Nunca vendemos, alquilamos ni cedemos tus datos personales, CVs, extractos o planes de viaje a agencias, empresas de marketing ni terceros.</li>
-        <li><strong>Eliminación bajo pedido:</strong> Podés pedir en cualquier momento que eliminemos los archivos o mensajes intercambiados en una revisión o consulta.</li>
+        <li><strong>Retención y borrado:</strong> Los borradores o archivos enviados voluntariamente se conservan solo durante la gestión de la consulta y se eliminan periódicamente dentro de los <strong>30 días posteriores al cierre</strong>, o de forma inmediata si lo pedís por correo o mensaje.</li>
+        <li><strong>Minimización recomendada:</strong> Antes de compartir capturas o PDFs para revisar formato, te recomendamos <strong>tapar o censurar números de cuenta, CBU/IBAN, pasaporte, DNI/RUT y saldos sensibles</strong> siempre que no sean indispensables.</li>
       </ul>
 
       <h2>4. Enlaces externos, redes y afiliados</h2>

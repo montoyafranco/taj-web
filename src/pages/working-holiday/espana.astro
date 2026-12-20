@@ -12,17 +12,20 @@ import ContextualCta from '../../components/ContextualCta.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
 import SourceBadge from '../../components/SourceBadge.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+import { COUNTRY_MAP, MOFA_WH_URL } from '../../data/countries';
+
+const es = COUNTRY_MAP.ES;
 
 const faqItems = [
   {
     question: '¿Cuántos cupos tiene España en el ciclo 2027 y cuánto tarda el visado?',
     answer:
-      'España dispone de 700 visas Working Holiday al año distribuidas entre la Embajada de Japón en Madrid y los Consulados Generales (como Barcelona y Las Palmas). La solicitud es presencial con cita previa entre 3 meses y 3 semanas antes de tu viaje, y la tramitación mínima es de 5 días hábiles.',
+      'La tabla oficial de MOFA (al 1 de diciembre de 2026) registra 700 visas Working Holiday al año para España entre la Embajada en Madrid y los Consulados Generales (Barcelona y Las Palmas). Nota: el PDF de FAQ publicado en Madrid todavía menciona la cifra previa de 500 plazas (235 Madrid / 235 Barcelona / 30 Las Palmas), por lo que conviene confirmar el cupo remanente en tu demarcación. La solicitud es presencial con cita previa entre 3 meses y 3 semanas antes del viaje, y la tramitación mínima es de 5 días hábiles.',
   },
   {
-    question: '¿Cuál es el importe exacto de solvencia bancaria para españoles y qué vigencia debe tener el certificado?',
+    question: '¿Cuál es el importe exacto de solvencia bancaria y se admite garante familiar?',
     answer:
-      'Debés demostrar €4.000 si no tenés billete de avión, €3.000 si ya compraste el billete de ida, o €2.000 si presentás billetes de ida y vuelta. El certificado de saldo bancario actual debe haber sido expedido dentro de los últimos 15 días y mostrar claramente el nombre del titular, entidad bancaria, fecha y saldo.',
+      'Debés demostrar €4.000 sin billete de avión, €3.000 con billete de ida, o €2.000 con billetes de ida y vuelta, mediante certificado de saldo bancario actual expedido en los últimos 15 días (tarjetas de crédito o préstamos NO sirven). Según la Lista de Verificación y FAQ #18 de la Embajada en Madrid, sí se admite garante familiar: carta de garante firmada y fechada asumiendo los gastos, copia de DNI/pasaporte, documento de vínculo (ej. certificado de nacimiento) y certificado de saldo bancario actual.',
   },
   {
     question: '¿Qué frase exacta debe incluir el certificado médico en España?',
@@ -40,9 +43,9 @@ const faqItems = [
       'Solo podés aplicar ante la representación japonesa correspondiente al país donde residís legalmente y con el pasaporte de ese convenio. Si residís en España con DNI/pasaporte español aplicás en Madrid/Barcelona/Las Palmas bajo los 700 cupos y certificado de saldo a 15 días; si residís en Argentina aplicás en Buenos Aires bajo sus reglas trimestrales.',
   },
   {
-    question: '¿Al llegar a Japón tengo que darme de alta en el NHI aunque lleve seguro privado?',
+    question: '¿Es obligatorio contratar seguro médico privado para aplicar desde España?',
     answer:
-      'Sí. Toda persona residente en Japón con visa de más de 3 meses (incluida Working Holiday) debe empadronarse en el Kuyakusho dentro de los 14 días y quedar cubierta por el Seguro Nacional de Salud (NHI), que cubre el 70% de tus gastos médicos en hospitales y clínicas japonesas.',
+      'En la Embajada de Japón en Madrid NO se exige póliza privada como documento de ventanilla ni al presentar ni al retirar la visa: el FAQ oficial (#1) solo lo recomienda encarecidamente. Si aplicás en Barcelona o Las Palmas, confirmá si solicitan algún anexo adicional. Independientemente del seguro privado, al residir en Japón más de 3 meses es obligatorio legalmente inscribirse en el Seguro Nacional de Salud japonés (NHI) dentro de los 14 días de empadronarte.',
   },
 ];
 ---
@@ -83,16 +86,16 @@ const faqItems = [
       specs={[
         { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
         { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: '700 visas/año (Madrid, Barcelona y Las Palmas)' },
+        { icon: '🎟️', label: 'Cupos anuales', value: '700 visas/año según MOFA (ver nota FAQ Madrid)' },
         { icon: '💴', label: 'Costo de visa', value: 'Gratuita (€0 de tasa consular)' },
-        { icon: '🏦', label: 'Solvencia requerida', value: '€4.000 s/ billete · €3.000 c/ ida · €2.000 c/ ida y vuelta (≤15 días)' },
-        { icon: '🏥', label: 'Seguro obligatorio', value: 'Póliza médica/viaje por la estancia (verificar detalle por demarcación)' },
+        { icon: '🏦', label: 'Solvencia requerida', value: '€4.000 / €3.000 / €2.000 (≤15 días; admite garante familiar)' },
+        { icon: '🏥', label: 'Seguro en ventanilla', value: 'NO exigido en Madrid (solo recomendado; NHI obligatorio al llegar)' },
         { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige nacionalidad española y residencia en España' },
-        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada en Madrid y Consulados Generales' },
+        { icon: '🏛️', label: 'Embajada oficial', value: es.embassyName },
       ]}
-      ultimaVerificacion="Diciembre 2026"
-      fuenteOficial="Embajada de Japón en España & MOFA"
-      fuenteOficialUrl="https://www.es.emb-japan.go.jp/"
+      ultimaVerificacion="20 diciembre 2026"
+      fuenteOficial="Embajada de Japón en España · Working Holiday"
+      fuenteOficialUrl={es.officialUrl}
     >
       <p>
         <strong>Dos plazos críticos en España:</strong> El certificado de saldo bancario caduca a los <strong>15 días</strong> y el certificado médico (con su frase literal obligatoria) debe haberse emitido en las últimas <strong>3 semanas</strong> antes de tu cita. Compará todos los países en nuestra{' '}
@@ -112,21 +115,23 @@ const faqItems = [
       <h2>1. Cómo Funciona el Convenio España–Japón y Novedades 2027</h2>
       <SourceBadge
         type="official"
-        sourceName="Embajada de Japón en España / MOFA"
-        sourceUrl="https://www.es.emb-japan.go.jp/"
+        sourceName="Embajada de Japón en España · Working Holiday"
+        sourceUrl={es.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
-        España cuenta en 2027 con un cupo anual oficial de <strong>700 visas Working Holiday</strong> (cifra registrada en MOFA) para ciudadanos españoles de <strong>18 a 30 años inclusive</strong> residentes en España, por un máximo de 12 meses de viaje y trabajo ocasional, con tasa consular gratuita (€0).
+        Según la tabla oficial de{' '}
+        <a href={MOFA_WH_URL} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="MOFA Japón" class="text-primary font-semibold underline hover:text-primary-dark">MOFA Japón (al 1 de diciembre de 2026) ↗</a>, España cuenta con un cupo anual de <strong>700 visas Working Holiday</strong> para ciudadanos españoles de <strong>18 a 30 años inclusive</strong> residentes en España (nota: el PDF de FAQ de Madrid aún muestra la referencia anterior de 500 plazas: 235 Madrid, 235 Barcelona y 30 Las Palmas). Es gratuita (€0) y dura hasta 12 meses.
       </p>
       <p>
-        Las solicitudes para el ciclo anual abren desde el 1 de diciembre del año anterior ante la oficina correspondiente a tu empadronamiento. La disponibilidad puntual de citas por demarcación (Madrid, Barcelona o Las Palmas) para cada mes de 2027 debe consultarse en tiempo real en la{' '}
-        <a href="https://www.es.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline hover:text-primary-dark">web oficial de la Embajada de Japón en España ↗</a>.
+        El ciclo 2027 admite solicitudes presenciales desde el <strong>1 de diciembre de 2026</strong> (y en Madrid la recogida arranca el <strong>11 de enero de 2027</strong>, de 14:15 a 16:15 sin cita). Confirmá los detalles de tu demarcación en la{' '}
+        <a href={es.officialUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="Embajada de Japón en España" class="text-primary font-semibold underline hover:text-primary-dark">página oficial de Working Holiday de la Embajada en España ↗</a>.
       </p>
       <ul class="check-list">
-        <li><strong>Demarcación consular:</strong> Debés presentar tu carpeta presencialmente con cita previa en la oficina correspondiente a tu empadronamiento (Embajada en Madrid, Consulado General en Barcelona o Consulado en Las Palmas).</li>
-        <li><strong>Ventana de postulación:</strong> Se solicita entre <strong>3 meses y 3 semanas antes</strong> de la fecha prevista de viaje. La resolución demora un mínimo de <strong>5 días hábiles</strong>.</li>
-        <li><strong>Arancel:</strong> Totalmente <strong>gratuita (€0)</strong> por acuerdo recíproco.</li>
-        <li><strong>Vigencia de entrada:</strong> Disponés de 90 días (3 meses) desde la expedición para entrar en Japón; es de entrada única (recordá marcar el Permiso de Reingreso Especial si salís temporalmente durante el año).</li>
+        <li><strong>Demarcación consular:</strong> Solicitud presencial con cita previa según empadronamiento (Embajada en Madrid, Consulado General en Barcelona o Consulado en Las Palmas). No se admite envío postal ni delegados.</li>
+        <li><strong>Ventana y edad:</strong> Entre <strong>3 meses y 3 semanas antes</strong> del viaje; resolución mínima de <strong>5 días hábiles</strong>. Podés entregar la solicitud hasta el día previo a cumplir 31 años (y viajar/cursar el año con 31).</li>
+        <li><strong>Seguro médico (aclaración clave):</strong> En Madrid <strong>NO es requisito documental</strong> presentar póliza privada al postular ni al retirar (el FAQ oficial solo recomienda contratar seguro). Al residir &gt; 3 meses en Japón sí rige la obligación legal de alta en el <strong>NHI</strong> en tu ayuntamiento.</li>
+        <li><strong>No devolución y entrada única:</strong> Solo devuelven el pasaporte; no revelan motivos de rechazo (art. 3.1.10 Ley de Procedimiento Administrativo de Japón). Tenés 90 días para entrar; usá el Permiso Especial de Reingreso si salís temporalmente.</li>
       </ul>
     </ContentSection>
 
@@ -237,9 +242,12 @@ const faqItems = [
         </table>
       </div>
 
-      <CalloutBox type="hack" title="Cuidado con las capturas de pantalla de neobancos">
+      <CalloutBox type="hack" title="Garante familiar y neobancos: lo que tenés que saber">
         <p>
-          Si usás bancos digitales o cuentas tipo Revolut, N26, Wise o bancos tradicionales españoles (BBVA, Santander, CaixaBank, ING), descargá o pedí en sucursal el <strong>Certificado Oficial de Titularidad y Saldo</strong> en PDF con sello/membrete, fecha de emisión (&le;15 días), tu nombre completo igual al pasaporte y el saldo en euros. Nunca lleves solo una captura móvil.
+          <strong>Garante familiar admitido:</strong> si no llegás al saldo propio, según la Lista de Verificación oficial y el FAQ #18 podés respaldarte con un familiar presentando: <strong>1)</strong> carta de garante firmada y fechada asumiendo los gastos del viaje, <strong>2)</strong> copia de su DNI o pasaporte, <strong>3)</strong> documento oficial que acredite el vínculo (ej. certificado de nacimiento) y <strong>4)</strong> certificado de saldo bancario actual (≤15 días). Recordá que las <strong>tarjetas de crédito o préstamos NO sirven</strong> para demostrar fondos.
+        </p>
+        <p>
+          Si usás bancos digitales o cuentas tipo Revolut, N26, Wise o bancos tradicionales españoles (BBVA, Santander, CaixaBank, ING), descargá o pedí el <strong>Certificado Oficial de Titularidad y Saldo</strong> en PDF con sello/membrete, fecha de emisión (&le;15 días), tu nombre completo igual al pasaporte y el saldo en euros. Nunca lleves solo una captura móvil.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -313,8 +321,8 @@ const faqItems = [
 
     <LegalDisclaimer
       category="migratoria"
-      officialSourceName="Embajada de Japón en España / Consulados Generales"
-      officialSourceUrl="https://www.es.emb-japan.go.jp/"
+      officialSourceName="Embajada de Japón en España · Working Holiday"
+      officialSourceUrl={es.officialUrl}
     />
   </main>
 </BaseLayout>

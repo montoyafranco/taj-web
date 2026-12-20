@@ -398,6 +398,19 @@ const isProd = import.meta.env.PROD;
           }
         };
 
+        // Helper limpio sin PII para eventos editoriales (calculator_complete, source_click).
+        // Respeta 100 % Consent Mode v2: no envía nada si analytics_storage no fue concedido.
+        window.__tajTrackEvent = function (eventName, params) {
+          if (!eventName || typeof eventName !== 'string') return;
+          const page_path = window.location.pathname || '/';
+          const safeParams = Object.assign({ page_path }, params || {});
+          try {
+            if (hasGaConsent()) {
+              window.gtag('event', eventName, safeParams);
+            }
+          } catch (_) {}
+        };
+
         document.addEventListener(
           'click',
           (event) => {
@@ -405,6 +418,19 @@ const isProd = import.meta.env.PROD;
             if (!(target instanceof Element)) return;
 
             const page_path = window.location.pathname || '/';
+
+            const sourceLink = target.closest('a[data-source-link]');
+            if (sourceLink) {
+              const source_name =
+                sourceLink.getAttribute('data-source-name') ||
+                (sourceLink.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80) ||
+                'official-source';
+              let source_host = '';
+              try {
+                source_host = new URL(sourceLink.getAttribute('href') || '', window.location.href).hostname;
+              } catch (_) {}
+              window.__tajTrackEvent('source_click', { source_name, source_host });
+            }
 
             const waTrigger = target.closest('[data-wa-cta], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
             if (waTrigger) {
