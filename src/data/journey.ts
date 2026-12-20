@@ -44,7 +44,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     id: 3,
     label: 'Llegada y Primeros Trámites',
     shortLabel: 'Llegada y Trámites',
-    description: 'Orden Día 0–14: Zairyu → Teléfono → Kuyakusho (domicilio, NHI con 7割軽減 y Nenkin ¥0) → Banco, transporte y salud.',
+    description: 'Orden Día 0–14: Zairyu, teléfono, Kuyakusho (domicilio, NHI con reducción del 70 % y Nenkin ¥0), banco, transporte y salud.',
   },
   {
     id: 4,
@@ -170,7 +170,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     shortTitle: 'Primeros Trámites',
     stageId: 3,
     readTime: '12 min',
-    summary: 'Orden Día 1–14: Zairyu → Teléfono → Kuyakusho (NHI 7割軽減 + Nenkin ¥0) → Banco, cómo pagar y FAQs.',
+    summary: 'Orden Día 1–14: Zairyu, teléfono, Kuyakusho (NHI con reducción del 70 % y Nenkin ¥0), banco, pagos y FAQs.',
     icon: '📋',
     badge: 'Prioridad #1 · Día 0–14',
     featured: true,
@@ -208,13 +208,13 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
   },
   {
     slug: '/vida-barata-japon',
-    title: 'Vida Barata en Japón (Guía Callejera)',
+    title: 'Vida Barata en Japón (Guía Práctica)',
     shortTitle: 'Vida Barata en Japón',
     stageId: 4,
     readTime: '7 min',
-    summary: 'Súper waribiki 50% OFF, Saizeriya por ~¥600, karaoke Utahiroba y hacks de calle.',
+    summary: 'Súper con descuentos nocturnos (waribiki), Saizeriya por ~¥600, karaoke Utahiroba y consejos prácticos.',
     icon: '🍜',
-    badge: 'Guía Callejera',
+    badge: 'Ahorro diario',
   },
 
   // Etapa 5: Trabajo, Vida Diaria y Salida (Destacado)

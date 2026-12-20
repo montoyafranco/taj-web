@@ -102,7 +102,7 @@ export function getUberScenario(scenarioId: UberScenarioId): UberScenario {
 }
 
 /**
- * Deducción salarial (Kyuyo Shotoku Kojo) — NTA No. 1410, años fiscales 2026 y 2027 (Reiwa 8/9).
+ * Deducción salarial (Kyuyo Shotoku Kojo), NTA No. 1410, años fiscales 2026 y 2027 (Reiwa 8/9).
  * Vigente desde el 1 de diciembre de 2026.
  *
  * - Hasta ¥2.200.000: ¥740.000 (mínimo garantizado)
@@ -122,10 +122,10 @@ export function calcSalaryIncomeDeduction2026(annualGrossSalary: number): number
 }
 
 /**
- * Deducción básica (Kiso Kojo) — NTA No. 1199, años fiscales 2026 y 2027 (Reiwa 8/9).
+ * Deducción básica (Kiso Kojo), NTA No. 1199, años fiscales 2026 y 2027 (Reiwa 8/9).
  * Vigente desde el 1 de diciembre de 2026.
  *
- * Residentes (según合計所得金額):
+ * Residentes (según Gokei Shotoku Kingaku / renta neta total):
  * - ≤ ¥4.890.000: ¥1.040.000
  * - ¥4.890.001 a ¥6.550.000: ¥670.000
  * - ¥6.550.001 a ¥23.500.000: ¥620.000
@@ -224,7 +224,7 @@ export function calculateTaxProfile(input: TaxProfileInput): TaxProfileResult {
       annualNationalTaxJpy,
       monthlyNationalTaxJpy,
       // El Juminzei estándar no se calcula dentro de la retención salarial del no residente:
-      // nace únicamente si seguís empadronado al 1 de enero del año siguiente.
+      // nace únicamente si sigues empadronado al 1 de enero del año siguiente.
       municipalTaxableEstimateJpy: 0,
       annualJuminzeiEstimateJpy: 0,
       monthlyJuminzeiReserveJpy: 0,
@@ -385,7 +385,7 @@ export function calculateMonthlyBudget(
     assumptions: [
       `Tipo de cambio referencial: 1 USD ≈ ¥${USD_EXCHANGE_RATE}.`,
       `SIM ¥${sim.toLocaleString('es-AR')} + NHI orientativo editable ¥${nhi.toLocaleString('es-AR')}/mes (la tarifa exacta depende de tu municipio, hogar y edad).`,
-      `Tablas fiscales NTA ${FISCAL_YEAR_LABEL}; Juminzei municipal estimado (~10 % + ¥5.000) si residís al 1 de enero.`,
+      `Tablas fiscales NTA ${FISCAL_YEAR_LABEL}; Juminzei municipal estimado (~10 % + ¥5.000) si resides al 1 de enero.`,
       'Resultados estrictamente orientativos; no sustituyen asesoramiento de un Zeirishi o la NTA.',
     ],
   };
@@ -556,10 +556,10 @@ export function calculateArrivalRunway(
     statusMessage = `Alerta: tu efectivo no alcanza para cubrir la instalación y llegar a la semana ${weeksWait} sin ingresos (faltan aprox. ¥${Math.abs(gapJpy).toLocaleString('es-AR')}).`;
   } else if (availableCash < recommendedMinJpy) {
     status = 'tight';
-    statusMessage = `Colchón ajustado: llegás al primer cobro, pero con menos de 2 semanas extra de margen ante imprevistos.`;
+    statusMessage = `Colchón ajustado: llegas al primer cobro, pero con menos de 2 semanas extra de margen ante imprevistos.`;
   } else {
     status = 'healthy';
-    statusMessage = `Colchón holgado: cubrís instalación, espera del primer sueldo y un margen de seguridad adicional.`;
+    statusMessage = `Colchón holgado: cubres instalación, espera del primer sueldo y un margen de seguridad adicional.`;
   }
 
   return {

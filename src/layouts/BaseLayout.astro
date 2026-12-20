@@ -45,7 +45,7 @@ const {
   ogTitle = title,
   ogDescription = description,
   ogImage = '/og-default.png',
-  ogImageAlt = 'Te Ayudo Japón — Guías prácticas de Working Holiday Japón 2027',
+  ogImageAlt = 'Te Ayudo Japón · Guías prácticas de Working Holiday Japón 2027',
   isGuide = false,
   ogType = isGuide ? 'article' : 'website',
   canonicalPath = Astro.url.pathname,
@@ -231,7 +231,7 @@ const isProd = import.meta.env.PROD;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content="Agus — Equipo TeAyudoJapón" />
+    <meta name="author" content="Agus · Equipo TeAyudoJapón" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
 
@@ -507,7 +507,7 @@ const isProd = import.meta.env.PROD;
               const hint = document.createElement('div');
               hint.className = 'guide-table-scroll-hint';
               hint.setAttribute('aria-hidden', 'true');
-              hint.textContent = 'Deslizá la tabla →';
+              hint.textContent = 'Desliza la tabla →';
               wrap.parentElement.insertBefore(hint, wrap);
             }
           });
@@ -518,7 +518,7 @@ const isProd = import.meta.env.PROD;
               const hint = document.createElement('div');
               hint.className = 'guide-table-scroll-hint !mt-0 !mb-2';
               hint.setAttribute('aria-hidden', 'true');
-              hint.textContent = 'Deslizá el gráfico →';
+              hint.textContent = 'Desliza el gráfico →';
               wrap.parentElement.insertBefore(hint, wrap);
             }
           });

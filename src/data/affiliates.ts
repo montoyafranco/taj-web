@@ -22,7 +22,7 @@ export interface AffiliateItem {
 export const AFFILIATE_REL = 'sponsored noopener noreferrer';
 
 const DEFAULT_DISCLOSURE =
-  'Comparación editorial independiente; si este recurso incluye enlace de afiliado activo, puede generar una comisión sin costo extra para vos.';
+  'Comparación editorial independiente; si este recurso incluye enlace de afiliado activo, puede generar una comisión sin costo extra para ti.';
 
 export const AFFILIATES: Record<AffiliateId, AffiliateItem> = {
   'seguro-wh': {
@@ -47,7 +47,7 @@ export const AFFILIATES: Record<AffiliateId, AffiliateItem> = {
     active: false,
     disclosure: DEFAULT_DISCLOSURE,
     visaNote:
-      'Verificá que la póliza incluya vigencia continua por el plazo exacto de tu visa, hospitalización y repatriación sin franquicias incompatibles con la embajada.',
+      'Verifica que la póliza incluya vigencia continua por el plazo exacto de tu visa, hospitalización y repatriación sin franquicias incompatibles con la embajada.',
   },
   'esim-japon': {
     id: 'esim-japon',
@@ -71,7 +71,7 @@ export const AFFILIATES: Record<AffiliateId, AffiliateItem> = {
     active: false,
     disclosure: DEFAULT_DISCLOSURE,
     visaNote:
-      'Confirmá por escrito antes de reservar que el contrato permita empadronar tu domicilio en el municipio (Kuyakusho) y estamparlo al dorso de la Zairyu Card.',
+      'Confirma por escrito antes de reservar que el contrato permita empadronar tu domicilio en el municipio (Kuyakusho) y estamparlo al dorso de la Zairyu Card.',
   },
   'transferencias-japon': {
     id: 'transferencias-japon',

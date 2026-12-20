@@ -45,7 +45,7 @@ export interface CountryConfig {
   route: string;
   ctaLabel: string;
   selectorSlug: string;
-  // Campos estructurados y verificados (dic. 2026) — fuente única para selector y guías
+  // Campos estructurados y verificados (dic. 2026), fuente única para selector y guías
   annualQuota: string;
   quotaCycle: string;
   ageRule: string;
@@ -90,7 +90,7 @@ export const COUNTRIES: CountryConfig[] = [
     selectorSlug: 'argentina',
     annualQuota: '400 visas/año',
     quotaCycle: '4 trimestres de 100 cupos (ene–mar, abr–jun, jul–sep, oct–dic); turnos mensuales habilitados desde el 1.er día hábil de cada período.',
-    ageRule: '18 a 30 años inclusive al momento de entregar la solicitud (hasta el día previo a cumplir 31). Podés ingresar y cursar el año teniendo 31.',
+    ageRule: '18 a 30 años inclusive al momento de entregar la solicitud (hasta el día previo a cumplir 31). Puedes ingresar y cursar el año teniendo 31.',
     funds: {
       summary: 'USD 4.000 sin pasajes · USD 3.000 con pasaje de ida · USD 2.000 con ida y vuelta (o equivalente en ARS al dólar oficial Banco Nación).',
       tiers: [
@@ -107,7 +107,7 @@ export const COUNTRIES: CountryConfig[] = [
     insurance: {
       consularRequirement: 'declaration_or_policy',
       consularLabel: 'Anexo 5 (NHI) o póliza internacional',
-      consularDetail: 'La Embajada NO obliga a contratar seguro privado antes de viajar: podés presentar el Anexo 5 firmado a mano (compromiso de afiliarte al NHI al llegar) o una póliza de seguro médico internacional por la estadía.',
+      consularDetail: 'La Embajada NO obliga a contratar seguro privado antes de viajar: puedes presentar el Anexo 5 firmado a mano (compromiso de afiliarte al NHI al llegar) o una póliza de seguro médico internacional por la estadía.',
       nhiLegalNote: 'Al residir en Japón con visa > 3 meses es obligatorio legalmente afiliarse al Seguro Nacional de Salud (NHI / Kokumin Kenko Hoken) dentro de los 14 días de empadronarte (o Shakai Hoken si corresponde). Un seguro de viaje privado no reemplaza esa obligación legal.',
     },
     visaFee: 'Gratuita (¥0 / ARS 0).',
@@ -153,7 +153,7 @@ export const COUNTRIES: CountryConfig[] = [
     selectorSlug: 'chile',
     annualQuota: '200 visas/año',
     quotaCycle: 'Ciclo anual desde enero mediante formulario online único de cita previa (para ciclo 2027 abrió el 2 de noviembre de 2026).',
-    ageRule: '18 a 30 años inclusive al momento de presentar y recepcionar la solicitud (antes de cumplir 31). Podés ingresar y cursar el año teniendo 31.',
+    ageRule: '18 a 30 años inclusive al momento de presentar y recepcionar la solicitud (antes de cumplir 31). Puedes ingresar y cursar el año teniendo 31.',
     funds: {
       summary: 'Cartolas de los últimos 3 meses (cuenta corriente, ahorro, Vista, RUT o depósito a plazo, sumables entre cuentas). Admite aval de padres con carta notarial.',
       tiers: [
@@ -170,7 +170,7 @@ export const COUNTRIES: CountryConfig[] = [
       consularRequirement: 'at_pickup',
       consularLabel: 'Obligatorio AL RETIRAR (1 año)',
       consularDetail: 'No se exige al presentar la carpeta inicial, pero es OBLIGATORIO exhibir el Certificado de Seguro Internacional de Viaje de libre elección con cobertura mínima de 1 año al momento de retirar la visa aprobada.',
-      nhiLegalNote: 'La Embajada aclara que el seguro privado de 1 año es complementario al Seguro Nacional de Salud de Japón (NHI): al residir > 3 meses igualmente debés inscribirte en el NHI dentro de los 14 días en tu municipio.',
+      nhiLegalNote: 'La Embajada aclara que el seguro privado de 1 año es complementario al Seguro Nacional de Salud de Japón (NHI): al residir > 3 meses igualmente debes inscribirte en el NHI dentro de los 14 días en tu municipio.',
     },
     visaFee: 'CLP 94.000 (pago únicamente en efectivo al retirar el visado aprobado; tasa vigente desde 1 jul. 2026).',
     entryValidity: '90 días desde la emisión para ingresar a Japón (estadía de hasta 1 año desde la entrada).',
@@ -219,7 +219,7 @@ export const COUNTRIES: CountryConfig[] = [
     selectorSlug: 'espana',
     annualQuota: '700 visas/año (según tabla MOFA, dic. 2026)',
     quotaCycle: 'Convocatoria anual desde el 1 de diciembre del año anterior por demarcación (Madrid, Barcelona y Las Palmas). Nota: el PDF antiguo de FAQ de Madrid mencionaba 500 (235/235/30); MOFA actual lista 700 anuales.',
-    ageRule: '18 a 30 años inclusive al presentar formalmente la solicitud (antes de cumplir 31). Podés viajar y cursar el año teniendo 31.',
+    ageRule: '18 a 30 años inclusive al presentar formalmente la solicitud (antes de cumplir 31). Puedes viajar y cursar el año teniendo 31.',
     funds: {
       summary: '€4.000 sin billete · €3.000 con billete de ida · €2.000 con ida y vuelta (certificado de saldo actual expedido en los últimos 15 días).',
       tiers: [
@@ -236,7 +236,7 @@ export const COUNTRIES: CountryConfig[] = [
     insurance: {
       consularRequirement: 'not_required_consular',
       consularLabel: 'NO exigido en ventanilla (Madrid)',
-      consularDetail: 'La Embajada en Madrid NO exige póliza de seguro médico privado ni al presentar ni al retirar la visa: el FAQ oficial (#1) solo lo recomienda encarecidamente. Si aplicás en Barcelona o Las Palmas, confirmá si solicitan algún anexo adicional.',
+      consularDetail: 'La Embajada en Madrid NO exige póliza de seguro médico privado ni al presentar ni al retirar la visa: el FAQ oficial (#1) solo lo recomienda encarecidamente. Si aplicas en Barcelona o Las Palmas, confirma si solicitan algún anexo adicional.',
       nhiLegalNote: 'Al residir en Japón más de 3 meses sigue siendo obligatorio legalmente inscribirse en el Seguro Nacional de Salud (NHI) en el ayuntamiento dentro de los 14 días posteriores a fijar domicilio.',
     },
     visaFee: 'Gratuita (€0).',
@@ -275,7 +275,7 @@ export const COUNTRIES: CountryConfig[] = [
     quotaBadge: 'Sin acuerdo WH Japón · Vías alternativas 2027',
     fundsSummary: 'Estudiante (28 h/sem), Trabajo, Tokutei Ginou, Nómada o doble pasaporte',
     heroHeadline: 'México no tiene convenio Working Holiday con Japón: estas son tus 4 rutas reales.',
-    heroNote: 'Si tenés doble nacionalidad elegible (ES/AR/CL/UY/PA/IT/FR) aplicás con ese pasaporte; si no, Escuela de Idioma (28 h/sem), Trabajo, SSW o Nómada.',
+    heroNote: 'Si tienes doble nacionalidad elegible (ES/AR/CL/UY/PA/IT/FR) aplicas con ese pasaporte; si no, Escuela de Idioma (28 h/sem), Trabajo, SSW o Nómada.',
     route: '/visas-sin-convenio',
     ctaLabel: 'Ver vías legales desde México →',
     selectorSlug: 'sin-convenio',
@@ -285,7 +285,7 @@ export const COUNTRIES: CountryConfig[] = [
     funds: {
       summary: 'Varía según visa: Estudiante ~¥1.5M–¥2M/año; Nómada Digital ingresos ≥ ¥10.000.000/año.',
       tiers: [
-        'Estudiante (Ryūgaku): solvencia para matrícula + manutención (~¥1.5M–¥2M/año).',
+        'Estudiante (Ryugaku): solvencia para matrícula + manutención (~¥1.5M–¥2M/año).',
         'Nómada Digital (6 meses): ingresos anuales remotos ≥ ¥10.000.000.',
       ],
       currency: 'JPY / USD (según escuela o visa)',
@@ -303,15 +303,15 @@ export const COUNTRIES: CountryConfig[] = [
     visaFee: 'Depende del tipo de visa regular solicitada.',
     entryValidity: '3 meses desde la emisión (para ingresar con COE/visa).',
     processingTime: 'COE: 1 a 3 meses · Estampado de visa: ~5 días hábiles.',
-    submissionMode: 'Si tenés doble nacionalidad con convenio WH aplicás cumpliendo residencia/sede de ese país; si no, tramitás COE previo con escuela o empleador en Japón.',
-    embassyName: 'MOFA / Inmigración de Japón (ISA) — Sin convenio WH',
+    submissionMode: 'Si tienes doble nacionalidad con convenio WH aplicas cumpliendo residencia/sede de ese país; si no, tramitas COE previo con escuela o empleador en Japón.',
+    embassyName: 'MOFA / Inmigración de Japón (ISA) · Sin convenio WH',
     officialUrl: MOFA_WH_URL,
     officialFaqUrl: ISA_ACTIVITY_PERMIT_URL,
     lastVerified: COUNTRIES_LAST_VERIFIED,
-    formalRule: 'En Visa de Estudiante (Ryūgaku) el permiso Shikakugai Katsudō tiene tope estricto de 28 h/sem (solo relación de dependencia en general; apps de reparto independientes no suelen estar cubiertas).',
+    formalRule: 'En Visa de Estudiante (Ryugaku) el permiso Shikakugai Katsudo tiene tope estricto de 28 h/sem (solo relación de dependencia en general; apps de reparto independientes no suelen estar cubiertas).',
     requiredDocs: [
-      { id: 'sc-doble', label: 'Verificar si calificás por doble ciudadanía con convenio WHV', detail: 'España, Italia, Francia, Alemania, Argentina, Chile, Uruguay, Panamá o Brasil permiten aplicar cumpliendo sus reglas de residencia.' },
-      { id: 'sc-ryugaku', label: 'Opción 1: Visa de Estudiante (Ryūgaku) + permiso Shikakugai Katsudō', detail: 'Requiere COE tramitado por escuela de japonés o universidad. Tope legal estricto de 28 h/semana.' },
+      { id: 'sc-doble', label: 'Verificar si calificas por doble ciudadanía con convenio WHV', detail: 'España, Italia, Francia, Alemania, Argentina, Chile, Uruguay, Panamá o Brasil permiten aplicar cumpliendo sus reglas de residencia.' },
+      { id: 'sc-ryugaku', label: 'Opción 1: Visa de Estudiante (Ryugaku) + permiso Shikakugai Katsudo', detail: 'Requiere COE tramitado por escuela de japonés o universidad. Tope legal estricto de 28 h/semana.' },
       { id: 'sc-trabajo', label: 'Opción 2: Visa de Trabajo Profesional (Engineer / Specialist in Humanities)', detail: 'Exige título universitario o 10 años de experiencia acreditable + contrato con empresa japonesa.' },
       { id: 'sc-ssw', label: 'Opción 3: Specified Skilled Worker (Tokutei Ginou)', detail: 'Sectores específicos aprobando examen técnico + idioma japonés (JLPT N4 / JFT-Basic).' },
       { id: 'sc-nomada', label: 'Opción 4: Visa Nómada Digital (hasta 6 meses)', detail: 'Trabajo remoto con ingresos anuales ≥ ¥10 millones, país con acuerdo aplicable y seguro médico internacional ≥ ¥10 millones.' },
@@ -333,7 +333,7 @@ export const COUNTRIES: CountryConfig[] = [
     selectorSlug: 'uruguay',
     annualQuota: '100 visas/año',
     quotaCycle: 'Recepción continua durante el año con turno previo en Montevideo hasta agotar cupo anual.',
-    ageRule: '18 a 30 años inclusive al aplicar a la visa (antes de cumplir 31). Podés ingresar y cursar el año teniendo 31.',
+    ageRule: '18 a 30 años inclusive al aplicar a la visa (antes de cumplir 31). Puedes ingresar y cursar el año teniendo 31.',
     funds: {
       summary: 'USD 2.000 de manutención inicial + pasaje ida y vuelta emitido, o ~USD 2.200 adicionales para cubrir pasaje (~USD 4.200 total).',
       tiers: [
@@ -349,7 +349,7 @@ export const COUNTRIES: CountryConfig[] = [
     insurance: {
       consularRequirement: 'declaration_or_policy',
       consularLabel: 'Anexo 3 (NHI) o póliza internacional',
-      consularDetail: 'Podés presentar el Anexo 3 (declaración jurada comprometiéndote a afiliarte al NHI al llegar) o el contrato de un seguro médico internacional válido por toda la estadía.',
+      consularDetail: 'Puedes presentar el Anexo 3 (declaración jurada comprometiéndote a afiliarte al NHI al llegar) o el contrato de un seguro médico internacional válido por toda la estadía.',
       nhiLegalNote: 'Al residir en Japón más de 3 meses es obligatorio legalmente inscribirse en el Seguro Nacional de Salud (NHI) en el municipio dentro de los 14 días.',
     },
     visaFee: 'Gratuita (¥0 / UYU 0).',
@@ -393,7 +393,7 @@ export const COUNTRIES: CountryConfig[] = [
     selectorSlug: 'panama',
     annualQuota: '100 visas/año',
     quotaCycle: 'Vigente desde el 1 de noviembre de 2026. Asignación por orden de llegada hasta agotar el cupo anual.',
-    ageRule: '18 a 30 años inclusive al presentar formalmente la solicitud (antes de cumplir 31). Podés ingresar y cursar el año teniendo 31.',
+    ageRule: '18 a 30 años inclusive al presentar formalmente la solicitud (antes de cumplir 31). Puedes ingresar y cursar el año teniendo 31.',
     funds: {
       summary: 'B/. 4.200 sin pasaje comprado o B/. 2.200 con pasaje de ida y vuelta emitido (manutención inicial a partir de B/. 2.000).',
       tiers: [
@@ -409,10 +409,10 @@ export const COUNTRIES: CountryConfig[] = [
     insurance: {
       consularRequirement: 'declaration_or_policy',
       consularLabel: 'Declaración NHI firmada o póliza',
-      consularDetail: 'No exige contratar seguro privado antes de viajar (FAQ oficial): podés presentar declaración jurada firmada a mano comprometiéndote a afiliarte al NHI al llegar, o un contrato de seguro médico internacional.',
+      consularDetail: 'No exige contratar seguro privado antes de viajar (FAQ oficial): puedes presentar declaración jurada firmada a mano comprometiéndote a afiliarte al NHI al llegar, o un contrato de seguro médico internacional.',
       nhiLegalNote: 'Al residir en Japón más de 3 meses es obligatorio legalmente inscribirse en el Seguro Nacional de Salud (NHI) dentro de los 14 días de empadronarte en el municipio.',
     },
-    visaFee: 'Gratuita (B/. 0 — confirmado en FAQ oficial dic. 2026).',
+    visaFee: 'Gratuita (B/. 0, confirmado en FAQ oficial dic. 2026).',
     entryValidity: '3 meses desde la emisión para ingresar a Japón (estadía de hasta 1 año desde la entrada).',
     processingTime: 'Aprox. 5 días hábiles.',
     submissionMode: 'Presentación presencial SIN cita previa en ventanilla en Ciudad de Panamá, lunes a viernes de 8:30 a 12:00 (excepto feriados), por orden de llegada. Incluye cuestionario de retroalimentación al regresar a Panamá.',
@@ -446,8 +446,8 @@ export const COUNTRIES: CountryConfig[] = [
     whStatus: 'Sin convenio WH · 4 vías legales',
     quotaBadge: 'Colombia, Perú, Ecuador, Bolivia y más',
     fundsSummary: 'Visa de Estudiante (28 h/sem), Trabajo, Tokutei Ginou o Nómada Digital',
-    heroHeadline: 'Sin acuerdo Working Holiday bilateral: así podés emigrar a Japón legalmente.',
-    heroNote: 'Comparativa clara de Visa de Estudiante (Ryūgaku), Trabajo Profesional, Specified Skilled Worker (SSW) y doble nacionalidad.',
+    heroHeadline: 'Sin acuerdo Working Holiday bilateral: así puedes emigrar a Japón legalmente.',
+    heroNote: 'Comparativa clara de Visa de Estudiante (Ryugaku), Trabajo Profesional, Specified Skilled Worker (SSW) y doble nacionalidad.',
     route: '/visas-sin-convenio',
     ctaLabel: 'Explorar visas sin convenio →',
     selectorSlug: 'sin-convenio',
@@ -457,7 +457,7 @@ export const COUNTRIES: CountryConfig[] = [
     funds: {
       summary: 'Estudiante ~¥1.5M–¥2M/año (matrícula + manutención); Nómada Digital ingresos ≥ ¥10.000.000/año.',
       tiers: [
-        'Estudiante (Ryūgaku): solvencia para matrícula + manutención (~¥1.5M–¥2M/año).',
+        'Estudiante (Ryugaku): solvencia para matrícula + manutención (~¥1.5M–¥2M/año).',
         'Nómada Digital (6 meses): ingresos anuales remotos ≥ ¥10.000.000.',
       ],
       currency: 'JPY / USD (según escuela o visa)',
@@ -476,14 +476,14 @@ export const COUNTRIES: CountryConfig[] = [
     entryValidity: '3 meses desde la emisión.',
     processingTime: 'COE: 1 a 3 meses · Visa: ~5 días hábiles.',
     submissionMode: 'Doble nacionalidad con convenio WH (cumpliendo residencia/sede de ese país) o COE previo tramitado por escuela o empleador en Japón.',
-    embassyName: 'MOFA / Inmigración de Japón (ISA) — Sin convenio WH',
+    embassyName: 'MOFA / Inmigración de Japón (ISA) · Sin convenio WH',
     officialUrl: MOFA_WH_URL,
     officialFaqUrl: ISA_ACTIVITY_PERMIT_URL,
     lastVerified: COUNTRIES_LAST_VERIFIED,
-    formalRule: 'En Visa de Estudiante (Ryūgaku) el permiso Shikakugai Katsudō tiene tope estricto de 28 h/sem (solo relación de dependencia en general; apps de reparto independientes no suelen estar cubiertas).',
+    formalRule: 'En Visa de Estudiante (Ryugaku) el permiso Shikakugai Katsudo tiene tope estricto de 28 h/sem (solo relación de dependencia en general; apps de reparto independientes no suelen estar cubiertas).',
     requiredDocs: [
-      { id: 'sc-doble', label: 'Verificar si calificás por doble ciudadanía con convenio WHV', detail: 'España, Italia, Francia, Alemania, Argentina, Chile, Uruguay, Panamá o Brasil permiten aplicar cumpliendo sus reglas de residencia.' },
-      { id: 'sc-ryugaku', label: 'Opción 1: Visa de Estudiante (Ryūgaku) + permiso Shikakugai Katsudō', detail: 'Requiere COE tramitado por escuela de japonés o universidad. Tope legal estricto de 28 h/semana.' },
+      { id: 'sc-doble', label: 'Verificar si calificas por doble ciudadanía con convenio WHV', detail: 'España, Italia, Francia, Alemania, Argentina, Chile, Uruguay, Panamá o Brasil permiten aplicar cumpliendo sus reglas de residencia.' },
+      { id: 'sc-ryugaku', label: 'Opción 1: Visa de Estudiante (Ryugaku) + permiso Shikakugai Katsudo', detail: 'Requiere COE tramitado por escuela de japonés o universidad. Tope legal estricto de 28 h/semana.' },
       { id: 'sc-trabajo', label: 'Opción 2: Visa de Trabajo Profesional (Engineer / Specialist in Humanities)', detail: 'Exige título universitario o 10 años de experiencia acreditable + contrato con empresa japonesa.' },
       { id: 'sc-ssw', label: 'Opción 3: Specified Skilled Worker (Tokutei Ginou)', detail: 'Sectores específicos aprobando examen técnico + idioma japonés (JLPT N4 / JFT-Basic).' },
       { id: 'sc-nomada', label: 'Opción 4: Visa Nómada Digital (hasta 6 meses)', detail: 'Trabajo remoto con ingresos anuales ≥ ¥10 millones, país con acuerdo aplicable y seguro médico internacional ≥ ¥10 millones.' },

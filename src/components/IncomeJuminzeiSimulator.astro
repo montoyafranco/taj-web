@@ -13,14 +13,14 @@ const isUberDefault = defaultMode === 'uber';
 const resolvedHeading =
   heading ??
   (isUberDefault
-    ? 'Estimá ingresos lineales según escenario y horas'
-    : 'Estimá ingresos por hora según prefectura y modalidad');
+    ? 'Estima ingresos lineales según escenario y horas'
+    : 'Estima ingresos por hora según prefectura y modalidad');
 
 const resolvedSubtitle =
   subtitle ??
   (isUberDefault
-    ? 'Elegí un escenario honesto (Conservador / Base / Activo) y mové tus horas semanales. No sumamos bonos/Quests automáticos porque son campañas variables no garantizadas.'
-    : 'Seleccioná tu zona para bloquear el mínimo legal vigente (MHLW oct. 2026) en modo baito, o compará con reparto independiente usando 3 escenarios sin bonos automáticos.');
+    ? 'Elige un escenario realista (Conservador / Base / Activo) y mueve tus horas semanales. No sumamos bonos/Quests automáticos porque son campañas variables no garantizadas.'
+    : 'Selecciona tu zona para bloquear el mínimo legal vigente (MHLW oct. 2026) en modo baito, o compara con reparto independiente usando 3 escenarios sin bonos automáticos.');
 
 const hourPresets = [
   { hours: 20, title: '20 h · Part-time', sub: 'Combinable con viaje/estudio' },
@@ -117,7 +117,7 @@ const hourPresets = [
       >
         {PREFECTURE_MIN_WAGES.map((z) => (
           <option value={z.id}>
-            {z.label} — mínimo ¥{z.minHourlyJpy.toLocaleString('es-AR')}/h
+            {z.label} · mínimo ¥{z.minHourlyJpy.toLocaleString('es-AR')}/h
           </option>
         ))}
       </select>
@@ -125,7 +125,7 @@ const hourPresets = [
 
     <fieldset id="incomeSimUberScenarioWrap" class:list={['border-0 p-0 m-0', { hidden: !isUberDefault }]}>
       <legend class="text-sm sm:text-base font-extrabold text-ink mb-3">
-        2. Elegí un escenario observado de Uber Eats (sin Quests garantizados)
+        2. Elige un escenario observado de Uber Eats (sin Quests garantizados)
       </legend>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {UBER_SCENARIOS.map((s) => (
@@ -213,7 +213,7 @@ const hourPresets = [
             class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
           />
           <p id="incomeSimRateHint" class="text-xs text-slate-600 mt-1.5 m-0">
-            En baito no podés bajar del mínimo legal de la zona elegida.
+            En baito no puedes bajar del mínimo legal de la zona elegida.
           </p>
         </div>
 
@@ -264,7 +264,7 @@ const hourPresets = [
     </div>
 
     <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-      <strong class="text-ink">Supuestos visibles:</strong> cálculo lineal antes de impuestos (<code>tarifa/h × horas/sem × 4,33</code>). En modo Uber Eats los bonos/Quests son campañas variables <strong>NO garantizadas</strong> y no se suman automáticamente. Para impuestos (WH 20,42 % NTA No. 12020, residente 2026/2027 o autónomo), consultá la{' '}
+      <strong class="text-ink">Supuestos visibles:</strong> cálculo lineal antes de impuestos (<code>tarifa/h × horas/sem × 4,33</code>). En modo Uber Eats los bonos/Quests son campañas variables <strong>NO garantizadas</strong> y no se suman automáticamente. Para impuestos (WH 20,42 % NTA No. 12020, residente 2026/2027 o autónomo), consulta la{' '}
       <a href="/impuestos" class="underline font-semibold hover:text-primary">guía de impuestos</a>.
     </div>
   </div>
@@ -420,7 +420,7 @@ const hourPresets = [
         rateHintEl.textContent =
           state.mode === 'baito'
             ? `Mínimo legal bloqueado en ${getMinWageForZone(state.zoneId).label}: ${fmtJpy(res.minLegalWageJpy)}/h (MHLW oct. 2026).`
-            : 'Tarifa horaria observada sin bonos automáticos. Podés ajustarla o cambiar de escenario arriba.';
+            : 'Tarifa horaria observada sin bonos automáticos. Puedes ajustarla o cambiar de escenario arriba.';
       }
 
       if (visaNoticeEl) {

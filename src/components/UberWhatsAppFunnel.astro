@@ -19,7 +19,7 @@ const stageOptions = [
 const goalOptions = [
   {
     id: 'juntar-plata',
-    label: 'Juntar plata fuerte (pasajes / ahorros)',
+    label: 'Ahorrar fuerte (pasajes / ahorros)',
   },
   {
     id: 'fines-semana',
@@ -32,7 +32,7 @@ const goalOptions = [
 ];
 
 const defaultMessage =
-  'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta, me gustaría usar tu link de referido para evitar rechazos y armar estrategia para juntar plata fuerte. ¿Cómo arrancamos?';
+  '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta y me gustaría usar tu enlace de referido para evitar rechazos y armar una estrategia para ahorrar fuerte. ¿Cómo empezamos?';
 ---
 
 <section
@@ -54,17 +54,17 @@ const defaultMessage =
       </span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
-      Armá tu mensaje y arrancá con el pie derecho por WhatsApp
+      Arma tu mensaje y empieza con el pie derecho por WhatsApp
     </h2>
     <p class="text-sm sm:text-base text-emerald-50/95 max-w-3xl leading-relaxed">
-      Enfocado en perfiles habilitados para trabajo independiente (como <strong>Working Holiday</strong>). Elegí en qué punto estás y cuál es tu objetivo para que podamos ir directo al grano sin vueltas: revisamos tu Zairyu Card, datos bancarios en katakana y estrategia de calle.
+      Enfocado en perfiles habilitados para trabajo independiente (como <strong>Working Holiday</strong>). Elige en qué punto estás y cuál es tu objetivo para ir directo al grano: revisamos tu Zairyu Card, datos bancarios en katakana y estrategia de reparto.
     </p>
   </div>
 
   <div class="p-6 sm:p-9 space-y-7" id="uberFunnelRoot">
     <div class="rounded-xl border border-amber-300 bg-amber-50/90 px-4 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed">
-      <strong>ℹ️ Importante según tu visa:</strong> Este acompañamiento está enfocado en perfiles habilitados para actividad independiente como <strong>Working Holiday</strong>. Con <strong>Visa de Estudiante</strong>, el permiso general de 28 h suele aplicar solo a <em>baito</em> en relación de dependencia (<em>koyo keiyaku</em>), por lo que las apps de reparto (<em>gyomu itaku</em>) en general no están habilitadas y las plataformas suelen restringir el alta. Si sos estudiante, confirmá siempre con Migraciones o tu escuela y mirá opciones de{' '}
-      <a href="/trabajo" class="font-bold underline hover:text-primary">baito tradicional acá</a>.
+      <strong>ℹ️ Importante según tu visa:</strong> Este acompañamiento está enfocado en perfiles habilitados para actividad independiente como <strong>Working Holiday</strong>. Con <strong>Visa de Estudiante</strong>, el permiso general de 28 h suele aplicar solo a <em>baito</em> en relación de dependencia (<em>koyo keiyaku</em>), por lo que las apps de reparto (<em>gyomu itaku</em>) en general no están habilitadas y las plataformas suelen restringir el alta. Si eres estudiante, confirma siempre con Migraciones o tu escuela y revisa opciones de{' '}
+      <a href="/trabajo" class="font-bold underline hover:text-primary">baito tradicional aquí</a>.
     </div>
     <!-- Paso 1 -->
     <fieldset class="space-y-3 border-0 p-0 m-0">
@@ -170,27 +170,27 @@ const defaultMessage =
     const messages = {
       'no-cuenta': {
         'juntar-plata':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta, me gustaría usar tu link de referido para evitar rechazos y armar estrategia para juntar plata fuerte. ¿Cómo arrancamos?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta y me gustaría usar tu enlace de referido para evitar rechazos y armar una estrategia para ahorrar fuerte. ¿Cómo empezamos?',
         'fines-semana':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta, me gustaría registrarme con tu link de referido para evitar bloqueos y aprovecharla para sacar un ingreso extra los fines de semana. ¿Cómo arrancamos?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta y me gustaría registrarme con tu enlace de referido para evitar bloqueos y sacar un ingreso extra los fines de semana. ¿Cómo empezamos?',
         'arrancar-rapido':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta y quiero usar tu link de referido para arrancar rápido apenas llegue a Japón sin que me reboten ningún papel. ¿Cómo coordinamos?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Todavía no creé la cuenta y quiero usar tu enlace de referido para empezar rápido apenas llegue a Japón sin que me rechacen ningún documento. ¿Cómo coordinamos?',
       },
       trabado: {
         'juntar-plata':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Me trabé con un documento / me rechazaron el alta y necesito destrabarlo porque quiero juntar plata fuerte. ¿Te cuento qué me salió para ver si lo podemos resolver?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Me trabé con un documento o me rechazaron el alta y necesito destrabarlo porque quiero ahorrar fuerte. ¿Te cuento qué me salió para ver si podemos resolverlo?',
         'fines-semana':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Me trabé con la verificación de la cuenta y quería destrabarla para empezar a sumar un ingreso extra los fines de semana. ¿Te paso captura de dónde me quedé?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Me trabé con la verificación de la cuenta y quería destrabarla para sumar un ingreso extra los fines de semana. ¿Te paso captura de dónde me quedé?',
         'arrancar-rapido':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Recién arranco en Japón y me rebotaron o trabaron un documento en el registro. ¿Me das una mano para revisarlo antes de volver a mandarlo?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Recién empiezo en Japón y me rechazaron o trabaron un documento en el registro. ¿Me das una mano para revisarlo antes de volver a enviarlo?',
       },
       mejorar: {
         'juntar-plata':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya tengo la cuenta activa pero quiero mejorar mis ganancias y ajustar horarios/zonas para juntar plata fuerte. ¿Podemos charlar un toque sobre estrategia?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya tengo la cuenta activa, pero quiero mejorar mis ganancias y ajustar horarios y zonas para ahorrar fuerte. ¿Podemos hablar un momento sobre estrategia?',
         'fines-semana':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya tengo cuenta activa y quiero optimizarla para exprimir al máximo los fines de semana como ingreso extra. ¿Qué recomendás ajustar primero?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya tengo cuenta activa y quiero optimizarla para aprovechar al máximo los fines de semana como ingreso extra. ¿Qué recomiendas ajustar primero?',
         'arrancar-rapido':
-          'Hola Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya creé la cuenta para arrancar apenas llego a Japón pero quiero asegurarme de configurar bien bici, zonas y horarios desde el primer día. ¿Me tirás unos tips?',
+          '¡Hola, Agus! Vi la guía de Uber Eats en TeAyudoJapón. Ya creé la cuenta para empezar apenas llegue a Japón, pero quiero asegurarme de configurar bien la bici, las zonas y los horarios desde el primer día. ¿Me compartes algunos consejos?',
       },
     };
 

@@ -20,12 +20,12 @@ const guidesByStage = JOURNEY_STAGES.map((stage) => ({
   guides: JOURNEY_GUIDES.filter((g) => g.stageId === stage.id),
 }));
 
-const STAGE_VISUAL: Record<number, { kanji: string; color: string; dark: string; tint: string; border: string }> = {
-  1: { kanji: '証', color: '#C8102E', dark: '#9B0D24', tint: '#FEF2F2', border: '#FECACA' },
-  2: { kanji: '円', color: '#D97706', dark: '#B45309', tint: '#FFFBEB', border: '#FDE68A' },
-  3: { kanji: '印', color: '#0369A1', dark: '#075985', tint: '#F0F9FF', border: '#BAE6FD' },
-  4: { kanji: '住', color: '#0F766E', dark: '#115E59', tint: '#F0FDFA', border: '#99F6E4' },
-  5: { kanji: '働', color: '#EA580C', dark: '#C2410C', tint: '#FFF7ED', border: '#FED7AA' },
+const STAGE_VISUAL: Record<number, { num: string; color: string; dark: string; tint: string; border: string }> = {
+  1: { num: '01', color: '#C8102E', dark: '#9B0D24', tint: '#FEF2F2', border: '#FECACA' },
+  2: { num: '02', color: '#D97706', dark: '#B45309', tint: '#FFFBEB', border: '#FDE68A' },
+  3: { num: '03', color: '#0369A1', dark: '#075985', tint: '#F0F9FF', border: '#BAE6FD' },
+  4: { num: '04', color: '#0F766E', dark: '#115E59', tint: '#F0FDFA', border: '#99F6E4' },
+  5: { num: '05', color: '#EA580C', dark: '#C2410C', tint: '#FFF7ED', border: '#FED7AA' },
 };
 
 const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; after: string }> = {
@@ -268,7 +268,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 Hospedaje y Sharehouses sin garante ni key money
               </h3>
               <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
-                Dónde vivir apenas aterrizás sin perder 3 meses de depósito ni quedar trabado con inmobiliarias tradicionales. Comparativa real (GG House, Oakhouse, Sakura) apta para registrar tu Zairyu Card.
+                Dónde vivir apenas aterrizas sin perder 3 meses de depósito ni quedar trabado con inmobiliarias tradicionales. Comparativa real (GG House, Oakhouse, Sakura) apta para registrar tu Zairyu Card.
               </p>
 
               <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 mb-6 text-center">
@@ -317,7 +317,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
             Todo el viaje ordenado <span class="taj-marker taj-marker--hero"><span class="taj-ink-gradient">por etapas</span></span>
           </h2>
           <p class="text-sm sm:text-base text-ink-muted">
-            Elegí tu etapa actual o recorré el mapa completo sin perderte entre trámites.
+            Elige tu etapa actual o recorre el mapa completo sin perderte entre trámites.
           </p>
         </div>
 
@@ -369,19 +369,12 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                   style={`background-color:${sv.color};`}
                   aria-hidden="true"
                 ></span>
-                <!-- Kanji marca de agua sutil -->
-                <span
-                  class="stage-kanji pointer-events-none select-none absolute right-2.5 sm:right-5 -bottom-3 sm:-bottom-4 text-[68px] sm:text-[86px] font-extrabold leading-none opacity-[0.09]"
-                  style={`color:${sv.color};`}
-                  aria-hidden="true"
-                >{sv.kanji}</span>
-
                 <div class="relative flex items-start gap-3.5 min-w-0">
                   <span
-                    class="stage-kanji w-10 h-10 sm:w-11 sm:h-11 rounded-xl inline-flex items-center justify-center text-[20px] sm:text-[22px] font-extrabold leading-none text-white shrink-0 shadow-xs mt-0.5"
+                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl inline-flex items-center justify-center text-[15px] sm:text-[16px] font-extrabold leading-none tracking-tight tabular-nums text-white shrink-0 shadow-xs mt-0.5"
                     style={`background-color:${sv.color}; box-shadow: 0 4px 12px -2px color-mix(in srgb, ${sv.color} 35%, transparent);`}
                     aria-hidden="true"
-                  >{sv.kanji}</span>
+                  >{sv.num}</span>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2 mb-1">
                       <span
@@ -507,7 +500,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 >
                   <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[40px] cursor-pointer list-none select-none text-xs sm:text-[13px] font-bold text-ink-muted hover:text-primary transition-colors min-w-0">
                     <span class="truncate min-w-0">
-                      ¿Buscás otro pasaporte? Ver otras guías (<span data-stage-other-count="1">{stage1Guides.length - defaultStage1Visible.size}</span>)
+                      ¿Buscas otro pasaporte? Ver otras guías (<span data-stage-other-count="1">{stage1Guides.length - defaultStage1Visible.size}</span>)
                     </span>
                     <span class="other-passports-chevron shrink-0 text-slate-400 transition-transform duration-150" aria-hidden="true">▾</span>
                   </summary>
@@ -539,7 +532,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 >
                   <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[40px] cursor-pointer list-none select-none text-xs sm:text-[13px] font-bold text-ink-muted hover:text-primary transition-colors min-w-0">
                     <span class="truncate min-w-0">
-                      ¿Tenés otro pasaporte (AR / CL / UY)? Ver guía adicional ({stage5CountryGuides.length})
+                      ¿Tienes otro pasaporte (AR / CL / UY)? Ver guía adicional ({stage5CountryGuides.length})
                     </span>
                     <span class="other-passports-chevron shrink-0 text-slate-400 transition-transform duration-150" aria-hidden="true">▾</span>
                   </summary>
@@ -583,7 +576,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               Calculadoras Interactivas
             </span>
             <p class="text-xs sm:text-sm font-medium text-ink-muted m-0">
-              Hacé tus números reales antes de volar o al planificar tu semana laboral:
+              Haz tus números reales antes de volar o al planificar tu semana laboral:
             </p>
           </div>
 
@@ -682,7 +675,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
             <span class="taj-marker taj-marker--etapa4"><span class="taj-ink--etapa4">Ayuda real</span></span> de alguien que ya hizo el camino en Japón
           </h2>
           <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
-            Todas las guías del portal son abiertas y gratuitas. Si además querés una mano directa desde Tokio para empezar a facturar sin trabas o revisar tu plan antes de volar, podés escribirme por acá.
+            Todas las guías del portal son abiertas y gratuitas. Si además quieres una mano directa desde Tokio para empezar a facturar sin trabas o revisar tu plan antes de volar, puedes escribirme por aquí.
           </p>
         </div>
 
@@ -693,10 +686,10 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 100 % Gratis · Con Link de Referido
               </span>
               <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-3">
-                Arrancá en Uber Eats sin rechazos (Guía 1 a 1 Gratis)
+                Empieza en Uber Eats sin rechazos (Guía 1 a 1 Gratis)
               </h3>
               <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
-                Te acompaño paso a paso por WhatsApp para aprobar la cuenta sin bloqueos (Zairyu Card, carga correcta de Yucho Bank en katakana, elección de bici eléctrica y estrategias de calle). Vos no pagás nada: Uber me paga un bono recién cuando completás tus primeros viajes con mi enlace de invitación (enfocado en perfiles habilitados como Working Holiday; con Visa de Estudiante el permiso estándar de 28 h suele aplicar solo a <em>baito</em> tradicional).
+                Te acompaño paso a paso por WhatsApp para aprobar la cuenta sin bloqueos (Zairyu Card, carga correcta de Yucho Bank en katakana, elección de bici eléctrica y consejos para repartir). Tú no pagas nada: Uber me paga un bono recién cuando completas tus primeros viajes con mi enlace de invitación (enfocado en perfiles habilitados como Working Holiday; con Visa de Estudiante el permiso estándar de 28 h suele aplicar solo a <em>baito</em> tradicional).
               </p>
             </div>
 
@@ -720,7 +713,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 Charla 1 a 1 para revisar tu plan de viaje o papeles
               </h3>
               <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
-                Si preferís una videollamada personalizada antes de volar para revisar tu presupuesto, dudas de visa Working Holiday, elección de sharehouse o primeros trámites, coordinamos una sesión enfocada en tu caso.
+                Si prefieres una videollamada personalizada antes de volar para revisar tu presupuesto, dudas de visa Working Holiday, elección de sharehouse o primeros trámites, coordinamos una sesión enfocada en tu caso.
               </p>
             </div>
 
@@ -750,7 +743,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               <span>RED REAL EN JAPÓN · CERO SPAM NI AGENCIAS</span>
             </span>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-[-0.025em] leading-[1.14] mb-3 min-w-0">
-              No aterrices solo: sumate a la <span class="taj-marker taj-marker--etapa4"><span class="taj-ink--etapa4">comunidad en Japón</span></span>
+              No aterrices solo: súmate a la <span class="taj-marker taj-marker--etapa4"><span class="taj-ink--etapa4">comunidad en Japón</span></span>
             </h2>
             <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
               Un grupo activo entre viajeros, Working Holiday y estudiantes hispanohablantes que ya están en Japón o por volar, para pasarse datos reales en el momento, destrabar dudas de trámites y armar juntadas.
@@ -795,7 +788,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               <article class="rounded-2xl bg-amber-50/55 border border-amber-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                    🍻 Juntadas de calle
+                    🍻 Juntadas en Tokio
                   </span>
                   <span class="text-[11px] text-slate-400 font-semibold">20:15</span>
                 </div>
@@ -1089,7 +1082,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         }
         if (stage5OtherNoteEl) {
           stage5OtherNoteEl.textContent =
-            code === 'ES' ? 'No necesitás visa (UE) · Aplica AR/CL/UY' : 'Aplica AR / CL / UY';
+            code === 'ES' ? 'No necesitas visa (UE) · Aplica AR/CL/UY' : 'Aplica AR / CL / UY';
         }
         setCardEmphasis('/wh-alemania', 'normal');
         setNoteStyle(whDeNote, 'Aplica AR / CL / UY · Validar requisitos', 'neutral');
@@ -1141,9 +1134,6 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
   </script>
 
   <style>
-    .stage-kanji {
-      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
-    }
     details[data-stage-other-details] > summary::-webkit-details-marker {
       display: none;
     }

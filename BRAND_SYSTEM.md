@@ -40,5 +40,45 @@
 3. **Disciplina de uso (anti-saturación y anti-IA):**
    - **En `<h1>` de cada página/guía:** `font-extrabold tracking-[-0.025em] leading-[1.12]` sobre fondo claro; resaltar únicamente **1 frase clave de 2 a 4 palabras** (nunca el `<h1>` entero).
    - **En `<h2>`:** solo en hubs/landings o 1–2 títulos estrella; **NO** aplicarlo en cada `<h2>` de guías largas (mantiene calma de lectura).
-   - **Fondos y limpieza:** fondos claros/blancos nítidos, cero kanjis decorativos inventados en encabezados (solo kanjis reales cuando enseñan un trámite/término útil), cero sellos falsos ni puntitos flotantes cerca del texto.
-   - **Tono de copy:** directo, natural y aclarador; evitar muletillas de IA (*"cero humo"*, *"la verdad sin humo"*, exceso de guiones largos `—`, negritas cada tres palabras).
+   - **Fondos y limpieza:** fondos claros/blancos nítidos, cero kanjis ni kana en el contenido editorial (usar únicamente romaji limpio según la Sección 5), cero sellos falsos ni puntitos flotantes cerca del texto.
+   - **Tono de copy:** directo, natural y aclarador; seguir íntegramente las reglas de la Sección 5.
+
+## 5. Guía de Voz Editorial y Uso de Japonés
+1. **Voz única (español panhispánico cercano con tuteo):**
+   - Usar **tuteo cálido, directo y natural** en todas las guías, botones, alertas, FAQs y microcopys (`tienes`, `puedes`, `lleva`, `pide`, `revisa`, `te conviene`, `vas a necesitar`, `asegúrate`).
+   - Prohibido el voseo (`tenés`, `podés`, `llevá`, `fijate`, `vos`, `revisá`, `elegí`), el `vosotros` y los regionalismos cerrados (`al pedo`, `che`, `garpar`, `chamba`, `laburar`, `plata` → `dinero`, `heladera` → `refrigerador`, `lavarropas` → `lavadora`).
+   - Excepción mínima permitida: `/sobre-mi` puede conservar un tono ligeramente más personal al contar la historia propia, manteniendo la misma claridad y limpieza.
+2. **Claridad paso a paso ("explícamelo fácil"):**
+   - Escribir como un amigo que ya pasó por los trámites y te ahorra dolores de cabeza.
+   - Oraciones cortas y directas (preferir 12 a 22 palabras; evitar subordinadas eternas).
+   - Párrafos cortos (2 a 3 líneas máximo) con una sola idea clara por párrafo.
+   - Explicar procesos en orden cronológico real y dejar explícito qué es obligatorio por ley frente a qué es recomendación práctica.
+3. **Eliminación total de tics de IA:**
+   - **CERO guiones largos (`—`, `&mdash;`)** en el contenido visible de `.astro`, `src/data/`, `src/lib/`, `src/layouts/` y `src/components/`. Reemplazarlos por punto seguido, coma o paréntesis naturales.
+   - Prohibidas las muletillas artificiales de IA: *"cero humo"*, *"guía real de calle"* repetitivo, *"tu guía definitiva"*, *"cabe destacar"*, *"es fundamental tener en cuenta"*, *"en el dinámico..."*, *"sumérgete"*, *"un viaje inolvidable"*, *"sin lugar a dudas"*, *"en conclusión"*.
+   - Negritas (`<strong>`) reservadas únicamente para el dato o la decisión clave de cada bloque.
+   - Evitar divisores visuales redundantes (`<hr>` innecesarios) donde los encabezados y el espaciado ya separan bien las secciones.
+4. **Regla estricta de japonés (cero kanjis, kana ni macrones):**
+   - **Prohibidos** en el contenido editorial los caracteres kanji/kana (`[\u3040-\u30FF\u4E00-\u9FFF]`), la puntuación CJK, los macrones (`āīūēō`), los glosarios de kanjis y las tarjetas de frases para mostrar en ventanilla.
+   - **Términos cotidianos o ya conocidos:** escribirlos SOLO en romaji natural, sin kanji ni explicaciones pesadas repetidas (*Zairyu Card*, *Kuyakusho*, *Shiyakusho*, *Nenkin*, *Shakai Hoken*, *Juminzei*, *Yuucho Bank*, *Baito*, *Konbini*, *Hanko*, *Sharehouse*, *Suica*, *Pasmo*).
+   - **Trámites, formularios y procesos oficiales:** escribirlos SIEMPRE en **romaji simple + traducción clara al español entre paréntesis** la primera vez en cada sección, sin kanjis ni macrones:
+     - *Tennyu-todoke* (registro de domicilio)
+     - *Tenshutsu-todoke* (baja de domicilio al mudarte o irte)
+     - *Juminhyo* (certificado de residencia)
+     - *Kokumin Kenko Hoken* o NHI (Seguro Nacional de Salud)
+     - *Shikaku Kakuninsho* (certificado de seguro médico)
+     - *Shotoku Shinkoku* (declaración de ingresos en ¥0)
+     - *Keigen* (reducción del 70 % sobre la cuota fija del seguro)
+     - *Kokumin Nenkin* (Pensión Nacional)
+     - *Zengaku Menjo* (exención total de pensión)
+     - *Nofu Yuyo* (aplazamiento de pago)
+     - *Gakusei Nofu Tokurei* (régimen especial estudiantil)
+     - *Keizoku Shinsa* (renovación automática)
+     - *Nofusho* (boleta de pago)
+     - *Dattai Ichijikin* (reembolso de pensión al salir de Japón)
+     - *Rirekisho* (currículum japonés)
+     - *Sodai Gomi* (basura pesada)
+     - *Gaimen Kirikae* (canje de licencia de conducir)
+     - *Zeirishi* (asesor fiscal certificado)
+     - *Zeimusho* (oficina de impuestos)
+     - *Columna Ko* (tabla principal de retención salarial)

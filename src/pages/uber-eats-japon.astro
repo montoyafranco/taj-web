@@ -13,7 +13,7 @@ const faqItems = [
   {
     question: '¿Realmente funciona Yucho Bank (Japan Post Bank) para cobrar Uber Eats?',
     answer:
-      'Sí, funciona sin problema. El rechazo suele pasar cuando cargás los números tal como aparecen en la tapa de la libreta (Kigo y Bango) en vez de convertirlos al formato interbancario (Furikomi: sucursal de 3 dígitos + cuenta de 7 dígitos) o cuando el nombre en Katakana no coincide exactamente con el registrado en el correo/banco.',
+      'Sí, funciona sin problema. El rechazo suele pasar cuando cargas los números tal como aparecen en la tapa de la libreta (Kigo y Bango) en vez de convertirlos al formato interbancario (Furikomi: sucursal de 3 dígitos + cuenta de 7 dígitos) o cuando el nombre en katakana no coincide exactamente con el registrado en el banco.',
   },
   {
     question: '¿Puedo hacer Uber Eats con Working Holiday? ¿Y qué pasa con visa de estudiante?',
@@ -23,22 +23,22 @@ const faqItems = [
   {
     question: '¿Necesito hablar japonés para repartir en Uber Eats en Japón?',
     answer:
-      'No necesitás japonés fluido para la calle: casi todo el flujo funciona por GPS, número de pedido en pantalla y mensajes automáticos. Donde sí suele trabar el idioma es durante el registro inicial y en los tickets de soporte si te rechazan un documento.',
+      'No necesitas japonés fluido para repartir: casi todo funciona por GPS, número de pedido en pantalla y mensajes automáticos. Donde sí suele frenar el idioma es durante el registro inicial y en soporte si rechazan un documento.',
   },
   {
     question: '¿Conviene alquilar o comprar bicicleta eléctrica para empezar?',
     answer:
-      'Si vas a estar pocos meses o querés salir a probar rápido sin gastar de entrada, un alquiler mensual (como CycleTrip o planes para delivery) te resuelve todo en 48 horas. Si te quedás 5 meses o más, comprar una e-bike usada en Jimoty o bicicletería local con batería de 12Ah–16Ah se amortiza rápido y después la revendés.',
+      'Si estarás pocos meses o quieres probar rápido sin gastar de entrada, un alquiler mensual (como CycleTrip o planes para delivery) lo resuelve en 48 horas. Si te quedas 5 meses o más, comprar una e-bike usada en Jimoty o tienda local con batería de 12Ah–16Ah se amortiza rápido y luego la revendes.',
   },
   {
     question: '¿Uber Eats me descuenta impuestos en cada viaje?',
     answer:
-      'No. Para la agencia tributaria japonesa (NTA) sos trabajador independiente (Kojin Jigyonushi) y nadie te retiene impuestos en cada entrega. Por eso es clave guardar tickets de bici, batería, mochila térmica, soporte y teléfono para deducirlos y revisar cómo declarar en el Kakutei Shinkoku.',
+      'No. Para la agencia tributaria japonesa (NTA) eres trabajador independiente (Kojin Jigyonushi) y nadie retiene impuestos en cada entrega. Por eso guarda recibos de bici, batería, mochila térmica, soporte y teléfono para deducirlos al declarar en el Kakutei Shinkoku.',
   },
   {
     question: '¿Es obligatorio ir presencialmente al Uber Eats Partner Center siendo extranjero?',
     answer:
-      'Sí. Aunque subas toda la documentación desde el celular, quienes tienen Zairyu Card (como Working Holiday u otro estatus habilitado para actividad independiente) deben presentarse presencialmente en el Uber Eats Partner Center que les corresponde según la zona de su domicilio registrado (no podés elegir cualquier sucursal al azar). La atención es sin turno previo y por orden de llegada, pero los centros abren únicamente en días específicos de la semana (por ejemplo, en Tokio atienden solo jueves y viernes). En todos los centros te piden obligatoriamente en mano: tu cash card (tarjeta bancaria), tu Suica card, tu pasaporte y tu Zairyu Card vigente (con domicilio sellado al dorso).',
+      'Sí. Aunque subas toda la documentación desde el celular, quienes tienen Zairyu Card (como Working Holiday u otro estatus habilitado para actividad independiente) deben presentarse en persona en el Uber Eats Partner Center asignado según su domicilio registrado (no puedes elegir otra sucursal). La atención es sin turno previo y por orden de llegada, solo en días específicos de la semana (por ejemplo, en Tokio atienden jueves y viernes). Lleva siempre: tu cash card (tarjeta bancaria), tu tarjeta Suica, tu pasaporte y tu Zairyu Card vigente con domicilio al dorso.',
   },
   {
     question: '¿Cuándo se habilitan los pedidos de supermercado y tiendas en Uber Eats Japón?',
@@ -62,7 +62,7 @@ const strategies = [
     accentClass: 'bg-indigo-50/70 border-indigo-200/90',
     badgeClass: 'bg-indigo-100 text-primary-dark',
     title: 'Solo Fines de Semana vs. Semana Completa',
-    body: 'Si ya tenés un baito con Working Holiday u otra visa habilitada, un sprint bien armado de viernes noche + sábado y domingo (aprovechando multiplicadores de cena y lluvia) rinde muchísimo sin quemarte. Y si tenés una meta fuerte de ahorro —como pagar pasajes o financiar un viaje— una semana intensiva completa permite apuntar a picos de hasta ~¥400.000/mes.',
+    body: 'Si ya tienes un baito con Working Holiday u otra visa habilitada, combinar viernes noche más sábado y domingo (con multiplicadores de cena y lluvia) rinde muy bien sin agotarte. Y si tienes una meta fuerte de ahorro (como pasajes o un viaje), una semana intensiva completa permite apuntar a picos de hasta ~¥400.000/mes.',
   },
   {
     badge: 'Estrategia 03 · Equipamiento Clave',
@@ -70,7 +70,7 @@ const strategies = [
     accentClass: 'bg-amber-50/70 border-amber-200/90',
     badgeClass: 'bg-amber-100 text-amber-900',
     title: 'El Factor Bici Eléctrica y Batería',
-    body: 'En ciudades llenas de subidas como Tokio, una bici común te corta el ritmo y limita tus ingresos por hora a partir de la tercera hora. Buscá una bici eléctrica asistida con buena autonomía —baterías de 16Ah o esquema de cambio rápido/recarga entre turnos— para no quedarte sin asistencia justo en medio de la hora pico.',
+    body: 'En ciudades con subidas como Tokio, una bici común te corta el ritmo y baja tu promedio por hora a partir de la tercera hora. Busca una bici eléctrica asistida con buena autonomía (baterías de 16Ah o cambio rápido entre turnos) para no quedarte sin asistencia en hora pico.',
   },
   {
     badge: 'Estrategia 04 · Impuestos al Día',
@@ -78,7 +78,7 @@ const strategies = [
     accentClass: 'bg-sky-50/70 border-sky-200/90',
     badgeClass: 'bg-sky-100 text-sky-900',
     title: 'Orden Fiscal sin Sorpresas',
-    body: 'Como repartís como trabajador independiente, Uber no te retiene impuestos en origen. Anotá tus ingresos semanales y guardá todos los comprobantes de bici, batería, mochila, soporte y plan móvil para deducirlos sin drama en el Kakutei Shinkoku.',
+    body: 'Como repartes como trabajador independiente, Uber no retiene impuestos en origen. Anota tus ingresos semanales y guarda todos los comprobantes de bici, batería, mochila, soporte y plan móvil para deducirlos en el Kakutei Shinkoku.',
     linkHref: '/impuestos',
     linkLabel: 'Ver guía de impuestos y Kakutei Shinkoku →',
   },
@@ -116,11 +116,11 @@ const strategies = [
     </span>
 
     <h1 class="text-3xl sm:text-5xl font-extrabold text-ink leading-[1.12] tracking-[-0.025em] mb-4">
-      Cómo arrancar en <span class="taj-marker taj-marker--etapa5"><span class="taj-ink--etapa5">Uber Eats en Japón</span></span> sin que te reboten la cuenta (y exprimir cada hora en la calle)
+      Cómo empezar en <span class="taj-marker taj-marker--etapa5"><span class="taj-ink--etapa5">Uber Eats en Japón</span></span> sin que rechacen tu cuenta
     </h1>
 
     <p class="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed mb-7">
-      El proceso de inscripción para extranjeros en Japón es trabado y lleno de detalles técnicos que no te explican en ningún lado. Pero una vez bien configurado, te da flujo semanal desde los primeros días y te permite generar ingresos muy altos cuando necesitás juntar plata fuerte, como cubrir pasajes de avión o financiar tus viajes.
+      El registro para extranjeros en Japón tiene detalles técnicos que casi nadie explica. Una vez bien configurado, te da ingresos semanales desde los primeros días y flexibilidad total para ahorrar.
     </p>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -153,94 +153,94 @@ const strategies = [
       <div class="flex flex-wrap gap-2.5 mb-2">
         <SourceBadge
           type="official"
-          sourceName="ISA Japón · Permiso Shikakugai Katsudō (28 h)"
+          sourceName="ISA Japón · Permiso Shikakugai Katsudo (28 h)"
           sourceUrl="https://www.moj.go.jp/isa/applications/procedures/16-8.html"
           verifiedDate="Verificado 20 dic. 2026"
         />
         <SourceBadge
           type="experience"
-          note="Flujo de verificación y Partner Center relevado en calle en Tokio"
+          note="Flujo de verificación y Partner Center revisado en Tokio"
         />
       </div>
       <p>
         Con <strong>Working Holiday</strong> sí suele estar permitido trabajar en apps de reparto (Uber Eats, Wolt, Rocket Now) como contratista independiente (<em>gyomu itaku</em>), además de <em>baito</em> tradicional, sin el límite de 28 horas semanales, teniendo Zairyu Card con domicilio sellado, chip 070/080/090, cuenta bancaria japonesa y paso presencial por el Partner Center correspondiente.
       </p>
-      <CalloutBox type="trampa" title="Importante si venís con Visa de Estudiante (permiso estándar de 28 h)">
+      <CalloutBox type="trampa" title="Importante si vienes con Visa de Estudiante (permiso estándar de 28 h)">
         <p>
-          Con <strong>Visa de Estudiante</strong>, el permiso general de 28 horas (<em>Shikakugai Katsudō</em>) suele aplicar a trabajo en relación de dependencia (<em>baito</em> / <em>koyo keiyaku</em> donde un empleador controla tus horarios). Como las apps de reparto suelen operar como trabajo independiente (<em>gyomu itaku</em>), en general <strong>no están cubiertas por ese permiso estándar</strong> (suelen requerir permiso individual de Migraciones y las plataformas suelen restringir el alta). Si estudiás en Japón, te recomendamos buscar{' '}
+          Con <strong>Visa de Estudiante</strong>, el permiso general de 28 horas (<em>Shikakugai Katsudo</em>) suele aplicar a trabajo en relación de dependencia (<em>baito</em> o <em>koyo keiyaku</em> donde un empleador controla tus horarios). Como las apps de reparto suelen operar como trabajo independiente (<em>gyomu itaku</em>), en general <strong>no están cubiertas por ese permiso estándar</strong>. Si estudias en Japón, te recomendamos buscar{' '}
           <a href="/trabajo" class="font-bold underline hover:text-primary">baito tradicional (konbini, restaurante, hotel, fábricas, limpieza o enseñanza)</a> y confirmar siempre con Migraciones o tu escuela antes de hacer actividades independientes.
         </p>
       </CalloutBox>
       <p>
-        La mayoría de los bloqueos no pasan porque te falte un requisito imposible, sino por mandar una foto o un dato bancario en el formato equivocado antes de tiempo. El filtro automático en Japón es rígido: si algo no coincide al 100%, te frena el alta.
+        La mayoría de los bloqueos no ocurren por faltar un requisito imposible, sino por enviar una foto o dato bancario en el formato incorrecto. El filtro automático es rígido: si algo no coincide al 100 %, frena el alta.
       </p>
 
       <ul class="check-list">
         <li>
-          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener sí o sí la dirección sellada en el reverso por el municipio (<em>Kuyakusho</em>). Si todavía está en blanco o la foto tiene reflejos o bordes cortados, el sistema la rebota. Verificá también que tu estatus migratorio habilite trabajo independiente (como Working Holiday; el permiso estándar de 28 h de Visa de Estudiante no suele cubrir apps de reparto). Podés revisar el orden exacto en{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites (14 días)</a> y validar tu línea 070/080/090 en{' '}
+          <strong>Validación de Zairyu Card y domicilio al dorso:</strong> Tu tarjeta debe tener la dirección impresa en el reverso por el municipio (<em>Kuyakusho</em>). Si sigue en blanco o la foto tiene reflejos o bordes cortados, el sistema la rechaza. Verifica también que tu estatus migratorio habilite trabajo independiente. Revisa el orden exacto en{' '}
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites (14 días)</a> y valida tu línea 070/080/090 en{' '}
           <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a>.
         </li>
         <li>
-          <strong>Carga bancaria en Katakana y códigos de sucursal (Yucho Bank SÍ funciona):</strong> Existe el mito de que Japan Post Bank / Yucho Bank no sirve para Uber Eats. <strong>Es falso: Yucho Bank funciona perfecto</strong> si se carga bien. El secreto está en convertir el número de libreta al formato de transferencia interbancaria (<em>Furikomi</em>: código de sucursal de 3 dígitos + número de cuenta de 7 dígitos) y escribir tu nombre en <strong>Katakana exactamente igual</strong> al que figura en el banco, sin espacios de más ni caracteres raros.
+          <strong>Carga bancaria en katakana y códigos de sucursal (Yuucho Bank SÍ funciona):</strong> Existe el mito de que Japan Post Bank / Yuucho Bank no sirve para Uber Eats. <strong>Sí funciona</strong> si se carga bien: convierte el número de libreta al formato de transferencia interbancaria (<em>Furikomi</em>: código de sucursal de 3 dígitos + cuenta de 7 dígitos) y escribe tu nombre en katakana <strong>idéntico</strong> al registrado en el banco.
         </li>
         <li>
-          <strong>Bicicleta, registro antirrobo y seguro:</strong> Desde el inicio tenés que cargar el vehículo correcto con el que vas a repartir, contar con registro antirrobo (<em>Bohan Toroku</em>) y tener presente el seguro de responsabilidad civil para bicicletas (<em>Jitensha Hoken</em>; abajo te contamos la realidad de calle y cómo sacarlo barato desde el celular). Mirá los detalles en{' '}
+          <strong>Bicicleta, registro antirrobo y seguro:</strong> Desde el inicio debes registrar el vehículo correcto, contar con registro antirrobo (<em>Bohan Toroku</em>) y considerar el seguro de responsabilidad civil para bicicletas (<em>Jitensha Hoken</em>). Mira los detalles en{' '}
           <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">la guía de transporte y bicicletas</a>.
         </li>
       </ul>
 
-      <CalloutBox type="trampa" title="Anécdota de calle: lo que pasa si mandás mal un dato">
+      <CalloutBox type="trampa" title="Experiencia real: lo que pasa si envías mal un dato">
         <p>
-          Un error mínimo —mandar la Zairyu Card antes de sellar el domicilio, poner un espacio de más en el Katakana o cargar mal el código de sucursal de Yucho— alcanza para que el sistema te deje atrapado en un bucle de soporte automático en japonés durante 2 a 4 semanas. Cada día trabado respondiendo tickets genéricos son días de ganancias que perdés en la calle; revisar cada captura antes de apretar “enviar” te ahorra semanas enteras de frustración.
+          Un error mínimo (enviar la Zairyu Card antes de sellar el domicilio, poner un espacio extra en katakana o cargar mal el código de sucursal de Yuucho) alcanza para quedar atrapado en soporte automático en japonés durante 2 a 4 semanas. Revisa cada captura antes de pulsar «enviar».
         </p>
       </CalloutBox>
     </ContentSection>
 
-    <!-- Sección 2.5: Anécdotas Reales de Activación y Semana 1 -->
+    <!-- Sección 2.5: Experiencia real de Activación y Semana 1 -->
     <ContentSection id="anecdotas-calle">
-      <h2>Lo que nadie te cuenta del proceso real (de la calle, sin humo)</h2>
+      <h2>Lo que nadie te cuenta del proceso real</h2>
       <p>
-        Más allá de la teoría, hay tres filtros reales con los que casi todo extranjero se choca cuando intenta activar y arrancar solo en Japón. Te los resumimos directo desde nuestra experiencia diaria en la calle para que no pierdas días ni energía.
+        Más allá de la teoría, hay tres puntos reales con los que casi todo extranjero se encuentra al intentar activar y empezar solo en Japón. Te los resumimos directo desde nuestra experiencia en Tokio.
       </p>
 
-      <CalloutBox type="trampa" icon="🏢" title="Anécdota 1 · El paso que nadie te avisa: ir al Uber Eats Partner Center">
+      <CalloutBox type="trampa" icon="🏢" title="1. El paso obligatorio: ir al Uber Eats Partner Center">
         <p>
-          Mucha gente cree que subiendo los papeles en la app ya queda lista para salir a repartir desde su casa, pero para extranjeros en Japón no funciona así: aunque cargues todo bien online, <strong>los repartidores con Zairyu Card deben asistir presencialmente al Uber Eats Partner Center</strong>. La atención es <strong>sin turno previo (vas directo por orden de llegada)</strong>, pero los centros abren únicamente en días específicos de la semana —por ejemplo, <strong>en Tokio atienden solo jueves y viernes</strong>— y <strong>no podés elegir cualquier sucursal al azar</strong>: te corresponde el centro asignado según la zona donde tenés registrado tu domicilio.
+          Aunque subas todo bien en la app, <strong>los repartidores con Zairyu Card deben asistir en persona al Uber Eats Partner Center</strong>. La atención es <strong>sin turno previo (por orden de llegada)</strong>, pero abren solo ciertos días de la semana (por ejemplo, en Tokio atienden jueves y viernes) y debes ir al centro asignado según tu domicilio registrado.
         </p>
         <p>
-          <strong>Documentación obligatoria que te piden en mano en todos los centros:</strong> tu <strong>cash card</strong> (tarjeta bancaria), tu <strong>Suica card</strong>, tu <strong>pasaporte</strong> y tu <strong>Zairyu Card vigente</strong> (con el domicilio sellado al dorso y estatus habilitado, como Working Holiday) para completar la validación final antes de que te habiliten la cuenta.
-        </p>
-      </CalloutBox>
-
-      <CalloutBox type="tip" icon="📸" title="Anécdota 2 · Cómo sacar y subir las fotos sin que te las rechacen 5 veces">
-        <p>
-          El filtro automático de imágenes rechaza sin piedad por detalles técnicos: <strong>reflejos de luz o flash sobre el plástico laminado de la Zairyu Card</strong>, esquinas o bordes apenas recortados, fotos oscuras/movidas o fondos con objetos que distraen el encuadre. Sacalas siempre de día con luz indirecta sobre una mesa oscura y lisa, verificando que se lean hasta los caracteres más chicos.
-        </p>
-        <p>
-          Además, antes de enviar nada, asegurate de tener bien cargados <strong>exactamente los datos en katakana de Japan Post Bank (Yucho Bank)</strong> y el formato interbancario (<em>Furikomi</em>: código de sucursal de 3 dígitos + cuenta de 7 dígitos), sin espacios dobles ni errores de tipeo que bloqueen el alta o los cobros.
+          <strong>Documentación obligatoria en mano:</strong> tu <strong>cash card</strong> (tarjeta bancaria), tu <strong>tarjeta Suica</strong>, tu <strong>pasaporte</strong> y tu <strong>Zairyu Card vigente</strong> (con domicilio sellado al dorso y estatus habilitado, como Working Holiday).
         </p>
       </CalloutBox>
 
-      <CalloutBox type="hack" icon="🚲" title="Anécdota 3 · La verdad sobre tu Semana 1 (Expectativas vs. Realidad)">
+      <CalloutBox type="tip" icon="📸" title="2. Cómo tomar y subir las fotos sin rechazos">
         <p>
-          Sin vender humo: <strong>en tu Semana 1 ganás menos por hora que en la Semana 3</strong>. Es totalmente normal, porque los primeros días estás conociendo las calles de tu barrio, aprendiendo dónde dejar la bici en estacionamientos permitidos (para evitar multas o que la municipalidad te la retire), ubicando los accesos traseros para repartidores en edificios y torres grandes, y agarrándole la mano al ritmo de la app.
+          El filtro automático rechaza por detalles técnicos: reflejos sobre el plástico laminado de la Zairyu Card, esquinas recortadas, fotos oscuras o fondos con objetos. Tómalas de día con luz indirecta sobre una mesa oscura y lisa, verificando que se lean hasta los caracteres más pequeños.
         </p>
         <p>
-          A medida que sumás entregas e historial limpio, Uber Eats te empieza a habilitar <strong>pedidos de supermercados y tiendas</strong>, que pagan mejor tarifa base y rinden muchísimo cuando los combinás con pedidos cortos en horario pico.
+          Antes de enviar nada, asegúrate de cargar <strong>exactamente los datos en katakana de Japan Post Bank (Yuucho Bank)</strong> y el formato interbancario (<em>Furikomi</em>: código de sucursal de 3 dígitos + cuenta de 7 dígitos), sin espacios dobles.
+        </p>
+      </CalloutBox>
+
+      <CalloutBox type="hack" icon="🚲" title="3. Expectativas reales para tu Semana 1">
+        <p>
+          Para ser claros: <strong>en tu Semana 1 ganas menos por hora que en la Semana 3</strong>. Es normal, porque los primeros días estás conociendo tu barrio, aprendiendo dónde estacionar la bici, ubicando accesos traseros en edificios grandes y tomando ritmo con la app.
+        </p>
+        <p>
+          A medida que sumas entregas e historial limpio, Uber Eats habilita <strong>pedidos de supermercados y tiendas</strong>, que pagan mejor tarifa base y rinden muy bien junto con viajes cortos en hora pico.
         </p>
       </CalloutBox>
 
       <p class="text-sm font-bold text-ink text-right mt-4 mb-0">
-        — Agus · Equipo TeAyudoJapón
+        Agus · Equipo TeAyudoJapón
       </p>
     </ContentSection>
 
-    <!-- Sección 3: Estrategias Reales en la Calle -->
+    <!-- Sección 3: Estrategias Reales -->
     <ContentSection id="estrategias-calle">
-      <h2>Estrategias reales en la calle: cómo aprovechar cada turno</h2>
+      <h2>Estrategias prácticas para aprovechar cada turno</h2>
       <p>
-        Tener la cuenta aprobada es solo la mitad del partido. En Japón la diferencia entre ganar el mínimo por hora y hacer semanas muy rentables está en cómo elegís los pedidos, los días y tu herramienta de trabajo:
+        Tener la cuenta aprobada es solo la mitad del trabajo. La diferencia entre ganar el mínimo por hora y hacer semanas rentables está en cómo eliges pedidos, horarios y tu equipamiento:
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
@@ -267,12 +267,12 @@ const strategies = [
         ))}
       </div>
 
-      <CalloutBox type="tip" icon="🛡️" title="La posta sobre el seguro de bici (Jitensha Hoken): calle vs. sentido común">
+      <CalloutBox type="tip" icon="🛡️" title="Sobre el seguro de bici (Jitensha Hoken): práctica vs. sentido común">
         <p>
-          Sin dramatizar: aunque en Tokio y gran parte de Japón el seguro de bicicleta es técnicamente obligatorio por ordenanza municipal, en la práctica <strong>nadie te frena en la calle para pedírtelo</strong>, la gran mayoría anda sin sacarlo y nunca pasa nada.
+          Sin dramatizar: aunque en Tokio y gran parte de Japón el seguro de bicicleta es obligatorio por ordenanza municipal, en la práctica <strong>nadie te detiene para pedírtelo</strong> y mucha gente anda sin él.
         </p>
         <p>
-          Ahora, si repartís en Uber Eats la bici es tu herramienta principal de trabajo y pasás horas pedaleando entre tráfico y peatones —y ojo que <strong>el seguro de Uber solo te cubre mientras tenés un pedido activo</strong> (no cuando vas hacia la zona, volvés a casa o esperás entre entregas). Siempre se escucha de alguien que tuvo un toque con un peatón o un auto y en Japón esos arreglos salen carísimos. Contratar un seguro básico de bici desde el celular (<strong>PayPay</strong>, <strong>LINE</strong> o en un konbini como <strong>7-Eleven</strong>) cuesta apenas <strong>~¥150–¥300 por mes</strong> —menos que un café— y te saca ese dolor de cabeza de encima.
+          Sin embargo, si repartes en Uber Eats pasas horas pedaleando entre tráfico y peatones, y <strong>el seguro de Uber solo cubre mientras tienes un pedido activo</strong> (no en traslados o esperas). En Japón los daños y arreglos cuestan muchísimo. Contratar un seguro básico desde el celular (<strong>PayPay</strong>, <strong>LINE</strong> o en <strong>7-Eleven</strong>) cuesta apenas <strong>~¥150–¥300 por mes</strong> y te da total tranquilidad.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -281,14 +281,14 @@ const strategies = [
     <ContentSection id="tabla-bonos">
       <h2>Día común vs. Día de lluvia + Tira Diaria + Quest: cómo se multiplican los ingresos</h2>
       <p>
-        En Uber Eats Japón el valor real de tu hora en la calle cambia drásticamente cuando dejás de agarrar pedidos sueltos y empezás a apilar incentivos dentro de las franjas correctas. Así se ve la diferencia concreta en yenes:
+        En Uber Eats Japón tu promedio por hora cambia mucho cuando dejas de tomar pedidos sueltos y empiezas a combinar incentivos en las franjas correctas. Así se ve la diferencia en yenes:
       </p>
 
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
-              <th>Escenario en la calle</th>
+              <th>Escenario</th>
               <th>Qué se suma al cobro</th>
               <th>Promedio estimado / hora</th>
               <th>Rol en tu semana</th>
@@ -311,7 +311,7 @@ const strategies = [
               </td>
               <td>Tarifa base + escalones completados por cantidad de viajes en el día.</td>
               <td><strong class="text-primary-dark tabular-nums">~¥1.700–¥2.100 / h</strong></td>
-              <td>Encadenando pedidos cortos completás los escalones del día y subís fuerte el promedio.</td>
+              <td>Encadenando pedidos cortos completas los escalones del día y subes el promedio.</td>
             </tr>
             <tr class="bg-emerald-50/75">
               <td>
@@ -328,12 +328,12 @@ const strategies = [
         </table>
       </div>
 
-      <CalloutBox type="tip" icon="☔" title="Aviso práctico de calle: lluvia y cuidado de la batería">
+      <CalloutBox type="tip" icon="☔" title="Consejo práctico: lluvia y cuidado de la batería">
         <p>
-          Los días de lluvia son los que mejor pagan, pero solo te rinden si salís preparado: llevá una <strong>funda impermeable para el celular</strong> (que responda bien al tacto con agua y selle el puerto de carga para no dañarlo) y un <strong>poncho o piloto respirable</strong> (las capas plásticas baratas condensan transpiración y terminás igual de mojado).
+          Los días de lluvia pagan mejor, pero solo rinden si sales preparado: lleva una <strong>funda impermeable para el celular</strong> (que responda bien al tacto con agua y selle el puerto de carga) y un <strong>poncho o impermeable transpirable</strong>.
         </p>
         <p>
-          Si usás <strong>bici eléctrica</strong>, protegé el display y las fichas de lluvia directa, secá bien los contactos metálicos de la batería al volver y nunca la pongas a cargar húmeda para evitar cortocircuitos o pérdida prematura de autonomía.
+          Si usas <strong>bici eléctrica</strong>, protege la pantalla y los conectores de la lluvia directa, seca bien los contactos de la batería al volver y nunca la cargues húmeda.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -354,10 +354,10 @@ const strategies = [
           ¿Por qué te guío gratis 1 a 1?
         </h2>
         <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-3">
-          Simple y sin letra chica: <strong>vos no pagás absolutamente nada</strong>, ni hay cursos pagos ni mentorías escondidas detrás.
+          Simple y sin letra pequeña: <strong>tú no pagas nada</strong>, ni hay cursos ni mentorías ocultas detrás.
         </p>
         <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-0">
-          <strong>Cuándo existe beneficio/comisión por referido (y cuándo no):</strong> solo recibo un bono de invitación de Uber cuando te registrás como <strong>cuenta nueva de repartidor</strong> usando mi enlace oficial de referido y completás el mínimo de entregas que exija la campaña vigente de Uber Japón. Si ya tenés cuenta creada, si solo consultás dudas generales o si decidís registrarte sin mi enlace, <strong>no existe ningún beneficio ni comisión</strong> — y en ningún caso te cuesta nada extra.
+          <strong>Cuándo existe comisión por referido (y cuándo no):</strong> solo recibo un bono de invitación de Uber cuando te registras como <strong>cuenta nueva de repartidor</strong> usando mi enlace oficial y completas el mínimo de entregas exigido por la campaña vigente en Japón. Si ya tienes cuenta, si solo consultas dudas o si te registras sin mi enlace, <strong>no existe ningún beneficio ni comisión</strong> (y en ningún caso te cuesta dinero extra).
         </p>
       </div>
     </section>
@@ -367,13 +367,13 @@ const strategies = [
 
     <FaqAccordion
       title="Dudas rápidas antes de escribirme"
-      subtitle="Respuestas cortas sobre requisitos, Yucho Bank, bici eléctrica e impuestos en Uber Eats Japón."
+      subtitle="Respuestas cortas sobre requisitos, Yuucho Bank, bici eléctrica e impuestos en Uber Eats Japón."
       items={faqItems}
     />
 
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
-      note="Guía armada desde nuestra experiencia real repartiendo y acompañando a otros hispanohablantes en Tokio (Adachi-ku). Escribinos sin compromiso y revisamos tus papeles antes de que los subas a la app."
+      note="Guía creada desde nuestra experiencia real repartiendo y acompañando a hispanohablantes en Tokio (Adachi-ku). Escríbenos sin compromiso y revisamos tus documentos antes de subirlos a la app."
     />
   </main>
 </BaseLayout>

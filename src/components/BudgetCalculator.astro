@@ -61,7 +61,7 @@ const zones = [
       <span class="text-xs text-rose-100 font-semibold">Tipo de cambio orientativo: 1 USD ≈ ¥{USD_EXCHANGE_RATE}</span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight !text-white !border-0 !p-0 !mb-2">
-      Estimá tu Presupuesto Mensual, Impuestos y Reserva
+      Estima tu Presupuesto Mensual, Impuestos y Reserva
     </h2>
     <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
       Separamos claramente los 3 perfiles fiscales de Japón (WH No Residente 20,42 %, Residente Salarial NTA 2026/2027 y Autónomo/Delivery) con NHI editable. Todos los valores son estimaciones orientativas.
@@ -73,7 +73,7 @@ const zones = [
     <fieldset class="border-0 p-0 m-0">
       <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
         <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
-        <span>Zona donde pensás vivir (preset editable)</span>
+        <span>Zona donde piensas vivir (preset editable)</span>
       </legend>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {zones.map((z, idx) => (
@@ -143,7 +143,7 @@ const zones = [
       <fieldset class="border-0 p-0 m-0">
         <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
-          <span>¿Seguís empadronado el 1 de enero siguiente?</span>
+          <span>¿Sigues empadronado el 1 de enero siguiente?</span>
         </legend>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
@@ -637,7 +637,7 @@ const zones = [
         } else if (state.taxProfile === 'resident_salary') {
           taxHeadlineEl.textContent = `Residente Salarial NTA 2026/2027: renta est. ${fmtJpy(result.tax.monthlyNationalTaxJpy)}/mes`;
           taxBreakdownEl.innerHTML =
-            `Bruto anual: <strong>${fmtJpy(result.tax.annualGrossJpy)}</strong> − ded. salarial No. 1410: <strong>${fmtJpy(result.tax.salaryDeductionJpy)}</strong> − ded. básica No. 1199: <strong>${fmtJpy(result.tax.basicDeductionJpy)}</strong> − NHI anual: <strong>${fmtJpy(result.tax.socialInsuranceDeductionJpy)}</strong> → base nacional <strong>${fmtJpy(result.tax.nationalTaxableIncomeJpy)}</strong>. Juminzei est.: <strong>${fmtJpy(result.tax.annualJuminzeiEstimateJpy)}/año</strong> (${state.stayJan1 ? `${fmtJpy(result.tax.monthlyJuminzeiReserveJpy)}/mes` : 'salís antes del 31/12'}).`;
+            `Bruto anual: <strong>${fmtJpy(result.tax.annualGrossJpy)}</strong> − ded. salarial No. 1410: <strong>${fmtJpy(result.tax.salaryDeductionJpy)}</strong> − ded. básica No. 1199: <strong>${fmtJpy(result.tax.basicDeductionJpy)}</strong> − NHI anual: <strong>${fmtJpy(result.tax.socialInsuranceDeductionJpy)}</strong> → base nacional <strong>${fmtJpy(result.tax.nationalTaxableIncomeJpy)}</strong>. Juminzei est.: <strong>${fmtJpy(result.tax.annualJuminzeiEstimateJpy)}/año</strong> (${state.stayJan1 ? `${fmtJpy(result.tax.monthlyJuminzeiReserveJpy)}/mes` : 'sales antes del 31/12'}).`;
         } else {
           taxHeadlineEl.textContent = `Autónomo / Delivery: renta est. ${fmtJpy(result.tax.monthlyNationalTaxJpy)}/mes (sin deducción salarial)`;
           taxBreakdownEl.innerHTML =
