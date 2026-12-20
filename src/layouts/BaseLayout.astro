@@ -9,6 +9,7 @@ import GuideBreadcrumbBar from '../components/GuideBreadcrumbBar.astro';
 import GuideSidebarAside from '../components/GuideSidebarAside.astro';
 import GuideNextPrev from '../components/GuideNextPrev.astro';
 import { getGuideContext } from '../data/journey';
+import { BRAND, SAME_AS_LINKS } from '../data/socials';
 import Analytics from '@vercel/analytics/astro';
 
 export interface BreadcrumbItem {
@@ -36,7 +37,7 @@ export interface Props {
   extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const SITE_URL = 'https://teayudojapon.com';
+const SITE_URL = BRAND.url;
 
 const {
   title,
@@ -135,7 +136,8 @@ if (cleanPath === '/') {
       alternateName: 'Te Ayudo Japón',
       url: SITE_URL,
       description,
-      email: 'mailto:fmontoya.pro@gmail.com',
+      email: `mailto:${BRAND.email}`,
+      sameAs: SAME_AS_LINKS,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Adachi-ku, Tokyo',
@@ -143,9 +145,9 @@ if (cleanPath === '/') {
       },
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/og-default.png`,
-        width: 1200,
-        height: 630,
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
       },
     },
     {
@@ -191,7 +193,9 @@ if (isGuide) {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/og-default.png`,
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
       },
     },
   });
@@ -267,10 +271,13 @@ const isProd = import.meta.env.PROD;
     <meta name="twitter:image" content={resolvedOgImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/icon-96.png" sizes="96x96" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={BRAND.themeColor} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

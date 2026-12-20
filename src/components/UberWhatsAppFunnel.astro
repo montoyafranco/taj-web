@@ -1,5 +1,7 @@
 ---
-const WHATSAPP_NUMBER = '543513592220';
+import { SOCIALS, buildWhatsappDirectUrl } from '../data/socials';
+
+const whatsappDirectBase = SOCIALS.whatsappDirect.url;
 
 const stageOptions = [
   {
@@ -141,7 +143,7 @@ const defaultMessage =
       <div class="pt-1">
         <a
           id="uberFunnelWhatsappBtn"
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`}
+          href={buildWhatsappDirectUrl(defaultMessage)}
           target="_blank"
           rel="noopener noreferrer"
           data-wa-cta="uber-calificador-whatsapp"
@@ -158,7 +160,7 @@ const defaultMessage =
   </div>
 </section>
 
-<script is:inline>
+<script is:inline define:vars={{ whatsappDirectBase }}>
   (() => {
     const root = document.getElementById('uberFunnelRoot');
     if (!root) return;
@@ -214,7 +216,7 @@ const defaultMessage =
       if (whatsappBtn) {
         whatsappBtn.setAttribute(
           'href',
-          `https://wa.me/543513592220?text=${encodeURIComponent(msg)}`
+          `${whatsappDirectBase}?text=${encodeURIComponent(msg)}`
         );
       }
 

@@ -13,6 +13,7 @@ import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+import { buildWhatsappDirectUrl } from '../data/socials';
 
 const faqItems = [
   {
@@ -64,7 +65,7 @@ const faqItems = [
 
 const waSegurosMessage =
   'Hola Agus! Vi tu guía de Working Holiday Alemania y me gustaría pedirte una mano con el seguro de viaje y los descuentos.';
-const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSegurosMessage)}`;
+const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
 ---
 
 <BaseLayout

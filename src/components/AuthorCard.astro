@@ -1,5 +1,6 @@
 ---
 import FlagIcon from './FlagIcon.astro';
+import { SOCIALS } from '../data/socials';
 
 export interface Props {
   updatedDate?: string;
@@ -83,7 +84,7 @@ const {
           Conocé quiénes somos y cómo verificamos cada guía →
         </a>
         <a
-          href="https://wa.me/543513592220"
+          href={SOCIALS.whatsappDirect.url}
           target="_blank"
           rel="noopener noreferrer"
           data-wa-cta="author-card-whatsapp"

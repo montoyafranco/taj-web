@@ -9,6 +9,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import KpiInfoGrid from '../components/KpiInfoGrid.astro';
+import { BRAND, SAME_AS_LINKS } from '../data/socials';
 
 const faqItems = [
   {
@@ -40,26 +41,29 @@ const aboutJsonLd = {
   dateModified: '2026-12-15',
   publisher: {
     '@type': 'Organization',
-    name: 'Te Ayudo Japón',
-    url: 'https://teayudojapon.com',
-    email: 'mailto:fmontoya.pro@gmail.com',
+    name: BRAND.name,
+    url: BRAND.url,
+    email: `mailto:${BRAND.email}`,
+    sameAs: SAME_AS_LINKS,
     logo: {
       '@type': 'ImageObject',
-      url: 'https://teayudojapon.com/og-image.png',
+      url: `${BRAND.url}/icon-512.png`,
+      width: 512,
+      height: 512,
     },
   },
   mainEntity: {
     '@type': 'Person',
     name: 'Agus · Equipo TeAyudoJapón',
-    alternateName: 'Te Ayudo Japón',
+    alternateName: BRAND.name,
     description:
       'Equipo editorial de Te Ayudo Japón. Experiencia real viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio) y Alemania, creando guías técnicas DIY en español sin sobreprecios.',
-    url: 'https://teayudojapon.com/sobre-mi',
-    email: 'mailto:fmontoya.pro@gmail.com',
+    url: `${BRAND.url}/sobre-mi`,
+    email: `mailto:${BRAND.email}`,
     worksFor: {
       '@type': 'Organization',
-      name: 'Te Ayudo Japón',
-      url: 'https://teayudojapon.com',
+      name: BRAND.name,
+      url: BRAND.url,
     },
     homeLocation: {
       '@type': 'Place',
@@ -73,7 +77,7 @@ const aboutJsonLd = {
       'Costo de vida en Japón',
       'Trabajo en Japón para extranjeros',
     ],
-    sameAs: ['https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC'],
+    sameAs: SAME_AS_LINKS,
   },
 };
 ---
@@ -233,7 +237,7 @@ const aboutJsonLd = {
       <CalloutBox type="tip" title="Transparencia ante todo y guías por nacionalidad">
         <p>
           Si estás justo con el presupuesto y algún valor no te cuadra, escríbenos igual (por WhatsApp o a{' '}
-          <a href="mailto:fmontoya.pro@gmail.com" class="font-bold underline hover:text-primary">fmontoya.pro@gmail.com</a>). La prioridad es darte una mano honesta para que llegues preparado, y siempre puedes empezar por la consulta inicial sin cargo o revisar la guía específica de tu país:{' '}
+          <a href={`mailto:${BRAND.email}`} class="font-bold underline hover:text-primary">{BRAND.email}</a>). La prioridad es darte una mano honesta para que llegues preparado, y siempre puedes empezar por la consulta inicial sin cargo o revisar la guía específica de tu país:{' '}
           <a href="/working-holiday-japon" class="font-bold underline hover:text-primary">Argentina y Selector</a>,{' '}
           <a href="/working-holiday/chile" class="font-bold underline hover:text-primary">Chile</a>,{' '}
           <a href="/working-holiday/espana" class="font-bold underline hover:text-primary">España</a>,{' '}

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import ContentSection from '../components/ContentSection.astro';
+import { BRAND } from '../data/socials';
 ---
 
 <BaseLayout
@@ -55,8 +56,8 @@ import ContentSection from '../components/ContentSection.astro';
       <h2>3. Datos enviados voluntariamente por email o WhatsApp</h2>
       <p>
         El sitio no cuenta con formularios de captura masiva ni bases de datos de usuarios. Cuando decides escribirnos voluntariamente por <strong>correo electrónico</strong> (
-        <a href="mailto:fmontoya.pro@gmail.com" class="text-primary underline hover:text-primary-dark">
-          fmontoya.pro@gmail.com
+        <a href={`mailto:${BRAND.email}`} class="text-primary underline hover:text-primary-dark">
+          {BRAND.email}
         </a>
         ) o mediante <strong>WhatsApp (Meta)</strong> (ambos servicios externos de terceros sujetos a sus propias políticas de privacidad) para realizar una consulta o revisión 1 a 1, tratamos los datos o borradores que nos envíes bajo estricta <strong>confidencialidad</strong>.
       </p>
@@ -89,8 +90,8 @@ import ContentSection from '../components/ContentSection.astro';
       <h2>7. Contacto</h2>
       <p>
         Ante cualquier duda sobre privacidad o para solicitar la eliminación de conversaciones o archivos de revisión, escríbenos a:{' '}
-        <a href="mailto:fmontoya.pro@gmail.com" class="font-bold text-primary underline">
-          fmontoya.pro@gmail.com
+        <a href={`mailto:${BRAND.email}`} class="font-bold text-primary underline">
+          {BRAND.email}
         </a>
         .
       </p>

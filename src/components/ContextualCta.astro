@@ -1,4 +1,6 @@
 ---
+import { BRAND, SOCIALS, buildWhatsappDirectUrl } from '../data/socials';
+
 export interface Props {
   topic: string;
   title?: string;
@@ -23,8 +25,8 @@ const {
   class: className = '',
 } = Astro.props;
 
-const whatsappHref = `https://wa.me/543513592220?text=${encodeURIComponent(whatsappMessage)}`;
-const emailHref = `mailto:fmontoya.pro@gmail.com?subject=${encodeURIComponent(emailSubject)}`;
+const whatsappHref = buildWhatsappDirectUrl(whatsappMessage);
+const emailHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(emailSubject)}`;
 const waCtaSlug = topic
   .toLowerCase()
   .normalize('NFD')
@@ -91,11 +93,31 @@ const waCtaSlug = topic
       </a>
     </div>
 
-    <p class="text-xs text-slate-500 mt-4">
+    <p class="text-xs text-slate-500 mt-4 leading-relaxed">
       Consulta inicial libre de cargo · Sin sobreprecios ·{' '}
       <a href="/sobre-mi" class="text-primary font-semibold hover:underline">Cómo funcionan las asesorías</a>
       {' · '}
       <a href="/terminos" class="text-slate-600 hover:text-primary underline">Alcance informativo (no gestoría legal)</a>
+      {' · '}
+      <span>Redes oficiales: </span>
+      <a
+        href={SOCIALS.instagram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-slate-600 hover:text-primary underline"
+      >Instagram</a>,{' '}
+      <a
+        href={SOCIALS.tiktok.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-slate-600 hover:text-primary underline"
+      >TikTok</a>{' '}y{' '}
+      <a
+        href={SOCIALS.youtube.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-slate-600 hover:text-primary underline"
+      >YouTube</a>
     </p>
   </div>
 </aside>

@@ -6,6 +6,11 @@ import HomeJourneySticky from '../components/HomeJourneySticky.astro';
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
 import { JOURNEY_STAGES, JOURNEY_GUIDES } from '../data/journey';
 import { AFFILIATE_REL, getAffiliateHref } from '../data/affiliates';
+import { SOCIALS, buildWhatsappDirectUrl } from '../data/socials';
+
+const charla1a1Href = buildWhatsappDirectUrl(
+  'Hola Agus! Vi TeAyudoJapón y me gustaría coordinar una charla 1 a 1 para revisar mi plan de viaje a Japón.'
+);
 
 const esimHref = getAffiliateHref('esim-japon');
 const housingHref = getAffiliateHref('sharehouse-japon');
@@ -732,7 +737,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
             <div class="mt-7">
               <a
-                href="https://wa.me/543513592220?text=Hola%20Agus!%20Vi%20TeAyudoJap%C3%B3n%20y%20me%20gustar%C3%ADa%20coordinar%20una%20charla%201%20a%201%20para%20revisar%20mi%20plan%20de%20viaje%20a%20Jap%C3%B3n."
+                href={charla1a1Href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-wa-cta="home-charla-1a1"
@@ -823,7 +828,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
             </div>
 
             <a
-              href="https://chat.whatsapp.com/BX8QFfb9deIJMsNnsZp1XC"
+              href={SOCIALS.whatsappCommunity.url}
               target="_blank"
               rel="noopener noreferrer"
               data-wa-cta="home-comunidad"

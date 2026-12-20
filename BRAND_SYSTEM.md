@@ -21,9 +21,10 @@
 - **Cifras y simuladores:** Usar siempre `tabular-nums` en montos, contadores y sliders.
 
 ## 3. Uso de `BrandMark` (`src/components/BrandMark.astro`)
-- Isotipo oficial: cuadrado redondeado carmesí (`#C8102E`), disco blanco (`#FFFFFF`) y aguja de brújula (`#111827`).
+- Isotipo oficial: cuadrado lleno carmesí (`#C8102E`) de borde a borde sin margen externo, portal torii blanco (`#FFFFFF`) con travesaño inferior continuo y brújula circular (`#141B2D`) centrada debajo con 4 marcas cardinales blancas y aguja diagonal 45 grados hacia el noreste (punta superior blanca, punta inferior `#C8102E` y pivote `#141B2D`).
 - Presets: `xs` (20 px), `sm` (24 px), `md` (32 px, Navbar), `lg` (44 px).
 - Acompañar siempre con el wordmark **Te Ayudo Japón** en `Navbar` y `Footer`; no reinterpretar colores ni proporciones fuera de props oficiales.
+- Fuente única de contacto y redes oficiales: `src/data/socials.ts` (`@teayudojapon` en Instagram, TikTok, YouTube y Facebook, comunidad WhatsApp oficial y correo `teayudojapon@gmail.com`).
 
 ## 4. Tipografía Editorial y Marcador Luminoso (Regla Global TAJ)
 1. **Técnica obligatoria de 2 `<span>` anidados:**
