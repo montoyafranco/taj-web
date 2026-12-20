@@ -77,17 +77,56 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Vivir en Japón sin Convenio WHV (2027)"
       badge="TL;DR • Rutas Legales Reales"
-      specs={[
-        { icon: '🛂', label: 'Convenios activos', value: 'Solo Argentina, Chile, España, Uruguay y Panamá en español' },
-        { icon: '🎓', label: 'Visa Estudiante', value: 'Tope legal de 28 h/sem con permiso Shikakugai Katsudo' },
-        { icon: '💼', label: 'Trabajo / SSW', value: 'Tiempo completo con contrato y COE (universitario o Tokutei Ginou)' },
-        { icon: '💻', label: 'Nómada Digital', value: '6 meses remoto · Ingresos ≥ ¥10M/año y seguro privado' },
-        { icon: '🏦', label: 'Solvencia Estudiante', value: 'Aprox. ¥1.5M–¥2M/año entre matrícula y manutención' },
-        { icon: '⏱️', label: 'Plazo de COE', value: '1 a 3 meses antes del viaje (escuela o empleador)' },
-        { icon: '🪪', label: 'Doble nacionalidad', value: 'Aplica solo si resides y cumples reglas de esa embajada' },
-        { icon: '🏛️', label: 'Fuente oficial', value: 'ISA Japón & MOFA (verificado dic. 2026)' },
+      flag="latam"
+      columns={3}
+      cards={[
+        {
+          label: 'Convenios en español',
+          value: 'AR · CL · ES · UY · PA',
+          sublabel: 'Únicos pasaportes hispanohablantes con acuerdo WH activo (dic. 2026).',
+          tone: 'sky',
+          icon: 'globe',
+        },
+        {
+          label: 'Visa Estudiante',
+          badge: 'CON TOPE',
+          value: '28 h / sem.',
+          sublabel: 'Con permiso Shikakugai Katsudo para empleo en relación de dependencia.',
+          tone: 'ocean',
+          icon: 'clock',
+        },
+        {
+          label: 'Trabajo / SSW',
+          value: 'Tiempo completo',
+          sublabel: 'Con contrato y COE (título universitario o Tokutei Ginou N4/JFT-Basic).',
+          tone: 'coral',
+          icon: 'briefcase',
+        },
+        {
+          label: 'Nómada Digital',
+          value: '≥ ¥10M / año',
+          sublabel: '6 meses remoto, país elegible y seguro privado internacional ≥ ¥10M.',
+          tone: 'teal',
+          icon: 'plane',
+        },
+        {
+          label: 'Solvencia Estudiante',
+          badge: 'ESTIMADO',
+          value: '¥1,5M–¥2M / año',
+          sublabel: 'Entre matrícula y manutención; admite patrocinador familiar directo.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Plazo de COE',
+          value: '1 a 3 meses',
+          sublabel: 'Antes del viaje vía escuela/empleador. Doble ciudadanía exige cumplir su sede.',
+          tone: 'amber',
+          icon: 'calendar',
+        },
       ]}
-      ultimaVerificacion="20 diciembre 2026"
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="ISA Japón · Permiso Shikakugai Katsudo"
       fuenteOficialUrl="https://www.moj.go.jp/isa/applications/procedures/16-8.html"
     >

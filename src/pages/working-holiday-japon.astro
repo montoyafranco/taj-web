@@ -96,22 +96,77 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón (Ciclo 2027)"
       badge="TL;DR • Postulación Consular"
-      specs={[
-        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
-        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 3 meses para entrar)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: 'AR 400 (4×100) · ES 700 · CL 200 · UY 100 · PA 100' },
-        { icon: '💴', label: 'Costo de visa', value: 'Gratuita en AR, ES, UY y PA · CLP 94.000 al retirar en CL' },
-        { icon: '🏦', label: 'Solvencia (AR)', value: 'USD 4.000 s/ pasajes · USD 3.000 c/ ida · USD 2.000 c/ ida y vuelta' },
-        { icon: '🏥', label: 'Seguro médico', value: 'CL: al retirar (1 año) · AR/UY/PA: NHI o póliza · ES: solo recomendado' },
-        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige residencia legal vigente en tu país al aplicar' },
-        { icon: '🏛️', label: 'Fuente oficial', value: 'MOFA Japón y Embajadas por país (verificado 20 dic. 2026)' },
+      flag="jp"
+      columns={4}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: 'Hasta el día previo a cumplir 31 (puedes entrar ya con 31).',
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: 'Hasta 1 año',
+          sublabel: '365 días desde el ingreso; 3 meses para entrar.',
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          badge: 'CON TOPE',
+          value: 'AR 400 · ES 700',
+          sublabel: 'AR 400 (4×100) · ES 700 · CL 200 · UY 100 · PA 100.',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'AR / ES / UY / PA',
+          value: 'Gratuita*',
+          sublabel: 'En Chile se abonan CLP 94.000 en efectivo al retirar.',
+          tone: 'coral',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'AR S/ PASAJE',
+          value: 'USD 4.000',
+          sublabel: 'USD 3.000 c/ ida · USD 2.000 i/v (sin tarjetas de crédito).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro médico',
+          value: 'Según embajada',
+          sublabel: 'CL: 1 año al retirar · AR/UY/PA: Anexo NHI o póliza · ES: recomendado.',
+          tone: 'teal',
+          icon: 'heart',
+        },
+        {
+          label: 'Residencia previa',
+          value: 'No aplica exterior',
+          sublabel: 'Exige residencia legal vigente en tu país al postular.',
+          tone: 'sky',
+          icon: 'globe',
+        },
+        {
+          label: 'Modalidad AR',
+          badge: 'CICLO 2027',
+          value: '4×100 con turno',
+          sublabel: 'Turno obligatorio en CABA; correo o apoderado si vives a >300 km.',
+          tone: 'crimson',
+          icon: 'building',
+        },
       ]}
-      ultimaVerificacion="20 diciembre 2026"
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="MOFA Japón & Embajada en Argentina"
       fuenteOficialUrl={MOFA_WH_URL}
     >
       <p>
-        <strong>Cambio clave desde 2027 en Argentina:</strong> Se mantiene el cupo anual de <strong>400 visas</strong>, pero repartido en <strong>4 períodos trimestrales de 100 cupos</strong>, con <strong>turno previo obligatorio</strong> en CABA y opción de envío/apoderado a más de 300 km.{' '}
         <strong>¿Buscas otro país?</strong> Usa el{' '}
         <a href="#selector-pais" class="text-primary font-semibold underline hover:text-primary-dark">selector comparativo por país</a> o abre directo{' '}
         <a href="/working-holiday/chile" class="text-primary font-semibold underline">Chile</a>,{' '}

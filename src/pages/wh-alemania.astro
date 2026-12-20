@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import KpiInfoGrid from '../components/KpiInfoGrid.astro';
 import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -173,15 +174,71 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
     <QuickSummaryCard
       title="Ficha Técnica: Visa WH Alemania desde Japón (2027)"
       badge="TL;DR • Encadenamiento Tokio → Berlín"
-      specs={[
-        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
-        { icon: '🗓️', label: 'Duración', value: '12 meses (AR: máx. 6 meses totales de trabajo; CL/UY: 6 meses/empleador)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: 'Sin cupo numérico fijo en convenios AR, CL y UY (sujeto a turno)' },
-        { icon: '💴', label: 'Costo de visa', value: '€75 pagaderos en ¥ en efectivo (~¥12,000–¥13,500) + ¥600 Letterpack' },
-        { icon: '🏦', label: 'Solvencia requerida', value: '€2,000 con pasaje de salida (~¥370,000+) o ~€3,000–€3,500 sin salida' },
-        { icon: '🏥', label: 'Seguro obligatorio', value: 'Internacional 12 meses (€30k+, repatriación y maternidad; NHI NO sirve)' },
-        { icon: '🌍', label: '¿Desde el exterior?', value: 'Sí, desde Japón con Zairyu Card vigente (o sedes europeas según país)' },
-        { icon: '🏛️', label: 'Embajada oficial', value: 'Embajada de Alemania en Tokio / Consulado en Osaka-Kobe' },
+      flag="de"
+      columns={4}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: 'Hasta el día previo a cumplir 31 años al presentar la solicitud.',
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: '12 meses',
+          sublabel: 'AR: máx. 6 meses totales de trabajo; CL/UY: 6 meses por empleador.',
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          value: 'Sin tope fijo',
+          sublabel: 'Sin cupo numérico fijo en convenios AR, CL y UY (sujeto a turno).',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'EFECTIVO ¥',
+          value: '€75 + ¥600',
+          sublabel: 'Pagaderos en yenes (~¥12.000–¥13.500) + sobre Letterpack.',
+          tone: 'coral',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'CON SALIDA',
+          value: '€2.000',
+          sublabel: '~¥370.000+ con pasaje de salida o ~€3.000–€3.500 sin pasaje.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro médico',
+          badge: 'OBLIGATORIO',
+          value: '12 meses (€30k+)',
+          sublabel: 'Repatriación y maternidad incluidas (el NHI japonés NO sirve).',
+          tone: 'teal',
+          icon: 'heart',
+        },
+        {
+          label: 'Desde Japón',
+          value: 'Sí, con Zairyu',
+          sublabel: 'Embajada en Tokio o Consulado Osaka-Kobe (no aplica sello turista).',
+          tone: 'emerald',
+          icon: 'globe',
+        },
+        {
+          label: 'Minijob 2027',
+          badge: 'ENE 2027',
+          value: '€633 / mes',
+          sublabel: 'Libre de cargas; el salario mínimo legal sube a €14,60/hora.',
+          tone: 'crimson',
+          icon: 'percent',
+        },
       ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Embajada de Alemania en Japón (diplo.de)"
@@ -523,28 +580,43 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
           Para que veas que no es teoría, te comparto mis números reales cuando fui una semana a <strong>Atenas</strong> a tramitarla en persona. Con la carpeta lista y turno en mano, resolví la visa sin estrés, gasté poco en comida y volé directo a Alemania:
         </p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
-            <div class="text-base sm:text-lg font-extrabold text-ink">~3 días hábiles</div>
-            <div class="text-xs text-ink-muted mt-0.5 leading-snug">Visa aprobada y pasaporte en mano</div>
-          </div>
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
-            <div class="text-base sm:text-lg font-extrabold text-ink">&lt; ~¥50.000</div>
-            <div class="text-xs text-ink-muted mt-0.5 leading-snug">Presupuesto total (~€300–€320 por 1 semana entera)</div>
-          </div>
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
-            <div class="text-base sm:text-lg font-extrabold text-ink">~¥3.000 / noche</div>
-            <div class="text-xs text-ink-muted mt-0.5 leading-snug">Alojamiento en hostel (o menos)</div>
-          </div>
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
-            <div class="text-base sm:text-lg font-extrabold text-ink">~¥300</div>
-            <div class="text-xs text-ink-muted mt-0.5 leading-snug">Platos locales y panaderías griegas</div>
-          </div>
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 col-span-2 sm:col-span-1">
-            <div class="text-base sm:text-lg font-extrabold text-ink">~€50</div>
-            <div class="text-xs text-ink-muted mt-0.5 leading-snug">Vuelo desde Grecia hacia Alemania</div>
-          </div>
-        </div>
+        <KpiInfoGrid
+          surface="plain"
+          columns={4}
+          class="mt-4 mb-0"
+          items={[
+            {
+              label: 'Demora',
+              value: '~3 días hábiles',
+              sublabel: 'Visa aprobada y pasaporte en mano en Atenas.',
+              tone: 'emerald',
+              icon: 'clock',
+            },
+            {
+              label: 'Presupuesto semana',
+              badge: 'REAL',
+              value: '< ~¥50.000',
+              sublabel: 'Total (~€300–€320 por 1 semana entera en Atenas).',
+              tone: 'slate',
+              icon: 'wallet',
+              dashed: true,
+            },
+            {
+              label: 'Hostel y comida',
+              value: '~¥3.000 / noche',
+              sublabel: 'Alojamiento económico + platos locales y panaderías desde ~¥300.',
+              tone: 'amber',
+              icon: 'home',
+            },
+            {
+              label: 'Vuelo a Alemania',
+              value: '~€50',
+              sublabel: 'Trayecto directo desde Grecia hacia Alemania.',
+              tone: 'sky',
+              icon: 'plane',
+            },
+          ]}
+        />
       </div>
 
       <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-1">
@@ -869,32 +941,45 @@ const waSegurosHref = `https://wa.me/543513592220?text=${encodeURIComponent(waSe
         En Alemania el control horario (<strong>Stechuhr</strong>, el reloj de fichaje digital o con tarjeta) y la ley de jornada laboral (<strong>Arbeitszeitgesetz</strong>) se respetan a rajatabla. En contratos estándar lo habitual es un máximo de <strong>35 a 40 horas semanales</strong> (8 horas por día), sin el esquema informal de meter 55–60 horas de otros destinos Working Holiday.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">€14,60 / hora</div>
-          <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Salario mínimo legal desde enero 2027 (antes €13,90 en 2026)
-          </div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">35–40 h / sem.</div>
-          <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Techo habitual de contrato estándar (8 h/día)
-          </div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">€2.350–€2.530</div>
-          <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Bruto mensual orientativo 2027 (38–40 h semanales)
-          </div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-lg sm:text-xl font-extrabold text-ink">~€1.620–€1.780</div>
-          <div class="text-xs text-ink-muted mt-1 leading-snug">
-            Neto mensual estimado 2027 (según clase fiscal)
-          </div>
-        </div>
-      </div>
+      <KpiInfoGrid
+        surface="plain"
+        columns={4}
+        items={[
+          {
+            label: 'Salario mínimo',
+            badge: 'ENE 2027',
+            value: '€14,60 / hora',
+            sublabel: 'Mínimo legal en Alemania desde enero 2027 (antes €13,90).',
+            tone: 'emerald',
+            icon: 'wallet',
+          },
+          {
+            label: 'Jornada estándar',
+            value: '35–40 h / sem.',
+            sublabel: 'Techo habitual de contrato estándar (8 h por día).',
+            tone: 'ocean',
+            icon: 'clock',
+          },
+          {
+            label: 'Bruto mensual',
+            badge: 'ESTIMADO',
+            value: '€2.350–€2.530',
+            sublabel: 'Orientativo 2027 calculado sobre 38–40 h semanales.',
+            tone: 'slate',
+            icon: 'calculator',
+            dashed: true,
+          },
+          {
+            label: 'Neto mensual',
+            badge: 'ESTIMADO',
+            value: '~€1.620–€1.780',
+            sublabel: 'Estimación 2027 en mano según clase fiscal asignada.',
+            tone: 'amber',
+            icon: 'percent',
+            dashed: true,
+          },
+        ]}
+      />
 
       <h3>Estrategia de combinación con Minijob (extra limpio sin descuentos)</h3>
       <p>

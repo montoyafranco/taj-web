@@ -83,17 +83,59 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · Chile (2027)"
       badge="TL;DR • Embajada en Santiago"
-      specs={[
-        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
-        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: '200 visas/año (cita previa online en Santiago)' },
-        { icon: '💴', label: 'Costo de visa', value: 'CLP 94.000 (solo en efectivo al retirar el visado aprobado)' },
-        { icon: '🏦', label: 'Solvencia requerida', value: 'Cartolas últimos 3 meses (RUT/Vista/Corriente/DAP) o aval notarial de padres' },
-        { icon: '🏥', label: 'Seguro obligatorio', value: 'Seguro internacional por 1 año completo (al retirar la visa)' },
-        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige nacionalidad y residencia vigente en Chile' },
-        { icon: '🏛️', label: 'Embajada oficial', value: cl.embassyName },
+      flag="cl"
+      columns={3}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: cl.ageRule,
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: 'Hasta 1 año',
+          sublabel: cl.entryValidity,
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          badge: 'CITA ONLINE',
+          value: cl.annualQuota.replace(' visas/año', ' / año'),
+          sublabel: 'Cita previa por formulario online en Santiago (Av. Ricardo Lyon 520).',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'AL RETIRAR',
+          value: 'CLP 94.000',
+          sublabel: 'Únicamente en efectivo al retirar el visado aprobado (sin tarjeta).',
+          tone: 'coral',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'AVAL PADRES',
+          value: 'Cartolas 3 meses',
+          sublabel: 'RUT, Vista, Corriente o DAP; admite garante notarial de padres (no tarjetas).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro médico',
+          badge: 'AL RETIRAR',
+          value: '1 año obligatorio',
+          sublabel: 'Póliza internacional de libre elección por 1 año + NHI al llegar.',
+          tone: 'teal',
+          icon: 'heart',
+        },
       ]}
-      ultimaVerificacion="20 diciembre 2026"
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="Embajada de Japón en Chile · Working Holiday"
       fuenteOficialUrl={cl.officialUrl}
     >

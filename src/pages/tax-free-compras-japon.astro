@@ -72,10 +72,35 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Rápida: Tax-Free Japón (Solo Turistas · Nov 2026+)"
       badge="TL;DR • Reforma 1 Nov 2026"
-      costoOficial="Devolución del importe equivalente al impuesto al consumo (ej. ¥100 sobre ¥1.100 = 9,09 %)"
-      fondosDemostrables="Compra mínima: ¥5.000 sin impuesto (misma tienda y día) · Plazo: 90 días · NO residentes"
-      tiempoTramite="Validación en Aduana ANTES de despachar valijas (7 aeropuertos con VJW)"
-      ultimaVerificacion="20 diciembre 2026"
+      columns={3}
+      cards={[
+        {
+          label: 'Reembolso efectivo',
+          badge: 'NOV 2026+',
+          value: '9,09 % del total',
+          sublabel: 'Devolución del importe equivalente al impuesto al consumo (ej. ¥100 sobre ¥1.100).',
+          tone: 'amber',
+          icon: 'percent',
+        },
+        {
+          label: 'Compra mínima',
+          badge: 'SOLO TURISTAS',
+          value: '¥5.000 s/ imp.',
+          sublabel: 'En la misma tienda y día · Plazo de salida: 90 días · NO aplica a residentes.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Validación obligatoria',
+          badge: 'EN ADUANA',
+          value: 'Antes de despachar',
+          sublabel: 'Pasa por Aduana antes de facturar valijas (7 aeropuertos con Visit Japan Web).',
+          tone: 'crimson',
+          icon: 'plane',
+        },
+      ]}
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="Japan Customs · Tax Exemption (Refund) Program"
       fuenteOficialUrl="https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
     >

@@ -70,9 +70,32 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha de Movilidad en Japón (2027)"
       badge="TL;DR • Costos y Reglas"
-      costoOficial="Trayecto urbano: ¥178–¥330 · Depósito IC física: ¥500 · Apple Wallet: ¥0"
-      fondosDemostrables="Bici usada + registro Bohan Toroku (¥600–¥800) + seguro civil obligatorio (~¥2,000/año)"
-      tiempoTramite="Suica en iPhone: 1 minuto · Teikiken en máquina o app: 3 minutos"
+      columns={3}
+      cards={[
+        {
+          label: 'Tarifa y tarjeta IC',
+          value: '¥178–¥330',
+          sublabel: 'Trayecto urbano · Depósito IC física ¥500 · Suica en Apple Wallet: ¥0.',
+          tone: 'ocean',
+          icon: 'train',
+        },
+        {
+          label: 'Bici y seguro civil',
+          badge: 'OBLIGATORIO',
+          value: '~¥2.600–¥2.800',
+          sublabel: 'Registro Bohan Toroku (¥600–¥800) + seguro civil obligatorio (~¥2.000/año).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Alta rápida',
+          value: '1 a 3 minutos',
+          sublabel: 'Suica en iPhone en 1 minuto · Abono Teikiken en máquina o app en 3 minutos.',
+          tone: 'emerald',
+          icon: 'clock',
+        },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="JR East (Suica & Pases Regionales)"
       fuenteOficialUrl="https://www.jreast.co.jp/multi/en/"

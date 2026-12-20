@@ -66,9 +66,32 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Rápida: Internet y Telefonía en Japón (2026–2027)"
       badge="TL;DR • Datos vs. Número +81"
-      costoOficial="eSIM turista: ~USD 4–35 · Línea residente 070/080/090: ~¥990–¥3.278/mes"
-      fondosDemostrables="Para línea residente: Pasaporte + Zairyu Card con dirección + Tarjeta Visa/MC"
-      tiempoTramite="eSIM turista: 2 minutos · Rakuten/Mobal/Sakura: mismo día o 24–72 h"
+      columns={3}
+      cards={[
+        {
+          label: 'Costo mensual',
+          value: '¥990–¥3.278 / mes',
+          sublabel: 'Línea residente 070/080/090 · eSIM solo datos turista: ~USD 4–35.',
+          tone: 'coral',
+          icon: 'phone',
+        },
+        {
+          label: 'Requisitos línea +81',
+          badge: 'RESIDENTE',
+          value: 'Zairyu + tarjeta',
+          sublabel: 'Pasaporte + Zairyu Card con dirección al dorso + tarjeta Visa/MC.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Activación',
+          value: '2 min a 72 h',
+          sublabel: 'eSIM turista en 2 minutos · Rakuten, Mobal o Sakura en el día o 24–72 h.',
+          tone: 'ocean',
+          icon: 'clock',
+        },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Rakuten Mobile & Mobal Japón"
       fuenteOficialUrl="https://network.mobile.rakuten.co.jp/"

@@ -77,10 +77,34 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Fiscal Rápida en Japón (2027)"
       badge="TL;DR • Mapa Impositivo"
-      costoOficial="Renta: 20.42% (No Residente) / 5%–45% (Residente) · Juminzei: ¥0 Año 1 → ~10% Año 2"
-      fondosDemostrables="Ahorra 10 % mensual para Juminzei Año 2 · Pensión FY2026: ¥17.920/mes (¥0 con Zengaku Menjo)"
-      tiempoTramite="Kakutei Shinkoku: 16 Feb – 15 Mar · Menjo: en el día en Kuyakusho"
-      ultimaVerificacion="20 diciembre 2026"
+      columns={3}
+      cards={[
+        {
+          label: 'Impuesto a la renta',
+          badge: 'NTA 12020',
+          value: '20,42 %',
+          sublabel: 'No Residente WH (<1 año) · Residente: 5 %–45 % · Juminzei: ¥0 Año 1 → ~10 % Año 2.',
+          tone: 'coral',
+          icon: 'percent',
+        },
+        {
+          label: 'Reserva y pensión',
+          badge: 'FY2026',
+          value: '¥17.920 / mes',
+          sublabel: 'Pensión Nacional (¥0 con Zengaku Menjo) · Sugerido: ahorrar 10 % para Juminzei Año 2.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Fechas clave',
+          value: '16 feb – 15 mar',
+          sublabel: 'Ventana Kakutei Shinkoku · Solicitud de Menjo: en el día en tu Kuyakusho.',
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+      ]}
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="NTA No. 12020 (Working Holiday)"
       fuenteOficialUrl="https://www.nta.go.jp/english/taxes/individual/12020.htm"
     >

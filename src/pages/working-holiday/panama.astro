@@ -88,17 +88,58 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · Panamá (2027)"
       badge="TL;DR • Vigente desde 1 nov. 2026"
-      specs={[
-        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
-        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: '100 visas/año por orden de llegada en Ciudad de Panamá' },
-        { icon: '💴', label: 'Costo de visa', value: 'Gratuita (B/. 0 · FAQ oficial dic. 2026)' },
-        { icon: '🏦', label: 'Solvencia requerida', value: 'B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta (cuenta propia)' },
-        { icon: '🏥', label: 'Seguro obligatorio', value: 'Declaración NHI firmada o póliza (no exige compra previa)' },
-        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige nacionalidad y residencia vigente en Panamá' },
-        { icon: '🏛️', label: 'Embajada oficial', value: pa.embassyName },
+      flag="pa"
+      columns={3}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: pa.ageRule,
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: 'Hasta 1 año',
+          sublabel: pa.entryValidity,
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          badge: 'SIN CITA',
+          value: '100 / año',
+          sublabel: 'Por orden de llegada en Ciudad de Panamá (lun–vie 8:30–12:00).',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'B/. 0',
+          value: 'Gratuita',
+          sublabel: 'Confirmado en FAQ oficial dic. 2026. Exige residencia vigente en Panamá.',
+          tone: 'emerald',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'TITULAR',
+          value: 'B/. 4.200',
+          sublabel: 'Sin pasaje comprado, o B/. 2.200 con ida y vuelta (sin cuenta de padres).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro médico',
+          value: 'NHI o póliza',
+          sublabel: 'Declaración NHI firmada a mano o seguro internacional (sin compra previa).',
+          tone: 'teal',
+          icon: 'heart',
+        },
       ]}
-      ultimaVerificacion="20 diciembre 2026"
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="Embajada de Japón en Panamá · Working Holiday"
       fuenteOficialUrl={pa.officialUrl}
     >

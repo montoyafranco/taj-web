@@ -130,7 +130,7 @@ export const COUNTRIES: CountryConfig[] = [
       { id: 'ar-nhi', label: 'Declaración jurada de inscripción al NHI (Anexo 5) o seguro médico', detail: 'Anexo 5 firmado a mano o póliza de seguro médico internacional.' },
       { id: 'ar-medico', label: 'Certificado médico', detail: 'Apto físico general emitido por médico matriculado.' },
       { id: 'ar-penales', label: 'Certificado nacional de antecedentes penales', detail: 'Emitido por el Registro Nacional de Reincidencia dentro de su vigencia.' },
-      { id: 'ar-domicilio', label: 'Certificado de domicilio (comisaría o Registro Civil)', detail: 'NO se aceptan firmas digitales; si tu jurisdicción solo emite certificado digital, acompañalo con factura de servicio u Obra Social a tu nombre, domicilio y fecha.' },
+      { id: 'ar-domicilio', label: 'Certificado de domicilio (comisaría o Registro Civil)', detail: 'NO se aceptan firmas digitales; si tu jurisdicción solo emite certificado digital, acompáñalo con factura de servicio u Obra Social a tu nombre, domicilio y fecha.' },
       { id: 'ar-fondos', label: 'Extractos bancarios (últimos 3 meses) + pasajes (si aplica)', detail: 'Titular o cotitular (NO padres ni tarjeta de crédito): USD 4.000 s/ pasajes, USD 3.000 c/ ida o USD 2.000 c/ ida y vuelta (o ARS oficial BNA).' },
     ],
     embassyFundsRefJpyWithoutFlight: 600000,

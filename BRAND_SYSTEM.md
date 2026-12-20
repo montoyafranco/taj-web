@@ -82,3 +82,20 @@
      - *Zeirishi* (asesor fiscal certificado)
      - *Zeimusho* (oficina de impuestos)
      - *Columna Ko* (tabla principal de retención salarial)
+
+## 6. Tarjetas KPI / Fichas Técnicas (`KpiInfoGrid` + `KpiInfoCard`)
+Sistema editorial unificado para fichas técnicas, resúmenes `TL;DR`, KPIs de países, estadísticas y resultados de calculadoras sobre fondo claro:
+1. **Jerarquía obligatoria de 3 niveles** (con `pr-11` en la cabecera para evitar colisiones con la esquina diagonal):
+   - **Nivel 1 (`label` + `badge` opcional):** etiqueta corta en mayúsculas (`10–11 px`, `tracking-[0.06em]`, `text-slate-500`) + micro-pill opcional (`rounded-full`, `9.5 px`).
+   - **Nivel 2 (`value`):** cifra o dato principal **corto y escaneable** (`1.15–1.28 rem`, `font-extrabold`, `tabular-nums`, 1 o máximo 2 líneas).
+   - **Nivel 3 (`sublabel`):** nota secundaria (`12 px`, `text-slate-500`) que conserva todo matiz legal, consular o rango alternativo sin perder información.
+2. **Cinta diagonal superior derecha con ícono SVG blanco:**
+   - Triángulo sólido de `48×48 px` (`clip-path: polygon(0 0, 100% 0, 100% 100%)`) con ícono SVG inline de trazo fino (`15 px`, `stroke-width="2"`).
+   - **Prohibidos los emojis** dentro de etiquetas KPI, fichas técnicas y cabeceras de `SourceBadge`.
+3. **Borde fino semántico (`tone`) y uso de `dashed`:**
+   - Paleta semántica cerrada: `sky`, `ocean`, `amber`, `coral`, `crimson`, `teal`, `slate` y `emerald` (mapeo literal de clases Tailwind v4, sin interpolación dinámica).
+   - El borde discontinuo (`dashed={true}`) se reserva exclusivamente a **solvencia/fondos demostrables, alertas condicionales o montos estimados**.
+4. **Fuente oficial en cabecera del grid:**
+   - Las fichas usan `<SourceBadge compact={true} ... />` en la esquina derecha de `KpiInfoGrid` (`data-source-link="1"`, URL oficial y fecha de verificación). **No** gastar una tarjeta del grid solo para citar la fuente.
+5. **Exclusión en bloques oscuros:**
+   - No aplicar la cinta diagonal clara ni fondo blanco dentro de contenedores deliberadamente oscuros (`bg-ink`, `bg-slate-950`, como la tarjeta destacada de Trabajo en la Home).

@@ -83,17 +83,59 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · Uruguay (2027)"
       badge="TL;DR • Embajada en Montevideo"
-      specs={[
-        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
-        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: '100 visas/año (solicitud continua con turno en Montevideo)' },
-        { icon: '💴', label: 'Costo de visa', value: 'Gratuita (¥0 / UYU 0)' },
-        { icon: '🏦', label: 'Solvencia requerida', value: 'USD 2.000 + pasaje ida y vuelta o ~USD 2.200 adicionales (3 meses)' },
-        { icon: '🏥', label: 'Seguro obligatorio', value: 'Anexo 3 (compromiso NHI) o póliza médica internacional' },
-        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige ciudadanía y residencia vigente en Uruguay' },
-        { icon: '🏛️', label: 'Embajada oficial', value: uy.embassyName },
+      flag="uy"
+      columns={3}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: uy.ageRule,
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: 'Hasta 1 año',
+          sublabel: uy.entryValidity,
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          badge: 'MONTEVIDEO',
+          value: '100 / año',
+          sublabel: 'Solicitud continua con turno previo en Montevideo hasta agotar cupo.',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'UYU 0',
+          value: 'Gratuita',
+          sublabel: 'Sin costo consular (¥0). Exige ciudadanía y residencia vigente en Uruguay.',
+          tone: 'emerald',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'TITULAR',
+          value: 'USD 2.000 + vuelo',
+          sublabel: 'Con ida y vuelta emitido, o ~USD 2.200 adicionales (extractos últimos 3 meses).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro médico',
+          badge: 'ANEXO 3',
+          value: 'NHI o póliza',
+          sublabel: 'Declaración jurada de inscripción al NHI (Anexo 3) o seguro médico internacional.',
+          tone: 'teal',
+          icon: 'heart',
+        },
       ]}
-      ultimaVerificacion="20 diciembre 2026"
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="Embajada del Japón en Uruguay · Working Holiday"
       fuenteOficialUrl={uy.officialUrl}
     >

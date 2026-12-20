@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
+import KpiInfoGrid from '../components/KpiInfoGrid.astro';
 import GuideBannerImage from '../components/GuideBannerImage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import LandingBudgetCalculator from '../components/LandingBudgetCalculator.astro';
@@ -74,10 +75,33 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha de Costo de Vida Mensual en Japón (2027)"
       badge="TL;DR • 3 Perfiles Reales"
-      costoOficial="Ahorro estricto: ~¥115,000 · Equilibrado Tokio: ~¥168,000 · Osaka/Fukuoka: ~¥130,000"
-      fondosDemostrables="Colchón Día 1 (Sharehouse + mes 1): ¥200,000–¥260,000 · +10% reserva Juminzei"
-      tiempoTramite="Supermercados Hangaku: desde 19:30–20:00 · Remesas Wise/Revolut: minutos a 24h"
-      ultimaVerificacion="20 diciembre 2026"
+      columns={3}
+      cards={[
+        {
+          label: 'Gasto mensual Tokio',
+          value: '~¥168.000 / mes',
+          sublabel: 'Equilibrado Tokio · Ahorro estricto: ~¥115.000 · Osaka/Fukuoka: ~¥130.000.',
+          tone: 'coral',
+          icon: 'wallet',
+        },
+        {
+          label: 'Colchón Día 1',
+          badge: 'ESTIMADO',
+          value: '¥200k–¥260k',
+          sublabel: 'Sharehouse + mes 1 + kit inicial · sumar +10 % de reserva para Juminzei.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Ahorro y remesas',
+          value: '19:30–20:00',
+          sublabel: 'Horario de stickers Hangaku en súper · Remesas Wise/Revolut: minutos a 24 h.',
+          tone: 'emerald',
+          icon: 'clock',
+        },
+      ]}
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="e-Stat (Oficina de Estadística de Japón)"
       fuenteOficialUrl="https://www.e-stat.go.jp/en"
     >
@@ -183,25 +207,29 @@ const faqItems = [
         <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de alojamiento estratégico</a>: entrar a una sharehouse cuesta alrededor de <strong>¥85,000–¥100,000</strong> llave en mano, mientras que un departamento privado tradicional supera los <strong>¥420,000+</strong> entre <em>Shikikin</em>, <em>Reikin</em>, garante y muebles.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5" data-toc-ignore>
-        <div class="bg-slate-50/90 border-2 border-dashed border-slate-500/80 rounded-2xl p-5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
-            🏦 Saldo / Fondos exigidos a demostrar (no se pagan)
-          </div>
-          <p class="text-sm text-ink-muted leading-relaxed !mb-0">
-            Es el respaldo bancario que verifica la embajada antes de emitir la visa (ej. USD 2.000–4.000 o €2.000–4.000 según país y pasajes). Ese dinero permanece en tu cuenta; <strong>no es un arancel ni un gasto perdido</strong>.
-          </p>
-        </div>
-
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1.5">
-            🧾 Gastos reales que sí pagas al aterrizar
-          </div>
-          <p class="text-sm text-ink-muted leading-relaxed !mb-0">
-            Desembolso efectivo inicial: sharehouse llave en mano (~¥85.000–¥115.000) + primer mes de vida (~¥65.000–¥85.000) + kit de arranque (~¥20.000–¥25.000).
-          </p>
-        </div>
-      </div>
+      <KpiInfoGrid
+        surface="plain"
+        columns={2}
+        items={[
+          {
+            label: 'Solvencia consular',
+            badge: 'NO SE PAGA',
+            value: 'USD 2k–4k / €2k–4k',
+            sublabel: 'Respaldo bancario que verifica la embajada antes de emitir la visa según país y pasajes. Ese dinero sigue en tu cuenta; no es un arancel ni gasto perdido.',
+            tone: 'slate',
+            icon: 'shield',
+            dashed: true,
+          },
+          {
+            label: 'Desembolso al aterrizar',
+            badge: 'GASTO REAL',
+            value: '¥180k–¥250k',
+            sublabel: 'Efectivo inicial: sharehouse llave en mano (~¥85.000–¥115.000) + primer mes de vida (~¥65.000–¥85.000) + kit de arranque (~¥20.000–¥25.000).',
+            tone: 'coral',
+            icon: 'wallet',
+          },
+        ]}
+      />
 
       <h3>Desglose mensual completo: 3 perfiles reales en Japón</h3>
       <div class="guide-table-wrap">

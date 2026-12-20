@@ -81,9 +81,32 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha de Alojamiento al Llegar a Japón (2026–2027)"
       badge="TL;DR • Costo Real de Entrada"
-      costoOficial="Sharehouse Tokio: ¥45.000–¥85.000/mes · 1K Privado: ¥65.000–¥95.000/mes + expensas"
-      fondosDemostrables="Ingreso Día 1: ~¥80.000–¥115.000 en Sharehouse vs. ¥380.000–¥460.000+ en depto tradicional"
-      tiempoTramite="Sharehouse: 2–5 días online · UR Housing: 1 semana · Inmobiliaria privada: 2–4 semanas"
+      columns={3}
+      cards={[
+        {
+          label: 'Alquiler mensual',
+          value: '¥45k–¥85k / mes',
+          sublabel: 'Sharehouse Tokio con servicios · 1K privado: ¥65.000–¥95.000/mes + expensas.',
+          tone: 'teal',
+          icon: 'home',
+        },
+        {
+          label: 'Desembolso Día 1',
+          badge: 'SHAREHOUSE',
+          value: '~¥80k–¥115k',
+          sublabel: 'Llave en mano en sharehouse vs. ¥380.000–¥460.000+ en depto tradicional.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Tiempo de gestión',
+          value: '2 a 5 días',
+          sublabel: 'Sharehouse online · UR Housing: ~1 semana · Inmobiliaria privada: 2–4 semanas.',
+          tone: 'ocean',
+          icon: 'clock',
+        },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="UR Housing (Urban Renaissance Agency)"
       fuenteOficialUrl="https://www.ur-net.go.jp/chintai/english/"

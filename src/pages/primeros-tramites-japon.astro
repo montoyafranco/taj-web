@@ -82,11 +82,34 @@ const faqItems = [
     <QuickSummaryCard
       title="Resumen Ejecutivo: Ruta Día 0 a 14 en Japón"
       badge="TL;DR • Prioridad #1"
-      costoOficial="Trámites municipales y exención: ¥0 · Juminhyo (certificado de residencia): ~¥300 c/u · Pensión FY2026: ¥17.920/mes (¥0 con exención total)"
-      fundsLabel="Efectivo recomendado"
-      fondosDemostrables="Lleva ¥5.000–¥10.000 en efectivo al Kuyakusho (y ¥50.000–¥80.000 más tarjeta internacional para tu semana 1)"
-      tiempoTramite="Plazo legal: 14 días desde que fijas residencia para registrar domicilio en el Kuyakusho"
-      ultimaVerificacion="20 diciembre 2026"
+      columns={3}
+      cards={[
+        {
+          label: 'Costo en Kuyakusho',
+          value: '¥0 a ¥300',
+          sublabel: 'Trámites municipales y exención ¥0 · Juminhyo ~¥300 c/u · Pensión FY2026: ¥17.920/mes (¥0 con exención total).',
+          tone: 'emerald',
+          icon: 'wallet',
+        },
+        {
+          label: 'Efectivo recomendado',
+          badge: 'SEMANA 1',
+          value: '¥5.000–¥10.000',
+          sublabel: 'Lleva en efectivo al Kuyakusho (y ¥50.000–¥80.000 más tarjeta internacional para tu semana 1).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Plazo legal',
+          badge: 'OBLIGATORIO',
+          value: '14 días',
+          sublabel: 'Desde que fijas residencia fija para registrar tu domicilio en el Kuyakusho.',
+          tone: 'crimson',
+          icon: 'clock',
+        },
+      ]}
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="Japan Pension Service · Exención de aportes"
       fuenteOficialUrl="https://www.nenkin.go.jp/international/english/japanese-system/nationalpension/np_exemption.html"
     >

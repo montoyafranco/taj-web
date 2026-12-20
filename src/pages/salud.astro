@@ -77,9 +77,34 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Médica Rápida en Japón (2027)"
       badge="TL;DR • Cobertura y Teléfonos Clave"
-      costoOficial="NHI cubre 70 % · Pagas 30 % (Consulta clínica: ¥1,500–¥3,500 · Cuota Año 1: ~¥2,000/mes)"
-      fondosDemostrables="Tope catastrófico mensual (Kogaku Ryoyohi): ~¥35,400 en ingresos bajos"
-      tiempoTramite="Himawari Tokio: 03-5285-8181 · Orientación 24h: #7119 · Ambulancia: 119"
+      columns={3}
+      cards={[
+        {
+          label: 'Cobertura NHI',
+          badge: 'PAGAS 30 %',
+          value: '70 % cubierto',
+          sublabel: 'Consulta clínica ¥1.500–¥3.500 · Cuota orientativa Año 1: ~¥2.000/mes.',
+          tone: 'teal',
+          icon: 'heart',
+        },
+        {
+          label: 'Tope catastrófico',
+          badge: 'ESTIMADO',
+          value: '~¥35.400 / mes',
+          sublabel: 'Límite mensual (Kogaku Ryoyohi) para residentes en tramo de ingresos bajos.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Teléfonos clave',
+          badge: 'EMERGENCIAS',
+          value: '119 · #7119',
+          sublabel: 'Ambulancia: 119 · Orientación médica 24 h: #7119 · Himawari Tokio: 03-5285-8181.',
+          tone: 'crimson',
+          icon: 'phone',
+        },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Tokyo Metropolitan Medical Institution Info (Himawari)"
       fuenteOficialUrl="https://www.himawari.metro.tokyo.jp/"

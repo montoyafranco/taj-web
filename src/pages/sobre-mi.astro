@@ -8,6 +8,7 @@ import SourceBadge from '../components/SourceBadge.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import KpiInfoGrid from '../components/KpiInfoGrid.astro';
 
 const faqItems = [
   {
@@ -152,39 +153,41 @@ const aboutJsonLd = {
         No escribimos resúmenes armados desde otro continente: cada guía sale de trámites hechos en persona en Japón y Alemania, y de datos contrastados todos los meses con la comunidad.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
-          <div class="text-2xl mb-2" aria-hidden="true">📍</div>
-          <h3 class="!mt-0 !mb-2 !text-lg">Base real en Adachi-ku</h3>
-          <p class="!mb-0 text-sm sm:text-base">
-            Conocemos Takenotsuka y el norte de Tokio en profundidad: qué barrios rinden mejor en relación precio-conexión para ahorrar sin quedar aislado.
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
-          <div class="text-2xl mb-2" aria-hidden="true">🏦</div>
-          <h3 class="!mt-0 !mb-2 !text-lg">Burocracia probada en ventanilla</h3>
-          <p class="!mb-0 text-sm sm:text-base">
-            Zairyu Card, Juminhyo, My Number, exención de Nenkin, NHI y cómo encadenar la Working Holiday Alemania directo desde Tokio u Osaka.
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
-          <div class="text-2xl mb-2" aria-hidden="true">🚴</div>
-          <h3 class="!mt-0 !mb-2 !text-lg">Trabajo e ingresos desde el inicio</h3>
-          <p class="!mb-0 text-sm sm:text-base">
-            Sabemos lo que es llegar y esperar el primer sueldo a mes vencido: por eso documentamos estrategias reales con Uber Eats, Rocket Now, baitos y Resort Baito.
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200/90 p-6 rounded-2xl">
-          <div class="text-2xl mb-2" aria-hidden="true">🙌</div>
-          <h3 class="!mt-0 !mb-2 !text-lg">Comunidad activa hispanohablante</h3>
-          <p class="!mb-0 text-sm sm:text-base">
-            Mantenemos un grupo abierto de WhatsApp donde compartimos vacantes, avisos de alojamiento y respuestas rápidas entre quienes ya estamos aquí.
-          </p>
-        </div>
-      </div>
+      <KpiInfoGrid
+        surface="plain"
+        columns={2}
+        class="mt-6 mb-0"
+        items={[
+          {
+            label: 'Base en Tokio',
+            value: 'Adachi-ku',
+            sublabel: 'Conocemos Takenotsuka y el norte de Tokio en profundidad: qué barrios rinden mejor en relación precio-conexión para ahorrar sin quedar aislado.',
+            tone: 'crimson',
+            icon: 'map-pin',
+          },
+          {
+            label: 'Burocracia real',
+            value: 'En ventanilla',
+            sublabel: 'Zairyu Card, Juminhyo, My Number, exención de Nenkin, NHI y cómo encadenar la Working Holiday Alemania directo desde Tokio u Osaka.',
+            tone: 'ocean',
+            icon: 'building',
+          },
+          {
+            label: 'Ingresos locales',
+            value: 'Desde semana 1',
+            sublabel: 'Sabemos lo que es esperar el primer sueldo a mes vencido: documentamos estrategias reales con Uber Eats, Rocket Now, baitos y Resort Baito.',
+            tone: 'emerald',
+            icon: 'briefcase',
+          },
+          {
+            label: 'Comunidad',
+            value: 'Grupo activo',
+            sublabel: 'Mantenemos un grupo abierto de WhatsApp donde compartimos vacantes, avisos de alojamiento y respuestas rápidas entre quienes ya estamos aquí.',
+            tone: 'amber',
+            icon: 'globe',
+          },
+        ]}
+      />
     </ContentSection>
 
     <ContentSection>
@@ -194,46 +197,38 @@ const aboutJsonLd = {
         <a href="/terminos" class="text-primary font-semibold underline hover:text-primary-dark">Términos de Uso</a>):
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-2.5 py-1 rounded-full">
-              Documentos
-            </span>
-            <h3 class="!mt-3 !mb-2 !text-xl">Revisión de CV / Visa</h3>
-            <p class="text-sm !mb-4">
-              Revisamos tu carpeta, carta de motivación o plan de viaje antes de tu cita para detectar errores frecuentes que causan rechazos.
-            </p>
-          </div>
-          <div class="text-2xl font-extrabold text-primary">$20 USD</div>
-        </div>
-
-        <div class="bg-indigo-50/60 border-2 border-primary/30 rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-white bg-primary px-2.5 py-1 rounded-full">
-              Más elegida
-            </span>
-            <h3 class="!mt-3 !mb-2 !text-xl">Asesoría 1 a 1 (45 min)</h3>
-            <p class="text-sm !mb-4">
-              Videollamada enfocada en tu perfil: presupuesto realista, estrategia de llegada, barrio, opciones laborales y plan de acción paso a paso.
-            </p>
-          </div>
-          <div class="text-2xl font-extrabold text-primary">$35 USD</div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
-              En Tokio
-            </span>
-            <h3 class="!mt-3 !mb-2 !text-xl">Apoyo Logístico</h3>
-            <p class="text-sm !mb-4">
-              Ayuda puntual con mudanzas en Tokio o llamadas y trámites telefónicos en japonés cuando necesitas destrabar algo urgente.
-            </p>
-          </div>
-          <div class="text-2xl font-extrabold text-primary">A coordinar</div>
-        </div>
-      </div>
+      <KpiInfoGrid
+        surface="plain"
+        columns={3}
+        class="my-6"
+        items={[
+          {
+            label: 'Revisión de CV / Visa',
+            badge: 'DOCUMENTOS',
+            value: '$20 USD',
+            sublabel: 'Revisamos tu carpeta, carta de motivación o plan de viaje antes de tu cita para detectar errores frecuentes que causan rechazos.',
+            tone: 'ocean',
+            icon: 'file',
+          },
+          {
+            label: 'Asesoría 1 a 1 (45 min)',
+            badge: 'MÁS ELEGIDA',
+            value: '$35 USD',
+            sublabel: 'Videollamada enfocada en tu perfil: presupuesto realista, estrategia de llegada, barrio, opciones laborales y plan de acción paso a paso.',
+            tone: 'crimson',
+            icon: 'user',
+          },
+          {
+            label: 'Apoyo logístico',
+            badge: 'EN TOKIO',
+            value: 'A coordinar',
+            sublabel: 'Ayuda puntual con mudanzas en Tokio o llamadas y trámites telefónicos en japonés cuando necesitas destrabar algo urgente.',
+            tone: 'teal',
+            icon: 'map-pin',
+            dashed: true,
+          },
+        ]}
+      />
 
       <CalloutBox type="tip" title="Transparencia ante todo y guías por nacionalidad">
         <p>

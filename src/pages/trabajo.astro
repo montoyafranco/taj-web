@@ -67,10 +67,34 @@ const faqItems = [
     <QuickSummaryCard
       title="Panorama Laboral Rápido en Japón (2027)"
       badge="TL;DR • Rubros y Pagos"
-      costoOficial="Mínimo Tokio (oct. 2026): ¥1,280/h · Baito Tokio: ¥1,280–¥1,550/h · Yakin (+25%): ¥1,600–¥1,950/h"
-      fondosDemostrables="Promedio nacional MHLW: ¥1,177/h · Baito paga día 15 o 25 a mes vencido · Delivery paga semanal"
-      tiempoTramite="Delivery: días tras tener banco y SIM · Baito/Fábrica: 1–3 semanas · Resort Baito: ~1 semana"
-      ultimaVerificacion="20 diciembre 2026"
+      columns={3}
+      cards={[
+        {
+          label: 'Salario en Tokio',
+          badge: 'MHLW OCT 2026',
+          value: '¥1.280–¥1.550/h',
+          sublabel: 'Mínimo legal Tokio: ¥1.280/h · Turno noche Yakin (+25 %): ¥1.600–¥1.950/h.',
+          tone: 'coral',
+          icon: 'briefcase',
+        },
+        {
+          label: 'Cobro y promedio',
+          badge: 'NACIONAL',
+          value: '¥1.177 / h',
+          sublabel: 'Promedio MHLW · Baito paga día 15 o 25 a mes vencido · Delivery paga semanal.',
+          tone: 'slate',
+          icon: 'wallet',
+          dashed: true,
+        },
+        {
+          label: 'Tiempo hasta alta',
+          value: 'Días a 3 sem.',
+          sublabel: 'Delivery: días tras banco y SIM · Resort Baito: ~1 sem. · Baito/fábrica: 1–3 sem.',
+          tone: 'ocean',
+          icon: 'clock',
+        },
+      ]}
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="MHLW · Salarios mínimos regionales (oct. 2026)"
       fuenteOficialUrl="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/index.html"
     >

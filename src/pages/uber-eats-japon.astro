@@ -8,6 +8,7 @@ import AuthorCard from '../components/AuthorCard.astro';
 import GuideBannerImage from '../components/GuideBannerImage.astro';
 import IncomeJuminzeiSimulator from '../components/IncomeJuminzeiSimulator.astro';
 import SourceBadge from '../components/SourceBadge.astro';
+import KpiInfoGrid from '../components/KpiInfoGrid.astro';
 
 const faqItems = [
   {
@@ -141,6 +142,42 @@ const strategies = [
   </header>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <KpiInfoGrid
+      title="Resumen rápido: Uber Eats para extranjeros en Japón"
+      eyebrow="TL;DR • Alta y Requisitos"
+      columns={3}
+      sourceType="official"
+      sourceName="ISA Japón · Permiso 28 h"
+      sourceUrl="https://www.moj.go.jp/isa/applications/procedures/16-8.html"
+      verifiedDate="20 dic. 2026"
+      items={[
+        {
+          label: 'Estatus habilitado',
+          value: 'Working Holiday',
+          sublabel: 'Actividad independiente permitida. Visa Estudiante (28 h) no suele cubrir apps.',
+          tone: 'emerald',
+          icon: 'badge-check',
+        },
+        {
+          label: 'Ingreso observado',
+          badge: 'SIN BONOS',
+          value: '¥1.300–¥2.000/h',
+          sublabel: 'Rango orientativo en bicicleta eléctrica sin contar Quests variables.',
+          tone: 'slate',
+          icon: 'wallet',
+          dashed: true,
+        },
+        {
+          label: 'Alta presencial',
+          badge: 'OBLIGATORIO',
+          value: 'Partner Center',
+          sublabel: 'Con Zairyu Card sellada, pasaporte, cash card (Yuucho) y tarjeta Suica.',
+          tone: 'crimson',
+          icon: 'building',
+        },
+      ]}
+    />
+
     <GuideBannerImage
       src="/images/guides/uber-bicycle-tokyo.webp"
       alt="Bicicleta urbana en calle de Japón preparada para reparto y movilidad diaria en Tokio"

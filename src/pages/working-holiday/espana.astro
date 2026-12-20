@@ -83,17 +83,58 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · España (2027)"
       badge="TL;DR • Madrid / Barcelona / Las Palmas"
-      specs={[
-        { icon: '🎂', label: 'Edad límite', value: '18 a 30 años inclusive (hasta el día previo a cumplir 31)' },
-        { icon: '🗓️', label: 'Duración', value: 'Hasta 1 año (365 días desde el ingreso; 90 días para entrar)' },
-        { icon: '🎟️', label: 'Cupos anuales', value: '700 visas/año según MOFA (ver nota FAQ Madrid)' },
-        { icon: '💴', label: 'Costo de visa', value: 'Gratuita (€0 de tasa consular)' },
-        { icon: '🏦', label: 'Solvencia requerida', value: '€4.000 / €3.000 / €2.000 (≤15 días; admite garante familiar)' },
-        { icon: '🏥', label: 'Seguro en ventanilla', value: 'NO exigido en Madrid (solo recomendado; NHI obligatorio al llegar)' },
-        { icon: '🌍', label: '¿Desde el exterior?', value: 'No: exige nacionalidad española y residencia en España' },
-        { icon: '🏛️', label: 'Embajada oficial', value: es.embassyName },
+      flag="es"
+      columns={3}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: es.ageRule,
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: 'Hasta 1 año',
+          sublabel: es.entryValidity,
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          badge: 'MOFA 2026',
+          value: '700 / año',
+          sublabel: 'Por demarcación consular (Madrid, Barcelona y Las Palmas). Ver nota FAQ Madrid.',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'TASA €0',
+          value: 'Gratuita',
+          sublabel: 'Sin tasa consular. Exige residencia legal vigente en España al postular.',
+          tone: 'emerald',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'SALDO ≤15 DÍAS',
+          value: '€4.000',
+          sublabel: '€3.000 c/ ida · €2.000 i/v (admite garante familiar; sin tarjetas de crédito).',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro en ventanilla',
+          value: 'No exigido',
+          sublabel: 'Madrid solo lo recomienda; al residir >3 meses rige el NHI obligatorio en Japón.',
+          tone: 'teal',
+          icon: 'heart',
+        },
       ]}
-      ultimaVerificacion="20 diciembre 2026"
+      ultimaVerificacion="20 dic. 2026"
       fuenteOficial="Embajada de Japón en España · Working Holiday"
       fuenteOficialUrl={es.officialUrl}
     >

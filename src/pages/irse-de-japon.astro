@@ -71,9 +71,32 @@ const faqItems = [
     <QuickSummaryCard
       title="Ficha de Salida Definitiva de Japón (TL;DR)"
       badge="TL;DR • Cierre sin Deudas"
-      costoOficial="Tenshutsu-todoke / Baja NHI / Cierre Yuucho: ¥0 (salvo saldo pendiente de NHI o Juminzei)"
-      fondosDemostrables="Deja margen para última cuota de NHI, cierre de celular y Sodai Gomi (~¥400–¥2,000/bulto)"
-      tiempoTramite="Ventana Tenshutsu: desde 14 días antes del vuelo · Lump-sum Pensión: hasta 2 años post-salida"
+      columns={3}
+      cards={[
+        {
+          label: 'Costo de bajas',
+          value: '¥0 oficiales',
+          sublabel: 'Tenshutsu-todoke, baja de NHI y cierre Yuucho (salvo saldos pendientes).',
+          tone: 'emerald',
+          icon: 'check',
+        },
+        {
+          label: 'Gastos de cierre',
+          badge: 'MARGEN',
+          value: '¥400–¥2.000',
+          sublabel: 'Stickers Sodai Gomi por bulto + última cuota de NHI y cierre de línea móvil.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Ventanas de plazo',
+          value: '14 días antes',
+          sublabel: 'Tenshutsu desde 14 días previos al vuelo · Reembolso pensión: hasta 2 años después.',
+          tone: 'ocean',
+          icon: 'clock',
+        },
+      ]}
       ultimaVerificacion="Diciembre 2026"
       fuenteOficial="Japan Pension Service & ISA"
       fuenteOficialUrl="https://www.nenkin.go.jp/international/english/japanese-system/benefit/payment.html"

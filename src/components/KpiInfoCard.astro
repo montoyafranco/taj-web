@@ -1,0 +1,310 @@
+---
+export type KpiTone = 'sky' | 'ocean' | 'amber' | 'coral' | 'crimson' | 'teal' | 'slate' | 'emerald';
+
+export type KpiIconName = 'user' | 'calendar' | 'ticket' | 'clock' | 'wallet' | 'shield' | 'globe' | 'building' | 'alert' | 'check' | 'file' | 'phone' | 'home' | 'briefcase' | 'percent' | 'scale' | 'plane' | 'map-pin' | 'train' | 'heart' | 'calculator' | 'info' | 'sparkles' | 'badge-check';
+
+export interface Props {
+  label: string;
+  value?: string;
+  sublabel?: string;
+  badge?: string;
+  tone?: KpiTone;
+  icon?: KpiIconName;
+  dashed?: boolean;
+  noteHref?: string;
+  noteLabel?: string;
+  valueId?: string;
+  sublabelId?: string;
+  valueClass?: string;
+  class?: string;
+}
+
+const {
+  label,
+  value,
+  sublabel,
+  badge,
+  tone = 'slate',
+  icon = 'info',
+  dashed = false,
+  noteHref,
+  noteLabel,
+  valueId,
+  sublabelId,
+  valueClass = '',
+  class: className = '',
+} = Astro.props;
+
+const TONES: Record<KpiTone, { border: string; ribbon: string; pill: string }> = {
+  sky: {
+    border: 'border-sky-200',
+    ribbon: '#0284C7',
+    pill: 'bg-sky-50 text-sky-700 border-sky-200/70',
+  },
+  ocean: {
+    border: 'border-blue-200',
+    ribbon: '#0369A1',
+    pill: 'bg-blue-50 text-blue-700 border-blue-200/70',
+  },
+  amber: {
+    border: 'border-amber-200',
+    ribbon: '#D97706',
+    pill: 'bg-amber-50 text-amber-800 border-amber-200/80',
+  },
+  coral: {
+    border: 'border-orange-200',
+    ribbon: '#EA580C',
+    pill: 'bg-orange-50 text-orange-800 border-orange-200/80',
+  },
+  crimson: {
+    border: 'border-rose-200',
+    ribbon: '#C8102E',
+    pill: 'bg-rose-50 text-rose-700 border-rose-200/80',
+  },
+  teal: {
+    border: 'border-teal-200',
+    ribbon: '#0F766E',
+    pill: 'bg-teal-50 text-teal-800 border-teal-200/80',
+  },
+  slate: {
+    border: 'border-slate-300',
+    ribbon: '#1E293B',
+    pill: 'bg-slate-100 text-slate-700 border-slate-200',
+  },
+  emerald: {
+    border: 'border-emerald-200',
+    ribbon: '#059669',
+    pill: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+  },
+};
+
+const t = TONES[tone] ?? TONES.slate;
+const hasValue = value !== undefined || Astro.slots.has('value');
+const hasSublabel = Boolean(sublabel) || Astro.slots.has('sublabel');
+const hasDefaultSlot = Astro.slots.has('default');
+---
+
+<article
+  data-kpi-card="1"
+  class:list={[
+    'relative overflow-clip rounded-2xl bg-white p-4 sm:p-[18px] flex flex-col justify-start min-w-0 h-full transition-shadow duration-200 hover:shadow-sm',
+    dashed ? 'border border-dashed' : 'border',
+    t.border,
+    className,
+  ]}
+>
+  <div
+    aria-hidden="true"
+    data-kpi-corner="1"
+    class="pointer-events-none absolute top-0 right-0 w-12 h-12 select-none"
+    style={`background-color: ${t.ribbon}; clip-path: polygon(0 0, 100% 0, 100% 100%);`}
+  >
+    <svg
+      class="absolute top-[6px] right-[6px] w-[15px] h-[15px] text-white block"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      {icon === 'user' && (
+        <>
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </>
+      )}
+      {icon === 'calendar' && (
+        <>
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </>
+      )}
+      {icon === 'ticket' && (
+        <>
+          <path d="M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4V9Z" />
+          <path d="M13 7v2M13 11v2M13 15v2" />
+        </>
+      )}
+      {icon === 'clock' && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </>
+      )}
+      {icon === 'wallet' && (
+        <>
+          <path d="M20 7H5a2 2 0 0 1 0-4h13v4" />
+          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          <path d="M18 12a2 2 0 0 0 0 4h4v-4h-4Z" />
+        </>
+      )}
+      {icon === 'shield' && (
+        <>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+      )}
+      {icon === 'globe' && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+        </>
+      )}
+      {icon === 'building' && (
+        <>
+          <path d="M3 21h18" />
+          <path d="M5 21V10M9 21V10M15 21V10M19 21V10" />
+          <path d="M2 10h20L12 3 2 10Z" />
+        </>
+      )}
+      {icon === 'alert' && (
+        <>
+          <path d="m10.29 3.86-8.4 14.5A1 1 0 0 0 2.75 20h18.5a1 1 0 0 0 .86-1.64l-8.4-14.5a1 1 0 0 0-1.72 0Z" />
+          <path d="M12 9v4M12 17h.01" />
+        </>
+      )}
+      {icon === 'check' && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+        </>
+      )}
+      {icon === 'file' && (
+        <>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 2v6h6M8 13h8M8 17h5" />
+        </>
+      )}
+      {icon === 'phone' && (
+        <>
+          <rect x="6" y="2" width="12" height="20" rx="2" />
+          <path d="M12 18h.01" />
+        </>
+      )}
+      {icon === 'home' && (
+        <>
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          <path d="M9 21v-6h6v6" />
+        </>
+      )}
+      {icon === 'briefcase' && (
+        <>
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          <path d="M2 13h20" />
+        </>
+      )}
+      {icon === 'percent' && (
+        <>
+          <path d="M19 5 5 19" />
+          <circle cx="6.5" cy="6.5" r="2.5" />
+          <circle cx="17.5" cy="17.5" r="2.5" />
+        </>
+      )}
+      {icon === 'scale' && (
+        <>
+          <path d="M12 3v18M5 21h14" />
+          <path d="M3 7h18" />
+          <path d="m6 7-3 7h6l-3-7Z" />
+          <path d="m18 7-3 7h6l-3-7Z" />
+        </>
+      )}
+      {icon === 'plane' && (
+        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.6 5.3 3.7-2.4 2.4-2.3-.6-1 1 2.9 1.6L7.5 18.5l1-1-.6-2.3 2.4-2.4 3.7 5.3.6-.3c.5-.2.8-.6.7-1.1Z" />
+      )}
+      {icon === 'map-pin' && (
+        <>
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </>
+      )}
+      {icon === 'train' && (
+        <>
+          <rect x="4" y="3" width="16" height="15" rx="2" />
+          <path d="M4 11h16M12 3v8M8 18l-2 3M16 18l2 3M8 15h.01M16 15h.01" />
+        </>
+      )}
+      {icon === 'heart' && (
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7 7-7Z" />
+      )}
+      {icon === 'calculator' && (
+        <>
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2" />
+        </>
+      )}
+      {icon === 'info' && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 16v-4M12 8h.01" />
+        </>
+      )}
+      {icon === 'sparkles' && (
+        <>
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+        </>
+      )}
+      {icon === 'badge-check' && (
+        <>
+          <path d="M12 2 14.9 4.2l3.6.3 1.1 3.4 2.8 2.2-1 3.5 1 3.5-2.8 2.2-1.1 3.4-3.6.3L12 22l-2.9-2.2-3.6-.3-1.1-3.4L1.6 14l1-3.5-1-3.5 2.8-2.2 1.1-3.4 3.6-.3L12 2Z" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+      )}
+    </svg>
+  </div>
+
+  <div data-kpi-header="1" class="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-11">
+    <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 leading-tight">
+      {label}
+    </span>
+    {badge && (
+      <span
+        class:list={[
+          'inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.04em] leading-none whitespace-nowrap',
+          t.pill,
+        ]}
+      >
+        {badge}
+      </span>
+    )}
+  </div>
+
+  {hasValue && (
+    <div
+      id={valueId}
+      data-kpi-value="1"
+      class:list={[
+        'mt-2.5 pr-4 text-[1.15rem] sm:text-[1.28rem] font-extrabold tracking-[-0.02em] text-slate-900 leading-tight tabular-nums break-words',
+        valueClass,
+      ]}
+    >
+      <slot name="value">{value}</slot>
+    </div>
+  )}
+
+  {hasSublabel && (
+    <div id={sublabelId} class="mt-1.5 text-[12px] text-slate-500 leading-[1.45]">
+      <slot name="sublabel">{sublabel}</slot>
+    </div>
+  )}
+
+  {noteHref && noteLabel && (
+    <div class="mt-2 pt-2 border-t border-slate-100">
+      <a
+        href={noteHref}
+        class="inline-flex items-center gap-1 text-[12px] font-bold text-primary hover:text-primary-dark underline underline-offset-2"
+      >
+        {noteLabel}
+      </a>
+    </div>
+  )}
+
+  {hasDefaultSlot && (
+    <div class="mt-1.5 text-[12px] text-slate-500 leading-[1.45] [&_p]:!mb-0">
+      <slot />
+    </div>
+  )}
+</article>

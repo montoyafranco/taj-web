@@ -365,35 +365,58 @@ const zones = [
 
     <!-- Resultados orientativos -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-live="polite">
-      <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4 sm:p-5">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
-          🔑 Costo Inicial Estimado (Instalación + Mes 1)
+      <article data-kpi-card="1" class="relative overflow-clip rounded-2xl bg-white border border-rose-200 p-4 sm:p-5 min-w-0 h-full transition-shadow duration-200 hover:shadow-sm">
+        <div
+          aria-hidden="true"
+          data-kpi-corner="1"
+          class="pointer-events-none absolute top-0 right-0 w-11 h-11 select-none"
+          style="background-color: #C8102E; clip-path: polygon(0 0, 100% 0, 100% 100%);"
+        >
+          <svg class="absolute top-[5px] right-[5px] w-[14px] h-[14px] text-white block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9 21v-6h6v6" />
+          </svg>
         </div>
-        <div id="calcInitialJpy" class="text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">¥253.478</div>
+        <div data-kpi-header="1" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-primary pr-11 leading-tight">
+          Costo Inicial Estimado (Instalación + Mes 1)
+        </div>
+        <div id="calcInitialJpy" data-kpi-value="1" class="mt-2.5 pr-4 text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-slate-900 tabular-nums leading-tight">¥253.478</div>
         <div id="calcInitialUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">~$1,690 USD</div>
-        <p id="calcInitialDetail" class="text-xs text-slate-600 mt-2 leading-relaxed">
+        <p id="calcInitialDetail" class="text-[12px] text-slate-500 mt-2 leading-[1.45] mb-0">
           Estimación de ingreso vivienda + 1er mes + kit básico ¥25.000.
         </p>
-      </div>
+      </article>
 
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-          🧾 Gasto Mensual Estimado
+      <article data-kpi-card="1" class="relative overflow-clip rounded-2xl bg-white border border-dashed border-slate-300 p-4 sm:p-5 min-w-0 h-full transition-shadow duration-200 hover:shadow-sm">
+        <div
+          aria-hidden="true"
+          data-kpi-corner="1"
+          class="pointer-events-none absolute top-0 right-0 w-11 h-11 select-none"
+          style="background-color: #1E293B; clip-path: polygon(0 0, 100% 0, 100% 100%);"
+        >
+          <svg class="absolute top-[5px] right-[5px] w-[14px] h-[14px] text-white block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2" />
+          </svg>
         </div>
-        <div id="calcExpenseJpy" class="text-2xl sm:text-3xl font-extrabold text-ink tabular-nums">¥141.478</div>
+        <div data-kpi-header="1" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 pr-11 leading-tight">
+          Gasto Mensual Estimado
+        </div>
+        <div id="calcExpenseJpy" data-kpi-value="1" class="mt-2.5 pr-4 text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-slate-900 tabular-nums leading-tight">¥141.478</div>
         <div id="calcExpenseUsd" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-0.5">~$943 USD / mes</div>
-        <p id="calcExpenseDetail" class="text-xs text-slate-600 mt-2 leading-relaxed">
+        <p id="calcExpenseDetail" class="text-[12px] text-slate-500 mt-2 leading-[1.45] mb-0">
           Vivienda + comida + transporte/ocio + SIM + NHI editable.
         </p>
-      </div>
+      </article>
 
-      <div id="calcSavingsCard" class="rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-4 sm:p-5">
-        <div id="calcSavingsLabel" class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">
-          💰 Balance Mensual Orientativo (después de impuestos est.)
+      <div id="calcSavingsCard" class="rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-4 sm:p-5 h-full">
+        <div id="calcSavingsLabel" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-emerald-800 mb-1 leading-tight">
+          Balance Mensual Orientativo (después de impuestos est.)
         </div>
-        <div id="calcSavingsJpy" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 tabular-nums">+¥33.598</div>
+        <div id="calcSavingsJpy" class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-emerald-800 tabular-nums leading-tight">+¥33.598</div>
         <div id="calcSavingsUsd" class="text-xs sm:text-sm font-bold text-emerald-700 tabular-nums mt-0.5">~$224 USD / mes</div>
-        <p id="calcSavingsDetail" class="text-xs text-emerald-900 mt-2 leading-relaxed">
+        <p id="calcSavingsDetail" class="text-[12px] text-emerald-900 mt-2 leading-[1.45] mb-0">
           Estimación orientativa tras renta mensual y reserva municipal.
         </p>
       </div>

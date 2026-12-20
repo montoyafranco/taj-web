@@ -1,14 +1,24 @@
 ---
+import type { FlagCode } from './FlagIcon.astro';
+import KpiInfoGrid, { type KpiGridItem } from './KpiInfoGrid.astro';
+import type { KpiIconName, KpiTone } from './KpiInfoCard.astro';
+
 export interface SpecItem {
   label: string;
   value: string;
+  sublabel?: string;
+  badge?: string;
   icon?: string;
+  tone?: KpiTone;
   isFunds?: boolean;
 }
 
 export interface Props {
   title?: string;
   badge?: string;
+  flag?: FlagCode;
+  columns?: 2 | 3 | 4;
+  cards?: KpiGridItem[];
   costoOficial?: string;
   fondosDemostrables?: string;
   fundsLabel?: string;
@@ -17,12 +27,17 @@ export interface Props {
   ultimaVerificacion?: string;
   fuenteOficial?: string;
   fuenteOficialUrl?: string;
+  sourceType?: 'official' | 'estimate' | 'experience';
+  sourceNote?: string;
   class?: string;
 }
 
 const {
   title = 'Ficha Técnica Rápida (TL;DR)',
   badge = 'TL;DR • Datos Clave',
+  flag,
+  columns,
+  cards,
   costoOficial,
   fondosDemostrables,
   fundsLabel = 'Fondos Demostrables',
@@ -31,136 +46,95 @@ const {
   ultimaVerificacion,
   fuenteOficial,
   fuenteOficialUrl,
+  sourceType,
+  sourceNote,
   class: className = '',
 } = Astro.props;
 
-const hasCosto = Boolean(costoOficial) || Astro.slots.has('costo');
-const hasFondos = Boolean(fondosDemostrables) || Astro.slots.has('fondos');
-const hasTiempo = Boolean(tiempoTramite) || Astro.slots.has('tiempo');
-const hasSpecs = specs && specs.length > 0;
-const hasVerificacion = Boolean(ultimaVerificacion) || Astro.slots.has('verificacion');
-const hasFuente = Boolean(fuenteOficial) || Astro.slots.has('fuente');
-const hasDefault = Astro.slots.has('default');
+const inferLegacyVisual = (label: string, isFunds?: boolean): { icon: KpiIconName; tone: KpiTone; dashed: boolean } => {
+  const lower = label.toLowerCase();
+  if (isFunds || /solvencia|fondos|efectivo/.test(lower)) {
+    return { icon: 'shield', tone: 'slate', dashed: true };
+  }
+  if (/edad/.test(lower)) return { icon: 'user', tone: 'sky', dashed: false };
+  if (/duraci/.test(lower)) return { icon: 'calendar', tone: 'ocean', dashed: false };
+  if (/cupo/.test(lower)) return { icon: 'ticket', tone: 'amber', dashed: false };
+  if (/costo|arancel|tasa|precio|sueldo/.test(lower)) return { icon: 'wallet', tone: 'coral', dashed: false };
+  if (/seguro/.test(lower)) return { icon: 'heart', tone: 'teal', dashed: false };
+  if (/exterior|residencia|nacionalidad|convenio/.test(lower)) return { icon: 'globe', tone: 'sky', dashed: false };
+  if (/embajada|fuente/.test(lower)) return { icon: 'building', tone: 'ocean', dashed: false };
+  if (/plazo|tiempo|demora|coe/.test(lower)) return { icon: 'clock', tone: 'ocean', dashed: false };
+  if (/estudiante|trabajo|ssw/.test(lower)) return { icon: 'briefcase', tone: 'coral', dashed: false };
+  if (/nómada|nomada/.test(lower)) return { icon: 'plane', tone: 'teal', dashed: false };
+  return { icon: 'info', tone: 'slate', dashed: false };
+};
+
+let resolvedItems: KpiGridItem[] = [];
+if (cards && cards.length > 0) {
+  resolvedItems = cards;
+} else if (specs && specs.length > 0) {
+  resolvedItems = specs.map((spec) => {
+    const inferred = inferLegacyVisual(spec.label, spec.isFunds);
+    return {
+      label: spec.label,
+      value: spec.value,
+      sublabel: spec.sublabel,
+      badge: spec.badge,
+      tone: spec.tone ?? inferred.tone,
+      icon: inferred.icon,
+      dashed: Boolean(spec.isFunds) || inferred.dashed,
+    };
+  });
+} else {
+  if (costoOficial) {
+    resolvedItems.push({
+      label: 'Costo Oficial',
+      value: costoOficial,
+      tone: 'coral',
+      icon: 'wallet',
+    });
+  }
+  if (fondosDemostrables) {
+    resolvedItems.push({
+      label: fundsLabel,
+      value: fondosDemostrables,
+      tone: 'slate',
+      icon: 'shield',
+      dashed: true,
+    });
+  }
+  if (tiempoTramite) {
+    resolvedItems.push({
+      label: 'Tiempo de Trámite',
+      value: tiempoTramite,
+      tone: 'ocean',
+      icon: 'clock',
+    });
+  }
+}
+
+const resolvedColumns: 2 | 3 | 4 =
+  columns ?? (resolvedItems.length === 2 ? 2 : resolvedItems.length % 4 === 0 ? 4 : 3);
+
+const resolvedSourceType =
+  sourceType ?? (fuenteOficial || fuenteOficialUrl ? 'official' : undefined);
+
+const hasDefaultSlot = Astro.slots.has('default');
 ---
 
-<aside
-  aria-label={title}
-  data-toc-ignore
-  class:list={[
-    'bg-white rounded-[20px] border border-slate-200/90 border-t-4 border-t-primary shadow-sm p-4 sm:p-7 mb-8',
-    className,
-  ]}
+<KpiInfoGrid
+  title={title}
+  eyebrow={badge}
+  flag={flag}
+  columns={resolvedColumns}
+  items={resolvedItems}
+  sourceType={resolvedSourceType}
+  sourceName={fuenteOficial}
+  sourceUrl={fuenteOficialUrl}
+  verifiedDate={ultimaVerificacion}
+  sourceNote={sourceNote}
+  ariaLabel={title}
+  class={className}
 >
-  <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-    <div>
-      <span class="inline-flex items-center w-fit text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
-        {badge}
-      </span>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">{title}</h3>
-    </div>
-  </div>
-
-  {hasSpecs ? (
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-      {specs.map((spec) => {
-        const isFundsCard = Boolean(spec.isFunds) || /solvencia|fondos/i.test(spec.label);
-        return (
-          <div
-            class:list={[
-              'bg-slate-50/90 rounded-xl p-3.5 sm:p-4 min-w-0',
-              isFundsCard
-                ? 'border-2 border-dashed border-slate-400/90'
-                : 'border border-slate-200/70',
-            ]}
-          >
-            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
-              {spec.icon && <span aria-hidden="true">{spec.icon}</span>}
-              <span>{spec.label}</span>
-            </div>
-            <div class="text-xs sm:text-sm font-bold text-ink leading-snug break-words">
-              {spec.value}
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  ) : (hasCosto || hasFondos || hasTiempo) && (
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      {hasCosto && (
-        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
-            <span aria-hidden="true">💴</span>
-            <span>Costo Oficial</span>
-          </div>
-          <div class="text-sm sm:text-base font-bold text-ink leading-snug">
-            <slot name="costo">{costoOficial}</slot>
-          </div>
-        </div>
-      )}
-
-      {hasFondos && (
-        <div class="bg-slate-50/90 border-2 border-dashed border-slate-400/90 rounded-xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
-            <span aria-hidden="true">🏦</span>
-            <span>{fundsLabel}</span>
-          </div>
-          <div class="text-sm sm:text-base font-bold text-ink leading-snug">
-            <slot name="fondos">{fondosDemostrables}</slot>
-          </div>
-        </div>
-      )}
-
-      {hasTiempo && (
-        <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1 flex items-center gap-1.5">
-            <span aria-hidden="true">⏱️</span>
-            <span>Tiempo de Trámite</span>
-          </div>
-          <div class="text-sm sm:text-base font-bold text-ink leading-snug">
-            <slot name="tiempo">{tiempoTramite}</slot>
-          </div>
-        </div>
-      )}
-    </div>
-  )}
-
-  {hasDefault && (
-    <div class="mt-4 text-sm text-ink-muted">
-      <slot />
-    </div>
-  )}
-
-  {(hasVerificacion || hasFuente) && (
-    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-ink-muted">
-      {hasVerificacion && (
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
-          <span class="min-w-0">
-            <strong class="text-ink">Última verificación:</strong>{' '}
-            <slot name="verificacion">{ultimaVerificacion}</slot>
-          </span>
-        </div>
-      )}
-
-      {hasFuente && (
-        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-          <strong class="text-ink shrink-0">Fuente oficial:</strong>
-          {Astro.slots.has('fuente') ? (
-            <slot name="fuente" />
-          ) : fuenteOficialUrl ? (
-            <a
-              href={fuenteOficialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-primary hover:text-primary-dark font-semibold underline underline-offset-2"
-            >
-              {fuenteOficial} ↗
-            </a>
-          ) : (
-            <span>{fuenteOficial}</span>
-          )}
-        </div>
-      )}
-    </div>
-  )}
-</aside>
+  {hasDefaultSlot && <slot />}
+</KpiInfoGrid>

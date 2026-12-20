@@ -1,5 +1,6 @@
 ---
 import FlagIcon, { type FlagCode } from './FlagIcon.astro';
+import KpiInfoCard from './KpiInfoCard.astro';
 import { COUNTRY_MAP, type CountryCode } from '../data/countries';
 
 interface CountryTab {
@@ -9,12 +10,19 @@ interface CountryTab {
   embassy: string;
   embassyUrl: string;
   badge: string;
+  cuposValue: string;
   cupos: string;
+  arancelValue: string;
   arancel: string;
+  edadValue: string;
   edad: string;
+  solvenciaValue: string;
   solvencia: string;
+  seguroValue: string;
+  seguroBadge?: string;
   seguroConsular: string;
   seguroNhi: string;
+  vigenciaValue: string;
   modalidad: string;
   reglaFormal: string;
   vigencia: string;
@@ -25,6 +33,80 @@ interface CountryTab {
   checklist: { id: string; label: string; detail: string }[];
   retirementItems?: string[];
 }
+
+const SHORT_KPI_BY_CODE: Record<
+  CountryCode,
+  {
+    cuposValue: string;
+    arancelValue: string;
+    edadValue: string;
+    solvenciaValue: string;
+    vigenciaValue: string;
+    seguroValue: string;
+    seguroBadge?: string;
+  }
+> = {
+  AR: {
+    cuposValue: '400 / año',
+    arancelValue: 'Gratuita',
+    edadValue: '18 a 30 años',
+    solvenciaValue: 'USD 4.000',
+    vigenciaValue: '3 meses',
+    seguroValue: 'NHI o póliza',
+    seguroBadge: 'ANEXO 5',
+  },
+  CL: {
+    cuposValue: '200 / año',
+    arancelValue: 'CLP 94.000',
+    edadValue: '18 a 30 años',
+    solvenciaValue: 'Cartolas 3 meses',
+    vigenciaValue: '90 días',
+    seguroValue: '1 año obligatorio',
+    seguroBadge: 'AL RETIRAR',
+  },
+  ES: {
+    cuposValue: '700 / año',
+    arancelValue: 'Gratuita',
+    edadValue: '18 a 30 años',
+    solvenciaValue: '€4.000',
+    vigenciaValue: '3 meses',
+    seguroValue: 'No exigido',
+    seguroBadge: 'MADRID',
+  },
+  UY: {
+    cuposValue: '100 / año',
+    arancelValue: 'Gratuita',
+    edadValue: '18 a 30 años',
+    solvenciaValue: 'USD 2.000 + vuelo',
+    vigenciaValue: '3 meses',
+    seguroValue: 'NHI o póliza',
+    seguroBadge: 'ANEXO 3',
+  },
+  PA: {
+    cuposValue: '100 / año',
+    arancelValue: 'Gratuita',
+    edadValue: '18 a 30 años',
+    solvenciaValue: 'B/. 4.200',
+    vigenciaValue: '3 meses',
+    seguroValue: 'NHI o póliza',
+  },
+  MX: {
+    cuposValue: 'Sin convenio',
+    arancelValue: 'Según visa',
+    edadValue: 'Sin tope fijo',
+    solvenciaValue: 'Según visa',
+    vigenciaValue: '3 meses',
+    seguroValue: 'Según visa',
+  },
+  OTHER: {
+    cuposValue: 'Sin convenio',
+    arancelValue: 'Según visa',
+    edadValue: 'Sin tope fijo',
+    solvenciaValue: 'Según visa',
+    vigenciaValue: '3 meses',
+    seguroValue: 'Según visa',
+  },
+};
 
 const TAB_CONFIG: { code: CountryCode; nameOverride?: string; embassyOverride?: string; guideUrl: string; guideLabel: string }[] = [
   { code: 'AR', guideUrl: '#reglas-argentina-2027', guideLabel: 'Ver detalle completo de Argentina 2027 ↓' },
@@ -43,6 +125,7 @@ const TAB_CONFIG: { code: CountryCode; nameOverride?: string; embassyOverride?: 
 
 const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
   const data = COUNTRY_MAP[cfg.code];
+  const shortKpi = SHORT_KPI_BY_CODE[cfg.code];
   return {
     slug: data.selectorSlug,
     flag: data.flag,
@@ -50,12 +133,19 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     embassy: cfg.embassyOverride ?? data.embassyName,
     embassyUrl: data.officialUrl,
     badge: data.quotaBadge,
+    cuposValue: shortKpi.cuposValue,
     cupos: `${data.annualQuota}. ${data.quotaCycle}`,
+    arancelValue: shortKpi.arancelValue,
     arancel: data.visaFee,
+    edadValue: shortKpi.edadValue,
     edad: data.ageRule,
+    solvenciaValue: shortKpi.solvenciaValue,
     solvencia: `${data.funds.summary} ${data.funds.parentsGuarantorNote} ${data.funds.creditCardWarning}`,
+    seguroValue: shortKpi.seguroValue,
+    seguroBadge: shortKpi.seguroBadge,
     seguroConsular: `${data.insurance.consularLabel}: ${data.insurance.consularDetail}`,
     seguroNhi: data.insurance.nhiLegalNote,
+    vigenciaValue: shortKpi.vigenciaValue,
     modalidad: data.submissionMode,
     reglaFormal: data.formalRule,
     vigencia: data.entryValidity,
@@ -158,43 +248,59 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
         </div>
       </div>
 
-      <!-- Ficha técnica superior en grilla limpia -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Cupos</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.cupos}</p>
-        </div>
-        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Arancel y plazo</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
-            <strong>{c.arancel}</strong> Demora: {c.demora} {c.vigencia}
+      <!-- Ficha técnica superior en grilla limpia de 3 niveles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <KpiInfoCard
+          label="Cupos anuales"
+          value={c.cuposValue}
+          sublabel={c.cupos}
+          tone="amber"
+          icon="ticket"
+        />
+        <KpiInfoCard
+          label="Arancel y demora"
+          value={c.arancelValue}
+          sublabel={`${c.arancel} Demora: ${c.demora}`}
+          tone={c.arancelValue === 'Gratuita' ? 'emerald' : 'coral'}
+          icon="wallet"
+        />
+        <KpiInfoCard
+          label="Solvencia exigida"
+          value={c.solvenciaValue}
+          sublabel={c.solvencia}
+          tone="slate"
+          icon="shield"
+          dashed={true}
+        />
+        <KpiInfoCard
+          label="Edad límite"
+          value={c.edadValue}
+          sublabel={c.edad}
+          tone="sky"
+          icon="user"
+        />
+        <KpiInfoCard
+          label="Vigencia y entrega"
+          value={c.vigenciaValue}
+          sublabel={`${c.vigencia} ${c.modalidad}`}
+          tone="ocean"
+          icon="calendar"
+        />
+        <KpiInfoCard
+          label="Seguro consular y NHI"
+          badge={c.seguroBadge}
+          value={c.seguroValue}
+          tone="teal"
+          icon="heart"
+        >
+          <p class="!mb-1">
+            <strong class="text-slate-700">En embajada:</strong> {c.seguroConsular}
           </p>
-        </div>
-        <div class="bg-slate-50/90 border-2 border-dashed border-slate-400/90 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Fondos exigidos</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">{c.solvencia}</p>
-        </div>
-        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">Edad y modalidad</div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
-            <strong>Edad:</strong> {c.edad}<br />
-            <strong>Presentación:</strong> {c.modalidad}
+          <p class="!mb-1">
+            <strong class="text-slate-700">En Japón (ley):</strong> {c.seguroNhi}
           </p>
-        </div>
-        <div class="bg-indigo-50/60 border border-indigo-200/80 rounded-xl p-4 sm:col-span-2">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-primary mb-1">
-            Seguro médico consular vs. NHI obligatorio en Japón
-          </div>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-1">
-            <strong>En embajada:</strong> {c.seguroConsular}
-          </p>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed m-0">
-            <strong>En Japón (obligación legal):</strong> {c.seguroNhi}
-          </p>
-          <p class="text-[11px] text-slate-500 mt-2 mb-0">
-            Última verificación oficial: {c.lastVerified}
-          </p>
-        </div>
+          <span class="text-[11px] text-slate-400">Verificado: {c.lastVerified}</span>
+        </KpiInfoCard>
       </div>
 
       <!-- Checklist interactiva con barra de progreso visual -->
