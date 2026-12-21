@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FlagIcon from '../components/FlagIcon.astro';
+import Icon from '../components/ui/Icon.astro';
 import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import HomeJourneySticky from '../components/HomeJourneySticky.astro';
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from '../data/countries';
@@ -473,7 +474,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                             class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-rose-50 flex items-center justify-center text-xl shrink-0 transition-colors"
                             aria-hidden="true"
                           >
-                            {guide.flag ? <FlagIcon code={guide.flag} size="md" /> : guide.icon}
+                            {guide.flag ? <FlagIcon code={guide.flag} size="md" /> : <Icon name={guide.iconName} size={19} class="text-ink" />}
                           </span>
                           <div class="min-w-0">
                             <h4 class="text-base font-extrabold text-ink group-hover:text-primary leading-snug mb-1">

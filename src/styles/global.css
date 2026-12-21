@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
-/* PALETA OFICIAL TE AYUDO JAPÓN - NO ALTERAR */
+/* SISTEMA DE DISEÑO EDITORIAL ENTERPRISE · TE AYUDO JAPÓN */
 @theme {
   --color-primary: #C8102E;
   --color-primary-dark: #9B0D24;
   --color-accent-soft: #FEF2F2;
   --color-blush: #FFF1F2;
-  --color-surface: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
   --color-surface-card: #FFFFFF;
   --color-ink: #0F172A;
   --color-ink-muted: #334155;
@@ -19,7 +20,8 @@
   --color-success: #059669;
   --color-warning: #D97706;
   --color-danger: #DC2626;
-  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 @layer base {
@@ -30,94 +32,203 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-surface);
-    color: var(--color-ink);
-    line-height: 1.65;
+    background-color: #FFFFFF;
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.72;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.03125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #0F172A;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 112px;
+  }
+
+  h3 {
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    scroll-margin-top: 112px;
   }
 
   a {
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, text-decoration-color 0.18s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C8102E;
+    outline-offset: 2px;
   }
 }
 
-/* Utilidades compartidas para contenido editorial de guías */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.eyebrow-label {
+  font-family: var(--font-sans);
+  font-size: 0.71875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+}
+
+/* Lienzo editorial abierto para guías */
 .guide-prose {
   overflow-wrap: break-word;
 }
 
 .guide-prose p {
-  margin-bottom: 1rem;
-  color: var(--color-ink-muted);
+  margin-bottom: 1.15rem;
+  color: #334155;
+  line-height: 1.72;
+  max-width: 68ch;
 }
 
 .guide-prose p:last-child {
   margin-bottom: 0;
 }
 
+.guide-prose strong {
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]) {
+  color: #B91C1C;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(200, 16, 46, 0.35);
+}
+
+.guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]):hover {
+  color: #9B0D24;
+  text-decoration-color: #C8102E;
+}
+
 .guide-prose h2 {
-  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
-  font-weight: 800;
-  color: var(--color-ink);
-  border-bottom: 2px solid #E2E8F0;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.25rem;
-  scroll-margin-top: 120px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  scroll-margin-top: 112px;
 }
 
 .guide-prose h3 {
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
   font-weight: 700;
-  color: #1E293B;
-  margin-top: 1.75rem;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #0F172A;
+  margin-top: 2rem;
   margin-bottom: 0.75rem;
-  scroll-margin-top: 120px;
+  scroll-margin-top: 112px;
 }
 
 main [id] {
-  scroll-margin-top: 120px;
+  scroll-margin-top: 112px;
 }
 
+/* Listas editoriales sin emojis crudos (SVG mask vectorial) */
 .guide-prose ul.check-list {
   list-style: none;
   padding-left: 0;
-  margin: 1rem 0;
+  margin: 1.25rem 0;
+  max-width: 68ch;
 }
 
 .guide-prose ul.check-list li {
   position: relative;
-  padding-left: 2rem;
-  margin-bottom: 0.75rem;
-  color: var(--color-ink-muted);
+  padding-left: 1.75rem;
+  margin-bottom: 0.85rem;
+  color: #334155;
+  line-height: 1.68;
+}
+
+.guide-prose ul.check-list li:last-child {
+  margin-bottom: 0;
 }
 
 .guide-prose ul.check-list li::before {
-  content: "✅";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0.05rem;
+  top: 0.32rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  background-color: #059669;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8.5 12.2 2.4 2.4 4.8-5'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8.5 12.2 2.4 2.4 4.8-5'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .guide-prose ul.bullet-list {
   list-style: disc;
-  padding-left: 1.5rem;
-  margin: 1rem 0;
-  color: var(--color-ink-muted);
+  padding-left: 1.35rem;
+  margin: 1.25rem 0;
+  color: #334155;
+  max-width: 68ch;
 }
 
 .guide-prose ul.bullet-list li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.68;
 }
 
+.guide-prose ul.bullet-list li::marker {
+  color: #94A3B8;
+}
+
+/* Tablas responsivas accesibles */
 .guide-table-wrap {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 1.5rem 0;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   border: 1px solid #E2E8F0;
   background: #FFFFFF;
+}
+
+.guide-table-wrap:focus-visible {
+  outline: 2px solid #C8102E;
+  outline-offset: 2px;
 }
 
 .guide-table {
@@ -130,12 +241,12 @@ main [id] {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #64748B;
-  background: #F1F5F9;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  background: #F8FAFC;
   border: 1px solid #E2E8F0;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   margin-top: 1rem;
   margin-bottom: -0.75rem;
@@ -172,8 +283,8 @@ main [id] {
 
   .guide-table.guide-table-cards tbody tr {
     display: block;
-    padding: 0.85rem 0.95rem;
-    border-bottom: 1px solid #CBD5E1;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #E2E8F0;
   }
 
   .guide-table.guide-table-cards tbody tr:last-child {
@@ -187,14 +298,14 @@ main [id] {
     padding: 0.45rem 0;
     border-bottom: 1px solid #F1F5F9;
     font-size: 0.875rem;
-    line-height: 1.45;
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
   .guide-table.guide-table-cards tbody td:first-child {
     padding-top: 0;
-    font-size: 0.95rem;
-    color: var(--color-ink);
+    font-size: 0.9375rem;
+    color: #0F172A;
   }
 
   .guide-table.guide-table-cards tbody td:last-child {
@@ -205,42 +316,46 @@ main [id] {
   .guide-table.guide-table-cards tbody td[data-label]::before {
     content: attr(data-label);
     font-size: 0.6875rem;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     color: #64748B;
   }
 
   .guide-table.guide-table-cards tbody tr[class*="!bg-"] td,
   .guide-table.guide-table-cards tbody td[class*="!bg-"] {
-    padding: 0.45rem 0.5rem;
+    padding: 0.45rem 0.55rem;
     border-radius: 0.5rem;
   }
 }
 
 .guide-table th {
   background: #F8FAFC;
-  color: var(--color-ink);
-  font-weight: 700;
-  padding: 0.9rem 1rem;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: 0.85rem 1rem;
   text-align: left;
   border-bottom: 1px solid #E2E8F0;
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .guide-table td {
   padding: 0.9rem 1rem;
   border-bottom: 1px solid #F1F5F9;
-  font-size: 0.9rem;
-  color: var(--color-ink-muted);
+  font-size: 0.9125rem;
+  color: #334155;
   vertical-align: top;
+  line-height: 1.58;
 }
 
 .guide-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-/* Wayfinding Layout en páginas de guía */
+/* Wayfinding Layout asimétrico Enterprise (Desktop >= 1024px) */
 .guide-layout [data-toc-root] {
   display: none;
 }
@@ -258,8 +373,8 @@ main [id] {
 @media (min-width: 1024px) {
   .guide-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    column-gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) 272px;
+    column-gap: 3rem;
     align-items: start;
   }
 
@@ -273,7 +388,29 @@ main [id] {
 
   .guide-layout > aside[data-guide-desktop-toc] {
     grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .guide-layout:has(> header) > aside[data-guide-desktop-toc] {
     grid-row: 2;
+  }
+}
+
+/* Accordion progressive disclosure animation */
+details.taj-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.taj-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.taj-accordion::details-content {
+    transition: block-size 0.24s ease, content-visibility 0.24s ease;
+    transition-behavior: allow-discrete;
   }
 }
 
@@ -286,14 +423,14 @@ main [id] {
   display: none;
 }
 
-/* Editorial luminosa estilo Wahori: barra pastel fina + tinta viva (SIEMPRE 2 <span> anidados) */
+/* Marcador editorial luminoso (2 <span> anidados sobre fondos claros) */
 .taj-marker {
   display: inline;
   padding-inline: 0.1em;
   border-radius: 4px;
   background-repeat: no-repeat;
   background-position: 0 92%;
-  background-size: 100% 26%;
+  background-size: 100% 24%;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -301,30 +438,30 @@ main [id] {
 .taj-marker--hero {
   background-image: linear-gradient(
     90deg,
-    rgba(254, 215, 170, 0.78) 0%,
-    rgba(254, 205, 211, 0.62) 50%,
-    rgba(186, 230, 253, 0.78) 100%
+    rgba(254, 215, 170, 0.72) 0%,
+    rgba(254, 205, 211, 0.60) 50%,
+    rgba(186, 230, 253, 0.72) 100%
   );
 }
 
 .taj-marker--etapa1 {
-  background-image: linear-gradient(90deg, rgba(254, 202, 202, 0.72), rgba(254, 215, 170, 0.65));
+  background-image: linear-gradient(90deg, rgba(254, 202, 202, 0.68), rgba(254, 215, 170, 0.58));
 }
 
 .taj-marker--etapa2 {
-  background-image: linear-gradient(90deg, rgba(253, 230, 138, 0.78), rgba(254, 215, 170, 0.70));
+  background-image: linear-gradient(90deg, rgba(253, 230, 138, 0.72), rgba(254, 215, 170, 0.65));
 }
 
 .taj-marker--etapa3 {
-  background-image: linear-gradient(90deg, rgba(186, 230, 253, 0.78), rgba(165, 243, 252, 0.70));
+  background-image: linear-gradient(90deg, rgba(186, 230, 253, 0.72), rgba(165, 243, 252, 0.64));
 }
 
 .taj-marker--etapa4 {
-  background-image: linear-gradient(90deg, rgba(153, 246, 228, 0.74), rgba(186, 230, 253, 0.68));
+  background-image: linear-gradient(90deg, rgba(153, 246, 228, 0.68), rgba(186, 230, 253, 0.62));
 }
 
 .taj-marker--etapa5 {
-  background-image: linear-gradient(90deg, rgba(254, 215, 170, 0.80), rgba(254, 205, 211, 0.66));
+  background-image: linear-gradient(90deg, rgba(254, 215, 170, 0.74), rgba(254, 205, 211, 0.60));
 }
 
 .taj-ink-gradient,
@@ -350,14 +487,14 @@ main [id] {
 
 @supports (-webkit-background-clip: text) or (background-clip: text) {
   .taj-ink-gradient {
-    background-image: linear-gradient(92deg, #C8102E 0%, #E11D48 48%, #EA580C 100%);
+    background-image: linear-gradient(92deg, #C8102E 0%, #E11D48 52%, #EA580C 100%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
 
   .taj-ink--etapa1 {
-    background-image: linear-gradient(92deg, #C8102E 0%, #E11D48 100%);
+    background-image: linear-gradient(92deg, #C8102E 0%, #B91C1C 100%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;

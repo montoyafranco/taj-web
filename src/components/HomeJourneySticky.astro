@@ -389,7 +389,7 @@ const stage1CountryRoutes: Record<string, string> = {
       let ticking = false;
 
       const getHero = () => document.querySelector('[data-home-hero]');
-      const getNav = () => document.querySelector('nav.sticky') || document.querySelector('nav');
+      const getNav = () => document.querySelector('header.sticky') || document.querySelector('nav.sticky') || document.querySelector('header');
       const getStageElements = () =>
         stagesData
           .map((s) => ({ id: s.id, el: document.getElementById(`etapa-${s.id}`) }))

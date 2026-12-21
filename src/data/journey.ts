@@ -1,5 +1,6 @@
 import type { CountryCode } from './countries';
 import type { FlagCode } from '../components/FlagIcon.astro';
+import type { IconName } from '../components/ui/Icon.astro';
 
 export type StageNumber = 1 | 2 | 3 | 4 | 5;
 
@@ -18,11 +19,14 @@ export interface JourneyGuide {
   stageId: StageNumber;
   readTime: string;
   summary: string;
-  icon: string;
+  iconName: IconName;
   flag?: FlagCode;
   badge?: string;
   featured?: boolean;
   isCountryGuide?: boolean;
+  isHowToApplyGuide?: boolean;
+  parentHubSlug?: string;
+  howToApplySlug?: string;
   countryNote?: string;
   applicableCountries?: CountryCode[];
 }
@@ -32,7 +36,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     id: 1,
     label: 'Antes de aplicar (Visa y Requisitos)',
     shortLabel: 'Visa y Requisitos',
-    description: 'Cupos 2027, fondos exigidos, anexos consulares y alternativas si tu país no tiene convenio.',
+    description: 'Cupos 2027, fondos exigidos, anexos consulares, guías paso a paso y alternativas si tu país no tiene convenio.',
   },
   {
     id: 2,
@@ -71,7 +75,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '9 min',
     summary: 'Reglas comunes, comparativa de los 5 acuerdos, solvencia orientativa en USD y entrada única.',
-    icon: '✈️',
+    iconName: 'plane',
     flag: 'jp',
     badge: 'Cupos 2027',
   },
@@ -82,11 +86,27 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '8 min',
     summary: '400 cupos en 4 ventanas de 100, turno en CABA o envío >300 km, USD 2.000 a 4.000 y Anexo 5.',
-    icon: '🇦🇷',
+    iconName: 'passport',
     flag: 'ar',
     isCountryGuide: true,
+    howToApplySlug: '/working-holiday/como-aplicar-argentina',
     applicableCountries: ['AR'],
     countryNote: 'Solo pasaporte Argentina',
+  },
+  {
+    slug: '/working-holiday/como-aplicar-argentina',
+    title: 'Cómo aplicar a la WH Japón desde Argentina',
+    shortTitle: 'Cómo aplicar · Argentina',
+    stageId: 1,
+    readTime: '11 min',
+    summary: 'Paso a paso en Buenos Aires: turno trimestral, armado de carpeta Anexo 1–5, envío >300 km y retiro.',
+    iconName: 'clipboard-check',
+    flag: 'ar',
+    isCountryGuide: true,
+    isHowToApplyGuide: true,
+    parentHubSlug: '/working-holiday/argentina',
+    applicableCountries: ['AR'],
+    countryNote: 'Paso a paso · Argentina',
   },
   {
     slug: '/working-holiday/chile',
@@ -95,11 +115,27 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '7 min',
     summary: '200 cupos/año, arancel CLP 94.000 al retirar, cartolas 3 meses o aval de padres.',
-    icon: '🇨🇱',
+    iconName: 'passport',
     flag: 'cl',
     isCountryGuide: true,
+    howToApplySlug: '/working-holiday/como-aplicar-chile',
     applicableCountries: ['CL'],
     countryNote: 'Solo pasaporte Chile',
+  },
+  {
+    slug: '/working-holiday/como-aplicar-chile',
+    title: 'Cómo aplicar a la WH Japón desde Chile',
+    shortTitle: 'Cómo aplicar · Chile',
+    stageId: 1,
+    readTime: '10 min',
+    summary: 'Paso a paso en Santiago: cita online, cartolas o aval notarial, carpeta sin corchetes y retiro con seguro 1 año.',
+    iconName: 'clipboard-check',
+    flag: 'cl',
+    isCountryGuide: true,
+    isHowToApplyGuide: true,
+    parentHubSlug: '/working-holiday/chile',
+    applicableCountries: ['CL'],
+    countryNote: 'Paso a paso · Chile',
   },
   {
     slug: '/working-holiday/espana',
@@ -108,11 +144,27 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '7 min',
     summary: '700 cupos, Anexos A–D, certificado saldo 15 días y médico de últimas 3 semanas.',
-    icon: '🇪🇸',
+    iconName: 'passport',
     flag: 'es',
     isCountryGuide: true,
+    howToApplySlug: '/working-holiday/como-aplicar-espana',
     applicableCountries: ['ES'],
     countryNote: 'Solo pasaporte España',
+  },
+  {
+    slug: '/working-holiday/como-aplicar-espana',
+    title: 'Cómo aplicar a la WH Japón desde España',
+    shortTitle: 'Cómo aplicar · España',
+    stageId: 1,
+    readTime: '10 min',
+    summary: 'Paso a paso en Madrid, Barcelona y Las Palmas: cita previa, Anexos A–D, saldo ≤15 días y médico literal ≤3 semanas.',
+    iconName: 'clipboard-check',
+    flag: 'es',
+    isCountryGuide: true,
+    isHowToApplyGuide: true,
+    parentHubSlug: '/working-holiday/espana',
+    applicableCountries: ['ES'],
+    countryNote: 'Paso a paso · España',
   },
   {
     slug: '/working-holiday/uruguay',
@@ -121,11 +173,27 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '6 min',
     summary: '100 cupos/año en Montevideo, Anexo 2 en inglés y declaración NHI (Anexo 3).',
-    icon: '🇺🇾',
+    iconName: 'passport',
     flag: 'uy',
     isCountryGuide: true,
+    howToApplySlug: '/working-holiday/como-aplicar-uruguay',
     applicableCountries: ['UY'],
     countryNote: 'Solo pasaporte Uruguay',
+  },
+  {
+    slug: '/working-holiday/como-aplicar-uruguay',
+    title: 'Cómo aplicar a la WH Japón desde Uruguay',
+    shortTitle: 'Cómo aplicar · Uruguay',
+    stageId: 1,
+    readTime: '10 min',
+    summary: 'Paso a paso en Montevideo: turno por correo, Anexo 2 en inglés, extractos USD 2.000 + vuelo y Anexo 3 NHI.',
+    iconName: 'clipboard-check',
+    flag: 'uy',
+    isCountryGuide: true,
+    isHowToApplyGuide: true,
+    parentHubSlug: '/working-holiday/uruguay',
+    applicableCountries: ['UY'],
+    countryNote: 'Paso a paso · Uruguay',
   },
   {
     slug: '/working-holiday/panama',
@@ -134,11 +202,27 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '6 min',
     summary: '100 cupos/año vigentes desde nov. 2026 por orden de llegada y B/. 4.200 o B/. 2.200.',
-    icon: '🇵🇦',
+    iconName: 'passport',
     flag: 'pa',
     isCountryGuide: true,
+    howToApplySlug: '/working-holiday/como-aplicar-panama',
     applicableCountries: ['PA'],
     countryNote: 'Solo pasaporte Panamá',
+  },
+  {
+    slug: '/working-holiday/como-aplicar-panama',
+    title: 'Cómo aplicar a la WH Japón desde Panamá',
+    shortTitle: 'Cómo aplicar · Panamá',
+    stageId: 1,
+    readTime: '10 min',
+    summary: 'Paso a paso en Ciudad de Panamá: ventanilla sin cita lun–vie 8:30–12:00, solvencia en balboas y coincidencia de vuelos.',
+    iconName: 'clipboard-check',
+    flag: 'pa',
+    isCountryGuide: true,
+    isHowToApplyGuide: true,
+    parentHubSlug: '/working-holiday/panama',
+    applicableCountries: ['PA'],
+    countryNote: 'Paso a paso · Panamá',
   },
   {
     slug: '/visas-sin-convenio',
@@ -147,7 +231,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 1,
     readTime: '8 min',
     summary: 'Alternativas reales para México, Colombia, Perú y Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.',
-    icon: '🌎',
+    iconName: 'globe',
     flag: 'latam',
     isCountryGuide: true,
     applicableCountries: ['MX', 'OTHER'],
@@ -162,7 +246,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 2,
     readTime: '8 min',
     summary: 'Calculadora de colchón para aterrizar, gastos reales por perfil y estrategia de ahorro.',
-    icon: '💰',
+    iconName: 'calculator',
     badge: 'Calculadora',
   },
   {
@@ -172,7 +256,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 2,
     readTime: '6 min',
     summary: 'eSIM turística vs. línea japonesa real (Mobal, Sakura, Rakuten) para bancos y Uber Eats.',
-    icon: '📱',
+    iconName: 'smartphone',
     badge: '070/080/090',
   },
 
@@ -184,7 +268,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 3,
     readTime: '12 min',
     summary: 'Orden Día 1–14: Zairyu, teléfono, Kuyakusho (NHI con reducción del 70 % y Nenkin ¥0), banco, pagos y FAQs.',
-    icon: '📋',
+    iconName: 'clipboard-check',
     badge: 'Prioridad #1 · Día 0–14',
     featured: true,
   },
@@ -195,7 +279,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 3,
     readTime: '6 min',
     summary: 'Cómo moverte en tren, cargar Suica en iPhone y viajar barato entre ciudades.',
-    icon: '🚇',
+    iconName: 'train',
   },
   {
     slug: '/salud',
@@ -204,7 +288,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 3,
     readTime: '8 min',
     summary: 'Seguro Nacional de Salud (70/30), hospitales con español y reglas de ingreso de remedios.',
-    icon: '🏥',
+    iconName: 'heart-pulse',
   },
 
   // Etapa 4: Hospedaje y Alojamiento (Destacado)
@@ -215,7 +299,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 4,
     readTime: '9 min',
     summary: 'Dónde vivir sin garante ni key money (GG House, Oakhouse, Sakura), precios y Zairyu Card.',
-    icon: '🏠',
+    iconName: 'home',
     badge: 'Guía Estrella',
     featured: true,
   },
@@ -226,7 +310,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 4,
     readTime: '7 min',
     summary: 'Súper con descuentos nocturnos (waribiki), Saizeriya por ~¥600, karaoke Utahiroba y consejos prácticos.',
-    icon: '🍜',
+    iconName: 'utensils',
     badge: 'Ahorro diario',
   },
 
@@ -238,7 +322,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 5,
     readTime: '10 min',
     summary: 'Rubros sin japonés avanzado, rangos ¥/hora, Resort Baito, fábricas Yakin y Rirekisho.',
-    icon: '💼',
+    iconName: 'briefcase',
     badge: 'Guía Estrella',
     featured: true,
   },
@@ -249,7 +333,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 5,
     readTime: '9 min',
     summary: 'Cómo aprobar el alta sin rechazos, Yucho Bank en katakana, bici eléctrica y ayuda 1 a 1 gratis.',
-    icon: '🚴',
+    iconName: 'bike',
     badge: 'Alta 1 a 1 Gratis',
   },
   {
@@ -259,7 +343,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 5,
     readTime: '9 min',
     summary: 'Retención 20.42%, Juminzei Año 2, simulador fiscal, Kakutei Shinkoku y Furusato Nozei.',
-    icon: '🧾',
+    iconName: 'receipt',
     badge: 'Simulador',
   },
   {
@@ -269,7 +353,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 5,
     readTime: '6 min',
     summary: 'Reforma de reembolso en aeropuerto (nov. 2026), reglas aduaneras y dónde comprar barato.',
-    icon: '🛍️',
+    iconName: 'shopping-bag',
   },
   {
     slug: '/irse-de-japon',
@@ -278,7 +362,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 5,
     readTime: '8 min',
     summary: 'Baja Tenshutsu Todoke, cierre NHI y bancos, Zairyu Card en aeropuerto y reembolso de pensión.',
-    icon: '🧳',
+    iconName: 'luggage',
   },
   {
     slug: '/wh-alemania',
@@ -287,7 +371,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
     stageId: 5,
     readTime: '9 min',
     summary: 'Cómo encadenar y aplicar a la Working Holiday Alemania directamente desde Tokio.',
-    icon: '🗺️',
+    iconName: 'compass',
     flag: 'de',
     applicableCountries: ['AR', 'CL', 'UY'],
     countryNote: 'Aplica AR / CL / UY',
@@ -319,12 +403,26 @@ export function getGuideContext(pathname: string): GuideWayfindingContext | null
 
   const stage = JOURNEY_STAGES.find((s) => s.id === guide.stageId) ?? JOURNEY_STAGES[0];
 
+  if (guide.isHowToApplyGuide && guide.parentHubSlug) {
+    return {
+      guide,
+      stage,
+      prev: JOURNEY_GUIDES.find((g) => g.slug === guide.parentHubSlug) ?? null,
+      next: JOURNEY_GUIDES.find((g) => g.slug === '/primeros-tramites-japon') ?? null,
+      starGuides: STAR_GUIDES,
+    };
+  }
+
   if (guide.isCountryGuide) {
+    const howToApplyNext = guide.howToApplySlug
+      ? JOURNEY_GUIDES.find((g) => g.slug === guide.howToApplySlug) ?? null
+      : null;
+
     return {
       guide,
       stage,
       prev: JOURNEY_GUIDES.find((g) => g.slug === '/working-holiday-japon') ?? null,
-      next: JOURNEY_GUIDES.find((g) => g.slug === '/presupuesto') ?? null,
+      next: howToApplyNext ?? JOURNEY_GUIDES.find((g) => g.slug === '/presupuesto') ?? null,
       starGuides: STAR_GUIDES,
     };
   }

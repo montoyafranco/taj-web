@@ -1,0 +1,133 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  embassyName: string;
+  address?: string;
+  schedule?: string;
+  submissionSummary: string;
+  officialUrl: string;
+  officialFaqUrl?: string;
+  officialChecklistUrl?: string;
+  missingFieldsNote?: string;
+  lastVerified: string;
+  class?: string;
+}
+
+const {
+  embassyName,
+  address,
+  schedule,
+  submissionSummary,
+  officialUrl,
+  officialFaqUrl,
+  officialChecklistUrl,
+  missingFieldsNote,
+  lastVerified,
+  class: className = '',
+} = Astro.props;
+---
+
+<aside
+  aria-label={`Ficha consular de ${embassyName}`}
+  data-toc-ignore
+  class:list={['rounded-2xl border border-slate-200 bg-white overflow-hidden my-6', className]}
+>
+  <div class="px-5 py-4 sm:px-6 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 inline-flex items-center justify-center text-primary shrink-0">
+        <Icon name="landmark" size={17} />
+      </span>
+      <div class="min-w-0">
+        <span class="eyebrow-label text-slate-500 block">Sede consular</span>
+        <p class="font-display text-[15.5px] font-bold text-ink truncate m-0">{embassyName}</p>
+      </div>
+    </div>
+    <span class="text-[11.5px] font-medium text-slate-500 tabular-nums">
+      Verificado: {lastVerified}
+    </span>
+  </div>
+
+  <div class="px-5 py-5 sm:px-6 space-y-4 text-[14.5px]">
+    {address && (
+      <div class="flex items-start gap-3">
+        <Icon name="map-pin" size={17} class="text-slate-400 mt-0.5 shrink-0" />
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Dirección verificada</span>
+          <p class="!m-0 font-medium text-ink">{address}</p>
+        </div>
+      </div>
+    )}
+
+    {schedule && (
+      <div class="flex items-start gap-3">
+        <Icon name="clock" size={17} class="text-slate-400 mt-0.5 shrink-0" />
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Horarios verificados</span>
+          <p class="!m-0 font-medium text-ink">{schedule}</p>
+        </div>
+      </div>
+    )}
+
+    <div class="flex items-start gap-3">
+      <Icon name="clipboard-check" size={17} class="text-slate-400 mt-0.5 shrink-0" />
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Modalidad de entrega y retiro</span>
+        <p class="!m-0 text-slate-600 leading-relaxed">{submissionSummary}</p>
+      </div>
+    </div>
+
+    {missingFieldsNote && (
+      <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 px-4 py-3 flex items-start gap-2.5 text-[13.5px] text-amber-950">
+        <Icon name="info" size={16} class="text-amber-700 mt-0.5 shrink-0" />
+        <p class="!m-0 leading-relaxed">
+          <strong class="font-semibold text-ink">Validación oficial requerida:</strong> {missingFieldsNote}
+        </p>
+      </div>
+    )}
+
+    <div class="pt-2 flex flex-wrap gap-2.5">
+      <a
+        href={officialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-source-link="1"
+        data-source-name={embassyName}
+        class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-[13px] font-semibold"
+      >
+        <span>Web oficial y citas</span>
+        <Icon name="external-link" size={13} />
+      </a>
+
+      {officialFaqUrl && (
+        <a
+          href={officialFaqUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-source-link="1"
+          data-source-name={`FAQ oficial · ${embassyName}`}
+          class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-ink text-xs sm:text-[13px] font-semibold"
+        >
+          <Icon name="help-circle" size={14} class="text-slate-500" />
+          <span>FAQ oficial</span>
+          <Icon name="external-link" size={12} class="text-slate-400" />
+        </a>
+      )}
+
+      {officialChecklistUrl && (
+        <a
+          href={officialChecklistUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-source-link="1"
+          data-source-name={`Checklist PDF · ${embassyName}`}
+          class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-ink text-xs sm:text-[13px] font-semibold"
+        >
+          <Icon name="download" size={14} class="text-primary" />
+          <span>Checklist oficial PDF</span>
+          <Icon name="external-link" size={12} class="text-slate-400" />
+        </a>
+      )}
+    </div>
+  </div>
+</aside>

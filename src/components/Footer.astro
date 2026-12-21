@@ -1,22 +1,23 @@
 ---
 import BrandMark from './BrandMark.astro';
 import FlagIcon from './FlagIcon.astro';
+import Icon from './ui/Icon.astro';
 import { BRAND, SOCIALS, PUBLIC_SOCIAL_PROFILES } from '../data/socials';
 ---
 
-<footer id="contacto" class="bg-footer-bg text-slate-200 pt-16 pb-8 mt-20">
-  <div class="max-w-[1100px] mx-auto px-6">
+<footer id="contacto" class="bg-footer-bg text-slate-300 pt-16 pb-10 mt-16 border-t border-slate-800">
+  <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
       <div>
-        <p class="text-white text-lg font-bold mb-4 inline-flex items-center gap-2.5">
+        <p class="font-display text-white text-lg font-bold mb-4 inline-flex items-center gap-2.5">
           <BrandMark size="sm" />
           <span>Te Ayudo Japón</span>
         </p>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Tu equipo de confianza en la aventura nipona por Tokio y más allá.
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+          Guías técnicas e independientes para vivir y trabajar en Japón, redactadas desde Tokio.
         </p>
         <div
-          class="flex flex-wrap items-center gap-2.5 mt-4"
+          class="flex flex-wrap items-center gap-2 mt-5"
           aria-label="Redes sociales oficiales de Te Ayudo Japón"
         >
           {PUBLIC_SOCIAL_PROFILES.map((profile) => (
@@ -25,10 +26,10 @@ import { BRAND, SOCIALS, PUBLIC_SOCIAL_PROFILES } from '../data/socials';
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${profile.name} oficial de ${BRAND.name} (${profile.handle})`}
-              class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary text-slate-300 hover:text-white transition-colors inline-flex items-center justify-center"
+              class="w-10 h-10 rounded-lg bg-white/5 hover:bg-primary text-slate-300 hover:text-white transition-colors inline-flex items-center justify-center"
             >
               {profile.name === 'Instagram' && (
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <circle cx="12" cy="12" r="4.2" />
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -55,132 +56,68 @@ import { BRAND, SOCIALS, PUBLIC_SOCIAL_PROFILES } from '../data/socials';
       </div>
 
       <div>
-        <p class="text-white text-lg font-bold mb-4">Guías Clave</p>
+        <p class="eyebrow-label text-slate-400 mb-4">Working Holiday 2027</p>
         <ul class="space-y-2.5 text-sm">
-          <li>
-            <a href="/vida-barata-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Vida Barata en Japón
-            </a>
-          </li>
-          <li>
-            <a href="/presupuesto" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Presupuesto y Costo de Vida
-            </a>
-          </li>
-          <li>
-            <a href="/uber-eats-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Uber Eats en Japón
-            </a>
-          </li>
-          <li>
-            <a href="/trabajo" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Trabajo en Japón
-            </a>
-          </li>
-          <li>
-            <a href="/impuestos" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Impuestos y Pensión
-            </a>
-          </li>
-          <li>
-            <a href="/irse-de-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Irse de Japón
-            </a>
-          </li>
-          <li>
-            <a href="/working-holiday-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Working Holiday 2027
-            </a>
-          </li>
-          <li>
-            <a href="/primeros-tramites-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Primeros Trámites (14 días)
-            </a>
-          </li>
-          <li>
-            <a href="/internet-chip-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Internet y Chip 070/080/090
-            </a>
-          </li>
-          <li>
-            <a href="/alojamiento-sharehouse-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Alojamiento y Sharehouses
-            </a>
-          </li>
-          <li>
-            <a href="/tax-free-compras-japon" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Tax-Free y Compras 2026–2027
-            </a>
-          </li>
+          <li><a href="/working-holiday-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Hub Working Holiday Japón</a></li>
+          <li><a href="/working-holiday/argentina" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Argentina · Requisitos</a> · <a href="/working-holiday/como-aplicar-argentina" class="text-rose-300 hover:text-white underline-offset-4 hover:underline">Cómo aplicar</a></li>
+          <li><a href="/working-holiday/chile" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Chile · Requisitos</a> · <a href="/working-holiday/como-aplicar-chile" class="text-rose-300 hover:text-white underline-offset-4 hover:underline">Cómo aplicar</a></li>
+          <li><a href="/working-holiday/espana" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">España · Requisitos</a> · <a href="/working-holiday/como-aplicar-espana" class="text-rose-300 hover:text-white underline-offset-4 hover:underline">Cómo aplicar</a></li>
+          <li><a href="/working-holiday/uruguay" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Uruguay · Requisitos</a> · <a href="/working-holiday/como-aplicar-uruguay" class="text-rose-300 hover:text-white underline-offset-4 hover:underline">Cómo aplicar</a></li>
+          <li><a href="/working-holiday/panama" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Panamá · Requisitos</a> · <a href="/working-holiday/como-aplicar-panama" class="text-rose-300 hover:text-white underline-offset-4 hover:underline">Cómo aplicar</a></li>
+          <li><a href="/visas-sin-convenio" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Países sin convenio WH</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="text-white text-lg font-bold mb-4">Proyecto y Legal</p>
+        <p class="eyebrow-label text-slate-400 mb-4">Guías en Japón</p>
         <ul class="space-y-2.5 text-sm">
-          <li>
-            <a href="/sobre-mi" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Quiénes somos (Equipo en Tokio)
-            </a>
-          </li>
-          <li>
-            <a href="/#acompanamiento" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              1 a 1
-            </a>
-          </li>
-          <li>
-            <a href="/privacidad" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Política de Privacidad
-            </a>
-          </li>
-          <li>
-            <a href="/terminos" class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              Términos y Condiciones
-            </a>
-          </li>
-          <li>
-            <button
-              type="button"
-              data-cookie-preferences
-              class="text-slate-200 hover:text-white underline-offset-4 hover:underline cursor-pointer text-left"
-            >
-              Preferencias de cookies
-            </button>
-          </li>
+          <li><a href="/primeros-tramites-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Primeros Trámites (Día 0 a 14)</a></li>
+          <li><a href="/alojamiento-sharehouse-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Alojamiento y Sharehouses</a></li>
+          <li><a href="/trabajo" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Trabajo en Japón</a></li>
+          <li><a href="/uber-eats-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Uber Eats en Japón</a></li>
+          <li><a href="/presupuesto" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Presupuesto y Costo de Vida</a></li>
+          <li><a href="/internet-chip-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Internet y Chip 070/080/090</a></li>
+          <li><a href="/impuestos" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Impuestos y Pensión</a></li>
+          <li><a href="/vida-barata-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Vida Barata en Japón</a></li>
+          <li><a href="/tax-free-compras-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Tax-Free y Compras 2026–2027</a></li>
+          <li><a href="/irse-de-japon" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Irse de Japón</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="text-white text-lg font-bold mb-4">Contacto</p>
+        <p class="eyebrow-label text-slate-400 mb-4">Proyecto y Contacto</p>
         <ul class="space-y-2.5 text-sm">
-          <li>
-            <a href={`mailto:${BRAND.email}`} class="text-slate-200 hover:text-white underline-offset-4 hover:underline">
-              {BRAND.email}
-            </a>
-          </li>
+          <li><a href="/sobre-mi" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Quiénes somos (Equipo en Tokio)</a></li>
+          <li><a href="/#acompanamiento" class="text-slate-300 hover:text-white underline-offset-4 hover:underline">Asesorías 1 a 1</a></li>
           <li>
             <a
               href={SOCIALS.whatsappCommunity.url}
               target="_blank"
               rel="noopener noreferrer"
               data-wa-cta="footer-comunidad-whatsapp"
-              class="text-emerald-400 hover:text-emerald-300 font-semibold underline-offset-4 hover:underline"
+              class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold underline-offset-4 hover:underline"
             >
-              Comunidad WhatsApp →
+              <span>Comunidad WhatsApp</span>
+              <Icon name="arrow-right" size={13} />
             </a>
           </li>
           <li>
-            <a
-              href={SOCIALS.whatsappDirect.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-wa-cta="footer-whatsapp-directo"
-              class="text-slate-200 hover:text-white underline-offset-4 hover:underline"
-            >
-              WhatsApp Directo (1 a 1)
+            <a href={`mailto:${BRAND.email}`} class="text-slate-300 hover:text-white underline-offset-4 hover:underline">
+              {BRAND.email}
             </a>
           </li>
-          <li class="text-slate-300 inline-flex items-center gap-2">
+          <li><a href="/privacidad" class="text-slate-400 hover:text-white underline-offset-4 hover:underline">Política de Privacidad</a></li>
+          <li><a href="/terminos" class="text-slate-400 hover:text-white underline-offset-4 hover:underline">Términos y Condiciones</a></li>
+          <li>
+            <button
+              type="button"
+              data-cookie-preferences
+              class="text-slate-400 hover:text-white underline-offset-4 hover:underline cursor-pointer text-left"
+            >
+              Preferencias de cookies
+            </button>
+          </li>
+          <li class="text-slate-400 inline-flex items-center gap-2 pt-1">
             <span>Adachi-ku, Tokyo</span>
             <FlagIcon code="jp" size="xs" />
           </li>
@@ -189,8 +126,8 @@ import { BRAND, SOCIALS, PUBLIC_SOCIAL_PROFILES } from '../data/socials';
     </div>
 
     <div class="text-center border-t border-white/10 pt-7 mt-10 text-xs text-slate-400 space-y-2">
-      <p>© 2026–2027 Te Ayudo Japón. Hecho con ❤️ desde Tokio para toda la comunidad hispanohablante.</p>
-      <p class="text-[11px] text-slate-400/90 max-w-2xl mx-auto">
+      <p>© 2026–2027 Te Ayudo Japón. Redactado desde Tokio para la comunidad hispanohablante.</p>
+      <p class="text-[11.5px] text-slate-400/90 max-w-2xl mx-auto">
         Portal informativo independiente. No somos embajada, organismo oficial, estudio jurídico migratorio ni contador matriculado en Japón.{' '}
         <a href="/terminos" class="text-slate-300 underline hover:text-white">
           Lee los Términos y Transparencia Comercial

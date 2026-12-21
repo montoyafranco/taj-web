@@ -1,0 +1,57 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  doTitle?: string;
+  dontTitle?: string;
+  doItems: string[];
+  dontItems: string[];
+  class?: string;
+}
+
+const {
+  doTitle = 'Qué hacer y llevar',
+  dontTitle = 'Qué evitar (activa rechazos)',
+  doItems,
+  dontItems,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['grid grid-cols-1 md:grid-cols-2 gap-5 my-6', className]} data-toc-ignore>
+  <!-- Columna positiva -->
+  <div class="rounded-2xl bg-[#F0FDF9]/70 border border-emerald-200/80 border-t-[3px] border-t-[#059669] p-5 sm:p-6">
+    <div class="flex items-center gap-2 mb-4">
+      <Icon name="check-circle" size={18} class="text-[#059669]" />
+      <h3 class="!m-0 font-display text-[16px] font-bold text-emerald-950">
+        {doTitle}
+      </h3>
+    </div>
+    <ul class="space-y-2.5 list-none p-0 m-0">
+      {doItems.map((item) => (
+        <li class="flex items-start gap-2.5 text-[14px] sm:text-[14.5px] text-slate-700 leading-relaxed">
+          <Icon name="check" size={15} class="text-[#059669] mt-1 shrink-0" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Columna negativa -->
+  <div class="rounded-2xl bg-[#FEF2F2]/70 border border-rose-200/80 border-t-[3px] border-t-[#DC2626] p-5 sm:p-6">
+    <div class="flex items-center gap-2 mb-4">
+      <Icon name="x-circle" size={18} class="text-[#DC2626]" />
+      <h3 class="!m-0 font-display text-[16px] font-bold text-rose-950">
+        {dontTitle}
+      </h3>
+    </div>
+    <ul class="space-y-2.5 list-none p-0 m-0">
+      {dontItems.map((item) => (
+        <li class="flex items-start gap-2.5 text-[14px] sm:text-[14.5px] text-slate-700 leading-relaxed">
+          <Icon name="x" size={15} class="text-[#DC2626] mt-1 shrink-0" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

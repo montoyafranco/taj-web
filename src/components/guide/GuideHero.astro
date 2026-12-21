@@ -1,0 +1,207 @@
+---
+import FlagIcon, { type FlagCode } from '../FlagIcon.astro';
+import WhCountryNavStrip from '../WhCountryNavStrip.astro';
+import Icon from '../ui/Icon.astro';
+
+export interface HeroBreadcrumb {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  highlight?: string;
+  subtitle: string;
+  eyebrow?: string;
+  statusLabel?: string;
+  statusTone?: 'open' | 'upcoming' | 'info';
+  flag?: FlagCode;
+  countryNavActive?: 'ar' | 'cl' | 'es' | 'uy' | 'pa';
+  countryNavMode?: 'hub' | 'como-aplicar';
+  breadcrumbs: HeroBreadcrumb[];
+  readTime?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  verifiedDate?: string;
+  secondaryLinkHref?: string;
+  secondaryLinkLabel?: string;
+  primaryCtaHref?: string;
+  primaryCtaLabel?: string;
+}
+
+const {
+  title,
+  highlight,
+  subtitle,
+  eyebrow,
+  statusLabel,
+  statusTone = 'open',
+  flag,
+  countryNavActive,
+  countryNavMode = 'hub',
+  breadcrumbs,
+  readTime,
+  sourceName,
+  sourceUrl,
+  verifiedDate,
+  secondaryLinkHref,
+  secondaryLinkLabel,
+  primaryCtaHref,
+  primaryCtaLabel,
+} = Astro.props;
+
+let titleBefore = title;
+let titleHighlight = '';
+let titleAfter = '';
+
+if (highlight) {
+  const idx = title.indexOf(highlight);
+  if (idx !== -1) {
+    titleBefore = title.slice(0, idx);
+    titleHighlight = highlight;
+    titleAfter = title.slice(idx + highlight.length);
+  }
+}
+
+const statusStyles = {
+  open: 'bg-emerald-50 text-emerald-900 border-emerald-200/80',
+  upcoming: 'bg-amber-50 text-amber-900 border-amber-200/80',
+  info: 'bg-rose-50 text-[#9B0D24] border-rose-200/80',
+};
+
+const statusDot = {
+  open: 'bg-emerald-500',
+  upcoming: 'bg-amber-500',
+  info: 'bg-[#C8102E]',
+};
+---
+
+<header
+  class="w-full border-b border-slate-200/80 bg-gradient-to-b from-[#FFF9F9] via-[#F8FAFC]/85 to-white"
+>
+  <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-9 sm:pt-8 sm:pb-12">
+    <!-- Breadcrumbs + tiempo de lectura -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs text-slate-600">
+      <nav aria-label="Ruta de navegación">
+        <ol class="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
+          {breadcrumbs.map((crumb, idx) => (
+            <>
+              {idx > 0 && <li aria-hidden="true" class="text-slate-300">/</li>}
+              <li>
+                {crumb.href && idx < breadcrumbs.length - 1 ? (
+                  <a href={crumb.href} class="font-medium text-slate-600 hover:text-ink">
+                    {crumb.label}
+                  </a>
+                ) : (
+                  <span class="font-semibold text-ink" aria-current="page">
+                    {crumb.label}
+                  </span>
+                )}
+              </li>
+            </>
+          ))}
+        </ol>
+      </nav>
+
+      {readTime && (
+        <span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-600 bg-white border border-slate-200/90 px-2.5 py-0.5 rounded-full tabular-nums">
+          <Icon name="clock" size={13} class="text-slate-400" />
+          <span>~{readTime} de lectura</span>
+        </span>
+      )}
+    </div>
+
+    <!-- Switcher rápido de país -->
+    {countryNavActive && (
+      <div class="mb-6">
+        <WhCountryNavStrip active={countryNavActive} mode={countryNavMode} />
+      </div>
+    )}
+
+    <!-- Píldoras de estado y contexto -->
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+      {statusLabel && (
+        <span
+          class:list={[
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[12.5px] font-semibold',
+            statusStyles[statusTone],
+          ]}
+        >
+          <span class:list={['w-2 h-2 rounded-full shrink-0', statusDot[statusTone]]} aria-hidden="true" />
+          <span>{statusLabel}</span>
+        </span>
+      )}
+
+      {eyebrow && (
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200/90 bg-white text-[12.5px] font-semibold text-slate-700">
+          {flag && <FlagIcon code={flag} size="xs" />}
+          <span>{eyebrow}</span>
+        </span>
+      )}
+    </div>
+
+    <!-- H1 Display + subtítulo -->
+    <h1 class="font-display text-[clamp(2.05rem,3.8vw,3.1rem)] font-extrabold text-ink leading-[1.08] tracking-[-0.032em] mb-4 max-w-[24ch]">
+      {titleHighlight ? (
+        <>
+          {titleBefore}<span class="taj-marker taj-marker--etapa1"><span class="taj-ink--etapa1">{titleHighlight}</span></span>{titleAfter}
+        </>
+      ) : (
+        title
+      )}
+    </h1>
+
+    <p class="text-[16px] sm:text-[18px] text-slate-600 leading-[1.65] max-w-[64ch] mb-6">
+      {subtitle}
+    </p>
+
+    <!-- Fuente oficial verificada + CTAs -->
+    <div class="flex flex-wrap items-center gap-3">
+      {primaryCtaHref && primaryCtaLabel && (
+        <a
+          href={primaryCtaHref}
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-semibold"
+        >
+          <span>{primaryCtaLabel}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      )}
+
+      {secondaryLinkHref && secondaryLinkLabel && (
+        <a
+          href={secondaryLinkHref}
+          class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink text-sm font-semibold"
+        >
+          <Icon name="arrow-left" size={15} class="text-slate-500" />
+          <span>{secondaryLinkLabel}</span>
+        </a>
+      )}
+
+      {sourceName && (
+        <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-[12.5px]">
+          <Icon name="shield-check" size={14} class="text-emerald-600" />
+          <span class="font-semibold text-emerald-800">Fuente oficial verificada</span>
+          <span class="text-slate-300" aria-hidden="true">·</span>
+          {sourceUrl ? (
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-source-link="1"
+              data-source-name={sourceName}
+              class="inline-flex items-center gap-1 font-semibold text-ink hover:text-primary underline underline-offset-2 decoration-slate-300 hover:decoration-primary"
+            >
+              <span>{sourceName}</span>
+              <Icon name="external-link" size={12} class="text-slate-400" />
+            </a>
+          ) : (
+            <span class="font-semibold text-ink">{sourceName}</span>
+          )}
+          {verifiedDate && (
+            <span class="text-slate-500 tabular-nums">({verifiedDate})</span>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</header>

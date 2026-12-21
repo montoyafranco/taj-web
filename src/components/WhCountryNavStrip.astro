@@ -1,53 +1,58 @@
 ---
 import FlagIcon, { type FlagCode } from './FlagIcon.astro';
+import Icon from './ui/Icon.astro';
 
 export interface Props {
   active: 'ar' | 'cl' | 'es' | 'uy' | 'pa';
+  mode?: 'hub' | 'como-aplicar';
 }
 
-const { active } = Astro.props;
+const { active, mode = 'hub' } = Astro.props;
 
-const COUNTRIES_NAV: { code: 'ar' | 'cl' | 'es' | 'uy' | 'pa'; label: string; href: string }[] = [
-  { code: 'ar', label: 'Argentina', href: '/working-holiday/argentina' },
-  { code: 'cl', label: 'Chile', href: '/working-holiday/chile' },
-  { code: 'es', label: 'España', href: '/working-holiday/espana' },
-  { code: 'uy', label: 'Uruguay', href: '/working-holiday/uruguay' },
-  { code: 'pa', label: 'Panamá', href: '/working-holiday/panama' },
+const COUNTRIES_NAV: {
+  code: 'ar' | 'cl' | 'es' | 'uy' | 'pa';
+  label: string;
+  hubHref: string;
+  applyHref: string;
+}[] = [
+  { code: 'ar', label: 'Argentina', hubHref: '/working-holiday/argentina', applyHref: '/working-holiday/como-aplicar-argentina' },
+  { code: 'cl', label: 'Chile', hubHref: '/working-holiday/chile', applyHref: '/working-holiday/como-aplicar-chile' },
+  { code: 'es', label: 'España', hubHref: '/working-holiday/espana', applyHref: '/working-holiday/como-aplicar-espana' },
+  { code: 'uy', label: 'Uruguay', hubHref: '/working-holiday/uruguay', applyHref: '/working-holiday/como-aplicar-uruguay' },
+  { code: 'pa', label: 'Panamá', hubHref: '/working-holiday/panama', applyHref: '/working-holiday/como-aplicar-panama' },
 ];
-
-const otherCountries = COUNTRIES_NAV.filter((c) => c.code !== active);
 ---
 
 <nav
   aria-label="Cambiar de guía por pasaporte"
   data-toc-ignore
-  class="rounded-2xl bg-slate-50/90 border border-slate-200/80 px-3.5 py-2.5 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs"
+  class="flex flex-wrap items-center gap-1.5 text-xs"
 >
-  <a
-    href="/working-holiday-japon"
-    class="inline-flex items-center gap-1.5 font-bold text-primary hover:text-primary-dark whitespace-nowrap"
-  >
-    <span aria-hidden="true">←</span>
-    <span>Hub general Working Holiday</span>
-  </a>
-
-  <div class="flex flex-wrap items-center gap-1.5">
-    <span class="text-[11px] font-semibold text-slate-500 mr-0.5">Otros pasaportes:</span>
-    {otherCountries.map((country) => (
+  <span class="text-[11.5px] font-semibold text-slate-500 mr-1">Pasaporte:</span>
+  {COUNTRIES_NAV.map((country) => {
+    const isCurrent = country.code === active;
+    const href = mode === 'como-aplicar' ? country.applyHref : country.hubHref;
+    return (
       <a
-        href={country.href}
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200/90 hover:border-primary/40 hover:bg-rose-50/60 text-[11px] font-bold text-ink hover:text-primary transition-colors whitespace-nowrap"
+        href={href}
+        aria-current={isCurrent ? 'page' : undefined}
+        class:list={[
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors whitespace-nowrap',
+          isCurrent
+            ? 'bg-ink text-white border-ink'
+            : 'bg-white border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 text-ink',
+        ]}
       >
         <FlagIcon code={country.code as FlagCode} size="xs" />
         <span>{country.label}</span>
       </a>
-    ))}
-    <a
-      href="/visas-sin-convenio"
-      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200/90 hover:border-primary/40 hover:bg-rose-50/60 text-[11px] font-bold text-slate-600 hover:text-primary transition-colors whitespace-nowrap"
-    >
-      <FlagIcon code="latam" size="xs" />
-      <span>Sin convenio</span>
-    </a>
-  </div>
+    );
+  })}
+  <a
+    href="/visas-sin-convenio"
+    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 text-[12px] font-medium text-slate-600 hover:text-ink transition-colors whitespace-nowrap"
+  >
+    <Icon name="globe" size={13} class="text-slate-400" />
+    <span>Sin convenio</span>
+  </a>
 </nav>

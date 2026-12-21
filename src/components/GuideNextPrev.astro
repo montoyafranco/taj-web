@@ -1,5 +1,6 @@
 ---
 import type { GuideWayfindingContext } from '../data/journey';
+import Icon from './ui/Icon.astro';
 
 export interface Props {
   context: GuideWayfindingContext;
@@ -14,28 +15,30 @@ const showStarStrip =
 
 <section
   aria-label="Continuidad del recorrido Working Holiday"
-  class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 mb-4 space-y-5"
+  class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-6 pt-8 border-t border-slate-200/80 space-y-5"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     {prev ? (
       <a
         href={prev.slug}
         data-nextprev-wh-jp-prev={prev.slug === '/working-holiday-japon' ? 'true' : undefined}
-        class="group rounded-2xl bg-white border border-slate-200/90 hover:border-primary/60 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-all hover:-translate-y-0.5"
+        class="group rounded-2xl bg-white border border-slate-200 hover:border-slate-300 p-5 sm:p-6 flex flex-col justify-between transition-colors"
       >
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 group-hover:text-primary mb-2">
-            ← Paso anterior · Etapa {prev.stageId}
+          <span class="inline-flex items-center gap-1.5 eyebrow-label text-slate-500 group-hover:text-primary mb-2">
+            <Icon name="arrow-left" size={13} />
+            <span>Paso anterior · Etapa {prev.stageId}</span>
           </span>
           <p
             data-nextprev-prev-title={prev.slug === '/working-holiday-japon' ? 'true' : undefined}
-            class="text-base sm:text-lg font-extrabold text-ink group-hover:text-primary leading-snug mb-1"
+            class="font-display text-base sm:text-lg font-bold text-ink group-hover:text-primary leading-snug mb-1.5 flex items-center gap-2"
           >
-            {prev.icon} {prev.shortTitle}
+            <Icon name={prev.iconName} size={18} class="text-slate-400 group-hover:text-primary" />
+            <span>{prev.shortTitle}</span>
           </p>
           <p
             data-nextprev-prev-desc={prev.slug === '/working-holiday-japon' ? 'true' : undefined}
-            class="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2"
+            class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 m-0"
           >
             {prev.summary}
           </p>
@@ -44,16 +47,18 @@ const showStarStrip =
     ) : (
       <a
         href="/#guias"
-        class="group rounded-2xl bg-white border border-slate-200/90 hover:border-primary/60 p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-all hover:-translate-y-0.5"
+        class="group rounded-2xl bg-white border border-slate-200 hover:border-slate-300 p-5 sm:p-6 flex flex-col justify-between transition-colors"
       >
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 group-hover:text-primary mb-2">
-            ← Mapa completo
+          <span class="inline-flex items-center gap-1.5 eyebrow-label text-slate-500 group-hover:text-primary mb-2">
+            <Icon name="arrow-left" size={13} />
+            <span>Mapa completo</span>
           </span>
-          <p class="text-base sm:text-lg font-extrabold text-ink group-hover:text-primary leading-snug mb-1">
-            🗺️ Ver las 5 etapas del viaje
+          <p class="font-display text-base sm:text-lg font-bold text-ink group-hover:text-primary leading-snug mb-1.5 flex items-center gap-2">
+            <Icon name="compass" size={18} class="text-slate-400 group-hover:text-primary" />
+            <span>Ver las 5 etapas del viaje</span>
           </p>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
             Vuelve al índice maestro en la portada para saltar a cualquier etapa.
           </p>
         </div>
@@ -66,16 +71,18 @@ const showStarStrip =
           <a
             href={next.slug}
             data-nextprev-wh-de="default"
-            class="group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+            class="group rounded-2xl bg-[#0F172A] text-white border border-slate-800 hover:border-slate-700 p-5 sm:p-6 flex flex-col justify-between transition-colors md:text-right"
           >
             <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2">
-                Opcional (AR / CL / UY) · Etapa {next.stageId} →
+              <span class="inline-flex items-center gap-1.5 eyebrow-label text-rose-300 mb-2">
+                <span>Opcional (AR / CL / UY) · Etapa {next.stageId}</span>
+                <Icon name="arrow-right" size={13} />
               </span>
-              <p class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1">
-                {next.icon} {next.shortTitle}
+              <p class="font-display text-base sm:text-lg font-bold text-white group-hover:text-rose-200 leading-snug mb-1.5 flex items-center md:justify-end gap-2">
+                <Icon name={next.iconName} size={18} class="text-rose-300" />
+                <span>{next.shortTitle}</span>
               </p>
-              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2 m-0">
                 {next.summary}
               </p>
             </div>
@@ -84,24 +91,24 @@ const showStarStrip =
           <a
             href="/#guias"
             data-nextprev-wh-de="fallback"
-            class="hidden group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+            class="hidden group rounded-2xl bg-[#0F172A] text-white border border-slate-800 hover:border-slate-700 p-5 sm:p-6 flex-col justify-between transition-colors md:text-right"
           >
             <div>
               <span
                 data-nextprev-fallback-eyebrow
-                class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2"
+                class="inline-flex items-center gap-1.5 eyebrow-label text-rose-300 mb-2"
               >
-                Recorrido completado →
+                Recorrido completado
               </span>
               <p
                 data-nextprev-fallback-title
-                class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1"
+                class="font-display text-base sm:text-lg font-bold text-white group-hover:text-rose-200 leading-snug mb-1.5"
               >
-                📚 Volver al Hub de Guías
+                Volver al Hub de Guías
               </p>
               <p
                 data-nextprev-fallback-desc
-                class="text-xs sm:text-sm text-slate-300 leading-relaxed"
+                class="text-xs sm:text-sm text-slate-300 leading-relaxed m-0"
               >
                 Revisa cualquier otra guía de las 5 etapas o únete a la comunidad en Tokio.
               </p>
@@ -111,16 +118,18 @@ const showStarStrip =
       ) : (
         <a
           href={next.slug}
-          class="group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+          class="group rounded-2xl bg-[#0F172A] text-white border border-slate-800 hover:border-slate-700 p-5 sm:p-6 flex flex-col justify-between transition-colors md:text-right"
         >
           <div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2">
-              Siguiente paso en tu viaje · Etapa {next.stageId} →
+            <span class="inline-flex items-center gap-1.5 eyebrow-label text-rose-300 mb-2">
+              <span>Siguiente paso · Etapa {next.stageId}</span>
+              <Icon name="arrow-right" size={13} />
             </span>
-            <p class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1">
-              {next.icon} {next.shortTitle}
+            <p class="font-display text-base sm:text-lg font-bold text-white group-hover:text-rose-200 leading-snug mb-1.5 flex items-center md:justify-end gap-2">
+              <Icon name={next.iconName} size={18} class="text-rose-300" />
+              <span>{next.shortTitle}</span>
             </p>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2 m-0">
               {next.summary}
             </p>
           </div>
@@ -129,16 +138,18 @@ const showStarStrip =
     ) : (
       <a
         href="/#guias"
-        class="group rounded-2xl bg-ink text-white border border-slate-800 hover:border-primary p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all hover:-translate-y-0.5 md:text-right"
+        class="group rounded-2xl bg-[#0F172A] text-white border border-slate-800 hover:border-slate-700 p-5 sm:p-6 flex flex-col justify-between transition-colors md:text-right"
       >
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 mb-2">
-            Recorrido completado →
+          <span class="inline-flex items-center gap-1.5 eyebrow-label text-rose-300 mb-2">
+            <span>Recorrido completado</span>
+            <Icon name="arrow-right" size={13} />
           </span>
-          <p class="text-base sm:text-lg font-extrabold text-white group-hover:text-rose-200 leading-snug mb-1">
-            📚 Volver al Hub de Guías
+          <p class="font-display text-base sm:text-lg font-bold text-white group-hover:text-rose-200 leading-snug mb-1.5 flex items-center md:justify-end gap-2">
+            <Icon name="book-open" size={18} class="text-rose-300" />
+            <span>Volver al Hub de Guías</span>
           </p>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed m-0">
             Revisa cualquier otra guía de las 5 etapas o únete a la comunidad en Tokio.
           </p>
         </div>
@@ -147,25 +158,27 @@ const showStarStrip =
   </div>
 
   {showStarStrip && (
-    <div class="rounded-2xl bg-slate-100/90 border border-slate-200/90 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div class="text-xs sm:text-sm font-bold text-ink">
+    <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-semibold text-ink">
         Guías estrella del portal:
-        <span class="font-normal text-ink-muted ml-1">las 2 paradas clave para sostener tu año en Japón.</span>
+        <span class="font-normal text-slate-600 ml-1">las 2 paradas clave para sostener tu año en Japón.</span>
       </div>
       <div class="flex flex-wrap gap-2.5 shrink-0">
         <a
           href={starGuides.trabajo.slug}
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-primary text-xs font-extrabold text-ink hover:text-primary shadow-2xs"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-primary/50 text-xs font-semibold text-ink hover:text-primary"
         >
-          <span>{starGuides.trabajo.icon}</span>
-          <span>{starGuides.trabajo.shortTitle} →</span>
+          <Icon name={starGuides.trabajo.iconName} size={15} class="text-primary" />
+          <span>{starGuides.trabajo.shortTitle}</span>
+          <Icon name="arrow-right" size={13} />
         </a>
         <a
           href={starGuides.hospedaje.slug}
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-primary text-xs font-extrabold text-ink hover:text-primary shadow-2xs"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-primary/50 text-xs font-semibold text-ink hover:text-primary"
         >
-          <span>{starGuides.hospedaje.icon}</span>
-          <span>{starGuides.hospedaje.shortTitle} →</span>
+          <Icon name={starGuides.hospedaje.iconName} size={15} class="text-primary" />
+          <span>{starGuides.hospedaje.shortTitle}</span>
+          <Icon name="arrow-right" size={13} />
         </a>
       </div>
     </div>
@@ -197,13 +210,13 @@ const showStarStrip =
 
         if (showFallback && fallbackEyebrow && fallbackTitle && fallbackDesc) {
           if (code === 'ES') {
-            fallbackEyebrow.textContent = 'Recorrido completado · Pasaporte UE →';
-            fallbackTitle.textContent = '📚 Volver al Hub de Guías';
+            fallbackEyebrow.textContent = 'Recorrido completado · Pasaporte UE';
+            fallbackTitle.textContent = 'Volver al Hub de Guías';
             fallbackDesc.textContent =
               'Con pasaporte español/UE tienes libre circulación en Alemania sin visa WH. Vuelve al Hub de Guías o a la comunidad.';
           } else {
-            fallbackEyebrow.textContent = 'Recorrido completado · Siguiente paso →';
-            fallbackTitle.textContent = '📚 Volver al Hub de Guías';
+            fallbackEyebrow.textContent = 'Recorrido completado · Siguiente paso';
+            fallbackTitle.textContent = 'Volver al Hub de Guías';
             fallbackDesc.textContent =
               'El convenio WH Alemania no aplica a tu pasaporte. Explora las demás guías del portal o vuelve al índice.';
           }
@@ -213,7 +226,10 @@ const showStarStrip =
       if (whJpPrev && whJpPrevTitle && whJpPrevDesc) {
         const isNoWh = code === 'MX' || code === 'OTHER';
         whJpPrev.setAttribute('href', isNoWh ? '/visas-sin-convenio' : '/working-holiday-japon');
-        whJpPrevTitle.textContent = isNoWh ? '🌎 Visas sin Convenio' : '✈️ Visa Working Holiday 2027';
+        const span = whJpPrevTitle.querySelector('span');
+        if (span) {
+          span.textContent = isNoWh ? 'Visas sin Convenio' : 'Visa Working Holiday 2027';
+        }
         whJpPrevDesc.textContent = isNoWh
           ? 'Alternativas reales para México, Colombia, Perú y Ecuador: Estudiante 28h, Trabajo, SSW y Nómada.'
           : 'Cupos 2027 por país, fondos orientativos en USD, requisitos comunes y regla de entrada única.';

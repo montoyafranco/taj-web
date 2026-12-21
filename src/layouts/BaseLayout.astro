@@ -53,7 +53,7 @@ const {
   noindex = false,
   articleTitle = title,
   datePublished = '2026-02-01',
-  dateModified = '2026-12-15',
+  dateModified = '2026-12-21',
   breadcrumbs,
   showReadingProgress = isGuide,
   extraJsonLd,
@@ -64,6 +64,7 @@ const cleanPath = rawPath !== '/' ? rawPath.replace(/\/+$/, '') || '/' : '/';
 const canonicalUrl = new URL(cleanPath, SITE_URL).toString();
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
 const guideContext = isGuide ? getGuideContext(cleanPath) : null;
+const hasHeroSlot = Astro.slots.has('hero');
 
 const ROUTE_LABELS: Record<string, string> = {
   '/trabajo': 'Trabajo en Japón',
@@ -77,6 +78,11 @@ const ROUTE_LABELS: Record<string, string> = {
   '/working-holiday/espana': 'Working Holiday España',
   '/working-holiday/uruguay': 'Working Holiday Uruguay',
   '/working-holiday/panama': 'Working Holiday Panamá',
+  '/working-holiday/como-aplicar-argentina': 'Cómo Aplicar desde Argentina',
+  '/working-holiday/como-aplicar-chile': 'Cómo Aplicar desde Chile',
+  '/working-holiday/como-aplicar-espana': 'Cómo Aplicar desde España',
+  '/working-holiday/como-aplicar-uruguay': 'Cómo Aplicar desde Uruguay',
+  '/working-holiday/como-aplicar-panama': 'Cómo Aplicar desde Panamá',
   '/visas-sin-convenio': 'Visas sin Convenio',
   '/wh-alemania': 'Working Holiday Alemania',
   '/primeros-tramites-japon': 'Primeros Trámites al Llegar',
@@ -285,7 +291,7 @@ const isProd = import.meta.env.PROD;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     />
 
     {jsonLdEntries.map((entry) => (
@@ -374,15 +380,19 @@ const isProd = import.meta.env.PROD;
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-surface text-ink overflow-x-clip">
+  <body class="min-h-screen flex flex-col bg-white text-ink-muted overflow-x-clip">
     {showReadingProgress && <ReadingProgress />}
     <Navbar />
     {guideContext && <GuideMobileToc context={guideContext} />}
-    <div class="flex-1 overflow-x-clip">
+    <div class="flex-1 overflow-x-clip bg-white">
       {guideContext ? (
         <>
-          <GuideBreadcrumbBar context={guideContext} />
-          <div class="guide-layout max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {hasHeroSlot ? (
+            <slot name="hero" />
+          ) : (
+            <GuideBreadcrumbBar context={guideContext} />
+          )}
+          <div class="guide-layout max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
             <slot />
             <GuideSidebarAside context={guideContext} />
           </div>
@@ -407,8 +417,6 @@ const isProd = import.meta.env.PROD;
           }
         };
 
-        // Helper limpio sin PII para eventos editoriales (calculator_complete, source_click).
-        // Respeta 100 % Consent Mode v2: no envía nada si analytics_storage no fue concedido.
         window.__tajTrackEvent = function (eventName, params) {
           if (!eventName || typeof eventName !== 'string') return;
           const page_path = window.location.pathname || '/';
@@ -489,8 +497,13 @@ const isProd = import.meta.env.PROD;
           },
           { passive: true }
         );
+
         const enhanceMobileTablesAndFigures = () => {
           document.querySelectorAll('.guide-table-wrap').forEach((wrap) => {
+            if (!wrap.hasAttribute('tabindex')) wrap.setAttribute('tabindex', '0');
+            if (!wrap.hasAttribute('role')) wrap.setAttribute('role', 'region');
+            if (!wrap.hasAttribute('aria-label')) wrap.setAttribute('aria-label', 'Tabla de datos');
+
             const table = wrap.querySelector('table.guide-table');
             if (!table || table.dataset.mobileEnhanced) return;
             table.dataset.mobileEnhanced = '1';

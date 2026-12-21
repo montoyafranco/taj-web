@@ -1,0 +1,101 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  number: number;
+  title: string;
+  tag?: string;
+  tagTone?: 'crimson' | 'emerald' | 'amber' | 'slate';
+  description: string;
+  bullets?: string[];
+  antiRejectTip?: string;
+  officialHref?: string;
+  officialLabel?: string;
+}
+
+const {
+  number,
+  title,
+  tag,
+  tagTone = 'slate',
+  description,
+  bullets = [],
+  antiRejectTip,
+  officialHref,
+  officialLabel = 'Ver formulario oficial',
+} = Astro.props;
+
+const tagClasses = {
+  crimson: 'bg-rose-50 text-[#9B0D24] border-rose-200/80',
+  emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200/80',
+  amber: 'bg-amber-50 text-amber-900 border-amber-200/80',
+  slate: 'bg-slate-100 text-slate-700 border-slate-200',
+};
+---
+
+<article class="py-6 border-b border-slate-200/80 last:border-b-0 first:pt-2">
+  <div class="flex items-start gap-3.5 sm:gap-4">
+    <span
+      class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 border border-slate-200 text-ink text-xs sm:text-[13px] font-bold tabular-nums shrink-0 mt-0.5"
+      aria-hidden="true"
+    >
+      {number}
+    </span>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+        <h3 class="!m-0 font-display text-[1.08rem] sm:text-[1.18rem] font-bold text-ink leading-snug">
+          {title}
+        </h3>
+        {tag && (
+          <span
+            class:list={[
+              'inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11.5px] font-semibold whitespace-nowrap',
+              tagClasses[tagTone],
+            ]}
+          >
+            {tag}
+          </span>
+        )}
+      </div>
+
+      <p class="text-[15px] sm:text-[15.5px] text-slate-600 leading-[1.68] max-w-[66ch] !mb-2.5">
+        {description}
+      </p>
+
+      {bullets.length > 0 && (
+        <ul class="bullet-list !my-2.5 !text-[14.5px]">
+          {bullets.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+      )}
+
+      {antiRejectTip && (
+        <div class="mt-3 px-3.5 py-2.5 rounded-r-lg bg-[#FFFBEB]/90 border-l-[3px] border-[#D97706] flex items-start gap-2.5 max-w-[66ch]">
+          <Icon name="alert-triangle" size={15} class="text-[#D97706] mt-0.5 shrink-0" />
+          <p class="!m-0 text-[13.5px] text-slate-700 leading-snug">
+            <strong class="text-ink font-semibold">Tip anti-rechazo:</strong> {antiRejectTip}
+          </p>
+        </div>
+      )}
+
+      {officialHref && (
+        <div class="mt-3">
+          <a
+            href={officialHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-source-link="1"
+            data-source-name={officialLabel}
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-xs font-semibold text-ink hover:text-primary"
+          >
+            <Icon name="file-text" size={14} class="text-primary" />
+            <span>{officialLabel}</span>
+            <Icon name="external-link" size={12} class="text-slate-400" />
+          </a>
+        </div>
+      )}
+    </div>
+  </div>
+</article>

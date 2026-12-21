@@ -1,4 +1,6 @@
 ---
+import Icon from './ui/Icon.astro';
+
 export interface Props {
   type: 'official' | 'estimate' | 'experience';
   sourceName?: string;
@@ -25,32 +27,25 @@ const isEstimate = type === 'estimate';
 
 <div
   class:list={[
-    'inline-flex flex-wrap items-center w-fit max-w-full gap-x-2 gap-y-1 text-xs leading-snug border',
-    compact ? 'px-3 py-1 rounded-full mb-0' : 'px-3 py-1.5 rounded-xl mb-4',
+    'inline-flex flex-wrap items-center w-fit max-w-full gap-x-2 gap-y-1 text-[12.5px] leading-snug border',
+    compact ? 'px-3 py-1 rounded-full mb-0' : 'px-3.5 py-1.5 rounded-full mb-5',
     isOfficial
-      ? 'bg-indigo-50/90 text-primary-dark border-indigo-200/80'
+      ? 'bg-emerald-50/80 text-emerald-950 border-emerald-200/80'
       : isEstimate
-        ? 'bg-slate-100/95 text-slate-800 border-slate-300/90'
-        : 'bg-amber-50/90 text-amber-950 border-amber-200/90',
+        ? 'bg-slate-50 text-slate-800 border-slate-200'
+        : 'bg-amber-50/80 text-amber-950 border-amber-200/80',
     className,
   ]}
 >
   {isOfficial ? (
     <>
-      <span class="inline-flex items-center gap-1.5 font-extrabold">
-        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 21h18" />
-          <path d="M5 21V10" />
-          <path d="M9 21V10" />
-          <path d="M15 21V10" />
-          <path d="M19 21V10" />
-          <path d="M2 10h20L12 3 2 10z" />
-        </svg>
+      <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
+        <Icon name="shield-check" size={14} class="text-emerald-600" />
         <span>Fuente oficial</span>
       </span>
       {sourceName && (
         <>
-          <span class="text-indigo-300" aria-hidden="true">·</span>
+          <span class="text-emerald-300" aria-hidden="true">·</span>
           {sourceUrl ? (
             <a
               href={sourceUrl}
@@ -58,51 +53,44 @@ const isEstimate = type === 'estimate';
               rel="noopener noreferrer"
               data-source-link="1"
               data-source-name={sourceName}
-              class="font-bold text-primary hover:text-primary-dark underline underline-offset-2"
+              class="inline-flex items-center gap-1 font-semibold text-ink hover:text-primary underline underline-offset-2 decoration-slate-300 hover:decoration-primary"
             >
-              {sourceName} ↗
+              <span>{sourceName}</span>
+              <Icon name="external-link" size={12} class="text-slate-500" />
             </a>
           ) : (
-            <span class="font-bold">{sourceName}</span>
+            <span class="font-semibold text-ink">{sourceName}</span>
           )}
         </>
       )}
       {verifiedDate && (
-        <span class="text-slate-600 font-medium">({verifiedDate})</span>
+        <span class="text-slate-500 font-medium tabular-nums">({verifiedDate})</span>
       )}
     </>
   ) : isEstimate ? (
     <>
-      <span class="inline-flex items-center gap-1.5 font-extrabold">
-        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 3v18h18" />
-          <path d="M7 16v-5" />
-          <path d="M12 16V8" />
-          <path d="M17 16v-3" />
-        </svg>
-        <span>Estimación editorial / rango observado</span>
+      <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+        <Icon name="calculator" size={14} class="text-slate-500" />
+        <span>Estimación editorial</span>
       </span>
-      <span class="text-slate-700 font-medium">
+      <span class="text-slate-600 font-normal">
         {note ?? 'Valores orientativos de referencia (no constituyen normativa ni tarifa oficial)'}
       </span>
       {verifiedDate && (
-        <span class="text-slate-500 font-medium">({verifiedDate})</span>
+        <span class="text-slate-500 font-medium tabular-nums">({verifiedDate})</span>
       )}
     </>
   ) : (
     <>
-      <span class="inline-flex items-center gap-1.5 font-extrabold">
-        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-        </svg>
-        <span>Experiencia real · Equipo TeAyudoJapón</span>
+      <span class="inline-flex items-center gap-1.5 font-semibold text-amber-900">
+        <Icon name="compass" size={14} class="text-amber-600" />
+        <span>Experiencia en Tokio</span>
       </span>
-      <span class="text-amber-900/90 font-medium">
+      <span class="text-amber-900/85 font-normal">
         {note ?? 'Experiencia práctica en Japón (no constituye normativa oficial)'}
       </span>
       {verifiedDate && (
-        <span class="text-amber-800/80 font-medium">({verifiedDate})</span>
+        <span class="text-amber-800/80 font-medium tabular-nums">({verifiedDate})</span>
       )}
     </>
   )}

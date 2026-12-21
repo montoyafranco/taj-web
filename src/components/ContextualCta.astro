@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import { BRAND, SOCIALS, buildWhatsappDirectUrl } from '../data/socials';
 
 export interface Props {
@@ -21,10 +22,11 @@ const {
   whatsappLabel = 'Consultar por WhatsApp',
   emailSubject = `Consulta sobre ${topic} · Te Ayudo Japón`,
   emailLabel = 'Consultar por Email',
-  badge = '💬 Asesoramiento Directo desde Tokio · Pan-Hispánico',
+  badge = 'Asesoramiento directo desde Tokio',
   class: className = '',
 } = Astro.props;
 
+const cleanBadge = badge.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '').trim();
 const whatsappHref = buildWhatsappDirectUrl(whatsappMessage);
 const emailHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(emailSubject)}`;
 const waCtaSlug = topic
@@ -39,34 +41,44 @@ const waCtaSlug = topic
   aria-label={title}
   data-toc-ignore
   class:list={[
-    'bg-gradient-to-br from-[#EEF2FF] via-white to-[#F0FDF4] border border-primary/20 rounded-[24px] p-6 sm:p-8 my-8 shadow-sm',
+    'bg-slate-50/90 border border-slate-200/90 rounded-2xl p-6 sm:p-8 my-10',
     className,
   ]}
 >
   <div class="max-w-3xl">
-    <span class="inline-flex items-center w-fit bg-white/90 text-primary border border-primary/20 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3">
-      {badge}
+    <span class="inline-flex items-center gap-1.5 bg-white text-[#B91C1C] border border-rose-200/80 px-3 py-1 rounded-full text-[12px] font-semibold mb-3">
+      <Icon name="message-circle" size={14} class="text-primary" />
+      <span>{cleanBadge}</span>
     </span>
-    <h3 class="text-xl sm:text-2xl font-extrabold text-ink mb-2 leading-snug">{title}</h3>
-    <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">{description}</p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-      <div class="bg-white/90 border border-slate-200/90 rounded-2xl p-4">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-primary">📄 Revisión Carpeta / CV / Plan</span>
-          <span class="text-sm font-extrabold text-primary">$20 USD</span>
+    <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mb-2 leading-snug tracking-[-0.02em]">
+      {title}
+    </h3>
+    <p class="text-[15px] text-slate-600 leading-relaxed max-w-[64ch] mb-6">{description}</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+      <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink">
+            <Icon name="file-text" size={14} class="text-primary" />
+            <span>Revisión Carpeta / Plan</span>
+          </span>
+          <span class="text-sm font-bold text-primary tabular-nums">$20 USD</span>
         </div>
-        <p class="text-xs text-ink-muted leading-relaxed">
+        <p class="text-xs text-slate-600 leading-relaxed m-0">
           Controlamos tus anexos, Plan de Viaje (80/20), carta de motivación y extractos bancarios según las reglas de tu embajada o para Alemania desde Tokio.
         </p>
       </div>
 
-      <div class="bg-white/90 border border-primary/25 rounded-2xl p-4">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-primary">🎯 Asesoría 1 a 1 (45 min)</span>
-          <span class="text-sm font-extrabold text-primary">$35 USD</span>
+      <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink">
+            <Icon name="compass" size={14} class="text-primary" />
+            <span>Asesoría 1 a 1 (45 min)</span>
+          </span>
+          <span class="text-sm font-bold text-primary tabular-nums">$35 USD</span>
         </div>
-        <p class="text-xs text-ink-muted leading-relaxed">
+        <p class="text-xs text-slate-600 leading-relaxed m-0">
           Videollamada personalizada para definir visa, presupuesto real, llegada a Tokio o encadenamiento a Alemania. Si el precio no se ajusta a tu presupuesto, escríbenos igual.
         </p>
       </div>
@@ -78,17 +90,17 @@ const waCtaSlug = topic
         target="_blank"
         rel="noopener noreferrer"
         data-wa-cta={`contextual-${waCtaSlug || 'consulta'}`}
-        class="inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-xs text-sm sm:text-base"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm"
       >
-        <span aria-hidden="true">💬</span>
+        <Icon name="message-circle" size={17} />
         <span>{whatsappLabel}</span>
       </a>
 
       <a
         href={emailHref}
-        class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-indigo-50 text-primary border border-primary/30 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold px-5 py-2.5 rounded-xl text-sm"
       >
-        <span aria-hidden="true">✉️</span>
+        <Icon name="mail" size={17} class="text-slate-500" />
         <span>{emailLabel}</span>
       </a>
     </div>
@@ -100,24 +112,9 @@ const waCtaSlug = topic
       <a href="/terminos" class="text-slate-600 hover:text-primary underline">Alcance informativo (no gestoría legal)</a>
       {' · '}
       <span>Redes oficiales: </span>
-      <a
-        href={SOCIALS.instagram.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-slate-600 hover:text-primary underline"
-      >Instagram</a>,{' '}
-      <a
-        href={SOCIALS.tiktok.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-slate-600 hover:text-primary underline"
-      >TikTok</a>{' '}y{' '}
-      <a
-        href={SOCIALS.youtube.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-slate-600 hover:text-primary underline"
-      >YouTube</a>
+      <a href={SOCIALS.instagram.url} target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-primary underline">Instagram</a>,{' '}
+      <a href={SOCIALS.tiktok.url} target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-primary underline">TikTok</a>{' '}y{' '}
+      <a href={SOCIALS.youtube.url} target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-primary underline">YouTube</a>
     </p>
   </div>
 </aside>
