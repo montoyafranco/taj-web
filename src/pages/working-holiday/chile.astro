@@ -4,6 +4,7 @@ import GuideHero from '../../components/guide/GuideHero.astro';
 import BenefitBentoStrip from '../../components/guide/BenefitBentoStrip.astro';
 import KpiBentoStrip from '../../components/guide/KpiBentoStrip.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import Callout from '../../components/guide/Callout.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -128,7 +129,6 @@ const faqItems = [
       id="requisitos-clave"
       eyebrow="Requisitos para aplicar"
       heading="Ficha técnica Chile 2027"
-      columns={4}
       items={[
         { icon: 'user', label: 'Edad límite', value: '18 a 30 años', sublabel: 'Al presentar carpeta; puedes viajar con 31.', tone: 'sky', badge: 'Al postular' },
         { icon: 'ticket', label: 'Cupo anual', value: '200 / año', sublabel: 'Cita previa por formulario online en Santiago.', tone: 'rose', badge: 'Cita online' },
@@ -226,12 +226,6 @@ const faqItems = [
       </ul>
     </ContentSection>
 
-    <FaqAccordion
-      title="Preguntas frecuentes: Working Holiday Japón desde Chile"
-      subtitle="Dudas reales sobre los 200 cupos anuales, CLP 94.000, aval notarial de padres y seguro por 1 año."
-      items={faqItems}
-    />
-
     <CrossLinkBanner
       eyebrow="Siguiente paso recomendado"
       title="Armar tu carpeta paso a paso para Santiago"
@@ -243,9 +237,17 @@ const faqItems = [
       ]}
     />
 
+    <FaqAccordion
+      title="Preguntas frecuentes: Working Holiday Japón desde Chile"
+      subtitle="Dudas reales sobre los 200 cupos anuales, CLP 94.000, aval notarial de padres y seguro por 1 año."
+      items={faqItems}
+    />
+
+    <CommunityBanner countryName="Chile" />
+
     <ContextualCta
       topic="Working Holiday Japón desde Chile"
-      title="¿Quieres revisar tus cartolas, aval notarial y Declaración de Intenciones antes de tu cita en Santiago?"
+      title="¿Quieres revisar tus cartolas, aval notarial y tu Plan de Viaje antes de tu cita en Santiago?"
       description="Revisamos mano a mano tu carpeta chilena, el formato del Resumen de Actividades y tu carta de 1 página A4 para evitar errores de forma o rebotes."
       whatsappLabel="Consultar mi carpeta Chile por WhatsApp"
     />

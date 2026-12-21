@@ -10,6 +10,7 @@ import DoDontMatrix from './DoDontMatrix.astro';
 import EmbassyInfoCard from './EmbassyInfoCard.astro';
 import Callout from './Callout.astro';
 import CrossLinkBanner from './CrossLinkBanner.astro';
+import CommunityBanner from './CommunityBanner.astro';
 import FaqAccordion from '../FaqAccordion.astro';
 import ContextualCta from '../ContextualCta.astro';
 import AuthorCard from '../AuthorCard.astro';
@@ -67,7 +68,7 @@ const country = COUNTRY_MAP[config.code];
     ]}
   />
 
-  <main class="min-w-0">
+  <main class="min-w-0" data-toc-depth="h2">
     <!-- Mini-banda resumen de requisitos con enlace de vuelta al Hub -->
     <div
       data-toc-ignore
@@ -93,7 +94,6 @@ const country = COUNTRY_MAP[config.code];
       id="en-30-segundos"
       eyebrow="En 30 segundos"
       heading={`Datos clave del trámite en ${config.countryName}`}
-      columns={4}
       items={config.kpis}
     />
 
@@ -196,7 +196,7 @@ const country = COUNTRY_MAP[config.code];
               {idx + 1}
             </span>
             <div class="min-w-0">
-              <h3 class="!m-0 !mb-1 font-display text-[16.5px] font-bold text-ink leading-snug">
+              <h3 data-toc-ignore class="!m-0 !mb-1 font-display text-[16.5px] font-bold text-ink leading-snug">
                 {step.title}
               </h3>
               <p class="!m-0 text-[15px] text-slate-600 leading-[1.68] max-w-[66ch]">
@@ -210,9 +210,21 @@ const country = COUNTRY_MAP[config.code];
       <Callout variant="warning" title={config.phaseD.reentryCalloutTitle}>
         <p>{config.phaseD.reentryCalloutBody}</p>
       </Callout>
+
+      <CrossLinkBanner
+        eyebrow="Ya con la visa aprobada"
+        title="Prepara tus primeros 14 días en Japón"
+        description="Organiza tu registro en el Kuyakusho (domicilio, NHI con reducción y Nenkin), tu línea japonesa 070/080/090 y tu colchón financiero antes de volar."
+        icon="plane"
+        variant="dark"
+        actions={[
+          { href: '/primeros-tramites-japon', label: 'Primeros trámites Día 0–14', primary: true },
+          { href: '/internet-chip-japon', label: 'Internet y chip japonés' },
+        ]}
+      />
     </PhaseSection>
 
-    <!-- 8. FAQ específica del trámite -->
+    <!-- Embudo final estandarizado: 1. FAQ -> 2. Comunidad gratuita -> 3. Asesoría 1 a 1 -> 4. Author/Legal -->
     <FaqAccordion
       id="preguntas-frecuentes"
       title={`Preguntas frecuentes sobre el trámite en ${config.countryName}`}
@@ -220,18 +232,7 @@ const country = COUNTRY_MAP[config.code];
       items={config.faqs}
     />
 
-    <!-- 9. Cross-link a los primeros días en Japón -->
-    <CrossLinkBanner
-      eyebrow="Ya con la visa aprobada"
-      title="Prepara tus primeros 14 días en Japón"
-      description="Organiza tu registro en el Kuyakusho (domicilio, NHI con reducción y Nenkin), tu línea japonesa 070/080/090 y tu colchón financiero antes de volar."
-      icon="plane"
-      variant="dark"
-      actions={[
-        { href: '/primeros-tramites-japon', label: 'Primeros trámites Día 0–14', primary: true },
-        { href: '/internet-chip-japon', label: 'Internet y chip japonés' },
-      ]}
-    />
+    <CommunityBanner countryName={config.countryName} />
 
     <ContextualCta
       topic={config.ctaTopic}

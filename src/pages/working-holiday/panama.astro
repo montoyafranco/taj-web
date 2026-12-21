@@ -4,6 +4,7 @@ import GuideHero from '../../components/guide/GuideHero.astro';
 import BenefitBentoStrip from '../../components/guide/BenefitBentoStrip.astro';
 import KpiBentoStrip from '../../components/guide/KpiBentoStrip.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import Callout from '../../components/guide/Callout.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -132,7 +133,6 @@ const faqItems = [
       id="requisitos-clave"
       eyebrow="Requisitos para aplicar"
       heading="Ficha técnica Panamá 2027"
-      columns={4}
       items={[
         { icon: 'user', label: 'Edad límite', value: '18 a 30 años', sublabel: 'Al presentar carpeta; puedes viajar con 31.', tone: 'sky', badge: 'Al postular' },
         { icon: 'ticket', label: 'Cupo anual', value: '100 / año', sublabel: 'Orden de llegada, lun–vie 8:30–12:00.', tone: 'rose', badge: 'Sin cita' },
@@ -219,12 +219,6 @@ const faqItems = [
       </ul>
     </ContentSection>
 
-    <FaqAccordion
-      title="Preguntas frecuentes: Working Holiday Japón desde Panamá"
-      subtitle="Dudas sobre los 100 cupos anuales desde noviembre 2026, orden de llegada y solvencia en balboas."
-      items={faqItems}
-    />
-
     <CrossLinkBanner
       eyebrow="Siguiente paso recomendado"
       title="Armar tu carpeta paso a paso para Ciudad de Panamá"
@@ -236,10 +230,18 @@ const faqItems = [
       ]}
     />
 
+    <FaqAccordion
+      title="Preguntas frecuentes: Working Holiday Japón desde Panamá"
+      subtitle="Dudas sobre los 100 cupos anuales desde noviembre 2026, orden de llegada y solvencia en balboas."
+      items={faqItems}
+    />
+
+    <CommunityBanner countryName="Panamá" />
+
     <ContextualCta
       topic="Working Holiday Japón desde Panamá"
-      title="¿Quieres validar tu Plan de Viaje y carpeta antes de presentarte en Ciudad de Panamá?"
-      description="Revisamos tus anexos, la coincidencia de fechas con tus vuelos, la carta de motivación y tu estrategia de llegada a Tokio para que no pierdas el cupo por un error formal."
+      title="¿Quieres validar tu Plan de Viaje y tu carpeta antes de presentarte en Ciudad de Panamá?"
+      description="Revisamos tus formularios, la coincidencia de fechas con tus vuelos, la carta de motivación y tu estrategia de llegada a Tokio para que no pierdas el cupo por un error formal."
       whatsappLabel="Consultar carpeta Panamá por WhatsApp"
     />
 

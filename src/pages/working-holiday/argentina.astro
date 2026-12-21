@@ -4,6 +4,7 @@ import GuideHero from '../../components/guide/GuideHero.astro';
 import BenefitBentoStrip from '../../components/guide/BenefitBentoStrip.astro';
 import KpiBentoStrip from '../../components/guide/KpiBentoStrip.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import Callout from '../../components/guide/Callout.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -136,7 +137,6 @@ const faqItems = [
       id="requisitos-clave"
       eyebrow="Requisitos para aplicar"
       heading="Ficha técnica Argentina 2027"
-      columns={4}
       items={[
         { icon: 'user', label: 'Edad límite', value: '18 a 30 años', sublabel: 'Al entregar la carpeta; puedes viajar con 31.', tone: 'sky', badge: 'Al postular' },
         { icon: 'ticket', label: 'Cupo anual', value: '400 / año', sublabel: '4 ventanas trimestrales de 100 visas.', tone: 'rose', badge: '4 × 100' },
@@ -149,7 +149,7 @@ const faqItems = [
     <CrossLinkBanner
       eyebrow="Guía operativa paso a paso"
       title="Cómo aplicar a la Working Holiday desde Argentina"
-      description="Prepara tu turno en CABA, arma los 12 documentos de la carpeta (Anexos 1, 2 y 5), evita motivos de rechazo y revisa la ficha consular de Buenos Aires."
+      description="Prepara tu turno en CABA, arma los 12 documentos de la carpeta (incluido tu Plan de Viaje), evita motivos de rechazo y revisa la ficha consular de Buenos Aires."
       icon="clipboard-check"
       variant="dark"
       actions={[
@@ -220,7 +220,7 @@ const faqItems = [
 
     <!-- Plan de viaje y enfoque 80/20 -->
     <ContentSection id="plan-viaje-enfoque">
-      <h2>Enfoque 80/20 del Plan de Viaje (Anexo 2)</h2>
+      <h2>Enfoque 80/20 para tu Plan de Viaje y carta</h2>
       <SourceBadge
         type="experience"
         note="Estrategia editorial 80/20 basada en carpetas aprobadas en Buenos Aires"
@@ -230,7 +230,7 @@ const faqItems = [
       </p>
 
       <DoDontMatrix
-        doTitle="Qué refuerza tu Anexo 2 y carta"
+        doTitle="Qué refuerza tu Plan de Viaje y carta"
         dontTitle="Qué activa rechazo consular"
         doItems={[
           'Divide el año por regiones y estaciones (Kanto/Tokio, Alpes Japoneses o Hokkaido, Kansai/Kioto-Osaka y Kyushu).',
@@ -241,7 +241,7 @@ const faqItems = [
         dontItems={[
           'Escribir que viajas a trabajar todo el año para juntar dólares.',
           'Declarar intención de radicarte definitivamente en Japón.',
-          'Presentar fechas de pasajes desalineadas con el mes 1 del Anexo 2.',
+          'Presentar fechas de pasajes desalineadas con el mes 1 de tu Plan de Viaje.',
           'Engrapar hojas o usar firma escaneada en vez de firma ológrafa.',
         ]}
       />
@@ -270,12 +270,6 @@ const faqItems = [
       </ul>
     </ContentSection>
 
-    <FaqAccordion
-      title="Preguntas frecuentes: Working Holiday Japón desde Argentina"
-      subtitle="Dudas habituales sobre cupos trimestrales 2027, turnos en CABA, envío postal >300 km, fondos en USD y Anexo 5."
-      items={faqItems}
-    />
-
     <CrossLinkBanner
       eyebrow="Siguiente paso recomendado"
       title="Armar tu carpeta paso a paso para Buenos Aires"
@@ -287,9 +281,17 @@ const faqItems = [
       ]}
     />
 
+    <FaqAccordion
+      title="Preguntas frecuentes: Working Holiday Japón desde Argentina"
+      subtitle="Dudas habituales sobre cupos trimestrales 2027, turnos en CABA, envío postal >300 km, fondos en USD y seguro NHI."
+      items={faqItems}
+    />
+
+    <CommunityBanner countryName="Argentina" />
+
     <ContextualCta
       topic="Working Holiday Japón desde Argentina"
-      title="¿Quieres que revisemos tu Anexo 2 y tu carpeta antes de tu turno en Buenos Aires?"
+      title="¿Quieres que revisemos tu Plan de Viaje y tu carpeta antes de tu turno en Buenos Aires?"
       description="Controlamos juntos tu Plan de Viaje, tu nota de motivación, extractos de 3 meses y detalles de forma (en especial si envías por correo desde el interior) para reducir riesgos de observación."
       whatsappLabel="Revisar mi carpeta Argentina por WhatsApp"
     />

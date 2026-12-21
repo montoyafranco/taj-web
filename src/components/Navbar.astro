@@ -25,17 +25,17 @@ const isRouteActive = (href: string) => {
 };
 ---
 
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-  <div class="flex items-center justify-between gap-3 w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-16">
+<header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <div class="flex items-center justify-between gap-2 lg:gap-4 w-full max-w-[1220px] mx-auto px-4 lg:px-6 h-16">
     <a
       href="/"
-      class="inline-flex items-center gap-2.5 text-base sm:text-[17px] font-display font-extrabold text-ink tracking-tight whitespace-nowrap shrink-0 hover:text-primary"
+      class="inline-flex items-center gap-2 text-[15.5px] sm:text-[16.5px] font-display font-extrabold text-ink tracking-tight whitespace-nowrap shrink-0 hover:text-primary"
     >
       <BrandMark size="md" />
       <span>Te Ayudo Japón</span>
     </a>
 
-    <nav aria-label="Navegación principal" class="hidden lg:flex lg:items-center lg:gap-1">
+    <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0">
       {navItems.map((item) => {
         const active = isRouteActive(item.href);
         return (
@@ -43,9 +43,9 @@ const isRouteActive = (href: string) => {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'relative px-3 py-2 rounded-lg text-[13.5px] whitespace-nowrap transition-colors',
+              'relative px-2 xl:px-3 py-2 rounded-lg text-[13px] xl:text-[13.5px] whitespace-nowrap transition-colors',
               active
-                ? 'font-semibold text-ink bg-slate-100/90 after:content-[""] after:absolute after:inset-x-3 after:-bottom-[13px] after:h-[2px] after:bg-primary after:rounded-full'
+                ? 'font-semibold text-ink bg-slate-100/90 after:content-[""] after:absolute after:inset-x-2.5 after:-bottom-[13px] after:h-[2px] after:bg-primary after:rounded-full'
                 : 'font-medium text-slate-600 hover:text-ink hover:bg-slate-50',
             ]}
           >
@@ -60,7 +60,7 @@ const isRouteActive = (href: string) => {
 
       <a
         href="/#acompanamiento"
-        class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ink hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap transition-colors"
+        class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ink hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
       >
         <span>Asesoría 1 a 1</span>
       </a>

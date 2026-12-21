@@ -140,7 +140,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     timelineSteps: [
       { number: 1, title: 'Controla la ventana trimestral', pill: '4 aperturas/año', pillTone: 'crimson', description: 'Los 400 cupos se dividen en 4 trimestres de 100 (ene, abr, jul y oct).' },
       { number: 2, title: 'Reúne fondos y certificados', pill: '3 meses banco', pillTone: 'slate', description: 'Prepara extractos de los últimos 3 meses, apto médico, antecedentes y domicilio.' },
-      { number: 3, title: 'Redacta Anexos 1, 2, 5 y carta', pill: 'Enfoque 80/20', pillTone: 'amber', description: 'CV, Plan de Viaje mes a mes, nota de motivación y Anexo 5 del NHI.' },
+      { number: 3, title: 'Redacta CV, Plan de Viaje y carta', pill: 'Enfoque 80/20', pillTone: 'amber', description: 'Completa tu CV, Plan de Viaje mes a mes, nota de motivación y declaración NHI.' },
       { number: 4, title: 'Reserva turno en Buenos Aires', pill: 'Obligatorio', pillTone: 'crimson', description: 'Sin turno no reciben carpetas en CABA. A >300 km aplica correo o apoderado.' },
       { number: 5, title: 'Presenta la carpeta sin abrochar', pill: 'Firma a mano', pillTone: 'slate', description: 'Entrega folios sueltos o con clips, foto pegada y firma ológrafa en el formulario.' },
       { number: 6, title: 'Retira en persona y vuela', pill: '3 meses ingreso', pillTone: 'emerald', description: 'Retiro siempre personal en CABA. Tienes 3 meses desde emisión para entrar a Japón.' },
@@ -205,7 +205,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
           description: 'Formulario oficial completo en inglés. Escribe "N/A" en los campos que no correspondan y fírmalo de puño y letra.',
           bullets: ['Nunca uses firma digital, pegada ni escaneada.', 'Usa un formato de fecha consistente (por ejemplo YYYY/MM/DD) en toda la carpeta.'],
           officialHref: ar.officialUrl,
-          officialLabel: 'Descargar formularios en Embajada Argentina',
+          officialLabel: 'Descargar formularios oficiales (página Embajada Argentina)',
         },
         {
           number: 4,
@@ -223,7 +223,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
           description: 'Completa la plantilla oficial de la embajada detallando estudios y trayectoria laboral en orden cronológico sin huecos sin explicar.',
           bullets: ['Preferentemente en inglés (la sede también acepta español).'],
           officialHref: ar.officialUrl,
-          officialLabel: 'Ver plantilla Anexo 1',
+          officialLabel: 'Descargar plantilla de CV en la Embajada (Anexo 1)',
         },
         {
           number: 6,
@@ -285,7 +285,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
         },
       ],
       planCalloutTitle: 'Cómo evitar incoherencias entre fechas y pasajes',
-      planCalloutBody: 'Si adjuntas reservas o pasajes emitidos, asegúrate de que la fecha de llegada coincida con el mes 1 de tu Anexo 2 y con el campo de ingreso del formulario.',
+      planCalloutBody: 'Si adjuntas reservas o pasajes emitidos, asegúrate de que la fecha de llegada coincida con el mes 1 de tu Plan de Viaje y con el campo de ingreso del formulario.',
     },
     phaseC: {
       title: 'El día en la Embajada en Buenos Aires',
@@ -341,7 +341,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
       },
     ],
     ctaTopic: 'Cómo aplicar a la Working Holiday Japón desde Argentina',
-    ctaTitle: '¿Quieres que revisemos tu Anexo 2 y tu carpeta antes de tu turno en CABA?',
+    ctaTitle: '¿Quieres que revisemos tu Plan de Viaje y tu carpeta antes de tu turno en CABA?',
     ctaDescription: 'Controlamos contigo tu Plan de Viaje 80/20, tu nota de motivación, los 3 extractos bancarios y el certificado de domicilio para reducir riesgos de observación.',
     ctaWhatsappLabel: 'Revisar mi carpeta Argentina por WhatsApp',
   },
@@ -801,7 +801,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     heroTitle: 'Cómo aplicar a la Working Holiday Japón desde Uruguay',
     heroHighlight: 'desde Uruguay',
     heroSubtitle:
-      'Guía operativa completa ante la Embajada del Japón en Montevideo: turno por correo, alerta de pasaportes 2025, redacción del Anexo 2 en inglés y declaración NHI (Anexo 3).',
+      'Guía operativa completa ante la Embajada del Japón en Montevideo: turno por correo, alerta de pasaportes 2025, redacción del Plan de Viaje en inglés y declaración NHI.',
     statusLabel: 'Vigente 2027 · 100 cupos anuales',
     statusTone: 'open',
     readTime: '10 min',
@@ -811,13 +811,13 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
       { icon: 'ticket', label: 'Cupos anuales', value: '100 / año', sublabel: 'Recepción continua hasta agotar cupo.', tone: 'rose', badge: 'Montevideo' },
       { icon: 'wallet', label: 'Costo de visa', value: 'Gratuita', sublabel: 'UYU 0 / ¥0. Sin tasa consular.', tone: 'mint', badge: 'Gratis' },
       { icon: 'clock', label: 'Demora estimada', value: '~5 días hábiles', sublabel: 'Con expediente completo en ventanilla.', tone: 'sky' },
-      { icon: 'file-text', label: 'Anexo 2 (Plan)', value: 'En inglés', sublabel: 'Requisito obligatorio mes a mes.', tone: 'amber', badge: 'Clave UY' },
+      { icon: 'file-text', label: 'Plan de Viaje', value: 'En inglés', sublabel: 'Requisito obligatorio mes a mes.', tone: 'amber', badge: 'Clave UY' },
     ],
     timelineSubtitle: 'Pasos ordenados para asegurar uno de los 100 cupos gratuitos ante la Embajada en Montevideo.',
     timelineSteps: [
       { number: 1, title: 'Revisa tu pasaporte y disponibilidad', pill: 'Alerta abr. 2025', pillTone: 'amber', description: 'Si tu pasaporte fue emitido desde abril 2025 sin lugar de nacimiento, consulta primero al Consulado.' },
       { number: 2, title: 'Reúne fondos de los últimos 3 meses', pill: 'Cuenta propia', pillTone: 'slate', description: 'USD 2.000 con pasaje ida y vuelta, o aprox. USD 4.200 sin pasaje comprado.' },
-      { number: 3, title: 'Redacta el Anexo 2 en inglés', pill: 'Obligatorio EN', pillTone: 'crimson', description: 'Itinerario mes a mes en inglés con destinos, actividades culturales y motivos (80/20).' },
+      { number: 3, title: 'Redacta tu Plan de Viaje en inglés', pill: 'Obligatorio EN', pillTone: 'crimson', description: 'Itinerario mes a mes en inglés con destinos, actividades culturales y motivos (80/20).' },
       { number: 4, title: 'Completa Anexos 1, 3 y certificados', pill: 'NHI o póliza', pillTone: 'emerald', description: 'CV, Anexo 3 del NHI (sin pagar seguro previo), apto médico y antecedentes penales.' },
       { number: 5, title: 'Pide turno por correo y entrega', pill: 'Bvar. Artigas 953', pillTone: 'crimson', description: 'Presentación presencial sin engrapar en la Embajada del Japón en Montevideo.' },
       { number: 6, title: 'Retira el pasaporte y vuela', pill: '90 días ingreso', pillTone: 'emerald', description: 'Aprox. 5 días hábiles después retiras la visa. Tienes 3 meses para entrar a Japón.' },
@@ -854,7 +854,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     },
     phaseB: {
       title: 'Armar la carpeta documento por documento',
-      summary: 'Los 11 ítems oficiales para Montevideo, sin engrapar y con el Plan de Viaje (Anexo 2) redactado obligatoriamente en inglés.',
+      summary: 'Los 11 ítems oficiales para Montevideo, sin engrapar y con el Plan de Viaje redactado obligatoriamente en inglés.',
       intro: 'Firma todos los documentos de puño y letra y verifica que todos los certificados estén vigentes el día de tu cita.',
       docs: [
         {
@@ -905,7 +905,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
             'Evita frases genéricas como "Visit Tokyo" repetidas todo el año.',
             'Aplica la regla 80 % turismo y cultura (Tokio, Kamakura, Nagano, Kioto, Osaka, Fukuoka, Sapporo) y 20 % trabajo ocasional.',
           ],
-          antiRejectTip: 'Presentar el Anexo 2 en español o con enfoque laboral full-time es motivo directo de observación o rechazo.',
+          antiRejectTip: 'Presentar tu Plan de Viaje en español o con enfoque laboral full-time es motivo directo de observación o rechazo.',
         },
         {
           number: 7,
@@ -943,8 +943,8 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
           description: 'USD 2.000 con pasaje ida y vuelta emitido, o aprox. USD 4.200 sin pasaje comprado. Titularidad y movimientos legibles.',
         },
       ],
-      planCalloutTitle: 'Coherencia entre Anexo 2 y Nota de Motivación',
-      planCalloutBody: 'Asegúrate de que las regiones, estaciones y fechas que mencionas en tu Nota de Motivación coincidan exactamente con tu Plan de Viaje en inglés (Anexo 2).',
+      planCalloutTitle: 'Coherencia entre Plan de Viaje y Nota de Motivación',
+      planCalloutBody: 'Asegúrate de que las regiones, estaciones y fechas que mencionas en tu Nota de Motivación coincidan exactamente con tu Plan de Viaje en inglés.',
     },
     phaseC: {
       title: 'El día en la Embajada en Montevideo',
@@ -953,7 +953,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
       dontTitle: 'Qué evitar en ventanilla',
       doItems: [
         'Entrega todas las hojas sueltas ordenadas sin engrapar.',
-        'Lleva el Anexo 2 completamente redactado en inglés.',
+        'Lleva tu Plan de Viaje completamente redactado en inglés.',
         'Verifica firmas manuscritas en el formulario y en el Anexo 3.',
         'Lleva Cédula de Identidad original, copia legible y pasaporte vigente.',
       ],
@@ -983,8 +983,8 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     },
     faqs: [
       {
-        question: '¿El Anexo 2 en Uruguay puede presentarse en español?',
-        answer: 'No. A diferencia de otras embajadas hispanohablantes, Montevideo exige el Plan de Viaje detallado mes a mes (Anexo 2) redactado obligatoriamente en inglés.',
+        question: '¿El Plan de Viaje en Uruguay puede presentarse en español?',
+        answer: 'No. A diferencia de otras embajadas hispanohablantes, Montevideo exige el Plan de Viaje detallado mes a mes (formulario Anexo 2) redactado obligatoriamente en inglés.',
       },
       {
         question: '¿Puedo usar una cuenta bancaria de mis padres en Uruguay?',
@@ -1000,7 +1000,7 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
       },
     ],
     ctaTopic: 'Cómo aplicar a la Working Holiday Japón desde Uruguay',
-    ctaTitle: '¿Quieres revisar tu Anexo 2 en inglés y tus extractos antes de ir a Montevideo?',
+    ctaTitle: '¿Quieres revisar tu Plan de Viaje en inglés y tus extractos antes de ir a Montevideo?',
     ctaDescription: 'Controlamos contigo la redacción en inglés del Plan de Viaje, tu Nota de Motivación y el orden completo de tu carpeta para reducir observaciones.',
     ctaWhatsappLabel: 'Revisar mi carpeta Uruguay por WhatsApp',
   },

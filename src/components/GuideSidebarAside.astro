@@ -18,7 +18,7 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
 <aside
   data-guide-desktop-toc
   aria-label="Índice y navegación de la guía"
-  class="hidden lg:block sticky top-[92px] self-start space-y-6 pb-10"
+  class="hidden lg:block sticky top-[92px] self-start space-y-6 pb-8 max-h-[calc(100vh-110px)] overflow-y-auto pr-1 min-w-0"
 >
   <div>
     <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -82,7 +82,8 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
     const mobileProgressBar = document.getElementById('guideMobileProgressBar');
     const desktopProgressBar = document.getElementById('guideDesktopProgressBar');
 
-    const headings = Array.from(main.querySelectorAll('h2, h3')).filter((el) => {
+    const tocSelector = main.getAttribute('data-toc-depth') === 'h2' ? 'h2' : 'h2, h3';
+    const headings = Array.from(main.querySelectorAll(tocSelector)).filter((el) => {
       if (el.closest('[data-toc-ignore]')) return false;
       if (el.closest('summary')) return false;
       const text = (el.textContent || '').trim();

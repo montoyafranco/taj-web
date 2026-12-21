@@ -250,7 +250,7 @@ export const COUNTRIES: CountryConfig[] = [
     embassyName: 'Embajada en Madrid / Consulados Generales (Ciclo 2027)',
     officialUrl: 'https://www.es.emb-japan.go.jp/itpr_es/00_000378.html',
     officialFaqUrl: 'https://www.es.emb-japan.go.jp/files/100941511.pdf',
-    officialChecklistUrl: 'https://www.es.emb-japan.go.jp/files/100950584.pdf',
+    officialChecklistUrl: 'https://www.es.emb-japan.go.jp/files/101139348.pdf',
     lastVerified: COUNTRIES_LAST_VERIFIED,
     formalRule: 'Certificado médico expedido en las últimas 3 semanas con la fórmula literal obligatoria. Foto profesional en papel brillante (NO fotomatón). NO engrapar. NO devuelven documentos (salvo pasaporte). No revelan motivos de rechazo (art. 3.1.10 Ley de Procedimiento Administrativo de Japón).',
     requiredDocs: [

@@ -373,8 +373,8 @@ main [id] {
 @media (min-width: 1024px) {
   .guide-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 272px;
-    column-gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) 248px;
+    column-gap: 2rem;
     align-items: start;
   }
 
@@ -384,15 +384,24 @@ main [id] {
 
   .guide-layout > main {
     grid-column: 1;
+    min-width: 0;
   }
 
   .guide-layout > aside[data-guide-desktop-toc] {
     grid-column: 2;
     grid-row: 1 / span 2;
+    min-width: 0;
   }
 
   .guide-layout:has(> header) > aside[data-guide-desktop-toc] {
     grid-row: 2;
+  }
+}
+
+@media (min-width: 1280px) {
+  .guide-layout {
+    grid-template-columns: minmax(0, 1fr) 272px;
+    column-gap: 2.5rem;
   }
 }
 

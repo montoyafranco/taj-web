@@ -4,6 +4,7 @@ import GuideHero from '../../components/guide/GuideHero.astro';
 import BenefitBentoStrip from '../../components/guide/BenefitBentoStrip.astro';
 import KpiBentoStrip from '../../components/guide/KpiBentoStrip.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import Callout from '../../components/guide/Callout.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -128,7 +129,6 @@ const faqItems = [
       id="requisitos-clave"
       eyebrow="Requisitos para aplicar"
       heading="Ficha técnica España 2027"
-      columns={4}
       items={[
         { icon: 'user', label: 'Edad límite', value: '18 a 30 años', sublabel: 'Al presentar solicitud; puedes viajar con 31.', tone: 'sky', badge: 'Al postular' },
         { icon: 'ticket', label: 'Cupo anual', value: '700 / año', sublabel: 'MOFA dic. 2026 (Madrid, BCN y Las Palmas).', tone: 'rose', badge: 'MOFA 2026' },
@@ -180,10 +180,10 @@ const faqItems = [
       </Callout>
     </ContentSection>
 
-    <ContentSection id="anexo-c-motivacion">
-      <h2>Anexo C y Escrito de Motivación (Enfoque 80/20)</h2>
+    <ContentSection id="plan-viaje-motivacion">
+      <h2>Plan de Viaje y Escrito de Motivación (Enfoque 80/20)</h2>
       <DoDontMatrix
-        doTitle="Qué incluir en el Anexo C y carta"
+        doTitle="Qué incluir en tu Plan de Viaje y carta"
         dontTitle="Errores que activan rechazo"
         doItems={[
           'Organiza un recorrido realista por prefecturas (Tokio, Kamakura, Alpes Japoneses, Kioto, Osaka, Hiroshima, Hokkaido).',
@@ -215,12 +215,6 @@ const faqItems = [
       </ul>
     </ContentSection>
 
-    <FaqAccordion
-      title="Preguntas frecuentes: Working Holiday Japón desde España"
-      subtitle="Todo sobre los 700 cupos, el certificado de saldo de 15 días, el certificado médico de 3 semanas y los Anexos A–D."
-      items={faqItems}
-    />
-
     <CrossLinkBanner
       eyebrow="Siguiente paso recomendado"
       title="Armar tu carpeta paso a paso para España"
@@ -232,10 +226,18 @@ const faqItems = [
       ]}
     />
 
+    <FaqAccordion
+      title="Preguntas frecuentes: Working Holiday Japón desde España"
+      subtitle="Todo sobre los 700 cupos, el certificado de saldo de 15 días, el certificado médico de 3 semanas y los formularios oficiales."
+      items={faqItems}
+    />
+
+    <CommunityBanner countryName="España" />
+
     <ContextualCta
       topic="Working Holiday Japón desde España"
-      title="¿Quieres revisar tus Anexos A–D y tu Escrito de Motivación antes de tu cita en Madrid o Barcelona?"
-      description="Revisamos juntos tu Anexo C, tu carta de motivación de 1 página A4, fechas de certificados y estrategia de llegada a Tokio para que vayas sobre seguro."
+      title="¿Quieres revisar tu Plan de Viaje y tu carpeta antes de tu cita en Madrid o Barcelona?"
+      description="Revisamos juntos tu itinerario, tu carta de motivación de 1 página A4, fechas de certificados y estrategia de llegada a Tokio para que vayas sobre seguro."
       whatsappLabel="Revisar mi carpeta España por WhatsApp"
     />
 

@@ -4,6 +4,7 @@ import GuideHero from '../../components/guide/GuideHero.astro';
 import BenefitBentoStrip from '../../components/guide/BenefitBentoStrip.astro';
 import KpiBentoStrip from '../../components/guide/KpiBentoStrip.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import Callout from '../../components/guide/Callout.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import ContentSection from '../../components/ContentSection.astro';
@@ -127,19 +128,18 @@ const faqItems = [
       id="requisitos-clave"
       eyebrow="Requisitos para aplicar"
       heading="Ficha técnica Uruguay 2027"
-      columns={4}
       items={[
         { icon: 'user', label: 'Edad límite', value: '18 a 30 años', sublabel: 'Al aplicar; puedes ingresar y cursar con 31.', tone: 'sky', badge: 'Al postular' },
         { icon: 'ticket', label: 'Cupo anual', value: '100 / año', sublabel: 'Recepción continua con turno en Montevideo.', tone: 'rose', badge: 'Montevideo' },
         { icon: 'banknote', label: 'Solvencia', value: 'USD 2k + vuelo', sublabel: 'O aprox. USD 4.200 sin pasaje (3 meses).', tone: 'slate', badge: 'Titular' },
-        { icon: 'wallet', label: 'Costo y plazo', value: 'Gratuita', sublabel: 'UYU 0 · Demora aprox. 5 días hábiles.', tone: 'mint', badge: 'Anexo 2 EN' },
+        { icon: 'wallet', label: 'Costo y plazo', value: 'Gratuita', sublabel: 'UYU 0 · Demora aprox. 5 días hábiles.', tone: 'mint', badge: 'Plan en EN' },
       ]}
     />
 
     <CrossLinkBanner
       eyebrow="Guía operativa paso a paso"
       title="Cómo aplicar a la Working Holiday desde Uruguay"
-      description="Consulta el paso a paso completo en Montevideo: turno por correo, 11 documentos, Anexo 2 en inglés, alerta pasaportes 2025 y ficha consular."
+      description="Consulta el paso a paso completo en Montevideo: turno por correo, 11 documentos, Plan de Viaje en inglés, alerta pasaportes 2025 y ficha consular."
       icon="clipboard-check"
       variant="dark"
       actions={[
@@ -166,7 +166,7 @@ const faqItems = [
         El convenio Uruguay y Japón otorga <strong>100 visas anuales gratuitas</strong> a ciudadanos uruguayos de 18 a 30 años inclusive residentes en Uruguay. La presentación es presencial con turno previo solicitado por correo en Bulevar General Artigas 953 hasta agotar el cupo anual.
       </p>
       <ul class="check-list">
-        <li><strong>Anexo 2 obligatorio en inglés:</strong> El Plan de Viaje detallado mes por mes debe presentarse redactado en inglés explicando destinos, actividades y motivos.</li>
+        <li><strong>Plan de Viaje obligatorio en inglés:</strong> El itinerario detallado mes por mes (Anexo 2) debe presentarse redactado en inglés explicando destinos, actividades y motivos.</li>
         <li><strong>Solvencia a nombre propio:</strong> Extractos de los últimos 3 meses (USD 2.000 con pasaje ida y vuelta emitido, o aprox. USD 4.200 sin pasaje comprado). No contempla aval de padres en el listado estándar ni tarjetas de crédito.</li>
         <li><strong>Anexo 3 del NHI:</strong> Reemplaza la necesidad de pagar una póliza privada antes de viajar, comprometiéndote a inscribirte en el Seguro Nacional de Salud japonés (NHI) al residir más de 3 meses.</li>
       </ul>
@@ -178,8 +178,8 @@ const faqItems = [
       </Callout>
     </ContentSection>
 
-    <ContentSection id="anexo-2-ingles">
-      <h2>Cómo estructurar el Anexo 2 en inglés y la Nota de Motivación</h2>
+    <ContentSection id="plan-viaje-ingles">
+      <h2>Cómo estructurar tu Plan de Viaje en inglés y la Nota de Motivación</h2>
       <DoDontMatrix
         doTitle="Qué fortalece tu carpeta en Montevideo"
         dontTitle="Qué activa rechazo consular"
@@ -190,7 +190,7 @@ const faqItems = [
           'Entrega todas las hojas sueltas sin engrapar y firmadas de puño y letra.',
         ]}
         dontItems={[
-          'Presentar el Anexo 2 en español o con textos genéricos repetidos.',
+          'Presentar el Plan de Viaje en español o con textos genéricos repetidos.',
           'Declarar intención de trabajar tiempo completo todo el año para juntar dinero.',
           'Indicar que deseas radicarte definitivamente en Japón.',
           'Acreditar fondos con tarjetas de crédito o préstamos bancarios.',
@@ -213,16 +213,10 @@ const faqItems = [
       </ul>
     </ContentSection>
 
-    <FaqAccordion
-      title="Preguntas frecuentes: Working Holiday Japón desde Uruguay"
-      subtitle="Respuestas sobre los 100 cupos anuales, Anexo 2 en inglés, Anexo 3 NHI y fondos en dólares."
-      items={faqItems}
-    />
-
     <CrossLinkBanner
       eyebrow="Siguiente paso recomendado"
       title="Armar tu carpeta paso a paso para Montevideo"
-      description="Sigue las 4 fases completas con los 11 documentos numerados, consejos para el Anexo 2 en inglés y ficha consular."
+      description="Sigue las 4 fases completas con los 11 documentos numerados, consejos para tu Plan de Viaje en inglés y ficha consular."
       icon="folder-check"
       variant="subtle"
       actions={[
@@ -230,9 +224,17 @@ const faqItems = [
       ]}
     />
 
+    <FaqAccordion
+      title="Preguntas frecuentes: Working Holiday Japón desde Uruguay"
+      subtitle="Respuestas sobre los 100 cupos anuales, Plan de Viaje en inglés, declaración NHI y fondos en dólares."
+      items={faqItems}
+    />
+
+    <CommunityBanner countryName="Uruguay" />
+
     <ContextualCta
       topic="Working Holiday Japón desde Uruguay"
-      title="¿Quieres que revisemos tu Anexo 2 en inglés y tu carpeta antes de ir a la Embajada en Montevideo?"
+      title="¿Quieres que revisemos tu Plan de Viaje en inglés y tu carpeta antes de ir a la Embajada en Montevideo?"
       description="Controlamos juntos la redacción en inglés de tu Plan de Viaje, tu Nota de Motivación y tus extractos bancarios de 3 meses para minimizar cualquier observación consular."
       whatsappLabel="Revisar mi carpeta Uruguay por WhatsApp"
     />
