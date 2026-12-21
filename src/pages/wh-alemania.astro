@@ -19,7 +19,7 @@ const faqItems = [
   {
     question: '¿Puedo aplicar a la Working Holiday Alemania desde Tokio si estoy en Japón como turista?',
     answer:
-      'No. La Embajada de Alemania en Tokio y el Consulado General en Osaka solo aceptan solicitudes de extranjeros que residen legalmente en Japón con Zairyu Card vigente (por ejemplo, con visa Working Holiday Japón, estudiante o visa de trabajo). Si entraste con sello de turista (Temporary Visitor), debes volver a tu país de origen para tramitarla.',
+      'No. La Embajada de Alemania en Tokio y el Consulado General en Osaka solo aceptan solicitudes de extranjeros que residen legalmente en Japón con Zairyu Card vigente (por ejemplo, con visa Working Holiday Japón, estudiante o visa de trabajo). Si entraste con sello de turista (Temporary Visitor), no puedes tramitarla en Japón: debes volver a tu país o, si tienes pasaporte argentino, evaluar una embajada rápida en Europa. Si tienes pasaporte de Chile o Uruguay, necesitas confirmación previa por escrito de la sede europea elegida antes de viajar.',
   },
   {
     question: '¿Cuánto tiempo de vigencia tiene que tener mi Zairyu Card el día de la cita?',
@@ -49,7 +49,7 @@ const faqItems = [
   {
     question: '¿Cuál es el costo oficial de la visa y cómo se paga en la embajada?',
     answer:
-      'El arancel consular de la visa Working Holiday Alemania es de €75, pero en Tokio y Osaka se abona en yenes japoneses en efectivo al tipo de cambio oficial del día en la ventanilla (aprox. ¥12,000 a ¥13,500 según la cotización). Lleva efectivo extra por si varía el cambio.',
+      'El arancel consular de la visa Working Holiday Alemania es de €75, pero en Tokio y Osaka se abona en yenes japoneses en efectivo al tipo de cambio oficial del día en la ventanilla (aprox. ¥12.000 a ¥13.500 según la cotización). Lleva efectivo extra por si varía el cambio.',
   },
   {
     question: '¿Con cuánta anticipación respecto a mi viaje a Alemania puedo pedir la visa?',
@@ -63,20 +63,23 @@ const faqItems = [
   },
 ];
 
-const waSegurosMessage =
-  'Hola Agus! Vi tu guía de Working Holiday Alemania y me gustaría pedirte una mano con el seguro de viaje y los descuentos.';
-const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
+const waTurnosHref = buildWhatsappDirectUrl(
+  'Hola Agus! Vi tu guía de Working Holiday Alemania y necesito ayuda gratis con los turnos (RK-Termin o embajadas rápidas en Europa).',
+);
+const waSegurosHref = buildWhatsappDirectUrl(
+  'Hola Agus! Vi tu guía de Working Holiday Alemania y quiero consultar por un seguro médico o asistencia al viajero con descuento.',
+);
 ---
 
 <BaseLayout
   title="Working Holiday Alemania 2027 desde Japón | TeAyudoJapón"
   description="Cómo aplicar a la WH Alemania 2027 desde Tokio u Osaka (o sedes rápidas en Europa): turnos RK-Termin, salario €14,60/h, Minijob €633 y límite 6 meses AR."
-  keywords="working holiday alemania desde japon 2027, visa alemania desde tokio, rk-termin alemania japon, mawista hansemerkur wh alemania, yucho bank fondos visa alemania, encadenar working holiday, salario minimo alemania 2027 14.60 minijob 633"
+  keywords="working holiday alemania desde japon 2027, visa alemania desde tokio, rk-termin alemania japon, mawista hansemerkur wh alemania, yucho bank fondos visa alemania, encadenar working holiday, salario minimo alemania 2027 14,60 minijob 633"
   canonicalPath="/wh-alemania"
   isGuide={true}
   articleTitle="Working Holiday Alemania 2027 desde Japón: Guía Completa"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-21"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Alemania desde Japón', url: 'https://teayudojapon.com/wh-alemania' },
@@ -86,13 +89,13 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
     title="Working Holiday Alemania 2027 desde Japón"
     highlight="Alemania 2027"
     variant="etapa1"
-    subtitle="La guía técnica más completa en español para ciudadanos elegibles (Argentina, Chile, Uruguay y más) que residen legalmente en Japón con Zairyu Card y quieren encadenar su próximo año en Europa sin volver a su país."
+    subtitle="La guía técnica en español para ciudadanos elegibles (Argentina, Chile, Uruguay y más) que residen legalmente en Japón con Zairyu Card o evalúan una embajada rápida en Europa para encadenar su próximo año en Alemania."
   >
     <Fragment slot="badge">
       <FlagIcon code="jp" size="sm" />
       <span aria-hidden="true">→</span>
       <FlagIcon code="de" size="sm" />
-      <span>• La Biblia del Encadenamiento 2027</span>
+      <span>• Encadenamiento 2027</span>
     </Fragment>
   </GuideHeader>
 
@@ -132,7 +135,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       >
         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
           <span class="inline-flex items-center gap-1.5 font-extrabold text-amber-950">
-            ⚠️ Este convenio Working Holiday Alemania no aplica a tu pasaporte activo
+            Este convenio Working Holiday Alemania no aplica a tu pasaporte activo
           </span>
           <button
             type="button"
@@ -143,9 +146,13 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           </button>
         </div>
         <p class="m-0 leading-relaxed text-amber-900/95">
-          México y otros países sin acuerdo bilateral con Alemania no acceden a esta visa puntual (salvo que cuentes con doble ciudadanía elegible como AR, CL, UY o pasaporte UE). Si buscas vías migratorias regulares para Japón sin convenio WH, revisa{' '}
+          Panamá, México y otros países sin acuerdo bilateral con Alemania no acceden a esta visa puntual (salvo doble ciudadanía elegible como AR, CL, UY o pasaporte UE). Revisa las alternativas en la{' '}
+          <a href="#matriz-pasaporte" class="font-bold text-primary underline hover:text-primary-dark">
+            matriz por pasaporte
+          </a>{' '}
+          o vías legales para Japón en{' '}
           <a href="/visas-sin-convenio" class="font-bold text-primary underline hover:text-primary-dark">
-            alternativas legales y visas sin convenio →
+            visas sin convenio →
           </a>
         </p>
       </div>
@@ -156,7 +163,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       >
         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
           <span class="inline-flex items-center gap-1.5 font-extrabold text-ink">
-            ℹ️ Pasaportes AR / CL / UY: convenio vigente con reglas propias
+            Pasaportes AR / CL / UY: convenio vigente con reglas propias
           </span>
           <button
             type="button"
@@ -167,10 +174,83 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           </button>
         </div>
         <p class="m-0 leading-relaxed">
-          Aunque Argentina, Chile y Uruguay tienen convenio Working Holiday con Alemania, detalles como <strong>cupos y turnos, fondos, seguro obligatorio, límite laboral de 6 meses</strong> y la aceptación desde la Embajada en Tokio u Osaka varían según tu nacionalidad. Valida siempre la convocatoria vigente de tu pasaporte antes de comprar pasajes o agendar citas.
+          Aunque Argentina, Chile y Uruguay tienen convenio Working Holiday con Alemania, detalles como <strong>turnos, fondos, seguro obligatorio, límite laboral de 6 meses</strong> y la aplicación en terceros países varían según tu nacionalidad. Valida siempre la convocatoria vigente de tu pasaporte antes de comprar pasajes o agendar citas.
         </p>
       </div>
     </aside>
+
+    <!-- Bloque inicial: 2 Caminos Viables (Igual de Económicos) -->
+    <section
+      aria-label="Dos caminos viables para sacar tu Working Holiday Alemania"
+      data-toc-ignore
+      class="rounded-[22px] bg-white border border-slate-200/90 p-5 sm:p-7 mb-7 shadow-sm"
+    >
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-primary border border-rose-200/80 mb-3">
+        2 caminos viables · Igual de económicos
+      </span>
+
+      <h2 data-toc-ignore class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-2">
+        Dos caminos igual de económicos para sacar tu Working Holiday Alemania
+      </h2>
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+        Tanto tramitarla desde Japón como volar una semana a una embajada rápida en Europa cuestan prácticamente lo mismo si cuentas alquiler, traslados y tiempos de espera. Elige tu ruta según tu pasaporte y disponibilidad de turnos:
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <article class="rounded-2xl border border-indigo-200/90 bg-indigo-50/40 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-indigo-900 border border-indigo-200/90">
+                <FlagIcon code="ar" size="xs" />
+                <FlagIcon code="cl" size="xs" />
+                <FlagIcon code="uy" size="xs" />
+                <span>AR · CL · UY con Zairyu Card</span>
+              </span>
+            </div>
+            <h3 data-toc-ignore class="text-base sm:text-lg font-extrabold text-ink mb-1.5 leading-snug">
+              Desde Japón (Tokio u Osaka)
+            </h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-4">
+              Tramitas sin salir de Japón usando tu cuenta japonesa (Tsucho), €75 en yenes y sobre Letterpack Plus (¥600). Es la vía más segura si tienes pasaporte de Chile o Uruguay.
+            </p>
+          </div>
+          <a
+            href="#jurisdiccion-japon"
+            class="inline-flex items-center justify-center w-full sm:w-fit gap-1.5 bg-white hover:bg-indigo-50 text-primary border border-indigo-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
+          >
+            <span>Ver paso a paso en Japón →</span>
+          </a>
+        </article>
+
+        <article class="rounded-2xl border border-amber-200/90 bg-amber-50/45 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-amber-950 border border-amber-200/90">
+                <FlagIcon code="ar" size="xs" />
+                <span>AR probado · CL/UY solo con confirmación previa</span>
+              </span>
+            </div>
+            <h3 data-toc-ignore class="text-base sm:text-lg font-extrabold text-ink mb-1.5 leading-snug">
+              Embajada rápida en Europa (ej. Atenas, Tirana)
+            </h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-4">
+              Si los turnos en Tokio/Osaka están saturados o ya saliste de Japón, una semana económica en Atenas (~€10/noche hostel + €3 a €4 comida + ~€50 vuelo a Alemania) cuesta casi igual que esperar pagando alquiler en Tokio, con visa en ~2 a 3 días hábiles.
+            </p>
+          </div>
+          <a
+            href="#embajadas-rapidas-europa"
+            class="inline-flex items-center justify-center w-full sm:w-fit gap-1.5 bg-ink hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
+          >
+            <span>Ver embajadas rápidas en Europa →</span>
+          </a>
+        </article>
+      </div>
+
+      <p class="text-xs text-slate-600 mt-4 mb-0 leading-relaxed">
+        ¿Tienes pasaporte español o ciudadanía de la UE? No necesitas esta visa (entras y trabajas libre). ¿Pasaporte sin convenio (Panamá, México, Colombia, Perú)? Revisa las alternativas al inicio de la{' '}
+        <a href="#matriz-pasaporte" class="font-bold text-primary underline hover:text-primary-dark">Sección 1</a>.
+      </p>
+    </section>
 
     <QuickSummaryCard
       title="Ficha Técnica: Visa WH Alemania desde Japón (2027)"
@@ -182,21 +262,21 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           label: 'Edad límite',
           badge: 'AL POSTULAR',
           value: '18 a 30 años',
-          sublabel: 'Hasta el día previo a cumplir 31 años al presentar la solicitud.',
+          sublabel: 'Hasta el día previo a cumplir 31 al postular.',
           tone: 'sky',
           icon: 'user',
         },
         {
           label: 'Duración',
           value: '12 meses',
-          sublabel: 'AR: máx. 6 meses totales de trabajo; CL/UY: 6 meses por empleador.',
+          sublabel: 'AR: máx. 6 meses totales; CL/UY: 6 meses por empleador.',
           tone: 'ocean',
           icon: 'calendar',
         },
         {
           label: 'Cupos anuales',
           value: 'Sin tope fijo',
-          sublabel: 'Sin cupo numérico fijo en convenios AR, CL y UY (sujeto a turno).',
+          sublabel: 'Sin cupo numérico en AR, CL y UY (sujeto a turno).',
           tone: 'amber',
           icon: 'ticket',
         },
@@ -204,7 +284,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           label: 'Costo de visa',
           badge: 'EFECTIVO ¥',
           value: '€75 + ¥600',
-          sublabel: 'Pagaderos en yenes (~¥12.000–¥13.500) + sobre Letterpack.',
+          sublabel: 'En efectivo (~¥12.000 a ¥13.500) + Letterpack Plus.',
           tone: 'coral',
           icon: 'wallet',
         },
@@ -212,7 +292,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           label: 'Solvencia',
           badge: 'CON SALIDA',
           value: '€2.000',
-          sublabel: '~¥370.000+ con pasaje de salida o ~€3.000–€3.500 sin pasaje.',
+          sublabel: '~¥370.000+ con salida o ~€3.000 a €3.500 sin pasaje.',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
@@ -220,15 +300,15 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         {
           label: 'Seguro médico',
           badge: 'OBLIGATORIO',
-          value: '12 meses (€30k+)',
-          sublabel: 'Repatriación y maternidad incluidas (el NHI japonés NO sirve).',
+          value: '12 meses',
+          sublabel: 'Mín. €30.000, repatriación y maternidad (sin NHI).',
           tone: 'teal',
           icon: 'heart',
         },
         {
           label: 'Desde Japón',
-          value: 'Sí, con Zairyu',
-          sublabel: 'Embajada en Tokio o Consulado Osaka-Kobe (no aplica sello turista).',
+          value: 'Con Zairyu Card',
+          sublabel: 'Tokio u Osaka (AR también sedes rápidas en Europa).',
           tone: 'emerald',
           icon: 'globe',
         },
@@ -236,7 +316,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           label: 'Minijob 2027',
           badge: 'ENE 2027',
           value: '€633 / mes',
-          sublabel: 'Libre de cargas; el salario mínimo legal sube a €14,60/hora.',
+          sublabel: 'Libre de cargas; salario mínimo sube a €14,60/hora.',
           tone: 'crimson',
           icon: 'percent',
         },
@@ -258,18 +338,66 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
 
     <TableOfContents defaultOpen={false} />
 
-    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
+    <!-- Hoja de Ruta Visual (mobile nativo + SVG desktop) -->
+    <figure class="bg-white rounded-[20px] p-4 sm:p-7 mb-8 shadow-sm border border-slate-200/80">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/70">
           Hoja de Ruta Visual
         </span>
         <span class="text-xs text-slate-500">De Tokio / Osaka a tu Anmeldung en Alemania</span>
       </div>
 
-      <div class="overflow-x-auto">
+      <!-- Vista Mobile: hoja de ruta vertical nativa sin cortes -->
+      <div class="md:hidden">
+        <ol class="space-y-3 list-none p-0 m-0 border-l-2 border-slate-200 ml-3 pl-4">
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#4A55A2] text-white text-[10px] font-extrabold inline-flex items-center justify-center">1</span>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#4A55A2] bg-indigo-50 px-2 py-0.5 rounded-full mb-0.5">
+              MES -2 / -3
+            </span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Fondos y Tsucho</p>
+            <p class="text-[11px] text-slate-500 !mb-0">¥370.000+ (€2.000) en banco japonés con 3 meses de historial.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#37408A] text-white text-[10px] font-extrabold inline-flex items-center justify-center">2</span>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#37408A] bg-indigo-50 px-2 py-0.5 rounded-full mb-0.5">
+              SEM. -6 / -8
+            </span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Caza RK-Termin</p>
+            <p class="text-[11px] text-slate-500 !mb-0">07:00 verano / 08:00 invierno JST con Wi-Fi y 4G listos.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#1E293B] text-white text-[10px] font-extrabold inline-flex items-center justify-center">3</span>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full mb-0.5">
+              DÍA 0 (CITA)
+            </span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Cita Consular</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Tokio u Osaka con VIDEX, seguro médico y Letterpack Plus (¥600).</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#B91C1C] text-white text-[10px] font-extrabold inline-flex items-center justify-center">4</span>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-red-700 bg-red-50 px-2 py-0.5 rounded-full mb-0.5">
+              DÍA +7 / +14
+            </span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Visa en buzón y cierre en Japón</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Recibes pasaporte estampado; haces Tenshutsu-todoke y cierre en Japón.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#D97706] text-white text-[10px] font-extrabold inline-flex items-center justify-center">5</span>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full mb-0.5">
+              PRIMEROS 14 DÍAS
+            </span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Primeros 14 días en Alemania</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Anmeldung, Steuer-ID por correo y cuenta N26 / Sparkasse.</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Vista Desktop: gráfico SVG horizontal completo -->
+      <div class="hidden md:block">
         <svg
           viewBox="0 0 960 250"
-          class="w-full min-w-[680px] h-auto"
+          class="w-full h-auto"
           role="img"
           aria-label="Línea de tiempo de 5 pasos para tramitar la visa Working Holiday Alemania desde Japón"
         >
@@ -284,7 +412,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           <rect x="0" y="0" width="960" height="250" rx="18" fill="#F8FAFC" />
 
           <!-- Línea conectora -->
-          <rect x="96" y="84" width="768" height="6" rx="3" fill="url(#deTimelineGrad)" opacity="0.85" />
+          <rect x="96" y="84" width="760" height="6" rx="3" fill="url(#deTimelineGrad)" opacity="0.85" />
 
           <!-- Paso 1 -->
           <g>
@@ -293,57 +421,57 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
             <circle cx="96" cy="87" r="22" fill="#4A55A2" />
             <text x="96" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">1</text>
             <text x="96" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Fondos y Tsucho</text>
-            <text x="96" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">¥370,000+ (€2,000)</text>
+            <text x="96" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">¥370.000+ (€2.000)</text>
             <text x="96" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">en banco japonés</text>
             <text x="96" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">3 meses de historial</text>
           </g>
 
           <!-- Paso 2 -->
           <g>
-            <rect x="238" y="24" width="100" height="26" rx="13" fill="#EEF2FF" />
-            <text x="288" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#4A55A2">SEM. -6 / -8</text>
-            <circle cx="288" cy="87" r="22" fill="#37408A" />
-            <text x="288" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">2</text>
-            <text x="288" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Caza RK-Termin</text>
-            <text x="288" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">07:00 verano JST</text>
-            <text x="288" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">08:00 invierno JST</text>
-            <text x="288" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Wi-Fi + 4G listos</text>
+            <rect x="236" y="24" width="100" height="26" rx="13" fill="#EEF2FF" />
+            <text x="286" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#4A55A2">SEM. -6 / -8</text>
+            <circle cx="286" cy="87" r="22" fill="#37408A" />
+            <text x="286" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">2</text>
+            <text x="286" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Caza RK-Termin</text>
+            <text x="286" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">07:00 verano JST</text>
+            <text x="286" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">08:00 invierno JST</text>
+            <text x="286" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Wi-Fi + 4G listos</text>
           </g>
 
           <!-- Paso 3 -->
           <g>
-            <rect x="430" y="24" width="100" height="26" rx="13" fill="#F1F5F9" />
-            <text x="480" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÍA 0 (CITA)</text>
-            <circle cx="480" cy="87" r="22" fill="#1E293B" />
-            <text x="480" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">3</text>
-            <text x="480" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Cita Consular</text>
-            <text x="480" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Tokio u Osaka + VIDEX</text>
-            <text x="480" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Mawista / HanseMerkur</text>
-            <text x="480" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">+ Letterpack Plus ¥600</text>
+            <rect x="426" y="24" width="100" height="26" rx="13" fill="#F1F5F9" />
+            <text x="476" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÍA 0 (CITA)</text>
+            <circle cx="476" cy="87" r="22" fill="#1E293B" />
+            <text x="476" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">3</text>
+            <text x="476" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Cita Consular</text>
+            <text x="476" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Tokio u Osaka + VIDEX</text>
+            <text x="476" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Mawista / HanseMerkur</text>
+            <text x="476" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">+ Letterpack Plus ¥600</text>
           </g>
 
           <!-- Paso 4 -->
           <g>
-            <rect x="622" y="24" width="100" height="26" rx="13" fill="#FEF2F2" />
-            <text x="672" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">DÍA +7 / +14</text>
-            <circle cx="672" cy="87" r="22" fill="#B91C1C" />
-            <text x="672" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">4</text>
-            <text x="672" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Visa en Tu Buzón</text>
-            <text x="672" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Llega tu pasaporte</text>
-            <text x="672" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">estampado + Tenshutsu</text>
-            <text x="672" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">y cierre en Japón</text>
+            <rect x="616" y="24" width="100" height="26" rx="13" fill="#FEF2F2" />
+            <text x="666" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">DÍA +7 / +14</text>
+            <circle cx="666" cy="87" r="22" fill="#B91C1C" />
+            <text x="666" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">4</text>
+            <text x="666" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Visa en Tu Buzón</text>
+            <text x="666" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Llega tu pasaporte</text>
+            <text x="666" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">estampado + Tenshutsu</text>
+            <text x="666" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">y cierre en Japón</text>
           </g>
 
           <!-- Paso 5 -->
           <g>
-            <rect x="809" y="24" width="110" height="26" rx="13" fill="#FFFBEB" />
-            <text x="864" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B45309">PRIMEROS 14 DÍAS</text>
-            <circle cx="864" cy="87" r="22" fill="#D97706" />
-            <text x="864" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">5</text>
-            <text x="864" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Llegada a Alemania</text>
-            <text x="864" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Anmeldung en 14 días</text>
-            <text x="864" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Steuer-ID por correo</text>
-            <text x="864" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Cuenta N26 / Sparkasse</text>
+            <rect x="792" y="24" width="128" height="26" rx="13" fill="#FFFBEB" />
+            <text x="856" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#B45309">PRIMEROS 14 DÍAS</text>
+            <circle cx="856" cy="87" r="22" fill="#D97706" />
+            <text x="856" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">5</text>
+            <text x="856" y="138" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1A202C">Llegada a Alemania</text>
+            <text x="856" y="158" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Anmeldung en 14 días</text>
+            <text x="856" y="175" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Steuer-ID por correo</text>
+            <text x="856" y="192" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Cuenta N26 / Sparkasse</text>
           </g>
 
           <text x="480" y="232" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#64748B">
@@ -358,31 +486,80 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
     </figure>
 
     <div class="bg-[#F0F4FF] rounded-2xl p-6 sm:p-7 mb-9 border-l-[6px] border-primary flex flex-col sm:flex-row gap-4 sm:gap-5 items-center text-center sm:text-left">
-      <span class="text-4xl leading-none" aria-hidden="true">🧭</span>
-      <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+      <div class="shrink-0 w-11 h-11 rounded-2xl bg-white border border-indigo-200 flex items-center justify-center text-primary" aria-hidden="true">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+      </div>
+      <p class="text-sm sm:text-base text-slate-700 leading-relaxed !mb-0">
         <strong>¿Por qué Alemania es el mejor segundo paso después de Japón?</strong><br />
-        A diferencia de otras Working Holiday que exigen aplicar desde tu país de origen, Alemania permite solicitar la visa ante su Embajada o Consulado en Japón si cuentas con residencia legal vigente. Además, la cita en Tokio u Osaka es ágil, aceptan cuentas bancarias japonesas y puedes seguir viajando y ahorrando en euros sin volver antes a tu país.
+        A diferencia de otras Working Holiday que exigen aplicar desde tu país de origen, Alemania permite solicitar la visa ante su Embajada o Consulado en Japón si cuentas con residencia legal vigente. Además, la cita en Tokio u Osaka acepta cuentas bancarias japonesas y puedes seguir viajando y ahorrando en euros sin volver antes a tu país.
       </p>
     </div>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>1. Elegibilidad, Jurisdicción Consular y Reglas de Trabajo 2027</h2>
+    <ContentSection id="elegibilidad-jurisdiccion" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Elegibilidad por pasaporte, jurisdicción en Japón y reglas laborales 2027</h2>
       <SourceBadge
         type="official"
         sourceName="Auswärtiges Amt / Misiones Alemanas en Japón"
         sourceUrl="https://japan.diplo.de/ja-en"
       />
       <p>
-        Puedes tramitar la Working Holiday Alemania 2027 desde Tokio u Osaka si tienes entre <strong>18 y 30 años inclusive</strong>, pasaporte elegible (Argentina, Chile, Uruguay, etc.) y <strong>Zairyu Card vigente</strong> con domicilio registrado en Japón. No aplica para ingresos como turista.
-      </p>
-      <p>
-        La regla general de la ley migratoria alemana es que las visas nacionales (categoría D, como la Working Holiday) se solicitan en la misión diplomática correspondiente a tu <strong>lugar de residencia habitual</strong>. Como residente legal en Japón con <strong>Zairyu Card</strong>, Japón es tu domicilio legal y tienes derecho a tramitarla aquí.
+        Las reglas para postular a la Working Holiday Alemania 2027 dependen de tu <strong>nacionalidad</strong> y de dónde presentas la carpeta. Revisa primero qué aplica exactamente a tu pasaporte antes de elegir sede o comprar vuelos.
       </p>
 
-      <h3>¿Quiénes pueden aplicar desde Japón?</h3>
+      <h3 id="matriz-pasaporte" data-toc-ignore>Matriz de elegibilidad según tu pasaporte</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4" data-toc-ignore>
+        <article class="rounded-2xl border border-emerald-200/90 bg-emerald-50/40 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <FlagIcon code="ar" size="sm" />
+            <h4 class="text-sm sm:text-base font-extrabold text-ink !m-0">Argentina</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            Aplica desde Japón (Tokio u Osaka con Zairyu Card) y también con práctica real probada en embajadas rápidas de Europa estando de paso (Atenas, Tirana, Zagreb, Sofía, Praga). <strong>Límite laboral:</strong> máx. 6 meses totales en el año.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-indigo-200/90 bg-indigo-50/40 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <FlagIcon code="cl" size="sm" />
+            <FlagIcon code="uy" size="sm" />
+            <h4 class="text-sm sm:text-base font-extrabold text-ink !m-0">Chile y Uruguay</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            Japón con Zairyu Card es la ruta directa garantizada. Si quieren aplicar en una embajada europea como turistas sin residencia local, deben <strong>pedir confirmación previa por correo</strong> a esa sede puntual (muchos consulados exigen residencia habitual). <strong>Límite laboral:</strong> máx. 6 meses por empleador.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-sky-200/90 bg-sky-50/45 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <FlagIcon code="es" size="sm" />
+            <h4 class="text-sm sm:text-base font-extrabold text-ink !m-0">España / doble ciudadanía UE</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            Libre circulación dentro de la Unión Europea. No necesitas visa Working Holiday ni tienes límite de 6 meses de trabajo: solo realizas el empadronamiento (<em>Anmeldung</em>) al instalarte.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-amber-200/90 bg-amber-50/45 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <FlagIcon code="pa" size="sm" />
+            <FlagIcon code="mx" size="sm" />
+            <FlagIcon code="latam" size="sm" />
+            <h4 class="text-sm sm:text-base font-extrabold text-ink !m-0">Panamá y países sin convenio WH</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            México, Panamá, Colombia, Perú y otros países sin convenio WH bilateral con Alemania no acceden a esta visa. Alternativas en Alemania: <em>Ausbildung</em>, <em>Chancenkarte</em> o visa de idioma/estudio. Para Japón sin convenio, revisa{' '}
+            <a href="/visas-sin-convenio" class="font-bold text-primary underline hover:text-primary-dark">visas sin convenio</a>.
+          </p>
+        </article>
+      </div>
+
+      <h3 data-toc-ignore>Requisitos base para aplicar desde Japón</h3>
       <ul class="check-list">
         <li>
-          <strong>Pasaporte elegible con convenio WH Alemania:</strong> Argentina, Chile, Uruguay, Australia, Nueva Zelanda, Canadá, Corea del Sur, Taiwán, Hong Kong, Israel y Brasil (para quienes aplican bajo acuerdos bilaterales vigentes).
+          <strong>Pasaporte elegible con convenio WH Alemania:</strong> Argentina, Chile, Uruguay, Australia, Nueva Zelanda, Canadá, Corea del Sur, Taiwán, Hong Kong, Israel y Brasil (según acuerdos bilaterales vigentes).
         </li>
         <li>
           <strong>Edad:</strong> 18 a 30 años inclusive al momento de presentar la solicitud (puedes aplicar hasta el día previo a cumplir 31).
@@ -395,12 +572,12 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         </li>
       </ul>
 
-      <h3>La trampa de la jurisdicción: ¿Tokio u Osaka?</h3>
+      <h3 id="jurisdiccion-japon" data-toc-ignore>La trampa de la jurisdicción en Japón: ¿Tokio u Osaka?</h3>
       <p>
         Un error clásico es sacar turno en Tokio viviendo en Kansai (o al revés). La misión donde te corresponde presentarte depende estrictamente de la <strong>prefectura donde tienes registrado tu domicilio (Juminhyo / Zairyu Card)</strong>:
       </p>
 
-      <div class="guide-table-wrap">
+      <div tabindex="0" role="region" aria-label="Jurisdicción consular alemana en Japón" class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
@@ -424,18 +601,21 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         </table>
       </div>
 
-      <CalloutBox type="trampa" title="No puedes aplicar como turista ni desde terceros países">
+      <CalloutBox type="trampa" title="Regla estricta en Japón vs. terceros países en Europa">
         <p>
-          <strong>Cuidado con el estatus de turista:</strong> Si entraste a Japón con sello <em>Temporary Visitor</em> (90 días), <strong>rechazarán el trámite en ventanilla</strong>. Tampoco puedes usar un domicilio de hotel o Airbnb. Tu Zairyu Card debe estar vigente el día de la cita y es clave que siga válida durante las 2 semanas posteriores para recibir tu pasaporte estampado.
+          <strong>En Japón (Tokio u Osaka-Kobe):</strong> la Zairyu Card vigente es obligatoria. Si entraste con sello <em>Temporary Visitor</em> (90 días), <strong>rechazarán el trámite en ventanilla</strong>; tampoco sirven domicilios de hotel ni Airbnb. Es clave que tu Zairyu Card siga válida durante las 2 semanas posteriores a la cita para recibir tu pasaporte estampado.
+        </p>
+        <p>
+          <strong>En terceros países (Europa):</strong> el convenio bilateral de <strong>Argentina</strong> cuenta con amplia práctica real tramitando la visa en sedes europeas estando de paso (Atenas, Tirana, Zagreb, Sofía, Praga). Para <strong>Chile y Uruguay</strong>, Japón con Zairyu Card es la ruta directa garantizada; si quieren aplicar en una embajada europea como turistas sin residencia local, deben <strong>confirmar primero por email</strong> con ese consulado puntual antes de comprar vuelos, porque muchos aplican el criterio de residencia habitual y pueden rechazar la carpeta.
         </p>
       </CalloutBox>
 
-      <h3>Permiso de trabajo según pasaporte: el límite de 6 meses para argentinos</h3>
+      <h3 data-toc-ignore>Permiso de trabajo según pasaporte: el límite de 6 meses para argentinos</h3>
       <p>
         Aunque la visa Working Holiday de Alemania dura <strong>12 meses</strong>, el derecho laboral dentro del año <strong>no es igual para todas las nacionalidades</strong>. El texto del acuerdo bilateral define cuánto tiempo puedes trabajar legalmente:
       </p>
 
-      <div class="guide-table-wrap">
+      <div tabindex="0" role="region" aria-label="Límite legal de trabajo por pasaporte en Alemania" class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
@@ -483,18 +663,18 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       </p>
     </ContentSection>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>2. Estrategia Táctica de Turnos en RK-Termin</h2>
+    <ContentSection id="turnos-rk-termin" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Estrategia táctica de turnos en RK-Termin (Japón)</h2>
       <p>
         El cuello de botella real del trámite no es la entrevista: es conseguir el turno en la plataforma oficial <strong>RK-Termin</strong> del Ministerio de Relaciones Exteriores alemán. Los cupos vuelan en minutos porque compiten tanto aplicantes de Working Holiday como visas de estudio y trabajo.
       </p>
 
-      <h3>El horario exacto en Japón (00:00 hora de Berlín)</h3>
+      <h3 data-toc-ignore>El horario exacto en Japón (00:00 hora de Berlín)</h3>
       <p>
         El sistema abre automáticamente nuevos días disponibles a la <strong>medianoche de Alemania (00:00 CET/CEST)</strong>. Como Japón no aplica horario de verano y siempre está en UTC+9, la hora exacta frente a la pantalla cambia dos veces al año:
       </p>
 
-      <div class="guide-table-wrap">
+      <div tabindex="0" role="region" aria-label="Horario de apertura de turnos RK-Termin desde Japón" class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
@@ -518,7 +698,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         </table>
       </div>
 
-      <h3>Protocolo para conseguir turno (paso a paso)</h3>
+      <h3 data-toc-ignore>Protocolo para conseguir turno (paso a paso)</h3>
       <ol class="space-y-3 my-4 list-none pl-0">
         <li class="flex items-start gap-3">
           <span class="shrink-0 w-7 h-7 rounded-full bg-primary text-white font-bold flex items-center justify-center text-xs">1</span>
@@ -548,21 +728,28 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
 
       <CalloutBox type="hack" title="¿No quedaban turnos? Aplica la regla de cancelaciones">
         <p>
-          <strong>No cierres la pestaña a las 07:03 / 08:03:</strong> Muchas reservas quedan a medio completar por errores en el CAPTCHA y el sistema vuelve a liberar esos cupos a los <strong>15–30 minutos</strong> (07:15–07:30 o 08:15–08:30 JST). Además, revisa temprano entre lunes y miércoles por cancelaciones de personas que reprograman.
+          <strong>No cierres la pestaña a las 07:03 / 08:03:</strong> Muchas reservas quedan a medio completar por errores en el CAPTCHA y el sistema vuelve a liberar esos cupos a los <strong>15 a 30 minutos</strong> (07:15 a 07:30 o 08:15 a 08:30 JST). Además, revisa temprano entre lunes y miércoles por cancelaciones de personas que reprograman.
         </p>
       </CalloutBox>
+
+      <p class="text-sm text-ink-muted mt-4">
+        ¿Llevas días intentando en RK-Termin y sigues sin conseguir cita?{' '}
+        <a href="#ayuda-turnos-seguro" class="font-bold text-primary underline hover:text-primary-dark">
+          Escríbenos aquí y te ayudamos gratis con los turnos →
+        </a>
+      </p>
     </ContentSection>
 
     <section
       id="embajadas-rapidas-europa"
-      class="bg-gradient-to-br from-amber-50/90 via-white to-indigo-50/60 rounded-[24px] p-6 sm:p-10 mb-8 shadow-md border-2 border-amber-300/75"
+      class="bg-gradient-to-br from-amber-50/90 via-white to-indigo-50/60 rounded-[24px] p-5 sm:p-10 mb-8 shadow-md border-2 border-amber-300/75"
     >
       <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-950 border border-amber-300/80 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase mb-4">
-        💡 ESTRATEGIA REAL · EXPERIENCIA PROPIA
+        ESTRATEGIA REAL · EXPERIENCIA PROPIA
       </span>
 
       <h2 class="text-2xl sm:text-[1.75rem] font-extrabold text-ink leading-tight mb-4 pb-3 border-b-2 border-amber-200/80">
-        Embajadas Rápidas en Europa (Mi Experiencia en Grecia y 4 Sedes Alternativas)
+        Embajadas rápidas en Europa: Atenas y 4 sedes alternativas
       </h2>
       <SourceBadge
         type="experience"
@@ -570,15 +757,15 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       />
 
       <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
-        Si ya estás viajando fuera de tu país (y tu nacionalidad permite aplicar desde el exterior, como ocurre con el convenio de <strong>Argentina</strong>), no hace falta esperar meses por turnos saturados en embajadas grandes como <strong>Madrid, Tokio u Osaka</strong>. Presentar tu carpeta en una sede alemana con menor demanda puede destrabar la visa en pocos días.
+        Si ya estás viajando fuera de tu país (o saliste de Japón y los turnos en Tokio u Osaka están saturados), presentar tu carpeta en una sede alemana de Europa con menor demanda puede destrabar la visa en pocos días. <strong>Esta vía está probada para pasaporte argentino; si tienes pasaporte de Chile o Uruguay, pide confirmación por correo a la embajada europea elegida antes de comprar vuelos.</strong>
       </p>
 
       <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border border-amber-200/80 shadow-xs mb-6">
-        <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-2">
+        <h3 data-toc-ignore class="text-lg sm:text-xl font-extrabold text-ink mb-2">
           Mi experiencia real en Atenas (Grecia): visa en mano en ~3 días hábiles
         </h3>
         <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
-          Para que veas que no es teoría, te comparto mis números reales cuando fui una semana a <strong>Atenas</strong> a tramitarla en persona. Con la carpeta lista y turno en mano, resolví la visa sin estrés, gasté poco en comida y volé directo a Alemania:
+          Para que veas los costos reales en euros, te comparto mis números cuando fui una semana a <strong>Atenas</strong> a tramitarla en persona. Una semana completa en modo económico ronda <strong>~€150 a €220</strong> entre alojamiento y comida (más <strong>€75</strong> de tasa consular y <strong>~€50</strong> de vuelo a Alemania), por lo que económicamente compite de igual a igual con pagar semanas extra de vivienda en Tokio esperando turno:
         </p>
 
         <KpiInfoGrid
@@ -594,25 +781,26 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
               icon: 'clock',
             },
             {
-              label: 'Presupuesto semana',
+              label: 'Hostel económico',
               badge: 'REAL',
-              value: '< ~¥50.000',
-              sublabel: 'Total (~€300–€320 por 1 semana entera en Atenas).',
-              tone: 'slate',
+              value: '~€10 / noche',
+              sublabel: 'Alojamiento céntrico económico en cama compartida.',
+              tone: 'amber',
+              icon: 'home',
+              dashed: true,
+            },
+            {
+              label: 'Comida local',
+              value: '~€3 a €4 / plato',
+              sublabel: 'Comida callejera local y panaderías muy accesibles.',
+              tone: 'coral',
               icon: 'wallet',
               dashed: true,
             },
             {
-              label: 'Hostel y comida',
-              value: '~¥3.000 / noche',
-              sublabel: 'Alojamiento económico + platos locales y panaderías desde ~¥300.',
-              tone: 'amber',
-              icon: 'home',
-            },
-            {
               label: 'Vuelo a Alemania',
               value: '~€50',
-              sublabel: 'Trayecto directo desde Grecia hacia Alemania.',
+              sublabel: 'Trayecto directo económico desde Atenas hacia Alemania.',
               tone: 'sky',
               icon: 'plane',
             },
@@ -620,7 +808,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         />
       </div>
 
-      <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-1">
+      <h3 data-toc-ignore class="text-lg sm:text-xl font-extrabold text-ink mb-1">
         Las otras 4 sedes europeas más rápidas para tener en el radar
       </h3>
       <p class="text-sm text-ink-muted mb-4">
@@ -636,7 +824,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
             </span>
           </div>
           <p class="text-sm text-ink-muted leading-relaxed">
-            Muy buscada por aprobaciones habituales en <strong>~48 horas</strong>, poca fila en ventanilla y la ventaja extra de estar <strong>fuera del espacio Schengen</strong> mientras esperas el pasaporte (no consume días de turista en la zona Schengen).
+            Muy buscada por aprobaciones habituales en <strong>~48 horas</strong>, poca fila en ventanilla y la ventaja extra de estar <strong>fuera del espacio Schengen</strong> mientras esperas el pasaporte (no consume días de turista Schengen).
           </p>
         </article>
 
@@ -644,7 +832,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h4 class="text-base sm:text-lg font-extrabold text-ink">2. Zagreb (Croacia)</h4>
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-primary border border-indigo-200/80">
-              ~24–48 hs hábiles
+              ~24 a 48 hs hábiles
             </span>
           </div>
           <p class="text-sm text-ink-muted leading-relaxed">
@@ -677,19 +865,75 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         </article>
       </div>
 
-      <div class="mt-6 bg-slate-900/[0.03] border border-slate-200/90 rounded-xl p-4 text-xs sm:text-sm text-ink-muted leading-relaxed">
+      <div class="mt-5 bg-indigo-50/80 border border-indigo-200/90 rounded-xl p-4 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+        <strong>Ojo con tus 90 días Schengen:</strong> <strong>Atenas, Zagreb, Sofía y Praga</strong> forman parte del espacio Schengen, por lo que los días que esperas tu visa en esas ciudades <strong>consumen días de tu ventana de 90 días de turista</strong>. En cambio, <strong>Tirana (Albania) está fuera de Schengen</strong> y no consume esos días.
+      </div>
+
+      <div class="mt-4 bg-slate-900/[0.03] border border-slate-200/90 rounded-xl p-4 text-xs sm:text-sm text-ink-muted leading-relaxed">
         <strong>Nota realista antes de sacar pasajes:</strong> estos plazos orientativos (<strong>~24 a 72 horas</strong>) dependen siempre de la carga consular del momento y cada embajada puede exigir detalles específicos de seguro médico, solvencia o alojamiento. Revisa siempre la checklist oficial de esa sede puntual antes de comprar el vuelo.
         <span class="block mt-1.5 font-semibold text-ink">Agus · Experiencia real en ruta, Te Ayudo Japón</span>
       </div>
     </section>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>3. Demostración de Fondos con Bancos Japoneses (Tsucho)</h2>
+    <ContentSection id="orden-recomendado-tramite" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Orden recomendado para no perder dinero al tramitar en otra embajada (Japón o Europa)</h2>
+      <p>
+        Muchos pierden dinero pagando vuelos o pólizas antes de tener cita confirmada. Sigue esta secuencia exacta para minimizar cualquier riesgo:
+      </p>
+
+      <ol class="space-y-3 my-4 list-none pl-0">
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">1</span>
+          <div>
+            <strong>Valida tu pasaporte y la checklist oficial de la sede puntual:</strong> en Tokio y Osaka se exige Zairyu Card; en sedes europeas confirma por email si tu pasaporte es Chile o Uruguay.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">2</span>
+          <div>
+            <strong>Consigue el turno primero</strong> (RK-Termin o sistema de cita de esa sede). Nunca compres pasajes ni emitas seguro antes de tener fecha confirmada.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">3</span>
+          <div>
+            <strong>Prepara fondos y carpeta base:</strong> Tsucho actualizado o certificado PDF con margen por tipo de cambio, CV, carta de motivación 80/20 e itinerario.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">4</span>
+          <div>
+            <strong>Recién con el turno en mano, saca pasaje</strong> (o reserva según piso de fondos) y reserva cancelable de alojamiento inicial (7 a 14 días). Si viajas a una embajada rápida en Europa, deja 5 a 7 días hábiles de margen y compra el vuelo a Alemania flexible o al retirar el pasaporte.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">5</span>
+          <div>
+            <strong>Contrata el seguro médico internacional de 12 meses</strong> arrancando el día exacto de entrada declarado en el VIDEX (verificando cambio de fecha o reembolso ante demoras).
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">6</span>
+          <div>
+            <strong>Presenta la carpeta completa en ventanilla:</strong> VIDEX con QR, 2 fotos 35×45 mm, €75 en efectivo (y sobre Letterpack Plus rojo ¥600 si tramitas en Japón).
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center text-xs">7</span>
+          <div>
+            <strong>Si sales desde Japón, haz el cierre definitivo recién con la visa estampada en mano:</strong> <em>Tenshutsu-todoke</em> (baja de domicilio), baja de NHI y bancos, y solicitud de <em>Dattai Ichijikin</em> (reembolso de pensión al salir de Japón).
+          </div>
+        </li>
+      </ol>
+    </ContentSection>
+
+    <ContentSection id="fondos-tsucho" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Demostración de fondos con bancos japoneses (Tsucho)</h2>
       <p>
         La Embajada en Tokio y el Consulado en Osaka están acostumbrados a ver cuentas japonesas en yenes. No necesitas enviar tu dinero a Europa ni abrir una cuenta en Alemania antes de la entrevista.
       </p>
 
-      <div class="guide-table-wrap">
+      <div tabindex="0" role="region" aria-label="Fondos mínimos exigidos en euros y yenes" class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
@@ -701,19 +945,19 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           <tbody>
             <tr>
               <td><strong>Con pasaje de salida / regreso</strong> (fuera de Schengen)</td>
-              <td><strong>€2,000</strong></td>
-              <td><strong>¥370,000 – ¥400,000+</strong> (cubre fluctuación EUR/JPY)</td>
+              <td><strong>€2.000</strong></td>
+              <td><strong>¥370.000 a ¥400.000+</strong> (cubre fluctuación EUR/JPY)</td>
             </tr>
             <tr>
               <td><strong>Sin pasaje de salida comprado</strong> (solo ida)</td>
-              <td><strong>~€3,000 – €3,500</strong></td>
-              <td><strong>¥560,000 – ¥650,000+</strong> (suman el ticket estimado de vuelta)</td>
+              <td><strong>~€3.000 a €3.500</strong></td>
+              <td><strong>¥560.000 a ¥650.000+</strong> (suman el ticket estimado de vuelta)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>Cómo presentar la libreta Tsucho o extracto según tu banco</h3>
+      <h3 data-toc-ignore>Cómo presentar la libreta Tsucho o extracto según tu banco</h3>
       <ul class="bullet-list">
         <li>
           <strong>JP Post Bank (Yuucho), MUFG, SMBC o Mizuho:</strong> Ve al cajero automático de tu banco el día anterior a la cita y actualiza tu libreta física (<em>Tsucho Kinyu</em>). Lleva la libreta original y fotocopias de la <strong>primera página interna</strong> (donde figura tu nombre en katakana/romaji y número de cuenta) más las páginas con los <strong>últimos 3 meses de movimientos</strong>.
@@ -722,7 +966,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           <strong>Bancos digitales sin libreta (Rakuten Bank, Sony Bank, SBI Shinsei, Wise):</strong> Pide el <em>Zandaka Shomeisho</em> (certificado oficial de saldo en inglés o japonés) o descarga los resúmenes mensuales oficiales en PDF donde figure tu nombre completo, banco y saldo final, e imprímelos en el Konbini.
         </li>
         <li>
-          <strong>Margen por tipo de cambio:</strong> No vayas justo con el equivalente exacto del día en Google. Si el euro sube o el yen baja esa semana, quedar €40 abajo puede trabar tu carpeta. Deja siempre al menos <strong>¥50,000 de colchón</strong> por encima del mínimo.
+          <strong>Margen por tipo de cambio:</strong> No vayas justo con el equivalente exacto del día en Google. Si el euro sube o el yen baja esa semana, quedar €40 abajo puede trabar tu carpeta. Deja siempre al menos <strong>¥50.000 de colchón</strong> por encima del mínimo.
         </li>
       </ul>
 
@@ -733,13 +977,13 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>4. Seguro Médico Internacional Obligatorio: Mawista vs. HanseMerkur</h2>
+    <ContentSection id="seguro-medico" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Seguro médico internacional obligatorio: Mawista vs. HanseMerkur</h2>
       <p>
         Este punto es eliminatorio. Alemania exige un seguro de viaje/salud internacional específico que cubra todo el período de la visa (12 meses) en Alemania y el espacio Schengen. Tu seguro nacional japonés (<strong>NHI</strong>) <strong>no sirve</strong>.
       </p>
 
-      <h3>Requisitos obligatorios que verifica el cónsul</h3>
+      <h3 data-toc-ignore>Requisitos obligatorios que verifica el cónsul</h3>
       <ul class="check-list">
         <li><strong>Vigencia exacta:</strong> Desde tu fecha de ingreso declarada hasta completar los 12 meses (365 días).</li>
         <li><strong>Cobertura médica y hospitalaria integral:</strong> Consultas, internación y medicación sin topes bajos ni franquicias excesivas.</li>
@@ -751,7 +995,57 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         <strong>Aclaración sobre tarjetas de crédito:</strong> la cobertura médica incluida en tarjetas de crédito suele limitarse a estadías cortas (habitualmente hasta ~90 días), por lo que no cumple con el requisito de 12 meses continuos que exige la visa.
       </p>
 
-      <div class="guide-table-wrap">
+      <!-- Comparador Mobile: 2 tarjetas limpias sin repetir encabezados -->
+      <div class="md:hidden grid grid-cols-1 gap-3 my-5" data-toc-ignore>
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200/80">
+            <h4 class="text-base font-extrabold text-ink !m-0">Mawista (Visum / Incoming)</h4>
+            <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full tabular-nums">
+              ~€33 a €40/mes
+            </span>
+          </div>
+          <dl class="space-y-2 text-xs text-ink-muted m-0">
+            <div>
+              <dt class="font-bold text-ink">Emisión certificado</dt>
+              <dd class="m-0">Inmediata por email (inglés y alemán).</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ink">Embarazo y repatriación</dt>
+              <dd class="m-0">Incluida en planes compatibles con visa.</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ink">Baja al pasar a GKV</dt>
+              <dd class="m-0">Cancelable acreditando seguro público alemán.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200/80">
+            <h4 class="text-base font-extrabold text-ink !m-0">HanseMerkur (Travel / Incoming)</h4>
+            <span class="text-xs font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full tabular-nums">
+              ~€35 a €45/mes
+            </span>
+          </div>
+          <dl class="space-y-2 text-xs text-ink-muted m-0">
+            <div>
+              <dt class="font-bold text-ink">Emisión certificado</dt>
+              <dd class="m-0">Inmediata en PDF oficial listo para imprimir.</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ink">Embarazo y repatriación</dt>
+              <dd class="m-0">Incluida en tarifa estándar para visas WH.</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ink">Baja al pasar a GKV</dt>
+              <dd class="m-0">Cancelable acreditando seguro alemán o salida.</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+
+      <!-- Comparador Desktop: tabla compacta de 3 columnas -->
+      <div class="hidden md:block guide-table-wrap" tabindex="0" role="region" aria-label="Comparativa Mawista vs HanseMerkur">
         <table class="guide-table">
           <thead>
             <tr>
@@ -763,23 +1057,23 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           <tbody>
             <tr>
               <td><strong>Costo referencial</strong></td>
-              <td>Desde ~€33 – €40 / mes</td>
-              <td>Desde ~€35 – €45 / mes</td>
+              <td class="tabular-nums">Desde ~€33 a €40 / mes</td>
+              <td class="tabular-nums">Desde ~€35 a €45 / mes</td>
             </tr>
             <tr>
-              <td><strong>Emisión del certificado</strong></td>
-              <td>Inmediata por email en inglés y alemán (acepta embajada sin preguntas)</td>
-              <td>Inmediata en PDF oficial listo para imprimir</td>
+              <td><strong>Emisión certificado</strong></td>
+              <td>Inmediata por email (EN/DE)</td>
+              <td>Inmediata en PDF oficial</td>
             </tr>
             <tr>
-              <td><strong>Cobertura embarazo + repatriación</strong></td>
-              <td>Incluida en los planes compatibles con visa</td>
-              <td>Incluida en la tarifa estándar para visas WH</td>
+              <td><strong>Embarazo y repatriación</strong></td>
+              <td>Incluida en planes WH</td>
+              <td>Incluida en tarifa estándar WH</td>
             </tr>
             <tr>
-              <td><strong>Baja al conseguir trabajo</strong></td>
-              <td>Cancelable si pasas a seguro público alemán (GKV)</td>
-              <td>Permite cancelación anticipada acreditando seguro alemán o salida</td>
+              <td><strong>Baja al pasar a GKV</strong></td>
+              <td>Cancelable al pasar a GKV</td>
+              <td>Cancelable con GKV o salida</td>
             </tr>
           </tbody>
         </table>
@@ -792,55 +1086,68 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       </CalloutBox>
     </ContentSection>
 
+    <!-- Bloque Unificado: Ayuda Gratis con Turnos + Seguro Médico con Descuento -->
     <aside
+      id="ayuda-turnos-seguro"
       data-toc-ignore
-      aria-label="Ayuda por WhatsApp para seguro médico y descuentos Working Holiday Alemania"
-      class="bg-gradient-to-br from-emerald-50/85 via-white to-teal-50/50 border border-emerald-200/90 rounded-[22px] p-6 sm:p-8 mb-8 shadow-sm"
+      aria-label="Ayuda gratuita con turnos y seguro médico con descuento"
+      class="bg-gradient-to-br from-emerald-50/85 via-white to-teal-50/50 border border-emerald-200/90 rounded-[22px] p-5 sm:p-8 mb-8 shadow-sm"
     >
       <div class="max-w-3xl">
         <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase mb-3">
-          🛡️ AYUDA DIRECTA CON SEGUROS · SIN VUELTAS
+          AYUDA DIRECTA CON TURNOS Y SEGUROS
         </span>
 
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ink mb-2 leading-snug">
-          ¿Quieres una mano para elegir tu seguro médico y conseguir descuentos reales?
+        <h3 data-toc-ignore class="text-xl sm:text-2xl font-extrabold text-ink mb-4 leading-snug">
+          ¿Trabas con los turnos o dudas con el seguro médico? Escríbenos, la consulta no molesta
         </h3>
 
-        <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-4">
-          Si no quieres arriesgarte a pagar de más o llegar con una póliza que te rechacen el día de la cita, escríbeme directo por WhatsApp. Te ayudo a elegir un seguro médico internacional que cumpla al <strong>100 % con los requisitos de la embajada alemana</strong> (cobertura mínima de <strong>€30.000</strong>, <strong>repatriación</strong> y <strong>sin franquicias que den problemas en ventanilla</strong>) y a conseguir <strong>descuentos reales, sin letra pequeña</strong>.
-        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          <div class="bg-white/95 border border-emerald-200/90 rounded-2xl p-4">
+            <p class="text-sm font-extrabold text-ink mb-1.5">Turnos sin vueltas (ayuda gratuita)</p>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+              Si tienes muchas preguntas con RK-Termin, los horarios desde Japón o qué embajada rápida en Europa conviene según tu pasaporte, te orientamos y te ayudamos a conseguir turno gratis.
+            </p>
+          </div>
 
-        <div class="flex flex-wrap gap-2 mb-5">
-          <span class="inline-flex items-center gap-1.5 bg-white border border-emerald-200/90 text-ink text-xs font-semibold px-3 py-1.5 rounded-lg">
-            ✅ Cobertura mínima €30.000
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-white border border-emerald-200/90 text-ink text-xs font-semibold px-3 py-1.5 rounded-lg">
-            ✅ Repatriación médica y funeraria
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-white border border-emerald-200/90 text-ink text-xs font-semibold px-3 py-1.5 rounded-lg">
-            ✅ Sin franquicias que reboten en ventanilla
-          </span>
+          <div class="bg-white/95 border border-emerald-200/90 rounded-2xl p-4">
+            <p class="text-sm font-extrabold text-ink mb-1.5">Seguro médico / asistencia al viajero con descuento (cualquier país)</p>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+              Sea para Working Holiday Alemania, Japón, Europa o cualquier otro destino, conocemos los mejores planes que aprueban en ventanilla (cobertura mínima €30.000, repatriación, maternidad y sin franquicias problemáticas) y te ayudamos a conseguir descuentos reales.
+            </p>
+          </div>
         </div>
 
-        <a
-          href={waSegurosHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-wa-cta="wh-alemania-seguros"
-          class="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl px-6 py-3.5 shadow-sm transition-colors text-sm sm:text-base"
-        >
-          <span aria-hidden="true">💬</span>
-          <span>Pedir ayuda y descuentos por WhatsApp</span>
-        </a>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href={waTurnosHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-cta="wh-alemania-ayuda-turnos-gratis"
+            class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold rounded-xl px-5 py-3.5 shadow-sm transition-colors text-sm sm:text-base"
+          >
+            <span>Consultar por turnos gratis</span>
+          </a>
 
-        <p class="text-xs text-slate-500 mt-3">
-          Te respondo directo sin bots ni comisiones ocultas para que vayas a ventanilla con la póliza aprobada desde el primer intento.
+          <a
+            href={waSegurosHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-cta="wh-alemania-seguro-descuento"
+            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-300 font-bold rounded-xl px-5 py-3.5 transition-colors text-sm sm:text-base"
+          >
+            <span>Pedir seguro con descuento</span>
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-600 mt-3 mb-0 leading-relaxed">
+          La consulta no molesta. Te respondemos directo sin bots ni sobreprecios; si contratas mediante enlaces de descuento de partners, nos ayudas a mantener estas guías gratuitas.
         </p>
       </div>
     </aside>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>5. Checklist Documental Completo y el Truco del Letterpack Plus</h2>
+    <ContentSection id="checklist-documental" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Checklist documental completo y el truco del Letterpack Plus</h2>
       <p>
         Preséntate 15 minutos antes de tu turno con todo ordenado en una carpeta transparente (sin engrapar los originales) y en el orden que pide la embajada.
       </p>
@@ -868,10 +1175,10 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           <strong>Currículum Vitae (CV):</strong> En inglés o alemán, actualizado con tu experiencia y estudios.
         </li>
         <li>
-          <strong>Plan de viaje / Itinerario mes a mes + Reserva de alojamiento inicial:</strong> Puedes usar una reserva cancelable de hostal o Booking en tu primera ciudad alemana para los primeros 7–14 días.
+          <strong>Plan de viaje / Itinerario mes a mes + Reserva de alojamiento inicial:</strong> Puedes usar una reserva cancelable de hostal o Booking en tu primera ciudad alemana para los primeros 7 a 14 días.
         </li>
         <li>
-          <strong>Comprobante de fondos y pasaje:</strong> Tsucho + copias (o certificado bancario) y reserva/ticket de vuelo si aplicas con el piso de €2,000.
+          <strong>Comprobante de fondos y pasaje:</strong> Tsucho + copias (o certificado bancario) y reserva/ticket de vuelo si aplicas con el piso de €2.000.
         </li>
         <li>
           <strong>Póliza de seguro médico internacional:</strong> Certificado + tabla de coberturas.
@@ -888,13 +1195,13 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>6. Primeros Pasos al Llegar a Alemania (Primeros 14 Días)</h2>
+    <ContentSection id="primeros-pasos-alemania" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Primeros pasos al llegar a Alemania (primeros 14 días)</h2>
       <p>
         Una vez que cierras tus trámites en Japón (<a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">recuerda hacer el Tenshutsu-todoke en tu municipio</a> y revisar tu <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">cierre fiscal, Juminzei y pensión</a>; también puedes consultar la <a href="/irse-de-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía completa de salida definitiva de Japón</a>) y aterrizas en Berlín, Múnich, Hamburgo o Frankfurt, estas son las 4 prioridades de tus primeras dos semanas:
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+      <div data-toc-ignore class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
         <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
           <h3 class="!mt-0 !mb-2 !text-lg">1. Anmeldung (Empadronamiento en 14 días)</h3>
           <p class="!mb-0 text-sm sm:text-base">
@@ -926,7 +1233,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
     </ContentSection>
 
     <ContentSection id="trabajo-alemania-numeros" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
-      <h2>7. Números Reales de Trabajo en Alemania 2027: Techo de 40 Horas, Minijobs y Ciudad vs. Housekeeping</h2>
+      <h2>Números reales de trabajo en Alemania 2027: 40 horas, Minijobs y ciudad vs. housekeeping</h2>
       <SourceBadge
         type="official"
         sourceName="Normativa Laboral Alemania (Mindestlohn & Minijob 2027)"
@@ -934,12 +1241,12 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         verifiedDate="Vigente desde 1 ene. 2027"
       />
       <p>
-        Desde el <strong>1 de enero de 2027</strong>, el salario mínimo legal en Alemania sube a <strong>€14,60/hora</strong> (frente a €13,90 en 2026) y el tope de <strong>Minijob</strong> libre de cargas pasa a <strong>€633/mes</strong> (antes €603). Con contratos estándar de 35–40 h semanales y el límite de 6 meses totales para argentinos, elegir formato y ciudad define cuánto ahorras.
+        Desde el <strong>1 de enero de 2027</strong>, el salario mínimo legal en Alemania sube a <strong>€14,60/hora</strong> (frente a €13,90 en 2026) y el tope de <strong>Minijob</strong> libre de cargas pasa a <strong>€633/mes</strong> (antes €603). Con contratos estándar de 35 a 40 h semanales y el límite de 6 meses totales para argentinos, elegir formato y ciudad define cuánto ahorras.
       </p>
 
-      <h3>El techo estricto de las 40 horas semanales (Stechuhr y Arbeitszeitgesetz)</h3>
+      <h3 data-toc-ignore>El techo estricto de las 40 horas semanales (Stechuhr y Arbeitszeitgesetz)</h3>
       <p>
-        En Alemania el control horario (<strong>Stechuhr</strong>, el reloj de fichaje digital o con tarjeta) y la ley de jornada laboral (<strong>Arbeitszeitgesetz</strong>) se respetan a rajatabla. En contratos estándar lo habitual es un máximo de <strong>35 a 40 horas semanales</strong> (8 horas por día), sin el esquema informal de meter 55–60 horas de otros destinos Working Holiday.
+        En Alemania el control horario (<strong>Stechuhr</strong>, el reloj de fichaje digital o con tarjeta) y la ley de jornada laboral (<strong>Arbeitszeitgesetz</strong>) se respetan a rajatabla. En contratos estándar lo habitual es un máximo de <strong>35 a 40 horas semanales</strong> (8 horas por día), sin el esquema informal de meter 55 a 60 horas de otros destinos Working Holiday.
       </p>
 
       <KpiInfoGrid
@@ -956,7 +1263,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           },
           {
             label: 'Jornada estándar',
-            value: '35–40 h / sem.',
+            value: '35 a 40 h / sem.',
             sublabel: 'Techo habitual de contrato estándar (8 h por día).',
             tone: 'ocean',
             icon: 'clock',
@@ -964,8 +1271,8 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           {
             label: 'Bruto mensual',
             badge: 'ESTIMADO',
-            value: '€2.350–€2.530',
-            sublabel: 'Orientativo 2027 calculado sobre 38–40 h semanales.',
+            value: '€2.350 a €2.530',
+            sublabel: 'Orientativo 2027 calculado sobre 38 a 40 h semanales.',
             tone: 'slate',
             icon: 'calculator',
             dashed: true,
@@ -973,7 +1280,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           {
             label: 'Neto mensual',
             badge: 'ESTIMADO',
-            value: '~€1.620–€1.780',
+            value: '~€1.620 a €1.780',
             sublabel: 'Estimación 2027 en mano según clase fiscal asignada.',
             tone: 'amber',
             icon: 'percent',
@@ -982,7 +1289,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         ]}
       />
 
-      <h3>Estrategia de combinación con Minijob (extra limpio sin descuentos)</h3>
+      <h3 data-toc-ignore>Estrategia de combinación con Minijob (extra limpio sin descuentos)</h3>
       <p>
         Como el empleo principal tiene techo de horas, una jugada muy común para levantar el neto a fin de mes es combinar tu contrato base con un <strong>Minijob</strong> paralelo:
       </p>
@@ -995,7 +1302,7 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
         </li>
       </ul>
 
-      <h3>Comparativa estratégica: Housekeeping aislado vs. Ciudad grande con propinas</h3>
+      <h3 data-toc-ignore>Comparativa estratégica: Housekeeping aislado vs. Ciudad grande con propinas</h3>
       <p>
         A la hora de planificar todo el año, el dilema real suele estar entre encerrarse en un pueblo turístico o apostar por una ciudad grande:
       </p>
@@ -1043,6 +1350,43 @@ const waSegurosHref = buildWhatsappDirectUrl(waSegurosMessage);
           Si necesitas aterrizar sobre seguro y armar un colchón rápido sin pelear con el mercado inmobiliario, usa un puesto con alojamiento en hotelería/housekeeping <strong>solo como trampolín corto</strong> de entrada. Si tu objetivo es aprovechar el año completo (y sobre todo si viajas con pasaporte argentino y quieres sacar el máximo partido a tus <strong>6 meses habilitados de trabajo</strong>), apunta directo a una <strong>ciudad grande</strong> en un rubro con buenas propinas o combinable con Minijob.
         </p>
       </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="choques-japon-alemania" class="[&>h2]:!border-[#DD0000] [&>h2]:!text-ink [&>h3]:!text-[#DD0000]">
+      <h2>Al pasar de Japón a Alemania: 4 choques reales</h2>
+      <p>
+        Quienes saltan directo de Tokio u Osaka a Alemania suelen chocar con cuatro diferencias cotidianas que conviene conocer antes de aterrizar:
+      </p>
+
+      <div data-toc-ignore class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/75 p-4">
+          <h4 class="text-sm sm:text-base font-extrabold text-ink mb-1.5">Domingos cerrados (Sonntagsruhe)</h4>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            A diferencia del Konbini japonés 24/7, los supermercados alemanes cierran domingos y feriados; compra comida el sábado si llegas el fin de semana.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/75 p-4">
+          <h4 class="text-sm sm:text-base font-extrabold text-ink mb-1.5">Correo físico y apellido en el buzón</h4>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            Steuer-ID, seguro médico y datos bancarios llegan en papel; pega tu apellido en el buzón y timbre el día 1 o el correo devuelve las cartas.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/75 p-4">
+          <h4 class="text-sm sm:text-base font-extrabold text-ink mb-1.5">Impuesto de radio/TV y baja final</h4>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            El <em>Rundfunkbeitrag</em> (~€18,36/mes por vivienda) se activa tras el Anmeldung (se divide en piso compartido). Al irte debes hacer el <em>Abmeldung</em> para cortar seguro y cargos.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/75 p-4">
+          <h4 class="text-sm sm:text-base font-extrabold text-ink mb-1.5">Devolución de impuestos y Probezeit</h4>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed !mb-0">
+            Si trabajas menos de 12 meses en el año fiscal (habitual con el tope AR de 6 meses), al año siguiente puedes presentar la <em>Steuererklärung</em>. En el <em>Probezeit</em> el preaviso es de 2 semanas de ambos lados; mantén colchón.
+          </p>
+        </article>
+      </div>
     </ContentSection>
 
     <FaqAccordion
