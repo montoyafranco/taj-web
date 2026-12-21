@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import { PREFECTURE_MIN_WAGES, UBER_SCENARIOS, USD_EXCHANGE_RATE } from '../lib/calculators';
 
 export interface Props {
@@ -43,8 +44,9 @@ const hourPresets = [
     }
   >
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-extrabold tracking-wide">
-        📊 Estimador Orientativo · Mínimos MHLW oct. 2026
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
+        <Icon name="calculator" size={14} />
+        <span>Estimador Orientativo · Mínimos MHLW oct. 2026</span>
       </span>
       <span class="text-xs text-rose-100 font-semibold">Ref.: 1 USD ≈ ¥{USD_EXCHANGE_RATE} · Sin bonos automáticos</span>
     </div>
@@ -76,7 +78,7 @@ const hourPresets = [
           ]}
         >
           <span class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-extrabold text-sm sm:text-base text-ink">🏪 Baito / Empleo por hora</span>
+            <span class="inline-flex items-center gap-1.5 font-bold text-sm sm:text-base text-ink"><Icon name="briefcase" size={16} class="text-primary" /><span>Baito / Empleo por hora</span></span>
             <span class="inline-flex items-center w-fit shrink-0 text-xs font-bold text-primary bg-white px-2.5 py-0.5 rounded-full border border-rose-200">Mínimo legal bloqueado</span>
           </span>
           <span class="block text-xs text-slate-600 mt-1">
@@ -96,7 +98,7 @@ const hourPresets = [
           ]}
         >
           <span class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-extrabold text-sm sm:text-base text-ink">🚴 Uber Eats / Reparto</span>
+            <span class="inline-flex items-center gap-1.5 font-bold text-sm sm:text-base text-ink"><Icon name="bike" size={16} class="text-emerald-600" /><span>Uber Eats / Reparto</span></span>
             <span class="inline-flex items-center w-fit shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">3 escenarios sin bonus auto</span>
           </span>
           <span class="block text-xs text-slate-600 mt-1">
@@ -184,11 +186,13 @@ const hourPresets = [
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" data-sim-visa="wh" aria-pressed="true" class="sim-visa-btn px-3 py-1.5 rounded-lg border-2 border-primary bg-rose-50/80 text-xs font-extrabold text-ink cursor-pointer">
-            ✈️ WH / Trabajo
+          <button type="button" data-sim-visa="wh" aria-pressed="true" class="sim-visa-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-primary bg-rose-50/80 text-xs font-bold text-ink cursor-pointer">
+            <Icon name="plane" size={13} class="text-primary" />
+            <span>WH / Trabajo</span>
           </button>
-          <button type="button" data-sim-visa="student" aria-pressed="false" class="sim-visa-btn px-3 py-1.5 rounded-lg border-2 border-slate-200 bg-white text-xs font-extrabold text-ink cursor-pointer">
-            🎓 Estudiante (28 h máx.)
+          <button type="button" data-sim-visa="student" aria-pressed="false" class="sim-visa-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-slate-200 bg-white text-xs font-bold text-ink cursor-pointer">
+            <Icon name="book-open" size={13} class="text-slate-500" />
+            <span>Estudiante (28 h máx.)</span>
           </button>
         </div>
 
@@ -294,7 +298,8 @@ const hourPresets = [
 </section>
 
 <script>
-  import {
+  import Icon from './ui/Icon.astro';
+import {
     USD_EXCHANGE_RATE,
     calculateWorkIncome,
     getMinWageForZone,
@@ -449,10 +454,10 @@ const hourPresets = [
       if (visaNoticeEl) {
         if (state.visa === 'student' && state.mode === 'uber') {
           visaNoticeEl.classList.remove('hidden');
-          visaNoticeEl.innerHTML = '<strong>⚠️ Visa de Estudiante:</strong> el permiso general de 28 h suele aplicar solo a <em>baito</em> en relación de dependencia; las apps independientes (Uber Eats) en general no están cubiertas sin permiso individual de Migraciones.';
+          visaNoticeEl.innerHTML = '<strong>Aviso Visa de Estudiante:</strong> el permiso general de 28 h suele aplicar solo a <em>baito</em> en relación de dependencia; las apps independientes (Uber Eats) en general no están cubiertas sin permiso individual de Migraciones.';
         } else if (state.visa === 'student' && state.hours > 28) {
           visaNoticeEl.classList.remove('hidden');
-          visaNoticeEl.innerHTML = '<strong>⚠️ Tope legal Visa Estudiante:</strong> máximo <strong>28 h/semana</strong> en período lectivo (hasta 40 h solo en vacaciones escolares oficiales).';
+          visaNoticeEl.innerHTML = '<strong>Tope legal Visa Estudiante:</strong> máximo <strong>28 h/semana</strong> en período lectivo (hasta 40 h solo en vacaciones escolares oficiales).';
         } else {
           visaNoticeEl.classList.add('hidden');
         }

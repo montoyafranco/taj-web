@@ -418,10 +418,11 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                       </span>
                       {stage.featured && (
                         <span
-                          class="text-[11px] font-extrabold uppercase tracking-wider"
+                          class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider"
                           style={`color:${sv.dark};`}
                         >
-                          ★ Etapa clave del portal
+                          <Icon name="sparkles" size={12} />
+                          <span>Etapa clave del portal</span>
                         </span>
                       )}
                     </div>
@@ -513,7 +514,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                             ]}
                           >
                             {isDefaultArGuide
-                              ? '★ Tu país · 400 cupos (4×100)'
+                              ? 'Tu país · 400 cupos (4×100)'
                               : isDefaultWhJp
                                 ? 'Guía general · Convenio activo'
                                 : guide.countryNote}
@@ -620,13 +621,17 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               href="/presupuesto#colchon-aterrizaje"
               class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold px-4 py-2.5 text-xs sm:text-sm text-center sm:whitespace-nowrap"
             >
-              <span>🧮 Calcular colchón para aterrizar →</span>
+              <Icon name="calculator" size={16} class="text-emerald-700" />
+              <span>Calcular colchón para aterrizar</span>
+              <Icon name="arrow-right" size={14} />
             </a>
             <a
               href="/trabajo#simulador-ingresos"
               class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-ink font-bold px-4 py-2.5 text-xs sm:text-sm text-center sm:whitespace-nowrap"
             >
-              <span>💴 Simular ingresos por hora y semana →</span>
+              <Icon name="banknote" size={16} class="text-slate-600" />
+              <span>Simular ingresos por hora y semana</span>
+              <Icon name="arrow-right" size={14} />
             </a>
           </div>
         </div>
@@ -634,8 +639,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         <!-- Bloque editorial no invasivo listo para recomendaciones/afiliados -->
         <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-base sm:text-lg font-extrabold text-ink tracking-[-0.015em] m-0 min-w-0">
-              🧰 Stack recomendado para <span class="taj-marker taj-marker--hero"><span class="taj-ink-gradient">aterrizar sin trabas</span></span>
+            <h2 class="font-display text-base sm:text-lg font-bold text-ink tracking-[-0.015em] m-0 min-w-0 inline-flex items-center gap-2">
+              <Icon name="compass" size={18} class="text-primary" />
+              <span>Stack recomendado para <span class="taj-marker taj-marker--hero"><span class="taj-ink-gradient">aterrizar sin trabas</span></span></span>
             </h2>
             <span class="text-[11px] font-semibold text-slate-500">
               Herramientas filtradas por uso real en Tokio
@@ -651,7 +657,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               rel={esimHref ? AFFILIATE_REL : undefined}
               class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
             >
-              <div class="text-xs font-extrabold text-primary mb-1">📱 Telefonía · 070/080/090</div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary mb-1"><Icon name="smartphone" size={14} /><span>Telefonía · 070/080/090</span></div>
               <p class="text-sm font-bold text-ink group-hover:text-primary mb-1">
                 Chip con número japonés vs. eSIM
               </p>
@@ -668,7 +674,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               rel={housingHref ? AFFILIATE_REL : undefined}
               class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
             >
-              <div class="text-xs font-extrabold text-primary mb-1">🏠 Vivienda · Sin Garante</div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary mb-1"><Icon name="home" size={14} /><span>Vivienda · Sin Garante</span></div>
               <p class="text-sm font-bold text-ink group-hover:text-primary mb-1">
                 Sharehouses verificadas en Tokio
               </p>
@@ -685,7 +691,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
               rel={moneyHref ? AFFILIATE_REL : undefined}
               class="group rounded-xl border border-slate-200/90 hover:border-primary/50 bg-surface p-4 transition-all"
             >
-              <div class="text-xs font-extrabold text-primary mb-1">🏦 Finanzas · Día 1</div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary mb-1"><Icon name="landmark" size={14} /><span>Finanzas · Día 1</span></div>
               <p class="text-sm font-bold text-ink group-hover:text-primary mb-1">
                 Yucho Bank, Wise y cajeros 7-Bank
               </p>
@@ -703,8 +709,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
     <section id="acompanamiento" class="py-12 sm:py-16 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-9">
-          <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide mb-3">
-            🤝 Acompañamiento par a par · Agus · Equipo TeAyudoJapón
+          <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-3">
+            <Icon name="users" size={14} />
+            <span>Acompañamiento par a par · Agus · Equipo TeAyudoJapón</span>
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-[-0.025em] leading-[1.14] mb-3 min-w-0">
             <span class="taj-marker taj-marker--etapa4"><span class="taj-ink--etapa4">Ayuda real</span></span> de alguien que ya hizo el camino en Japón
@@ -787,8 +794,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
           <div class="mb-8">
             <div class="flex items-center justify-between gap-2 mb-3.5 px-1">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-primary">
-                💬 Lo que se mueve adentro
+              <span class="inline-flex items-center gap-1.5 eyebrow-label text-primary">
+                <Icon name="message-circle" size={14} />
+                <span>Lo que se mueve adentro</span>
               </span>
               <span class="text-xs font-medium text-slate-500 hidden sm:inline">
                 Mensajes reales del día a día en Tokio y alrededores
@@ -798,8 +806,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
               <article class="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full">
-                    📦 Sayonara Sales / Datos
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full">
+                    <Icon name="shopping-bag" size={12} />
+                    <span>Sayonara Sales / Datos</span>
                   </span>
                   <span class="text-[11px] text-slate-400 font-semibold">Tokio</span>
                 </div>
@@ -810,8 +819,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
               <article class="rounded-2xl bg-rose-50/55 border border-rose-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-primary-dark bg-rose-100 px-2.5 py-0.5 rounded-full">
-                    🏦 Trámites en vivo
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary-dark bg-rose-100 px-2.5 py-0.5 rounded-full">
+                    <Icon name="landmark" size={12} />
+                    <span>Trámites en vivo</span>
                   </span>
                   <span class="text-[11px] text-slate-400 font-semibold">Hoy</span>
                 </div>
@@ -822,8 +832,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
               <article class="rounded-2xl bg-amber-50/55 border border-amber-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                    🍻 Juntadas en Tokio
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                    <Icon name="users" size={12} />
+                    <span>Juntadas en Tokio</span>
                   </span>
                   <span class="text-[11px] text-slate-400 font-semibold">20:15</span>
                 </div>
@@ -836,8 +847,9 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
           <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
             <div class="text-center md:text-left space-y-1">
-              <p class="text-xs sm:text-sm text-ink font-semibold m-0">
-                🛡️ <strong>Regla clara de convivencia:</strong> Prohibido vender cursos, paquetes turísticos o hacer spam.
+              <p class="inline-flex items-center gap-2 text-xs sm:text-sm text-ink font-semibold m-0">
+                <Icon name="shield-check" size={16} class="text-emerald-600 shrink-0" />
+                <span><strong>Regla clara de convivencia:</strong> Prohibido vender cursos, paquetes turísticos o hacer spam.</span>
               </p>
               <p class="text-xs text-slate-600 m-0">
                 Moderado por Agus · Equipo TeAyudoJapón

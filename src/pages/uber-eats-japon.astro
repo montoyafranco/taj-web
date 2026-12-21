@@ -1,4 +1,5 @@
 ---
+import Icon, { type IconName } from '../components/ui/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
@@ -48,26 +49,35 @@ const faqItems = [
   },
 ];
 
-const strategies = [
+const strategies: {
+  badge: string;
+  icon: IconName;
+  accentClass: string;
+  badgeClass: string;
+  title: string;
+  body: string;
+  linkHref?: string;
+  linkLabel?: string;
+}[] = [
   {
     badge: 'Estrategia 01 · Volumen vs. Distancia',
-    icon: '📍',
-    accentClass: 'bg-emerald-50 border-emerald-200/90',
-    badgeClass: 'bg-emerald-100 text-emerald-800',
+    icon: 'map-pin',
+    accentClass: 'bg-emerald-50/70 border-emerald-200/90',
+    badgeClass: 'bg-emerald-100 text-emerald-900',
     title: 'Viajes Cortos vs. Viajes Largos',
     body: 'En horarios pico (almuerzo y cena) dentro de zonas densas, encadenar viajes cortos (<2 km) te permite completar los Quests (bonos por cantidad de entregas) en tiempo récord y subir mucho el promedio por hora. Fuera de hora pico, cuando cae la demanda, recién ahí conviene aceptar pedidos más largos que pagan mejor tarifa base.',
   },
   {
     badge: 'Estrategia 02 · Ritmo Semanal',
-    icon: '⚡',
-    accentClass: 'bg-indigo-50/70 border-indigo-200/90',
-    badgeClass: 'bg-indigo-100 text-primary-dark',
+    icon: 'zap',
+    accentClass: 'bg-rose-50/60 border-rose-200/90',
+    badgeClass: 'bg-rose-100 text-[#9B0D24]',
     title: 'Solo Fines de Semana vs. Semana Completa',
     body: 'Si ya tienes un baito con Working Holiday u otra visa habilitada, combinar viernes noche más sábado y domingo (con multiplicadores de cena y lluvia) rinde muy bien sin agotarte. Y si tienes una meta fuerte de ahorro (como pasajes o un viaje), una semana intensiva completa permite apuntar a picos de hasta ~¥400.000/mes.',
   },
   {
     badge: 'Estrategia 03 · Equipamiento Clave',
-    icon: '🔋',
+    icon: 'bike',
     accentClass: 'bg-amber-50/70 border-amber-200/90',
     badgeClass: 'bg-amber-100 text-amber-900',
     title: 'El Factor Bici Eléctrica y Batería',
@@ -75,13 +85,13 @@ const strategies = [
   },
   {
     badge: 'Estrategia 04 · Impuestos al Día',
-    icon: '🧾',
+    icon: 'receipt',
     accentClass: 'bg-sky-50/70 border-sky-200/90',
     badgeClass: 'bg-sky-100 text-sky-900',
     title: 'Orden Fiscal sin Sorpresas',
     body: 'Como repartes como trabajador independiente, Uber no retiene impuestos en origen. Anota tus ingresos semanales y guarda todos los comprobantes de bici, batería, mochila, soporte y plan móvil para deducirlos en el Kakutei Shinkoku.',
     linkHref: '/impuestos',
-    linkLabel: 'Ver guía de impuestos y Kakutei Shinkoku →',
+    linkLabel: 'Ver guía de impuestos y Kakutei Shinkoku',
   },
 ];
 ---
@@ -241,7 +251,7 @@ const strategies = [
         Más allá de la teoría, hay tres puntos reales con los que casi todo extranjero se encuentra al intentar activar y empezar solo en Japón. Te los resumimos directo desde nuestra experiencia en Tokio.
       </p>
 
-      <CalloutBox type="trampa" icon="🏢" title="1. El paso obligatorio: ir al Uber Eats Partner Center">
+      <CalloutBox type="trampa" title="1. El paso obligatorio: ir al Uber Eats Partner Center">
         <p>
           Aunque subas todo bien en la app, <strong>los repartidores con Zairyu Card deben asistir en persona al Uber Eats Partner Center</strong>. La atención es <strong>sin turno previo (por orden de llegada)</strong>, pero abren solo ciertos días de la semana (por ejemplo, en Tokio atienden jueves y viernes) y debes ir al centro asignado según tu domicilio registrado.
         </p>
@@ -250,7 +260,7 @@ const strategies = [
         </p>
       </CalloutBox>
 
-      <CalloutBox type="tip" icon="📸" title="2. Cómo tomar y subir las fotos sin rechazos">
+      <CalloutBox type="tip" title="2. Cómo tomar y subir las fotos sin rechazos">
         <p>
           El filtro automático rechaza por detalles técnicos: reflejos sobre el plástico laminado de la Zairyu Card, esquinas recortadas, fotos oscuras o fondos con objetos. Tómalas de día con luz indirecta sobre una mesa oscura y lisa, verificando que se lean hasta los caracteres más pequeños.
         </p>
@@ -259,7 +269,7 @@ const strategies = [
         </p>
       </CalloutBox>
 
-      <CalloutBox type="hack" icon="🚲" title="3. Expectativas reales para tu Semana 1">
+      <CalloutBox type="hack" title="3. Expectativas reales para tu Semana 1">
         <p>
           Para ser claros: <strong>en tu Semana 1 ganas menos por hora que en la Semana 3</strong>. Es normal, porque los primeros días estás conociendo tu barrio, aprendiendo dónde estacionar la bici, ubicando accesos traseros en edificios grandes y tomando ritmo con la app.
         </p>
@@ -288,7 +298,7 @@ const strategies = [
                 <span class:list={['text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full', item.badgeClass]}>
                   {item.badge}
                 </span>
-                <span class="text-2xl leading-none" aria-hidden="true">{item.icon}</span>
+                <Icon name={item.icon} size={20} class="text-slate-600" />
               </div>
               <h3 class="!mt-0 !mb-2.5 !text-xl !text-ink">{item.title}</h3>
               <p class="text-sm sm:text-base text-ink-muted !mb-0 leading-relaxed">{item.body}</p>
@@ -304,7 +314,7 @@ const strategies = [
         ))}
       </div>
 
-      <CalloutBox type="tip" icon="🛡️" title="Sobre el seguro de bici (Jitensha Hoken): práctica vs. sentido común">
+      <CalloutBox type="tip" title="Sobre el seguro de bici (Jitensha Hoken): práctica vs. sentido común">
         <p>
           Sin dramatizar: aunque en Tokio y gran parte de Japón el seguro de bicicleta es obligatorio por ordenanza municipal, en la práctica <strong>nadie te detiene para pedírtelo</strong> y mucha gente anda sin él.
         </p>
@@ -365,7 +375,7 @@ const strategies = [
         </table>
       </div>
 
-      <CalloutBox type="tip" icon="☔" title="Consejo práctico: lluvia y cuidado de la batería">
+      <CalloutBox type="tip" title="Consejo práctico: lluvia y cuidado de la batería">
         <p>
           Los días de lluvia pagan mejor, pero solo rinden si sales preparado: lleva una <strong>funda impermeable para el celular</strong> (que responda bien al tacto con agua y selle el puerto de carga) y un <strong>poncho o impermeable transpirable</strong>.
         </p>
@@ -385,7 +395,7 @@ const strategies = [
     >
       <div class="max-w-3xl">
         <span class="inline-flex items-center gap-1.5 bg-white text-emerald-800 border border-emerald-200 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
-          🤝 Transparencia Total
+          Transparencia Total
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-3 leading-snug">
           ¿Por qué te guío gratis 1 a 1?

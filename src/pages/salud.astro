@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/ui/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import QuickSummaryCard from '../components/QuickSummaryCard.astro';
@@ -66,7 +67,7 @@ const faqItems = [
   ]}
 >
   <GuideHeader
-    badge="🏥 Sistema Médico • NHI 70/30, Himawari & Farmacias"
+    badge="Sistema Médico · NHI 70/30, Himawari y Farmacias"
     title="Salud y Hospitales en Japón"
     highlight="Hospitales en Japón"
     variant="etapa3"
@@ -150,49 +151,49 @@ const faqItems = [
           <rect x="24" y="24" width="212" height="225" rx="16" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
           <rect x="24" y="24" width="212" height="40" rx="16" fill="#059669" />
           <rect x="24" y="46" width="212" height="18" fill="#059669" />
-          <text x="130" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">1. SÍNTOMA LEVE</text>
-          <text x="130" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Drugstore / Farmacia</text>
-          <text x="130" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Resfrío, alergia, dolor</text>
-          <text x="130" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">cabeza, acidez leve.</text>
+          <text x="130" y="49" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">1. SÍNTOMA LEVE</text>
+          <text x="130" y="92" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Drugstore / Farmacia</text>
+          <text x="130" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">Resfrío, alergia, dolor</text>
+          <text x="130" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">cabeza, acidez leve.</text>
           <rect x="44" y="156" width="172" height="34" rx="8" fill="#ECFDF5" />
-          <text x="130" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#047857">¥800 – ¥1,800 (sin NHI)</text>
-          <text x="130" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Matsumoto Kiyoshi / Welcia</text>
+          <text x="130" y="177" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#047857">¥800 – ¥1,800 (sin NHI)</text>
+          <text x="130" y="218" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Matsumoto Kiyoshi / Welcia</text>
 
           <!-- Tarjeta 2: Consulta médica -->
           <rect x="256" y="24" width="212" height="225" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
           <rect x="256" y="24" width="212" height="40" rx="16" fill="#2563EB" />
           <rect x="256" y="46" width="212" height="18" fill="#2563EB" />
-          <text x="362" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">2. CONSULTA / RECETA</text>
-          <text x="362" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Clínica Local (Kuriniiku)</text>
-          <text x="362" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Fiebre alta, infección,</text>
-          <text x="362" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">dentista, piel, trauma.</text>
+          <text x="362" y="49" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">2. CONSULTA / RECETA</text>
+          <text x="362" y="92" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Clínica Local (Kuriniiku)</text>
+          <text x="362" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">Fiebre alta, infección,</text>
+          <text x="362" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">dentista, piel, trauma.</text>
           <rect x="276" y="156" width="172" height="34" rx="8" fill="#EFF6FF" />
-          <text x="362" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">Pagas 30% (¥1.5k–¥3.5k)</text>
-          <text x="362" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Si es grave te da Shokaijo</text>
+          <text x="362" y="177" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">Pagas 30% (¥1.5k–¥3.5k)</text>
+          <text x="362" y="218" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Si es grave te da Shokaijo</text>
 
           <!-- Tarjeta 3: Duda fuera de hora -->
           <rect x="488" y="24" width="212" height="225" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
           <rect x="488" y="24" width="212" height="40" rx="16" fill="#D97706" />
           <rect x="488" y="46" width="212" height="18" fill="#D97706" />
-          <text x="594" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">3. DUDA / NOCHE / FINDE</text>
-          <text x="594" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Llama al #7119</text>
-          <text x="594" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">¿Voy a urgencias o espero</text>
-          <text x="594" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">a mañana? Te orientan.</text>
+          <text x="594" y="49" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">3. DUDA / NOCHE / FINDE</text>
+          <text x="594" y="92" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Llama al #7119</text>
+          <text x="594" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">¿Voy a urgencias o espero</text>
+          <text x="594" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">a mañana? Te orientan.</text>
           <rect x="508" y="156" width="172" height="34" rx="8" fill="#FEF3C7" />
-          <text x="594" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#B45309">Orientación médica 24/7</text>
-          <text x="594" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Himawari: 03-5285-8181</text>
+          <text x="594" y="177" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#B45309">Orientación médica 24/7</text>
+          <text x="594" y="218" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Himawari: 03-5285-8181</text>
 
           <!-- Tarjeta 4: Emergencia -->
           <rect x="720" y="24" width="216" height="225" rx="16" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8" />
           <rect x="720" y="24" width="216" height="40" rx="16" fill="#DC2626" />
           <rect x="720" y="46" width="216" height="18" fill="#DC2626" />
-          <text x="828" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">4. EMERGENCIA VITAL</text>
-          <text x="828" y="92" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Ambulancia: 119</text>
-          <text x="828" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Dolor de pecho, desmayo,</text>
-          <text x="828" y="131" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">hemorragia o accidente.</text>
+          <text x="828" y="49" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">4. EMERGENCIA VITAL</text>
+          <text x="828" y="92" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Ambulancia: 119</text>
+          <text x="828" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">Dolor de pecho, desmayo,</text>
+          <text x="828" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">hemorragia o accidente.</text>
           <rect x="740" y="156" width="176" height="34" rx="8" fill="#FEE2E2" />
-          <text x="828" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">Ambulancia GRATIS (¥0)</text>
-          <text x="828" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#64748B">Tener Zairyu Card + NHI</text>
+          <text x="828" y="177" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">Ambulancia GRATIS (¥0)</text>
+          <text x="828" y="218" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Tener Zairyu Card + NHI</text>
         </svg>
       </div>
 
@@ -412,15 +413,16 @@ const faqItems = [
         </li>
       </ul>
 
-      <CalloutBox type="trampa" icon="⚠️" title="Zona Roja: sustancias prohibidas o bajo control estricto">
+      <CalloutBox type="trampa" title="Zona Roja: sustancias prohibidas o bajo control estricto">
         <p>
           <strong>Revisa siempre el principio activo en inglés, nunca solo la marca comercial.</strong> Japón aplica <strong>tolerancia cero</strong> con estimulantes y anfetaminas (como ciertos fármacos para TDAH tipo <em>Adderall</em>, ilegales incluso con receta extranjera), antigripales o descongestivos con alta concentración de <strong>pseudoefedrina</strong> o <strong>codeína</strong>, <strong>narcóticos</strong> (que requieren permiso especial del <em>Narcotics Control Department</em>), <strong>psicotrópicos</strong> fuera del cupo en miligramos y cualquier producto con <strong>trazas de THC</strong> (precaución con aceites de CBD).
         </p>
       </CalloutBox>
 
       <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 my-5">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-primary mb-2.5">
-          🏛️ Las 3 fuentes oficiales del Gobierno de Japón para verificar y tramitar
+        <p class="inline-flex items-center gap-1.5 eyebrow-label text-primary mb-2.5">
+          <Icon name="landmark" size={14} />
+          <span>Las 3 fuentes oficiales del Gobierno de Japón para verificar y tramitar</span>
         </p>
         <ul class="space-y-2 text-xs sm:text-sm text-ink-muted list-none pl-0 mb-0">
           <li>
@@ -465,7 +467,7 @@ const faqItems = [
         note="Experiencia práctica del equipo entrando varias veces por Narita y Haneda (no reemplaza la regla oficial del MHLW)"
       />
 
-      <CalloutBox type="tip" icon="🧭" title="Qué pasa realmente en la aduana (sin alarmismo, con criterio)">
+      <CalloutBox type="tip" title="Qué pasa realmente en la aduana (sin alarmismo, con criterio)">
         <p>
           <strong>La realidad de la mayoría de los viajes:</strong> si llevas medicación común de uso personal que <strong>no contiene sustancias prohibidas ni controladas</strong> (por ejemplo, medicación capilar, cremas dermatológicas o tratamientos cotidianos para varios meses en tu maleta), Aduana rara vez te detiene o pide papeles. En nuestra experiencia entrando varias veces con tratamientos para varios meses, nunca nos pidieron documentación.
         </p>
@@ -494,7 +496,7 @@ const faqItems = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
         <div class="bg-red-50 border-l-4 border-red-600 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2 !text-red-900 !text-xl">🚑 119 · Emergencia Real / Ambulancia</h3>
+          <h3 class="!mt-0 !mb-2 !text-red-900 !text-xl inline-flex items-center gap-2"><Icon name="heart-pulse" size={20} class="text-red-700" /><span>119 · Emergencia Real / Ambulancia</span></h3>
           <p class="text-sm text-red-950 mb-3">
             Úsalo ante pérdida de conocimiento, dolor intenso de pecho, dificultad para respirar, fracturas o accidentes viales graves. Di: <strong>"Kyukyusha onegaishimasu"</strong> (una ambulancia, por favor) y da tu dirección exacta (la del dorso de tu Zairyu Card).
           </p>
@@ -504,7 +506,7 @@ const faqItems = [
         </div>
 
         <div class="bg-sky-50 border-l-4 border-blue-600 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2 !text-blue-900 !text-xl">☎️ #7119 · Orientación Médica 24/7</h3>
+          <h3 class="!mt-0 !mb-2 !text-blue-900 !text-xl inline-flex items-center gap-2"><Icon name="phone" size={19} class="text-blue-700" /><span>#7119 · Orientación Médica 24/7</span></h3>
           <p class="text-sm text-blue-950 mb-3">
             Si tienes fiebre alta de madrugada, corte profundo o dolor fuerte y no sabes si amerita ambulancia o si hay atención nocturna abierta en tu distrito, llama al <strong>#7119</strong> (en Tokio y grandes áreas urbanas). Enfermeros evalúan tu caso y te indican a dónde ir.
           </p>

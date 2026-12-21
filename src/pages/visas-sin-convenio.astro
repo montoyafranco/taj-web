@@ -1,4 +1,5 @@
 ---
+import DoDontMatrix from '../components/guide/DoDontMatrix.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideHeader from '../components/GuideHeader.astro';
 import FlagIcon from '../components/FlagIcon.astro';
@@ -231,25 +232,20 @@ const faqItems = [
       <p>
         En las solicitudes de COE para estudiante o visa de trabajo, Inmigración de Japón evalúa tu <strong>Carta de Propósito (Riyusho)</strong> con lupa para descartar migración irregular encubierta:
       </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
-        <div class="bg-emerald-50/70 border border-emerald-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2 !text-emerald-900 !text-lg">✅ Qué espera ver Inmigración</h3>
-          <ul class="bullet-list !mb-0 text-sm text-emerald-950">
-            <li>Objetivo académico o profesional claro: por qué necesitas dominar el japonés (ej. pasar de N5 a N2 para ingresar a universidad, instituto técnico <em>Senmon Gakko</em> o empresa japonesa).</li>
-            <li>Coherencia con tu historial previo (estudios o experiencia laboral actual).</li>
-            <li>Capacidad financiera real propia o de tu patrocinador sin depender del <em>baito</em> de 28 horas para pagar la escuela.</li>
-          </ul>
-        </div>
-
-        <div class="bg-red-50/70 border border-red-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2 !text-red-900 !text-lg">❌ Qué genera rechazo del COE</h3>
-          <ul class="bullet-list !mb-0 text-sm text-red-950">
-            <li>Admitir que te inscribes en la escuela de idioma &quot;solo para poder trabajar en Tokio&quot;.</li>
-            <li>Huecos de varios años sin estudiar ni trabajar sin justificación escrita.</li>
-            <li>Extractos bancarios inflados de un día para el otro sin explicación ni respaldo salarial.</li>
-          </ul>
-        </div>
-      </div>
+      <DoDontMatrix
+        doTitle="Qué espera ver Inmigración"
+        dontTitle="Qué genera rechazo del COE"
+        doItems={[
+          'Objetivo académico o profesional claro: por qué necesitas dominar el japonés (por ejemplo, pasar de N5 a N2 para ingresar a universidad, instituto técnico Senmon Gakko o empresa japonesa).',
+          'Coherencia con tu historial previo (estudios o experiencia laboral actual).',
+          'Capacidad financiera real propia o de tu patrocinador sin depender del baito de 28 horas para pagar la escuela.',
+        ]}
+        dontItems={[
+          'Admitir que te inscribes en la escuela de idioma "solo para poder trabajar en Tokio".',
+          'Huecos de varios años sin estudiar ni trabajar sin justificación escrita.',
+          'Extractos bancarios inflados de un día para el otro sin explicación ni respaldo salarial.',
+        ]}
+      />
     </ContentSection>
 
     <ContentSection>

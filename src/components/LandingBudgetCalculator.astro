@@ -1,5 +1,7 @@
 ---
+import Icon from './ui/Icon.astro';
 import { COUNTRY_MAP, WH_COUNTRIES_ORDER } from '../data/countries';
+import Icon from './ui/Icon.astro';
 import { NHI_ORIENTATIVE_RANGE, SIM_MONTHLY_DEFAULT, USD_EXCHANGE_RATE } from '../lib/calculators';
 
 const runwayCountries = WH_COUNTRIES_ORDER.map((code) => {
@@ -31,8 +33,9 @@ const housingOptions = [
     style="background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0F766E 100%);"
   >
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-extrabold tracking-wide">
-        🧳 Arrival Runway · Día 1 hasta tu Primer Cobro
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
+        <Icon name="luggage" size={14} />
+        <span>Arrival Runway · Día 1 hasta tu Primer Cobro</span>
       </span>
       <span class="text-xs text-emerald-100 font-semibold">Ref.: 1 USD ≈ ¥{USD_EXCHANGE_RATE} · 3 cifras separadas</span>
     </div>
@@ -117,11 +120,11 @@ const housingOptions = [
         <legend class="px-2 text-xs font-extrabold text-ink">Pasaje aéreo</legend>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" data-landing-flight="yes" aria-pressed="true" class="landing-flight-btn text-left rounded-xl p-3 border-2 border-emerald-600 bg-emerald-50/80 cursor-pointer">
-            <span class="block text-xs font-extrabold text-ink">✈️ Ya comprado</span>
+            <span class="flex items-center gap-1.5 text-xs font-bold text-ink"><Icon name="plane" size={14} class="text-emerald-700" /><span>Ya comprado</span></span>
             <span class="block text-[11px] text-slate-600">Suma ¥0</span>
           </button>
           <button type="button" data-landing-flight="no" aria-pressed="false" class="landing-flight-btn text-left rounded-xl p-3 border-2 border-slate-200 bg-white cursor-pointer">
-            <span class="block text-xs font-extrabold text-ink">🎟️ Falta comprar</span>
+            <span class="flex items-center gap-1.5 text-xs font-bold text-ink"><Icon name="ticket" size={14} class="text-slate-600" /><span>Falta comprar</span></span>
             <span class="block text-[11px] text-slate-600">Suma estimado</span>
           </button>
         </div>
@@ -277,7 +280,8 @@ const housingOptions = [
 </section>
 
 <script>
-  import {
+  import Icon from './ui/Icon.astro';
+import {
     NHI_ORIENTATIVE_RANGE,
     SIM_MONTHLY_DEFAULT,
     USD_EXCHANGE_RATE,

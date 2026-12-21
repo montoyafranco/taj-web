@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import { NHI_ORIENTATIVE_RANGE, SIM_MONTHLY_DEFAULT, USD_EXCHANGE_RATE, FISCAL_YEAR_LABEL } from '../lib/calculators';
 
 const zones = [
@@ -55,8 +56,9 @@ const zones = [
     style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #9B0D24 100%);"
   >
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-extrabold tracking-wide">
-        🧮 Estimador Mensual · Perfiles Fiscales NTA {FISCAL_YEAR_LABEL.split(' ')[0]}
+      <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
+        <Icon name="calculator" size={14} />
+        <span>Estimador Mensual · Perfiles Fiscales NTA {FISCAL_YEAR_LABEL.split(' ')[0]}</span>
       </span>
       <span class="text-xs text-rose-100 font-semibold">Tipo de cambio orientativo: 1 USD ≈ ¥{USD_EXCHANGE_RATE}</span>
     </div>
@@ -114,7 +116,7 @@ const zones = [
             aria-pressed="true"
             class="calc-housing-btn text-left rounded-2xl p-3.5 border-2 border-primary bg-rose-50/80 ring-2 ring-primary/20 transition-all cursor-pointer min-w-0"
           >
-            <span class="block font-extrabold text-sm text-ink">🏠 Sharehouse</span>
+            <span class="flex items-center gap-1.5 font-bold text-sm text-ink"><Icon name="home" size={15} class="text-primary" /><span>Sharehouse</span></span>
             <span class="block text-xs text-slate-600 mt-0.5">Amueblada · serv. incl.</span>
           </button>
 
@@ -124,7 +126,7 @@ const zones = [
             aria-pressed="false"
             class="calc-housing-btn text-left rounded-2xl p-3.5 border-2 border-slate-200 bg-slate-50/70 hover:border-primary/50 transition-all cursor-pointer min-w-0"
           >
-            <span class="block font-extrabold text-sm text-ink">🏢 Depto 1K</span>
+            <span class="flex items-center gap-1.5 font-bold text-sm text-ink"><Icon name="building" size={15} class="text-slate-600" /><span>Depto 1K</span></span>
             <span class="block text-xs text-slate-600 mt-0.5">Depósito + llave + serv.</span>
           </button>
 
@@ -134,7 +136,7 @@ const zones = [
             aria-pressed="false"
             class="calc-housing-btn text-left rounded-2xl p-3.5 border-2 border-slate-200 bg-slate-50/70 hover:border-primary/50 transition-all cursor-pointer min-w-0"
           >
-            <span class="block font-extrabold text-sm text-ink">🏕️ Resort Baito</span>
+            <span class="flex items-center gap-1.5 font-bold text-sm text-ink"><Icon name="compass" size={15} class="text-emerald-600" /><span>Resort Baito</span></span>
             <span class="block text-xs text-slate-600 mt-0.5">Vivienda incluida (¥0)</span>
           </button>
         </div>
@@ -152,7 +154,7 @@ const zones = [
             aria-pressed="false"
             class="calc-jan1-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50/70 hover:border-primary/50 transition-all cursor-pointer min-w-0"
           >
-            <span class="block font-extrabold text-sm text-ink">📅 Sí, paso el 1 de enero</span>
+            <span class="flex items-center gap-1.5 font-bold text-sm text-ink"><Icon name="calendar" size={15} class="text-slate-600" /><span>Sí, paso el 1 de enero</span></span>
             <span class="block text-xs text-slate-600 mt-0.5">Genera Juminzei desde junio siguiente (perfiles residentes)</span>
           </button>
 
@@ -162,7 +164,7 @@ const zones = [
             aria-pressed="true"
             class="calc-jan1-btn text-left rounded-2xl p-3.5 sm:p-4 border-2 border-primary bg-rose-50/80 ring-2 ring-primary/20 transition-all cursor-pointer min-w-0"
           >
-            <span class="block font-extrabold text-sm text-ink">✈️ Salgo antes del 31/12</span>
+            <span class="flex items-center gap-1.5 font-bold text-sm text-ink"><Icon name="plane" size={15} class="text-primary" /><span>Salgo antes del 31/12</span></span>
             <span class="block text-xs text-slate-600 mt-0.5">Baja Tenshutsu antes de fin de año</span>
           </button>
         </div>
@@ -239,7 +241,7 @@ const zones = [
           </div>
         </div>
 
-        <div class="bg-white border border-indigo-200 rounded-xl p-3.5 space-y-2">
+        <div class="bg-white border border-slate-200/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <label for="calcNhiSlider" class="text-xs font-bold text-ink">NHI orientativo / mes</label>
             <span id="calcNhiVal" class="text-sm font-extrabold text-primary tabular-nums">¥{NHI_ORIENTATIVE_RANGE.default.toLocaleString('es-AR')}</span>
@@ -275,7 +277,7 @@ const zones = [
           aria-pressed="true"
           class="calc-tax-btn text-left rounded-xl px-3.5 py-3 border-2 border-primary bg-rose-50/80 text-xs font-extrabold text-ink transition-all cursor-pointer"
         >
-          <span class="block">✈️ WH No Residente (&lt;1 año)</span>
+          <span class="flex items-center gap-1.5"><Icon name="plane" size={14} class="text-primary" /><span>WH No Residente (&lt;1 año)</span></span>
           <span class="block text-[11px] font-semibold text-slate-600">Retención fija 20,42 % · NTA No. 12020</span>
         </button>
 
@@ -285,7 +287,7 @@ const zones = [
           aria-pressed="false"
           class="calc-tax-btn text-left rounded-xl px-3.5 py-3 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
         >
-          <span class="block">🏢 Residente Salarial (&gt;1 año)</span>
+          <span class="flex items-center gap-1.5"><Icon name="building" size={14} class="text-slate-600" /><span>Residente Salarial (&gt;1 año)</span></span>
           <span class="block text-[11px] font-semibold text-slate-600">Tablas NTA 2026/2027 (¥740k / ¥1,04M)</span>
         </button>
 
@@ -295,7 +297,7 @@ const zones = [
           aria-pressed="false"
           class="calc-tax-btn text-left rounded-xl px-3.5 py-3 border-2 border-slate-200 bg-white text-xs font-extrabold text-ink hover:border-primary/50 transition-all cursor-pointer"
         >
-          <span class="block">🚴 Autónomo / Uber Eats</span>
+          <span class="flex items-center gap-1.5"><Icon name="bike" size={14} class="text-emerald-600" /><span>Autónomo / Uber Eats</span></span>
           <span class="block text-[11px] font-semibold text-slate-600">Bruto − gastos deducibles (sin ded. salarial)</span>
         </button>
       </div>
@@ -451,7 +453,8 @@ const zones = [
 </section>
 
 <script>
-  import {
+  import Icon from './ui/Icon.astro';
+import {
     USD_EXCHANGE_RATE,
     NHI_ORIENTATIVE_RANGE,
     SIM_MONTHLY_DEFAULT,
