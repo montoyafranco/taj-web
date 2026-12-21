@@ -82,6 +82,12 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
       return;
     }
 
+    const stripManualPrefix = (text) =>
+      text
+        .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')
+        .replace(/^(?:\d{1,2}|[A-Z])(?:[.)]|\s*[-–:])\s+/u, '')
+        .trim();
+
     const slugify = (text) => {
       const cleaned = text
         .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')
@@ -99,8 +105,9 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
     const usedIds = new Set(Array.from(document.querySelectorAll('[id]')).map((el) => el.id));
     const items = headings.map((el, idx) => {
       const rawText = (el.textContent || '').trim();
+      const cleanLabel = stripManualPrefix(rawText) || rawText;
       if (!el.id) {
-        const base = slugify(rawText);
+        const base = slugify(cleanLabel);
         let candidate = base;
         let n = 2;
         while (usedIds.has(candidate)) {
@@ -112,7 +119,7 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
       }
       return {
         id: el.id,
-        label: rawText,
+        label: cleanLabel,
         level: el.tagName === 'H3' ? 3 : 2,
         index: idx + 1,
         el,
@@ -122,6 +129,7 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
     const total = items.length;
     const desktopLinks = new Map();
     const mobileLinks = new Map();
+    let h2Num = 0;
 
     items.forEach((item) => {
       if (desktopList) {
@@ -148,8 +156,14 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje →' : 'Ver guía de Tr
             : 'flex items-baseline gap-2 py-1.5 px-2 rounded-lg font-semibold text-ink hover:bg-rose-50 hover:text-primary';
 
         const num = document.createElement('span');
-        num.className = 'text-[11px] font-extrabold text-primary/75 tabular-nums shrink-0';
-        num.textContent = `${item.index}.`;
+        if (item.level === 3) {
+          num.className = 'text-[11px] font-extrabold text-slate-400 shrink-0';
+          num.textContent = '·';
+        } else {
+          h2Num += 1;
+          num.className = 'text-[11px] font-extrabold text-primary/75 tabular-nums shrink-0';
+          num.textContent = `${h2Num}.`;
+        }
 
         const txt = document.createElement('span');
         txt.textContent = item.label;

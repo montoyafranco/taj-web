@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
+import WhCountryNavStrip from '../../components/WhCountryNavStrip.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -76,7 +77,7 @@ const faqItems = [
     variant="etapa1"
     subtitle="Guía dedicada del convenio Panamá–Japón vigente desde noviembre de 2026: 100 cupos anuales por orden de llegada en Ciudad de Panamá, escala en balboas y checklist completo."
     backHref="/working-holiday-japon?pais=panama"
-    backLabel="← Volver al Selector Working Holiday"
+    backLabel="← Volver al Hub Working Holiday"
   >
     <Fragment slot="badge">
       <FlagIcon code="pa" size="sm" />
@@ -85,6 +86,8 @@ const faqItems = [
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <WhCountryNavStrip active="pa" />
+
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · Panamá (2027)"
       badge="TL;DR • Vigente desde 1 nov. 2026"
@@ -95,14 +98,14 @@ const faqItems = [
           label: 'Edad límite',
           badge: 'AL POSTULAR',
           value: '18 a 30 años',
-          sublabel: pa.ageRule,
+          sublabel: 'Al aplicar; puedes viajar con 31.',
           tone: 'sky',
           icon: 'user',
         },
         {
           label: 'Duración',
           value: 'Hasta 1 año',
-          sublabel: pa.entryValidity,
+          sublabel: '90 días para entrar desde emisión.',
           tone: 'ocean',
           icon: 'calendar',
         },
@@ -110,7 +113,7 @@ const faqItems = [
           label: 'Cupos anuales',
           badge: 'SIN CITA',
           value: '100 / año',
-          sublabel: 'Por orden de llegada en Ciudad de Panamá (lun–vie 8:30–12:00).',
+          sublabel: 'Orden de llegada, lun–vie 8:30–12.',
           tone: 'amber',
           icon: 'ticket',
         },
@@ -118,7 +121,7 @@ const faqItems = [
           label: 'Costo de visa',
           badge: 'B/. 0',
           value: 'Gratuita',
-          sublabel: 'Confirmado en FAQ oficial dic. 2026. Exige residencia vigente en Panamá.',
+          sublabel: 'Demora aprox. 5 días hábiles.',
           tone: 'emerald',
           icon: 'wallet',
         },
@@ -126,7 +129,7 @@ const faqItems = [
           label: 'Solvencia',
           badge: 'TITULAR',
           value: 'B/. 4.200',
-          sublabel: 'Sin pasaje comprado, o B/. 2.200 con ida y vuelta (sin cuenta de padres).',
+          sublabel: 'O B/. 2.200 con ida y vuelta.',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
@@ -134,7 +137,7 @@ const faqItems = [
         {
           label: 'Seguro médico',
           value: 'NHI o póliza',
-          sublabel: 'Declaración NHI firmada a mano o seguro internacional (sin compra previa).',
+          sublabel: 'Declaración NHI sin compra previa.',
           tone: 'teal',
           icon: 'heart',
         },

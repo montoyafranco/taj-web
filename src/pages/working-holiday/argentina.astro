@@ -1,0 +1,671 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import FlagIcon from '../../components/FlagIcon.astro';
+import WhCountryNavStrip from '../../components/WhCountryNavStrip.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import GuideBannerImage from '../../components/GuideBannerImage.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ContentSection from '../../components/ContentSection.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import AlertBox from '../../components/AlertBox.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import SourceBadge from '../../components/SourceBadge.astro';
+import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
+import { COUNTRY_MAP } from '../../data/countries';
+
+const ar = COUNTRY_MAP.AR;
+
+const faqItems = [
+  {
+    question: '¿Cómo funciona el sistema de cupos trimestrales 2027 en Argentina?',
+    answer:
+      'La Embajada de Japón en Argentina mantiene un cupo anual de 400 visas Working Holiday, dividido en 4 períodos trimestrales de 100 cupos cada uno (enero a marzo, abril a junio, julio a septiembre y octubre a diciembre). Los turnos se habilitan para presentarse desde el primer día hábil de la embajada en cada trimestre, evitando que el cupo se agote en las primeras semanas del año.',
+  },
+  {
+    question: '¿Puedo presentarme sin turno en Buenos Aires o mandar la carpeta por correo?',
+    answer:
+      'Para trámites presenciales en la Embajada en CABA el turno previo es obligatorio: no se reciben carpetas sin cita previa. Si resides a más de 300 km de CABA (acreditado con certificado de domicilio físico o DNI acorde), puedes enviar la carpeta por correo postal o presentarla mediante un apoderado con poder manuscrito y copia de tu DNI. El retiro del pasaporte visado sigue siendo presencial.',
+  },
+  {
+    question: '¿Cuánto dinero tengo que demostrar si aplico desde Argentina?',
+    answer:
+      'La escala oficial es de USD 4.000 sin pasajes, USD 3.000 con pasaje de ida emitido, o USD 2.000 con pasajes de ida y vuelta confirmados (o su equivalente en pesos argentinos al tipo de cambio oficial del Banco Nación). Debes acreditarlo con extractos bancarios de los últimos 3 meses a tu nombre como titular o cotitular; no se aceptan cuentas de padres ni tarjetas de crédito.',
+  },
+  {
+    question: '¿Aceptan bancos digitales como Brubank o billeteras como Mercado Pago?',
+    answer:
+      'La embajada pide extractos mensuales oficiales de los últimos 3 meses donde figure tu nombre, cuenta y saldo líquido. Con bancos tradicionales y cajas de ahorro en dólares no suele haber inconvenientes; si usas cuentas digitales como Brubank, Reba o Mercado Pago, descarga los resúmenes oficiales en PDF con membrete, tu nombre, CUIT/DNI y CBU, y evita depósitos grandes sin respaldo en el último mes.',
+  },
+  {
+    question: '¿Sirve el Anexo 5 en Argentina o tengo que pagar un seguro internacional antes de viajar?',
+    answer:
+      'En Argentina no exigen contratar una póliza internacional privada por adelantado. Puedes presentar el Anexo 5 firmado a mano declarando que te afiliarás al Seguro Nacional de Salud japonés (NHI) al llegar, o bien adjuntar un seguro médico internacional. Ten presente que al residir más de 3 meses en Japón con Zairyu Card, el alta en el NHI es obligatoria por ley.',
+  },
+  {
+    question: '¿Cuánto tiempo tengo para entrar a Japón una vez que me aprueban la visa?',
+    answer:
+      'Tienes exactamente 3 meses desde la fecha de emisión para ingresar a Japón (no 1 año). Si dejas pasar esa ventana sin aterrizar, la visa vence y la pierdes. Tu estadía legal de 1 año completo comienza a correr el día en que pasas por migraciones en Japón.',
+  },
+  {
+    question: '¿Hasta qué edad exacta puedo aplicar y qué pasa si me rechazan la carpeta?',
+    answer:
+      'Puedes entregar tu solicitud hasta el día anterior a cumplir 31 años (18 a 30 años inclusive al presentar la carpeta; puedes viajar y cursar el año teniendo 31). La embajada no informa motivos de rechazo (art. 3.1.10 de la Ley de Procedimiento Administrativo de Japón), no devuelve los documentos entregados salvo el pasaporte, y en general no puedes volver a postular durante 6 meses.',
+  },
+];
+---
+
+<BaseLayout
+  title="Working Holiday Japón Argentina 2027: 400 Cupos | TeAyudoJapón"
+  description="Guía oficial Working Holiday Japón desde Argentina 2027: 400 cupos en 4 ventanas trimestrales, turnos CABA, envío >300 km, escala USD 2.000 a 4.000 y Anexo 5."
+  keywords="working holiday japon argentina 2027, cupos trimestrales japon argentina, embajada japon buenos aires turnos, working holiday japon mas de 300 km, anexo 1 anexo 2 anexo 5 japon argentina, fondos working holiday japon argentina"
+  canonicalPath="/working-holiday/argentina"
+  isGuide={true}
+  articleTitle="Working Holiday Japón para Argentinos (Ciclo 2027): 400 Cupos, Turnos y Anexos"
+  datePublished="2026-12-21"
+  dateModified="2026-12-21"
+  breadcrumbs={[
+    { name: 'Inicio', url: 'https://teayudojapon.com/' },
+    { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
+    { name: 'Argentina 2027', url: 'https://teayudojapon.com/working-holiday/argentina' },
+  ]}
+>
+  <GuideHeader
+    title="Working Holiday Japón para Argentinos 2027"
+    highlight="Argentinos 2027"
+    variant="etapa1"
+    subtitle="Requisitos oficiales de la Embajada de Japón en Buenos Aires: 400 visas en 4 ventanas trimestrales, turno en CABA, alternativa postal para residentes a más de 300 km, escala de fondos y checklist completo de anexos."
+    backHref="/working-holiday-japon?pais=argentina"
+    backLabel="← Volver al Hub Working Holiday"
+  >
+    <Fragment slot="badge">
+      <FlagIcon code="ar" size="sm" />
+      <span>Argentina • Embajada del Japón en Buenos Aires (Ciclo 2027)</span>
+    </Fragment>
+  </GuideHeader>
+
+  <main class="max-w-[1100px] mx-auto px-6">
+    <WhCountryNavStrip active="ar" />
+
+    <QuickSummaryCard
+      title="Ficha Técnica: Working Holiday Japón · Argentina (2027)"
+      badge="TL;DR • Embajada en Buenos Aires"
+      flag="ar"
+      columns={3}
+      cards={[
+        {
+          label: 'Edad límite',
+          badge: 'AL POSTULAR',
+          value: '18 a 30 años',
+          sublabel: 'Al aplicar; puedes viajar con 31.',
+          tone: 'sky',
+          icon: 'user',
+        },
+        {
+          label: 'Duración',
+          value: 'Hasta 1 año',
+          sublabel: '3 meses para entrar desde emisión.',
+          tone: 'ocean',
+          icon: 'calendar',
+        },
+        {
+          label: 'Cupos anuales',
+          badge: '4 × 100',
+          value: '400 / año',
+          sublabel: '4 ventanas trimestrales con turno.',
+          tone: 'amber',
+          icon: 'ticket',
+        },
+        {
+          label: 'Costo de visa',
+          badge: 'ARS 0',
+          value: 'Gratuita',
+          sublabel: 'Demora aprox. 5 días hábiles.',
+          tone: 'emerald',
+          icon: 'wallet',
+        },
+        {
+          label: 'Solvencia',
+          badge: 'TITULAR',
+          value: 'USD 4.000',
+          sublabel: 'USD 3.000 c/ ida · USD 2.000 i/v.',
+          tone: 'slate',
+          icon: 'shield',
+          dashed: true,
+        },
+        {
+          label: 'Seguro médico',
+          badge: 'ANEXO 5',
+          value: 'NHI o póliza',
+          sublabel: 'Declaración NHI sin compra previa.',
+          tone: 'teal',
+          icon: 'heart',
+        },
+      ]}
+      ultimaVerificacion="20 dic. 2026"
+      fuenteOficial="Embajada del Japón en Argentina · Working Holiday"
+      fuenteOficialUrl={ar.officialUrl}
+    >
+      <p>
+        <strong>Clave en Argentina:</strong> Turno obligatorio en CABA (o correo/apoderado si vives a más de 300 km), extractos de 3 meses a tu nombre (no cuenta de padres ni tarjetas) y <strong>Anexo 5</strong> para no adelantar póliza privada.
+      </p>
+    </QuickSummaryCard>
+
+    <GuideBannerImage
+      src="/images/guides/japan-airport-train.webp"
+      alt="Tren japonés en plataforma de Tokio, destino para jóvenes argentinos con Working Holiday"
+      caption="400 visas anuales distribuidas en 4 ventanas trimestrales de 100 ante la Embajada del Japón en Buenos Aires."
+    />
+
+    <TableOfContents defaultOpen={false} />
+
+    <!-- Esquema Oficial Argentina 2027 (mobile nativo + SVG desktop) -->
+    <figure class="bg-white rounded-[20px] p-4 sm:p-7 mb-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary bg-rose-50 px-3 py-1 rounded-full border border-rose-200/70">
+          Esquema Oficial Argentina 2027
+        </span>
+        <span class="text-xs text-slate-500">400 cupos en 4 ventanas de 100 + reloj de vigencia</span>
+      </div>
+
+      <!-- Vista Mobile: 2x2 trimestres + timeline vertical sin cortes -->
+      <div class="md:hidden space-y-4">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl border border-indigo-200 overflow-hidden bg-white">
+            <div class="bg-[#4A55A2] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 text-center">
+              Q1 · Ene–Mar
+            </div>
+            <div class="p-2.5 text-center">
+              <span class="block text-base font-extrabold text-[#4A55A2] tabular-nums leading-tight">100 cupos</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5 leading-snug">1.er día hábil enero</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-blue-200 overflow-hidden bg-white">
+            <div class="bg-[#2563EB] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 text-center">
+              Q2 · Abr–Jun
+            </div>
+            <div class="p-2.5 text-center">
+              <span class="block text-base font-extrabold text-[#2563EB] tabular-nums leading-tight">100 cupos</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5 leading-snug">1.er día hábil abril</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-emerald-200 overflow-hidden bg-white">
+            <div class="bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 text-center">
+              Q3 · Jul–Sep
+            </div>
+            <div class="p-2.5 text-center">
+              <span class="block text-base font-extrabold text-[#059669] tabular-nums leading-tight">100 cupos</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5 leading-snug">1.er día hábil julio</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 overflow-hidden bg-white">
+            <div class="bg-[#D97706] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 text-center">
+              Q4 · Oct–Dic
+            </div>
+            <div class="p-2.5 text-center">
+              <span class="block text-base font-extrabold text-[#B45309] tabular-nums leading-tight">100 cupos</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5 leading-snug">1.er día hábil octubre</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="space-y-2.5 list-none p-0 m-0 border-l-2 border-slate-200 ml-3 pl-4">
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#4A55A2] text-white text-[10px] font-extrabold inline-flex items-center justify-center">1</span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Turno en CABA o envío &gt;300 km</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Cita previa obligatoria en Buenos Aires.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#37408A] text-white text-[10px] font-extrabold inline-flex items-center justify-center">2</span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Evaluación (5 a 10 días)</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Revisión consular de carpeta y anexos.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#2563EB] text-white text-[10px] font-extrabold inline-flex items-center justify-center">3</span>
+            <p class="text-xs font-extrabold text-ink !mb-0">Retiro presencial</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Pasaporte visado en mano en CABA.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#C8102E] text-white text-[10px] font-extrabold inline-flex items-center justify-center">4</span>
+            <p class="text-xs font-extrabold text-[#C8102E] !mb-0">Máximo 3 meses para entrar</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Ventana crítica de ingreso a Japón.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[25px] top-0.5 w-5 h-5 rounded-full bg-[#059669] text-white text-[10px] font-extrabold inline-flex items-center justify-center">5</span>
+            <p class="text-xs font-extrabold text-[#047857] !mb-0">1 año legal en Japón</p>
+            <p class="text-[11px] text-slate-500 !mb-0">Corre desde el día de tu aterrizaje.</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Vista Desktop: gráfico SVG completo -->
+      <div class="hidden md:block">
+        <svg
+          viewBox="0 0 960 300"
+          class="w-full h-auto"
+          role="img"
+          aria-label="Diagrama del esquema 2027 de 400 cupos trimestrales y línea de tiempo de vigencia de la visa Working Holiday Japón en Argentina"
+        >
+          <defs>
+            <linearGradient id="whGradAr" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4A55A2" />
+              <stop offset="50%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="300" rx="18" fill="#F8FAFC" />
+
+          <text x="32" y="36" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#1E293B">
+            CUPO ANUAL ARGENTINA: 400 VISAS (4 PERÍODOS DE 100 CUPOS CADA UNO)
+          </text>
+
+          <rect x="32" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#4A55A2" stroke-width="1.5" />
+          <rect x="32" y="52" width="212" height="30" rx="14" fill="#4A55A2" />
+          <rect x="32" y="68" width="212" height="14" fill="#4A55A2" />
+          <text x="138" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q1 · ENE–MAR</text>
+          <text x="138" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#4A55A2">100 cupos</text>
+          <text x="138" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1.er día hábil enero</text>
+
+          <rect x="260" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+          <rect x="260" y="52" width="212" height="30" rx="14" fill="#2563EB" />
+          <rect x="260" y="68" width="212" height="14" fill="#2563EB" />
+          <text x="366" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q2 · ABR–JUN</text>
+          <text x="366" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#2563EB">100 cupos</text>
+          <text x="366" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1.er día hábil abril</text>
+
+          <rect x="488" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" />
+          <rect x="488" y="52" width="212" height="30" rx="14" fill="#059669" />
+          <rect x="488" y="68" width="212" height="14" fill="#059669" />
+          <text x="594" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q3 · JUL–SEP</text>
+          <text x="594" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#059669">100 cupos</text>
+          <text x="594" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1.er día hábil julio</text>
+
+          <rect x="716" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" />
+          <rect x="716" y="52" width="212" height="30" rx="14" fill="#D97706" />
+          <rect x="716" y="68" width="212" height="14" fill="#D97706" />
+          <text x="822" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q4 · OCT–DIC</text>
+          <text x="822" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#B45309">100 cupos</text>
+          <text x="822" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1.er día hábil octubre</text>
+
+          <rect x="85" y="198" width="790" height="6" rx="3" fill="url(#whGradAr)" opacity="0.85" />
+
+          <circle cx="95" cy="201" r="18" fill="#4A55A2" />
+          <text x="95" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">1</text>
+          <text x="95" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">Turno / Envío &gt;300 km</text>
+          <text x="95" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Cita obligatoria en CABA</text>
+
+          <circle cx="288" cy="201" r="18" fill="#37408A" />
+          <text x="288" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">2</text>
+          <text x="288" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">Evaluación (5–10 días)</text>
+          <text x="288" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Revisión carpeta + anexos</text>
+
+          <circle cx="480" cy="201" r="18" fill="#2563EB" />
+          <text x="480" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">3</text>
+          <text x="480" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">Retiro Presencial</text>
+          <text x="480" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Pasaporte visado en mano</text>
+
+          <circle cx="672" cy="201" r="18" fill="#C8102E" />
+          <text x="672" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">4</text>
+          <text x="672" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#C8102E">Máx. 3 meses p/ entrar</text>
+          <text x="672" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Ventana crítica de ingreso</text>
+
+          <circle cx="865" cy="201" r="18" fill="#059669" />
+          <text x="865" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">5</text>
+          <text x="865" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">1 Año en Japón</text>
+          <text x="865" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Corre desde tu aterrizaje</text>
+        </svg>
+      </div>
+
+      <figcaption class="text-xs text-slate-500 mt-3 text-center">
+        Distribución trimestral vigente desde 2027 para Argentina (400 cupos totales) y flujo completo desde la reserva del turno hasta tu llegada a Japón.
+      </figcaption>
+    </figure>
+
+    <ContentSection id="novedades-2027">
+      <h2>Novedades y cambios rumbo a 2027 en la Embajada en Buenos Aires</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Embajada del Japón en Argentina · Working Holiday 2027"
+        sourceUrl={ar.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
+      />
+      <p>
+        En Argentina el trámite dejó atrás las filas espontáneas y los cupos agotados en enero. Estas son las reglas vigentes en la Sección Consular de la Embajada de Japón en Buenos Aires (Bouchard 547, Piso 15, CABA). Las fechas exactas de apertura de turnos de próximos trimestres (Q2 a Q4) se publican en la{' '}
+        <a
+          href={ar.officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-source-link="1"
+          data-source-name="Embajada del Japón en Argentina"
+          class="text-primary font-semibold underline hover:text-primary-dark"
+        >
+          web oficial de la Embajada ↗
+        </a>.
+      </p>
+
+      <h3>Cupo anual de 400 visas en 4 períodos trimestrales</h3>
+      <p>
+        El cupo se divide en <strong>4 trimestres de 100 visas cada uno</strong>. Si se agota un período, puedes volver a postular en la apertura del siguiente:
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Período 1 (Enero a Marzo):</strong> 100 cupos. Turnos habilitados desde el primer día hábil de enero.</li>
+        <li><strong>Período 2 (Abril a Junio):</strong> 100 cupos. Turnos habilitados desde el primer día hábil de abril.</li>
+        <li><strong>Período 3 (Julio a Septiembre):</strong> 100 cupos. Turnos habilitados desde el primer día hábil de julio.</li>
+        <li><strong>Período 4 (Octubre a Diciembre):</strong> 100 cupos. Turnos habilitados desde el primer día hábil de octubre.</li>
+      </ul>
+
+      <h3>Turno previo obligatorio en CABA</h3>
+      <p>
+        <strong>No se reciben carpetas sin turno.</strong> Si vives en CABA o Gran Buenos Aires (dentro del radio de 300 km), debes reservar cita en el sistema oficial antes de presentarte. Llegar sin turno o con documentación incompleta implica perder la oportunidad del trimestre.
+      </p>
+
+      <h3>Alternativa para residentes a más de 300 km de CABA</h3>
+      <p>
+        Si resides en el interior del país a <strong>más de 300 km de la Ciudad Autónoma de Buenos Aires</strong>, puedes evitar viajar dos veces a Buenos Aires usando una de estas dos vías:
+      </p>
+      <ul class="check-list">
+        <li><strong>Envío postal certificado:</strong> Manda la carpeta completa dentro de la ventana del trimestre, adjuntando tu certificado de domicilio físico que acredite la distancia mayor a 300 km. El envío corre bajo responsabilidad del solicitante.</li>
+        <li><strong>Presentación mediante apoderado:</strong> Un tercero de confianza puede entregar la carpeta en CABA con un <strong>poder manuscrito firmado por ti</strong> (firma idéntica a tu pasaporte y DNI), copia legible de tu DNI y copia del DNI del apoderado.</li>
+        <li><strong>Retiro presencial obligatorio:</strong> Aunque entregues por correo o apoderado, <strong>el retiro del pasaporte visado es siempre personal</strong> en la Embajada en Buenos Aires.</li>
+      </ul>
+
+      <CalloutBox type="trampa" title="Solo tienes 3 meses para entrar a Japón desde la emisión">
+        <p>
+          Una vez que la Embajada estampa la visa en tu pasaporte, tienes <strong>3 meses de vigencia para ingresar a Japón</strong> (no 12 meses). Si se emite el 10 de abril, debes aterrizar antes del 10 de julio. Recién el día que pasas migraciones en Narita, Haneda o Kansai comienza tu año legal de estadía (365 días).
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="solvencia-argentina">
+      <h2>Escala oficial de solvencia económica y extractos bancarios</h2>
+      <p>
+        La Embajada necesita comprobar que puedes cubrir tus primeros meses en Japón (como tu{' '}
+        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">alojamiento inicial en sharehouse</a>, comida y{' '}
+        <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">transporte urbano</a>) sin depender de trabajar desde el primer día. En Argentina rige esta escala oficial:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Situación de pasajes</th>
+              <th>Monto mínimo exigido</th>
+              <th>Qué debes presentar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sin pasajes comprados</strong></td>
+              <td><strong>USD 4.000</strong> (o equivalente)</td>
+              <td>Extractos bancarios oficiales de los últimos 3 meses a tu nombre que cubran fondos y pasajes ida y vuelta.</td>
+            </tr>
+            <tr>
+              <td><strong>Con pasaje de ida</strong></td>
+              <td><strong>USD 3.000</strong> (o equivalente)</td>
+              <td>Ticket aéreo emitido de ida más extractos bancarios de 3 meses por USD 3.000 o más.</td>
+            </tr>
+            <tr>
+              <td><strong>Con pasajes ida y vuelta</strong></td>
+              <td><strong>USD 2.000</strong> (o equivalente)</td>
+              <td>Tickets emitidos ida y vuelta confirmados más extractos bancarios de 3 meses por USD 2.000 o más.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="hack" title="Cómo presentar los extractos de 3 meses sin rebotes">
+        <p>
+          Presenta los últimos <strong>3 resúmenes mensuales completos</strong> (no una captura del saldo actual) de una cuenta a tu nombre como <strong>titular o cotitular</strong>. En Argentina <strong>no se acepta cuenta de padres ni garantes</strong>. Si tu saldo está en pesos argentinos, la embajada toma el <strong>tipo de cambio oficial del Banco Nación (BNA)</strong>. Las <strong>tarjetas de crédito, líneas de crédito o préstamos no sirven</strong>. Si usas Brubank, Reba o Mercado Pago, descarga el resumen mensual en PDF con membrete, tu nombre, CUIT/DNI y CBU.
+        </p>
+      </CalloutBox>
+
+      <CalloutBox type="tip" title="Calcula tu colchón real para aterrizar">
+        <p>
+          El mínimo consular no siempre equivale a lo que te da tranquilidad al llegar. Usa nuestra{' '}
+          <a href="/presupuesto#colchon-aterrizaje" class="font-bold underline hover:text-primary">
+            Calculadora de Colchón para Aterrizar en Japón →
+          </a>{' '}
+          para sumar vuelo, sharehouse, primeros meses sin ingresos y kit de arranque.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="checklist-carpeta">
+      <h2>Checklist completo de la carpeta consular (Anexos oficiales)</h2>
+      <SourceBadge
+        type="official"
+        sourceName="Formularios Oficiales Working Holiday · Embajada del Japón en Argentina"
+        sourceUrl={ar.officialUrl}
+        verifiedDate="Verificado 20 dic. 2026"
+      />
+      <p>
+        Descarga las plantillas vigentes desde la{' '}
+        <a
+          href={ar.officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-source-link="1"
+          data-source-name="Embajada del Japón en Argentina"
+          class="text-primary font-semibold underline hover:text-primary-dark"
+        >
+          página oficial de Working Holiday ↗
+        </a>{' '}
+        y revisa las{' '}
+        <a
+          href={ar.officialFaqUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-source-link="1"
+          data-source-name="FAQ Working Holiday Argentina"
+          class="text-primary font-semibold underline hover:text-primary-dark"
+        >
+          Preguntas Frecuentes oficiales ↗
+        </a>. Ordena la carpeta sin engrapar las hojas (usa folios o clips) y verifica que ningún certificado supere los 3 meses de antigüedad el día de tu turno:
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Formato y detalles obligatorios</th>
+              <th>Regla formal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasaporte argentino y DNI</strong></td>
+              <td>Pasaporte original vigente (mínimo 1 año y páginas libres) más DNI físico original y fotocopia.</td>
+              <td>Vigencia al día de la cita.</td>
+            </tr>
+            <tr>
+              <td><strong>Formulario de solicitud</strong></td>
+              <td>Formulario oficial en inglés completo. Escribe <strong>&quot;N/A&quot;</strong> donde no corresponda.</td>
+              <td>Firma manuscrita de puño y letra.</td>
+            </tr>
+            <tr>
+              <td><strong>1 foto carnet</strong></td>
+              <td>Medida <strong>4,5 × 3,5 cm</strong> con fondo blanco, impresa en papel fotográfico real.</td>
+              <td>Pegada en el formulario (no impresa digitalmente).</td>
+            </tr>
+            <tr>
+              <td><strong>Anexo 1 (CV)</strong></td>
+              <td>Currículum Vitae en plantilla oficial detallando estudios y experiencia sin huecos.</td>
+              <td>Preferentemente en inglés (acepta español).</td>
+            </tr>
+            <tr>
+              <td><strong>Anexo 2 (Plan de Viaje)</strong></td>
+              <td>Itinerario mes a mes con ciudades, actividades culturales y cobertura de gastos.</td>
+              <td>Enfoque 80 % turismo / 20 % trabajo ocasional.</td>
+            </tr>
+            <tr>
+              <td><strong>Nota de motivación</strong></td>
+              <td>Carta libre explicando tu interés cultural por Japón y tus planes al regresar.</td>
+              <td>Preferentemente en inglés (acepta español).</td>
+            </tr>
+            <tr>
+              <td><strong>Anexo 5 (NHI) o póliza</strong></td>
+              <td>Declaración jurada de inscripción al{' '}
+                <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">NHI</a>{' '}
+                firmada a mano, o seguro médico internacional.</td>
+              <td>No exige comprar póliza previa.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado médico</strong></td>
+              <td>Apto físico y mental general emitido por médico matriculado con sello y fecha reciente.</td>
+              <td>Sin enfermedades infectocontagiosas.</td>
+            </tr>
+            <tr>
+              <td><strong>Antecedentes penales</strong></td>
+              <td>Certificado del Registro Nacional de Reincidencia dentro de su ventana de validez.</td>
+              <td>Generalmente hasta 3 meses.</td>
+            </tr>
+            <tr>
+              <td><strong>Certificado de domicilio</strong></td>
+              <td>Emitido en comisaría o Registro Civil en papel físico con firma ológrafa.</td>
+              <td>Si es digital, adjuntar factura de servicio a tu nombre y domicilio (clave para &gt;300 km).</td>
+            </tr>
+            <tr>
+              <td><strong>Extractos bancarios (3 meses)</strong></td>
+              <td>Cuenta propia (titular o cotitular) acorde a USD 4.000 / 3.000 / 2.000 más pasajes si aplica.</td>
+              <td>Sin tarjetas de crédito ni cuenta de padres.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ContentSection>
+
+    <ContentSection id="anexo-2-motivacion">
+      <h2>Plan de Viaje (Anexo 2) y Nota de Motivación sin rebotes</h2>
+      <SourceBadge
+        type="experience"
+        note="Estrategia editorial 80/20 basada en carpetas aprobadas (valida siempre los anexos vigentes en Buenos Aires)"
+      />
+      <p>
+        La causa principal de rechazo no suele ser el saldo bancario, sino aparentar una <strong>intención principal laboral</strong>. La Working Holiday es un programa de intercambio cultural y turismo donde el trabajo temporal (<em>baito</em>) es solo apoyo económico.
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Trimestre</th>
+              <th>Región / Estación</th>
+              <th>Turismo y cultura (80 %)</th>
+              <th>Apoyo ocasional (20 %)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Meses 1 a 3</strong></td>
+              <td>Tokio y alrededores (Kanto)</td>
+              <td>Adaptación, Asakusa, Kamakura, Nikko, museos de Ueno e idioma japonés.</td>
+              <td>Ahorros propios iniciales y búsqueda puntual de part-time en cafetería o turismo.</td>
+            </tr>
+            <tr>
+              <td><strong>Meses 4 a 6</strong></td>
+              <td>Alpes Japoneses / Hokkaido</td>
+              <td>Festivales de verano (<em>matsuri</em>), senderismo en Nagano, naturaleza en Sapporo.</td>
+              <td>Estancia temporal en hotel de montaña o <em>resort baito</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Meses 7 a 9</strong></td>
+              <td>Kioto, Osaka y Nara (Kansai)</td>
+              <td>Templos de Kioto, follaje de otoño, gastronomía en Dotonbori e Hiroshima.</td>
+              <td>Trabajos ocasionales en hostelería o eventos culturales.</td>
+            </tr>
+            <tr>
+              <td><strong>Meses 10 a 12</strong></td>
+              <td>Kyushu o regreso a Tokio</td>
+              <td>Aguas termales en Beppu, Fukuoka y cierre del recorrido antes del vuelo.</td>
+              <td>Ahorros acumulados y preparación del regreso a Argentina.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CalloutBox type="hack" title="Cómo escribir fechas sin ambigüedad en los formularios">
+        <p>
+          Si un casillero pide un formato exacto (por ejemplo <code>YYYY/MM/DD</code> o <code>dd/mm/yyyy</code>), respétalo. En campos libres, escribe el mes con letras en inglés (ejemplo <code>15 Mar 2027</code>) o usa <code>YYYY/MM/DD</code> de forma consistente en toda la carpeta para evitar confusiones con las fechas de tus pasajes.
+        </p>
+      </CalloutBox>
+
+      <CalloutBox type="trampa" title="Frases que conviene evitar en tu carta">
+        <p>
+          No escribas que vas a trabajar todo el año para juntar dinero, que buscas radicarte de forma definitiva ni que migras por la economía del país. Una vez en Japón con tu visa aprobada, puedes organizar tu{' '}
+          <a href="/trabajo" class="font-bold underline hover:text-primary">estrategia legal de trabajo y reparto</a> sin problemas.
+        </p>
+      </CalloutBox>
+    </ContentSection>
+
+    <ContentSection id="llegada-japon">
+      <h2>Entrada única, Permiso de Reingreso y consejos al aterrizar en Japón</h2>
+      <SourceBadge
+        type="experience"
+        note="Experiencia práctica del equipo en Tokio (complementa tus obligaciones municipales y migratorias)"
+      />
+      <p>
+        Al aterrizar en Japón con tu visa aprobada, te conviertes en residente temporal sujeto a las mismas reglas municipales que el resto de los convenios.
+      </p>
+
+      <AlertBox variant="warning" icon="🛂">
+        <p>
+          <strong>Permiso Especial de Reingreso:</strong> Tu visa se emite como entrada única para aterrizar dentro de los 3 meses y recibir tu <strong>Zairyu Card</strong>. Si durante tu año quieres viajar a Corea o Taiwán y volver a Japón, marca la casilla de <strong>Permiso Especial de Reingreso (<em>Minashi Sainyukoku Kyoka</em>)</strong> al salir en el aeropuerto y presenta tu Zairyu Card junto al pasaporte. Salir sin marcarla cancela tu visa en el acto.
+        </p>
+      </AlertBox>
+
+      <ul class="check-list">
+        <li>
+          <strong>Primeros 14 días (Kuyakusho, NHI y banco):</strong> Registra tu domicilio en el ayuntamiento, inscríbete al NHI (obligatorio si ingresaste con el Anexo 5), tramita la exención de pensión <em>Nenkin</em> si tus ingresos iniciales son bajos y abre cuenta en <strong>Yuucho Bank</strong>. Revisa la{' '}
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">hoja de ruta de Primeros Trámites Día 1 a 14 →</a>
+        </li>
+        <li>
+          <strong>Vivienda y línea japonesa:</strong> Reserva una sharehouse que permita registrar tu domicilio en{' '}
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a> y obtén tu número 070/080/090 en{' '}
+          <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a>.
+        </li>
+        <li>
+          <strong>Salud y aduana:</strong> Si llevas medicación recetada o inhaladores, revisa antes de volar los{' '}
+          <a href="/salud#medicamentos-japon" class="text-primary font-semibold underline hover:text-primary-dark">límites de medicamentos en aduana</a>. Ya en Tokio, usa <strong>Himawari</strong> para buscar clínicas en tu idioma.
+        </li>
+        <li>
+          <strong>Ahorro e ingresos semanales:</strong> Aprovecha <strong>Gyomu Super</strong>, etiquetas <strong>Hangaku</strong> y muebles gratis en <strong>Jimoty</strong>. Para generar ingresos legales (recordando la prohibición absoluta en rubros <em>Fuzoku Eigyo</em> o apuestas), revisa{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a>, simula horas en el{' '}
+          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">simulador de ingresos de Trabajo en Japón</a> y planifica tus retenciones en{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión</a>.
+        </li>
+        <li>
+          <strong>Próximo destino:</strong> Con tu Zairyu Card vigente en Japón, también puedes evaluar{' '}
+          <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">aplicar a Working Holiday Alemania desde Tokio →</a>
+        </li>
+      </ul>
+    </ContentSection>
+
+    <FaqAccordion
+      title="Preguntas Frecuentes: Working Holiday Japón desde Argentina"
+      subtitle="Respuestas claras sobre cupos trimestrales 2027, turnos en CABA, envío postal >300 km, fondos en USD y Anexo 5."
+      items={faqItems}
+    />
+
+    <ContextualCta
+      topic="Working Holiday Japón desde Argentina"
+      title="¿Quieres que revisemos tu Anexo 2 y tu carpeta antes de tu turno en Buenos Aires?"
+      description="Controlamos juntos tu Plan de Viaje, tu nota de motivación, extractos de 3 meses y detalles de forma (en especial si envías por correo desde el interior) para reducir riesgos de observación."
+      whatsappLabel="Revisar mi carpeta Argentina por WhatsApp"
+    />
+
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Embajada del Japón en Argentina · Working Holiday"
+      officialSourceUrl={ar.officialUrl}
+    />
+  </main>
+</BaseLayout>

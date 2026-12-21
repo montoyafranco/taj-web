@@ -5,28 +5,25 @@ import { COUNTRY_MAP, type CountryCode } from '../data/countries';
 
 interface CountryTab {
   slug: string;
+  code: CountryCode;
   flag: FlagCode;
   name: string;
   embassy: string;
   embassyUrl: string;
   badge: string;
   cuposValue: string;
-  cupos: string;
+  cuposSublabel: string;
   arancelValue: string;
-  arancel: string;
-  edadValue: string;
-  edad: string;
+  arancelSublabel: string;
   solvenciaValue: string;
-  solvencia: string;
-  seguroValue: string;
-  seguroBadge?: string;
-  seguroConsular: string;
+  solvenciaSublabel: string;
+  edadValue: string;
+  edadSublabel: string;
+  seguroLabel: string;
   seguroNhi: string;
-  vigenciaValue: string;
-  modalidad: string;
+  vigenciaShort: string;
+  fondosNota: string;
   reglaFormal: string;
-  vigencia: string;
-  demora: string;
   lastVerified: string;
   guideUrl: string;
   guideLabel: string;
@@ -38,88 +35,115 @@ const SHORT_KPI_BY_CODE: Record<
   CountryCode,
   {
     cuposValue: string;
+    cuposSublabel: string;
     arancelValue: string;
-    edadValue: string;
+    arancelSublabel: string;
     solvenciaValue: string;
-    vigenciaValue: string;
-    seguroValue: string;
-    seguroBadge?: string;
+    solvenciaSublabel: string;
+    edadValue: string;
+    edadSublabel: string;
+    vigenciaShort: string;
+    fondosNota: string;
   }
 > = {
   AR: {
     cuposValue: '400 / año',
+    cuposSublabel: '4 trimestres de 100 con turno en CABA',
     arancelValue: 'Gratuita',
-    edadValue: '18 a 30 años',
+    arancelSublabel: 'Demora aprox. 5 días hábiles',
     solvenciaValue: 'USD 4.000',
-    vigenciaValue: '3 meses',
-    seguroValue: 'NHI o póliza',
-    seguroBadge: 'ANEXO 5',
+    solvenciaSublabel: 'USD 3.000 c/ ida · USD 2.000 i/v',
+    edadValue: '18 a 30 años',
+    edadSublabel: 'Al aplicar; puedes viajar con 31',
+    vigenciaShort: '3 meses para entrar. Turno en CABA o correo/apoderado si vives a >300 km.',
+    fondosNota: 'Extractos de 3 meses a nombre propio (no cuenta de padres ni tarjetas de crédito).',
   },
   CL: {
     cuposValue: '200 / año',
+    cuposSublabel: 'Cita previa online en Santiago',
     arancelValue: 'CLP 94.000',
-    edadValue: '18 a 30 años',
+    arancelSublabel: 'Efectivo al retirar; 4.º día hábil',
     solvenciaValue: 'Cartolas 3 meses',
-    vigenciaValue: '90 días',
-    seguroValue: '1 año obligatorio',
-    seguroBadge: 'AL RETIRAR',
+    solvenciaSublabel: 'Ref. USD 2.500 a 4.000; admite aval',
+    edadValue: '18 a 30 años',
+    edadSublabel: 'Al aplicar; puedes viajar con 31',
+    vigenciaShort: '90 días para entrar. Entrega y retiro personal en Santiago.',
+    fondosNota: 'Admite aval notarial de padres; no sirven tarjetas de crédito ni préstamos.',
   },
   ES: {
     cuposValue: '700 / año',
+    cuposSublabel: 'Cita en Madrid, Barcelona o Las Palmas',
     arancelValue: 'Gratuita',
+    arancelSublabel: 'Tasa €0; demora mín. 5 días hábiles',
+    solvenciaValue: '€4.000 (~USD 4.300)',
+    solvenciaSublabel: '€3.000 c/ ida · €2.000 i/v (≤15 días)',
     edadValue: '18 a 30 años',
-    solvenciaValue: '€4.000',
-    vigenciaValue: '3 meses',
-    seguroValue: 'No exigido',
-    seguroBadge: 'MADRID',
+    edadSublabel: 'Al aplicar; puedes viajar con 31',
+    vigenciaShort: '3 meses para entrar. Solicitud presencial por demarcación consular.',
+    fondosNota: 'Saldo emitido en los últimos 15 días; admite garante familiar (no tarjetas).',
   },
   UY: {
     cuposValue: '100 / año',
+    cuposSublabel: 'Recepción continua con turno en Montevideo',
     arancelValue: 'Gratuita',
-    edadValue: '18 a 30 años',
+    arancelSublabel: 'Demora aprox. 5 días hábiles',
     solvenciaValue: 'USD 2.000 + vuelo',
-    vigenciaValue: '3 meses',
-    seguroValue: 'NHI o póliza',
-    seguroBadge: 'ANEXO 3',
+    solvenciaSublabel: 'O aprox. USD 4.200 sin pasaje emitido',
+    edadValue: '18 a 30 años',
+    edadSublabel: 'Al aplicar; puedes viajar con 31',
+    vigenciaShort: '3 meses para entrar. Turno previo en Montevideo; Anexo 2 en inglés.',
+    fondosNota: 'Extractos de 3 meses a nombre propio; no sirven tarjetas de crédito ni préstamos.',
   },
   PA: {
     cuposValue: '100 / año',
+    cuposSublabel: 'Orden de llegada sin cita en Panamá',
     arancelValue: 'Gratuita',
+    arancelSublabel: 'B/. 0; demora aprox. 5 días hábiles',
+    solvenciaValue: 'USD 4.200 (B/. 4.200)',
+    solvenciaSublabel: 'O USD 2.200 con pasaje ida y vuelta',
     edadValue: '18 a 30 años',
-    solvenciaValue: 'B/. 4.200',
-    vigenciaValue: '3 meses',
-    seguroValue: 'NHI o póliza',
+    edadSublabel: 'Al aplicar; puedes viajar con 31',
+    vigenciaShort: '3 meses para entrar. Ventanilla lun–vie 8:30–12:00 sin cita previa.',
+    fondosNota: 'Extractos de 3 meses a nombre propio (no cuenta de padres ni tarjetas).',
   },
   MX: {
     cuposValue: 'Sin convenio',
+    cuposSublabel: '4 vías legales activas para emigrar',
     arancelValue: 'Según visa',
-    edadValue: 'Sin tope fijo',
+    arancelSublabel: 'COE 1 a 3 meses · Visa ~5 días',
     solvenciaValue: 'Según visa',
-    vigenciaValue: '3 meses',
-    seguroValue: 'Según visa',
+    solvenciaSublabel: 'Estudiante ~USD 10k/año · Nómada ≥¥10M',
+    edadValue: 'Sin tope fijo',
+    edadSublabel: 'Estudiante, Trabajo, SSW y Nómada',
+    vigenciaShort: '3 meses para ingresar tras emitir la visa con COE previo.',
+    fondosNota: 'Estudiante (tope legal 28 h/sem) admite patrocinador familiar directo.',
   },
   OTHER: {
     cuposValue: 'Sin convenio',
+    cuposSublabel: '4 vías legales activas para emigrar',
     arancelValue: 'Según visa',
-    edadValue: 'Sin tope fijo',
+    arancelSublabel: 'COE 1 a 3 meses · Visa ~5 días',
     solvenciaValue: 'Según visa',
-    vigenciaValue: '3 meses',
-    seguroValue: 'Según visa',
+    solvenciaSublabel: 'Estudiante ~USD 10k/año · Nómada ≥¥10M',
+    edadValue: 'Sin tope fijo',
+    edadSublabel: 'Estudiante, Trabajo, SSW y Nómada',
+    vigenciaShort: '3 meses para ingresar tras emitir la visa con COE previo.',
+    fondosNota: 'Estudiante (tope legal 28 h/sem) admite patrocinador familiar directo.',
   },
 };
 
 const TAB_CONFIG: { code: CountryCode; nameOverride?: string; embassyOverride?: string; guideUrl: string; guideLabel: string }[] = [
-  { code: 'AR', guideUrl: '#reglas-argentina-2027', guideLabel: 'Ver detalle completo de Argentina 2027 ↓' },
-  { code: 'CL', guideUrl: '/working-holiday/chile', guideLabel: 'Abrir Guía Completa Chile 2027 →' },
-  { code: 'ES', guideUrl: '/working-holiday/espana', guideLabel: 'Abrir Guía Completa España 2027 →' },
+  { code: 'AR', guideUrl: '/working-holiday/argentina', guideLabel: 'Abrir Guía Completa Argentina →' },
+  { code: 'CL', guideUrl: '/working-holiday/chile', guideLabel: 'Abrir Guía Completa Chile →' },
+  { code: 'ES', guideUrl: '/working-holiday/espana', guideLabel: 'Abrir Guía Completa España →' },
   { code: 'UY', guideUrl: '/working-holiday/uruguay', guideLabel: 'Abrir Guía Completa Uruguay →' },
   { code: 'PA', guideUrl: '/working-holiday/panama', guideLabel: 'Abrir Guía Completa Panamá →' },
   {
     code: 'OTHER',
     nameOverride: 'Sin convenio',
-    embassyOverride: 'Ecuador, Colombia, México, Perú, Bolivia y resto de Latinoamérica',
+    embassyOverride: 'México, Colombia, Perú, Ecuador y resto de Latinoamérica',
     guideUrl: '/visas-sin-convenio',
-    guideLabel: 'Ver Alternativas Legales sin Convenio →',
+    guideLabel: 'Ver Alternativas sin Convenio →',
   },
 ];
 
@@ -128,28 +152,25 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
   const shortKpi = SHORT_KPI_BY_CODE[cfg.code];
   return {
     slug: data.selectorSlug,
+    code: cfg.code,
     flag: data.flag,
     name: cfg.nameOverride ?? data.name,
     embassy: cfg.embassyOverride ?? data.embassyName,
     embassyUrl: data.officialUrl,
     badge: data.quotaBadge,
     cuposValue: shortKpi.cuposValue,
-    cupos: `${data.annualQuota}. ${data.quotaCycle}`,
+    cuposSublabel: shortKpi.cuposSublabel,
     arancelValue: shortKpi.arancelValue,
-    arancel: data.visaFee,
-    edadValue: shortKpi.edadValue,
-    edad: data.ageRule,
+    arancelSublabel: shortKpi.arancelSublabel,
     solvenciaValue: shortKpi.solvenciaValue,
-    solvencia: `${data.funds.summary} ${data.funds.parentsGuarantorNote} ${data.funds.creditCardWarning}`,
-    seguroValue: shortKpi.seguroValue,
-    seguroBadge: shortKpi.seguroBadge,
-    seguroConsular: `${data.insurance.consularLabel}: ${data.insurance.consularDetail}`,
+    solvenciaSublabel: shortKpi.solvenciaSublabel,
+    edadValue: shortKpi.edadValue,
+    edadSublabel: shortKpi.edadSublabel,
+    seguroLabel: data.insurance.consularLabel,
     seguroNhi: data.insurance.nhiLegalNote,
-    vigenciaValue: shortKpi.vigenciaValue,
-    modalidad: data.submissionMode,
+    vigenciaShort: shortKpi.vigenciaShort,
+    fondosNota: shortKpi.fondosNota,
     reglaFormal: data.formalRule,
-    vigencia: data.entryValidity,
-    demora: data.processingTime,
     lastVerified: data.lastVerified,
     guideUrl: cfg.guideUrl,
     guideLabel: cfg.guideLabel,
@@ -163,50 +184,46 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
   id="selector-pais"
   aria-label="Selector interactivo de requisitos Working Holiday por país"
   data-toc-ignore
-  class="bg-white rounded-[24px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/90"
+  class="bg-white rounded-[24px] p-4 sm:p-7 mb-8 shadow-sm border border-slate-200/90"
 >
-  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-    <div>
-      <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full mb-2">
-        <FlagIcon code="latam" size="xs" />
-        <span>Selector Consular Interactivo 2026–2027</span>
-      </span>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
-        Elige tu pasaporte para ver requisitos explícitos de tu Embajada
-      </h3>
-      <p class="text-xs sm:text-sm text-ink-muted mt-1">
-        Tu elección y el progreso de tu checklist quedan guardados automáticamente en este navegador (y sincronizados en la URL <code>?pais=</code>).
-      </p>
-    </div>
+  <div class="mb-4">
+    <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-primary bg-rose-50 px-3 py-1 rounded-full mb-2">
+      <FlagIcon code="latam" size="xs" />
+      <span>Selector por Pasaporte · Ciclo 2027</span>
+    </span>
+    <h3 class="text-lg sm:text-2xl font-extrabold text-ink leading-snug">
+      Consulta cupos, solvencia y acceso a tu guía consular
+    </h3>
+    <p class="text-xs sm:text-sm text-ink-muted mt-1">
+      Elige tu pasaporte para ver cupos, solvencia y acceso directo a la guía de tu Embajada.
+    </p>
   </div>
 
-  <!-- Barra de pestañas tipo segmented-control con scroll horizontal limpio -->
-  <div class="bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 mb-6">
-    <div
-      role="tablist"
-      aria-label="Países y acuerdos Working Holiday Japón"
-      class="flex overflow-x-auto scrollbar-none gap-1.5 snap-x"
-    >
-      {countries.map((c, idx) => (
-        <button
-          type="button"
-          role="tab"
-          id={`tab-${c.slug}`}
-          data-country-tab={c.slug}
-          aria-selected={idx === 0 ? 'true' : 'false'}
-          aria-controls={`panel-${c.slug}`}
-          class:list={[
-            'snap-start shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer whitespace-nowrap',
-            idx === 0
-              ? 'bg-white text-primary border-primary/35 ring-1 ring-primary/15 shadow-sm'
-              : 'bg-transparent text-slate-600 border-transparent hover:bg-white/70 hover:text-ink',
-          ]}
-        >
-          <FlagIcon code={c.flag} size="sm" />
-          <span>{c.name}</span>
-        </button>
-      ))}
-    </div>
+  <!-- Grid 100% visible sin recorte horizontal en mobile -->
+  <div
+    role="tablist"
+    aria-label="Países y acuerdos Working Holiday Japón"
+    class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-5"
+  >
+    {countries.map((c, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${c.slug}`}
+        data-country-tab={c.slug}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-controls={`panel-${c.slug}`}
+        class:list={[
+          'min-h-[42px] w-full inline-flex items-center justify-center gap-2 px-2.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold border transition-all cursor-pointer',
+          idx === 0
+            ? 'bg-rose-50 text-primary border-primary/50 ring-1 ring-primary/15 shadow-2xs'
+            : 'bg-slate-50/90 text-slate-700 border-slate-200/90 hover:bg-white hover:border-slate-300 hover:text-ink',
+        ]}
+      >
+        <FlagIcon code={c.flag} size="sm" />
+        <span class="truncate">{c.name}</span>
+      </button>
+    ))}
   </div>
 
   <!-- Paneles por país -->
@@ -216,19 +233,19 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
       role="tabpanel"
       aria-labelledby={`tab-${c.slug}`}
       data-country-panel={c.slug}
-      class={idx === 0 ? 'block space-y-5' : 'hidden space-y-5'}
+      class={idx === 0 ? 'block space-y-4' : 'hidden space-y-4'}
     >
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 border border-primary/15 rounded-2xl p-4 sm:p-5">
-        <div class="flex items-start sm:items-center gap-3.5">
-          <FlagIcon code={c.flag} size="lg" class="mt-0.5 sm:mt-0" />
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-gradient-to-br from-rose-50/70 via-white to-slate-50 border border-primary/15 rounded-2xl p-3.5 sm:p-5">
+        <div class="flex items-start sm:items-center gap-3">
+          <FlagIcon code={c.flag} size="lg" class="mt-0.5 sm:mt-0 shrink-0" />
           <div class="min-w-0">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-primary mb-0.5">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-primary mb-0.5">
               {c.embassy}
             </p>
-            <p class="text-sm sm:text-base font-extrabold text-ink">{c.badge}</p>
+            <p class="text-sm sm:text-base font-extrabold text-ink leading-snug">{c.badge}</p>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
+        <div class="flex flex-wrap gap-2 shrink-0">
           <a
             href={c.guideUrl}
             class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs"
@@ -241,33 +258,33 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
             rel="noopener noreferrer"
             data-source-link="1"
             data-source-name={c.embassy}
-            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
+            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl"
           >
-            Web oficial WH ↗
+            Web oficial ↗
           </a>
         </div>
       </div>
 
-      <!-- Ficha técnica superior en grilla limpia de 3 niveles -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <!-- 4 KPIs compactos en grid 2x2 desde 375px -->
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiInfoCard
           label="Cupos anuales"
           value={c.cuposValue}
-          sublabel={c.cupos}
+          sublabel={c.cuposSublabel}
           tone="amber"
           icon="ticket"
         />
         <KpiInfoCard
-          label="Arancel y demora"
+          label="Arancel"
           value={c.arancelValue}
-          sublabel={`${c.arancel} Demora: ${c.demora}`}
+          sublabel={c.arancelSublabel}
           tone={c.arancelValue === 'Gratuita' ? 'emerald' : 'coral'}
           icon="wallet"
         />
         <KpiInfoCard
-          label="Solvencia exigida"
+          label="Solvencia"
           value={c.solvenciaValue}
-          sublabel={c.solvencia}
+          sublabel={c.solvenciaSublabel}
           tone="slate"
           icon="shield"
           dashed={true}
@@ -275,49 +292,40 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
         <KpiInfoCard
           label="Edad límite"
           value={c.edadValue}
-          sublabel={c.edad}
+          sublabel={c.edadSublabel}
           tone="sky"
           icon="user"
         />
-        <KpiInfoCard
-          label="Vigencia y entrega"
-          value={c.vigenciaValue}
-          sublabel={`${c.vigencia} ${c.modalidad}`}
-          tone="ocean"
-          icon="calendar"
-        />
-        <KpiInfoCard
-          label="Seguro consular y NHI"
-          badge={c.seguroBadge}
-          value={c.seguroValue}
-          tone="teal"
-          icon="heart"
-        >
-          <p class="!mb-1">
-            <strong class="text-slate-700">En embajada:</strong> {c.seguroConsular}
-          </p>
-          <p class="!mb-1">
-            <strong class="text-slate-700">En Japón (ley):</strong> {c.seguroNhi}
-          </p>
-          <span class="text-[11px] text-slate-400">Verificado: {c.lastVerified}</span>
-        </KpiInfoCard>
       </div>
 
-      <!-- Checklist interactiva con barra de progreso visual -->
-      <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
+      <!-- Nota compacta única debajo del grid 2x2 -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed space-y-1">
+        <p class="!mb-0">
+          <strong class="text-ink">Fondos:</strong> {c.fondosNota}
+        </p>
+        <p class="!mb-0">
+          <strong class="text-ink">Seguro:</strong> {c.seguroLabel}. {c.vigenciaShort}
+        </p>
+        <p class="!mb-0 text-[11px] text-slate-500">
+          Al residir más de 3 meses en Japón con Zairyu Card rige el alta obligatoria en el Seguro Nacional de Salud (NHI). Verificado: {c.lastVerified}.
+        </p>
+      </div>
+
+      <!-- Checklist interactiva compacta -->
+      <details class="border border-slate-200 rounded-2xl bg-white group">
+        <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
+          <div class="flex items-center gap-2 min-w-0">
             <FlagIcon code={c.flag} size="sm" />
-            <p class="text-sm sm:text-base font-extrabold text-ink">
-              Checklist de Carpeta ({c.name})
-            </p>
+            <span class="text-sm font-extrabold text-ink truncate">
+              Checklist de carpeta ({c.name})
+            </span>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 shrink-0">
             <span
               data-checklist-counter={c.slug}
-              class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-primary tabular-nums"
+              class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-50 text-primary tabular-nums"
             >
-              0 / {c.checklist.length} listos
+              0 / {c.checklist.length}
             </span>
             <span
               data-checklist-percent={c.slug}
@@ -325,67 +333,80 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
             >
               0%
             </span>
+            <svg
+              class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </summary>
+
+        <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div
+              class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              data-checklist-progress-wrap={c.slug}
+            >
+              <div
+                data-checklist-bar={c.slug}
+                class="h-full rounded-full bg-primary transition-all duration-300"
+                style="width: 0%"
+              ></div>
+            </div>
             <button
               type="button"
               data-checklist-reset={c.slug}
-              class="text-xs font-semibold text-slate-500 hover:text-red-600 underline cursor-pointer"
+              class="text-xs font-semibold text-slate-500 hover:text-red-600 underline cursor-pointer shrink-0"
             >
               Reiniciar
             </button>
           </div>
-        </div>
 
-        <div
-          class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4"
-          role="progressbar"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-          data-checklist-progress-wrap={c.slug}
-        >
-          <div
-            data-checklist-bar={c.slug}
-            class="h-full rounded-full bg-primary transition-all duration-300"
-            style="width: 0%"
-          ></div>
-        </div>
+          <ul class="space-y-2">
+            {c.checklist.map((item) => (
+              <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/70 hover:bg-rose-50/30 has-[:checked]:bg-emerald-50/70 has-[:checked]:border-emerald-200/90 border border-slate-200/70 transition-colors">
+                <input
+                  type="checkbox"
+                  id={`chk-${item.id}`}
+                  data-check-country={c.slug}
+                  data-check-id={item.id}
+                  class="mt-0.5 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary shrink-0 cursor-pointer"
+                />
+                <label for={`chk-${item.id}`} class="text-xs sm:text-sm cursor-pointer leading-snug flex-1">
+                  <span class="font-bold text-ink block">{item.label}</span>
+                  <span class="text-ink-muted">{item.detail}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
 
-        <ul class="space-y-2.5">
-          {c.checklist.map((item) => (
-            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 hover:bg-indigo-50/40 has-[:checked]:bg-emerald-50/70 has-[:checked]:border-emerald-200/90 border border-slate-200/70 transition-colors">
-              <input
-                type="checkbox"
-                id={`chk-${item.id}`}
-                data-check-country={c.slug}
-                data-check-id={item.id}
-                class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary shrink-0 cursor-pointer"
-              />
-              <label for={`chk-${item.id}`} class="text-xs sm:text-sm cursor-pointer leading-snug flex-1">
-                <span class="font-bold text-ink block">{item.label}</span>
-                <span class="text-ink-muted">{item.detail}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
+          {c.retirementItems && c.retirementItems.length > 0 && (
+            <div class="mt-3 bg-amber-50/90 border border-amber-200 rounded-xl p-3.5">
+              <p class="text-xs sm:text-sm font-extrabold text-amber-950 mb-1">
+                Obligatorio al retirar el pasaporte visado:
+              </p>
+              <ul class="list-disc pl-5 text-xs sm:text-sm text-amber-950 space-y-1">
+                {c.retirementItems.map((ret) => (
+                  <li>{ret}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-        {c.retirementItems && c.retirementItems.length > 0 && (
-          <div class="mt-4 bg-amber-50/90 border border-amber-200 rounded-xl p-4">
-            <p class="text-xs sm:text-sm font-extrabold text-amber-950 mb-1.5">
-              Obligatorio al retirar el pasaporte visado:
-            </p>
-            <ul class="list-disc pl-5 text-xs sm:text-sm text-amber-950 space-y-1">
-              {c.retirementItems.map((ret) => (
-                <li>{ret}</li>
-              ))}
-            </ul>
+          <div class="mt-3 bg-red-50/80 border-l-4 border-red-600 rounded-r-xl p-3 text-xs text-red-950">
+            <strong>Regla formal en ventanilla:</strong> {c.reglaFormal}
           </div>
-        )}
-      </div>
-
-      <!-- Regla formal -->
-      <div class="bg-red-50/80 border-l-4 border-red-600 rounded-r-xl p-4 text-xs sm:text-sm text-red-950">
-        <strong>Regla formal en ventanilla:</strong> {c.reglaFormal}
-      </div>
+        </div>
+      </details>
     </div>
   ))}
 </section>
@@ -395,6 +416,14 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     const STORAGE_COUNTRY_KEY = 'taj_selected_country';
     const STORAGE_CHECKLIST_KEY = 'taj_wh_checklist_v1';
     const validSlugs = ['argentina', 'chile', 'espana', 'uruguay', 'panama', 'sin-convenio'];
+    const SLUG_TO_CODE = {
+      argentina: 'AR',
+      chile: 'CL',
+      espana: 'ES',
+      uruguay: 'UY',
+      panama: 'PA',
+      'sin-convenio': 'OTHER',
+    };
 
     const normalizeSlug = (raw) => {
       if (raw === 'panama-brasil') return 'panama';
@@ -407,6 +436,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     const tabs = Array.from(root.querySelectorAll('[data-country-tab]'));
     const panels = Array.from(root.querySelectorAll('[data-country-panel]'));
     const checkboxes = Array.from(root.querySelectorAll('[data-check-id]'));
+    let activeSlug = '';
 
     const loadChecklistState = () => {
       try {
@@ -431,9 +461,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
       const checked = items.filter((cb) => cb.checked).length;
       const pct = items.length > 0 ? Math.round((checked / items.length) * 100) : 0;
 
-      if (counter) {
-        counter.textContent = `${checked} / ${items.length} listos`;
-      }
+      if (counter) counter.textContent = `${checked} / ${items.length}`;
       if (percentEl) {
         percentEl.textContent = `${pct}%`;
         percentEl.classList.toggle('text-emerald-700', pct === 100);
@@ -444,30 +472,27 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
         bar.classList.toggle('bg-emerald-500', pct === 100);
         bar.classList.toggle('bg-primary', pct < 100);
       }
-      if (wrap) {
-        wrap.setAttribute('aria-valuenow', String(pct));
-      }
+      if (wrap) wrap.setAttribute('aria-valuenow', String(pct));
     };
 
-    const activateCountry = (slug, updateUrl) => {
+    const activateCountry = (slug, options = {}) => {
       const target = normalizeSlug(slug) || 'argentina';
+      const syncGlobal = Boolean(options.syncGlobal);
+      const updateUrl = Boolean(options.updateUrl);
+      activeSlug = target;
 
       tabs.forEach((tab) => {
         const isActive = tab.getAttribute('data-country-tab') === target;
         tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tab.classList.toggle('bg-white', isActive);
+        tab.classList.toggle('bg-rose-50', isActive);
         tab.classList.toggle('text-primary', isActive);
-        tab.classList.toggle('border-primary/35', isActive);
+        tab.classList.toggle('border-primary/50', isActive);
         tab.classList.toggle('ring-1', isActive);
         tab.classList.toggle('ring-primary/15', isActive);
-        tab.classList.toggle('shadow-sm', isActive);
-        tab.classList.toggle('bg-transparent', !isActive);
-        tab.classList.toggle('text-slate-600', !isActive);
-        tab.classList.toggle('border-transparent', !isActive);
-
-        if (isActive && typeof tab.scrollIntoView === 'function' && updateUrl) {
-          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+        tab.classList.toggle('shadow-2xs', isActive);
+        tab.classList.toggle('bg-slate-50/90', !isActive);
+        tab.classList.toggle('text-slate-700', !isActive);
+        tab.classList.toggle('border-slate-200/90', !isActive);
       });
 
       panels.forEach((panel) => {
@@ -485,6 +510,13 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
         url.searchParams.set('pais', target);
         window.history.replaceState(null, '', url.toString());
       }
+
+      if (syncGlobal && typeof window.__tajSetCountry === 'function') {
+        const nextCode = SLUG_TO_CODE[target];
+        if (nextCode && window.__tajCountry?.code !== nextCode) {
+          window.__tajSetCountry(nextCode);
+        }
+      }
     };
 
     const params = new URLSearchParams(window.location.search);
@@ -493,31 +525,29 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     try {
       savedSlug = normalizeSlug(localStorage.getItem(STORAGE_COUNTRY_KEY) || '');
     } catch {}
-
     const globalSlug = normalizeSlug(window.__tajCountry?.selectorSlug || '');
-    const initialSlug = paramSlug || savedSlug || globalSlug || 'argentina';
-    activateCountry(initialSlug, false);
+
+    const initialSlug = paramSlug || globalSlug || savedSlug || 'argentina';
+    activateCountry(initialSlug, { syncGlobal: Boolean(paramSlug), updateUrl: false });
 
     window.addEventListener('taj:country-change', (ev) => {
       const nextSlug = normalizeSlug(ev?.detail?.country?.selectorSlug || '');
-      if (nextSlug) {
-        activateCountry(nextSlug, false);
+      if (nextSlug && nextSlug !== activeSlug) {
+        activateCountry(nextSlug, { syncGlobal: false, updateUrl: false });
       }
     });
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const slug = tab.getAttribute('data-country-tab') || 'argentina';
-        activateCountry(slug, true);
+        activateCountry(slug, { syncGlobal: true, updateUrl: true });
       });
     });
 
     const checklistState = loadChecklistState();
     checkboxes.forEach((cb) => {
       const id = cb.getAttribute('data-check-id');
-      if (id && checklistState[id]) {
-        cb.checked = true;
-      }
+      if (id && checklistState[id]) cb.checked = true;
       cb.addEventListener('change', () => {
         const state = loadChecklistState();
         if (id) {

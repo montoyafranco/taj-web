@@ -17,6 +17,17 @@ const {
   defaultOpen = false,
   class: className = '',
 } = Astro.props;
+
+const stripManualPrefix = (text: string) =>
+  text
+    .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')
+    .replace(/^(?:\d{1,2}|[A-Z])(?:[.)]|\s*[-–:])\s+/u, '')
+    .trim();
+
+const normalizedItems = items.map((item) => ({
+  ...item,
+  label: stripManualPrefix(item.label) || item.label,
+}));
 ---
 
 <nav aria-label="Índice de la guía" class:list={['mb-8', className]} data-toc-root>
@@ -63,7 +74,7 @@ const {
     </summary>
 
     <ol data-toc-list class="px-6 pb-5 pt-3 space-y-2 border-t border-slate-100 text-sm sm:text-base list-none">
-      {items.map((item, idx) => (
+      {normalizedItems.map((item, idx) => (
         <li>
           <a
             href={`#${item.id}`}
@@ -85,6 +96,12 @@ const {
   (() => {
     const roots = document.querySelectorAll('[data-toc-root]');
     if (!roots.length) return;
+
+    const stripManualPrefix = (text) =>
+      text
+        .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')
+        .replace(/^(?:\d{1,2}|[A-Z])(?:[.)]|\s*[-–:])\s+/u, '')
+        .trim();
 
     const slugify = (text) => {
       const cleaned = text
@@ -121,8 +138,9 @@ const {
 
         headings.forEach((h2, idx) => {
           const rawText = h2.textContent ? h2.textContent.trim() : `Sección ${idx + 1}`;
+          const cleanLabel = stripManualPrefix(rawText) || rawText;
           if (!h2.id) {
-            const base = slugify(rawText);
+            const base = slugify(cleanLabel);
             let candidate = base;
             let n = 2;
             while (usedIds.has(candidate)) {
@@ -145,7 +163,7 @@ const {
           num.textContent = String(idx + 1).padStart(2, '0');
 
           const label = document.createElement('span');
-          label.textContent = rawText;
+          label.textContent = cleanLabel;
 
           link.appendChild(num);
           link.appendChild(label);

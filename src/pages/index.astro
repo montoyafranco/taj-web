@@ -17,7 +17,7 @@ const housingHref = getAffiliateHref('sharehouse-japon');
 const moneyHref = getAffiliateHref('transferencias-japon');
 
 const defaultCountry = COUNTRIES.find((c) => c.code === DEFAULT_COUNTRY_CODE) ?? COUNTRIES[0];
-const defaultStage1Visible = new Set(['/working-holiday-japon']);
+const defaultStage1Visible = new Set(['/working-holiday/argentina', '/working-holiday-japon']);
 const stage1Guides = JOURNEY_GUIDES.filter((g) => g.stageId === 1);
 const stage5CountryGuides = JOURNEY_GUIDES.filter((g) => g.stageId === 5 && g.applicableCountries);
 const guidesByStage = JOURNEY_STAGES.map((stage) => ({
@@ -424,7 +424,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                   style={`color:${sv.dark}; border-color:${sv.border};`}
                 >
                   {stage.id === 1
-                    ? '1 guía para Argentina · +5 otros países'
+                    ? '2 guías para Argentina · +5 otros países'
                     : `${guides.length} ${guides.length === 1 ? 'guía' : 'guías'}`}
                 </span>
               </div>
@@ -438,9 +438,10 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                 {guides.map((guide) => {
                   const hasCountryNote = Boolean(guide.countryNote) || guide.slug === '/working-holiday-japon';
                   const isDefaultHiddenStage1 = stage.id === 1 && !defaultStage1Visible.has(guide.slug);
+                  const isDefaultArGuide = guide.slug === '/working-holiday/argentina';
                   const isDefaultWhJp = guide.slug === '/working-holiday-japon';
                   const cardSummary = isDefaultWhJp
-                    ? '400 cupos 2027 en 4 ventanas de 100, fondos exigidos, anexos oficiales y regla de entrada única.'
+                    ? 'Guía general 2027: comparativa entre convenios, regla de entrada única, anexos base y re-entry permit.'
                     : guide.summary;
                   return (
                     <a
@@ -451,7 +452,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                         isDefaultHiddenStage1 && 'hidden',
                         guide.featured
                           ? 'border-2 border-primary/40 shadow-xs'
-                          : isDefaultWhJp
+                          : isDefaultArGuide
                             ? 'border-2 border-primary/50 shadow-sm'
                             : 'border-slate-200/90 hover:border-primary/60',
                       ]}
@@ -494,12 +495,16 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
                             data-guide-country-note={guide.slug}
                             class:list={[
                               'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] truncate',
-                              isDefaultWhJp
+                              isDefaultArGuide
                                 ? 'font-extrabold bg-emerald-100 text-emerald-900'
                                 : 'font-bold bg-slate-100 text-slate-600',
                             ]}
                           >
-                            {isDefaultWhJp ? '★ Tu país · 400 cupos (4×100)' : guide.countryNote}
+                            {isDefaultArGuide
+                              ? '★ Tu país · 400 cupos (4×100)'
+                              : isDefaultWhJp
+                                ? 'Guía general · Convenio activo'
+                                : guide.countryNote}
                           </span>
                         ) : (
                           <span></span>
@@ -875,6 +880,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
       const STAGE1_SLUGS = [
         '/working-holiday-japon',
+        '/working-holiday/argentina',
         '/working-holiday/chile',
         '/working-holiday/espana',
         '/working-holiday/uruguay',
@@ -885,19 +891,18 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         'Guía general 2027: comparativa entre convenios, regla de entrada única, anexos base y re-entry permit.';
       const STAGE1_CONFIG = {
         AR: {
-          visible: ['/working-holiday-japon'],
-          primary: '/working-holiday-japon',
-          counter: '1 guía para Argentina · +5 otros países',
+          visible: ['/working-holiday/argentina', '/working-holiday-japon'],
+          primary: '/working-holiday/argentina',
+          counter: '2 guías para Argentina · +5 otros países',
           primaryNote: '★ Tu país · 400 cupos (4×100)',
-          whJpSummary:
-            '400 cupos 2027 en 4 ventanas de 100, fondos exigidos, anexos oficiales y regla de entrada única.',
-          whJpNote: '★ Tu país · 400 cupos (4×100)',
-          whJpVariant: 'highlight',
+          whJpSummary: WH_JP_GENERAL_SUMMARY,
+          whJpNote: 'Guía general · Convenio activo',
+          whJpVariant: 'neutral',
         },
         CL: {
           visible: ['/working-holiday/chile', '/working-holiday-japon'],
           primary: '/working-holiday/chile',
-          counter: '2 guías para Chile · +4 otros países',
+          counter: '2 guías para Chile · +5 otros países',
           primaryNote: '★ Tu país · 200 cupos/año',
           whJpSummary: WH_JP_GENERAL_SUMMARY,
           whJpNote: 'Guía general · Convenio activo',
@@ -906,7 +911,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         ES: {
           visible: ['/working-holiday/espana', '/working-holiday-japon'],
           primary: '/working-holiday/espana',
-          counter: '2 guías para España · +4 otros países',
+          counter: '2 guías para España · +5 otros países',
           primaryNote: '★ Tu país · 700 cupos/año',
           whJpSummary: WH_JP_GENERAL_SUMMARY,
           whJpNote: 'Guía general · Convenio activo',
@@ -915,7 +920,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         UY: {
           visible: ['/working-holiday/uruguay', '/working-holiday-japon'],
           primary: '/working-holiday/uruguay',
-          counter: '2 guías para Uruguay · +4 otros países',
+          counter: '2 guías para Uruguay · +5 otros países',
           primaryNote: '★ Tu país · 100 cupos/año',
           whJpSummary: WH_JP_GENERAL_SUMMARY,
           whJpNote: 'Guía general · Convenio activo',
@@ -924,7 +929,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         PA: {
           visible: ['/working-holiday/panama', '/working-holiday-japon'],
           primary: '/working-holiday/panama',
-          counter: '2 guías para Panamá · +4 otros países',
+          counter: '2 guías para Panamá · +5 otros países',
           primaryNote: '★ Tu país · 100 cupos/año',
           whJpSummary: WH_JP_GENERAL_SUMMARY,
           whJpNote: 'Guía general · Convenio activo',
@@ -933,7 +938,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         MX: {
           visible: ['/visas-sin-convenio'],
           primary: '/visas-sin-convenio',
-          counter: '1 guía para México · +5 otros países',
+          counter: '1 guía para México · +6 otros países',
           primaryNote: '★ Recomendada para México',
           whJpSummary: WH_JP_GENERAL_SUMMARY,
           whJpNote: 'Requiere país con convenio WH',
@@ -942,7 +947,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
         OTHER: {
           visible: ['/visas-sin-convenio'],
           primary: '/visas-sin-convenio',
-          counter: '1 guía para tu país · +5 otros países',
+          counter: '1 guía para tu país · +6 otros países',
           primaryNote: '★ Recomendada para tu país',
           whJpSummary: WH_JP_GENERAL_SUMMARY,
           whJpNote: 'Requiere país con convenio WH',
@@ -1037,6 +1042,7 @@ const STAGE_HEADING_PARTS: Record<number, { before: string; highlight: string; a
 
         const cfg = STAGE1_CONFIG[code] || STAGE1_CONFIG.AR;
         const countryLabels = {
+          '/working-holiday/argentina': 'Solo pasaporte Argentina',
           '/working-holiday/chile': 'Solo pasaporte Chile',
           '/working-holiday/espana': 'Solo pasaporte España',
           '/working-holiday/uruguay': 'Solo pasaporte Uruguay',

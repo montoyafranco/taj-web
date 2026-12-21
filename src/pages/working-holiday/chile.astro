@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
+import WhCountryNavStrip from '../../components/WhCountryNavStrip.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -71,7 +72,7 @@ const faqItems = [
     variant="etapa1"
     subtitle="Paso a paso oficial y práctico: 200 cupos anuales, cita previa en línea, CLP 94.000 al retirar, aval notarial de padres, carpeta sin corchetes y consejos desde el Día 1."
     backHref="/working-holiday-japon?pais=chile"
-    backLabel="← Volver al Selector Working Holiday"
+    backLabel="← Volver al Hub Working Holiday"
   >
     <Fragment slot="badge">
       <FlagIcon code="cl" size="sm" />
@@ -80,6 +81,8 @@ const faqItems = [
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <WhCountryNavStrip active="cl" />
+
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · Chile (2027)"
       badge="TL;DR • Embajada en Santiago"
@@ -90,14 +93,14 @@ const faqItems = [
           label: 'Edad límite',
           badge: 'AL POSTULAR',
           value: '18 a 30 años',
-          sublabel: cl.ageRule,
+          sublabel: 'Al aplicar; puedes viajar con 31.',
           tone: 'sky',
           icon: 'user',
         },
         {
           label: 'Duración',
           value: 'Hasta 1 año',
-          sublabel: cl.entryValidity,
+          sublabel: '90 días para entrar desde emisión.',
           tone: 'ocean',
           icon: 'calendar',
         },
@@ -105,7 +108,7 @@ const faqItems = [
           label: 'Cupos anuales',
           badge: 'CITA ONLINE',
           value: cl.annualQuota.replace(' visas/año', ' / año'),
-          sublabel: 'Cita previa por formulario online en Santiago (Av. Ricardo Lyon 520).',
+          sublabel: 'Cita previa online en Santiago.',
           tone: 'amber',
           icon: 'ticket',
         },
@@ -113,7 +116,7 @@ const faqItems = [
           label: 'Costo de visa',
           badge: 'AL RETIRAR',
           value: 'CLP 94.000',
-          sublabel: 'Únicamente en efectivo al retirar el visado aprobado (sin tarjeta).',
+          sublabel: 'Solo efectivo al retirar la visa.',
           tone: 'coral',
           icon: 'wallet',
         },
@@ -121,7 +124,7 @@ const faqItems = [
           label: 'Solvencia',
           badge: 'AVAL PADRES',
           value: 'Cartolas 3 meses',
-          sublabel: 'RUT, Vista, Corriente o DAP; admite garante notarial de padres (no tarjetas).',
+          sublabel: 'Ref. USD 2.500 a 4.000 o aval.',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
@@ -130,7 +133,7 @@ const faqItems = [
           label: 'Seguro médico',
           badge: 'AL RETIRAR',
           value: '1 año obligatorio',
-          sublabel: 'Póliza internacional de libre elección por 1 año + NHI al llegar.',
+          sublabel: 'Póliza al retirar + NHI al llegar.',
           tone: 'teal',
           icon: 'heart',
         },

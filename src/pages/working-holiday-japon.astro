@@ -12,90 +12,84 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import CountryVisaSelector from '../components/CountryVisaSelector.astro';
+import WhCountryComparator from '../components/WhCountryComparator.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
-import { COUNTRY_MAP, MOFA_WH_URL } from '../data/countries';
+import { MOFA_WH_URL } from '../data/countries';
 
-const ar = COUNTRY_MAP.AR;
-const cl = COUNTRY_MAP.CL;
-const es = COUNTRY_MAP.ES;
-const uy = COUNTRY_MAP.UY;
-const pa = COUNTRY_MAP.PA;
+const passportChips = [
+  { code: 'ar' as const, label: 'Argentina', href: '/working-holiday/argentina' },
+  { code: 'cl' as const, label: 'Chile', href: '/working-holiday/chile' },
+  { code: 'es' as const, label: 'España', href: '/working-holiday/espana' },
+  { code: 'uy' as const, label: 'Uruguay', href: '/working-holiday/uruguay' },
+  { code: 'pa' as const, label: 'Panamá', href: '/working-holiday/panama' },
+  { code: 'latam' as const, label: 'Sin convenio', href: '/visas-sin-convenio' },
+];
 
 const faqItems = [
   {
-    question: '¿Cómo funciona el sistema de cupos trimestrales desde 2027 en Argentina?',
+    question: '¿Qué países hispanohablantes tienen convenio Working Holiday con Japón?',
     answer:
-      'La Embajada de Japón en Argentina mantiene un cupo anual de 400 visas Working Holiday, dividido en 4 períodos trimestrales de 100 cupos cada uno (enero–marzo, abril–junio, julio–septiembre y octubre–diciembre). La reserva de turnos se habilita para presentarse desde el primer día hábil de la embajada en cada trimestre, evitando que el cupo anual se agote en las primeras semanas del año.',
+      'Existen 5 convenios bilaterales activos en el mundo hispanohablante: Argentina, Chile, España, Uruguay y Panamá. Si tu pasaporte es de otro país (como México, Colombia, Perú o Ecuador), puedes revisar alternativas legales como Visa de Estudiante, Trabajo Profesional, Tokutei Ginou o Nómada Digital en nuestra guía de países sin convenio.',
   },
   {
-    question: '¿Puedo presentarme sin turno en Buenos Aires o mandar la carpeta por correo?',
+    question: '¿Cuánto dinero en USD se necesita como referencia para postular?',
     answer:
-      'Para trámites presenciales en la Embajada en CABA el turno previo es obligatorio: ya no se reciben carpetas sin cita previa. Si resides a más de 300 km de CABA (con certificado de domicilio físico o DNI acorde), puedes enviar la carpeta por correo postal o presentarla mediante un apoderado con poder firmado a mano y copia de tu DNI. Sin embargo, el retiro del pasaporte visado sigue siendo presencial.',
+      'Según tu embajada y si ya tienes pasajes emitidos, los rangos orientativos suelen ubicarse entre USD 2.000 y USD 4.000 (en euros, entre €2.000 y €4.000 aproximadamente). Cada sede fija si exige extractos de 3 meses, certificado reciente de saldo o si admite aval familiar. Verifica el monto exacto en la guía de tu pasaporte.',
   },
   {
-    question: '¿Cuánto dinero tengo que demostrar para la Working Holiday Japón?',
+    question: '¿Hasta qué edad exacta puedo aplicar y puedo viajar teniendo 31?',
     answer:
-      'La referencia oficial en Argentina es de USD 4.000 si no presentas pasajes, USD 3.000 si ya tienes pasaje de ida, o USD 2.000 si presentas pasajes de ida y vuelta, acreditados mediante extractos bancarios de los últimos 3 meses a tu nombre. Chile, España, Uruguay y Panamá tienen montos equivalentes y reglas propias según su embajada.',
+      'En todos los convenios hispanohablantes puedes presentar tu solicitud entre los 18 y 30 años inclusive, hasta el día previo a cumplir 31 años. Si te aprueban la visa, puedes ingresar a Japón y completar tu año de estadía ya teniendo 31.',
   },
   {
-    question: '¿Cuánto tiempo tengo para entrar a Japón una vez que me aprueban la visa?',
+    question: '¿Cuánto tiempo tengo para ingresar a Japón una vez aprobada la visa?',
     answer:
-      'Tienes exactamente 3 meses desde la fecha de emisión de la visa para ingresar a Japón (no 1 año). Si dejas pasar esa ventana de 3 meses sin entrar a Japón, la visa vence y la pierdes. El período de estadía de 1 año completo comienza a correr desde el día en que ingresas por migraciones en Japón.',
+      'Por regla general tienes 3 meses (90 días) desde la fecha de emisión para aterrizar en Japón. No es 1 año para viajar: si dejas pasar esa ventana sin ingresar, la visa vence. Tu estadía legal de 12 meses comienza el día que pasas migraciones en Japón.',
   },
   {
-    question: '¿Sirve el Anexo 5 en Argentina o tengo que pagar un seguro internacional antes de viajar?',
+    question: '¿La Working Holiday tiene el límite de 28 horas semanales para trabajar?',
     answer:
-      'En Argentina no exigen comprar una póliza internacional privada por adelantado: puedes presentar el Anexo 5 firmado a mano declarando que te afiliarás al Seguro Nacional de Salud japonés (NHI) al llegar, o presentar un seguro médico internacional. Chile sí exige seguro internacional por 1 año al retirar la visa aprobada; Uruguay y Panamá admiten declaración jurada NHI o póliza; y España (Madrid) no exige póliza en ventanilla, solo la recomienda (en todos los casos al residir > 3 meses rige el NHI obligatorio).',
+      'No. El tope estricto de 28 horas semanales en relación de dependencia corresponde únicamente a la Visa de Estudiante (Ryugaku). Con Working Holiday puedes trabajar de forma temporal para financiar tu viaje sin ese límite horario fijo, aunque están prohibidos los rubros de entretenimiento adulto y apuestas.',
   },
   {
-    question: '¿Aceptan cuentas de bancos digitales como Brubank o Mercado Pago para demostrar fondos?',
+    question: '¿Puedo salir de Japón de vacaciones durante mi año sin perder la visa?',
     answer:
-      'La embajada exige extractos bancarios de los últimos 3 meses donde figure tu nombre, cuenta y saldo líquido. Con bancos tradicionales argentinos y cajas de ahorro en dólares no suele haber problema; si usas bancos digitales como Brubank o billeteras como Mercado Pago, pide resúmenes o certificados oficiales en PDF con membrete y evita depósitos grandes de último momento sin respaldo.',
-  },
-  {
-    question: '¿Hasta qué edad exacta puedo aplicar y qué pasa si me rechazan la carpeta?',
-    answer:
-      'Puedes presentar tu solicitud hasta el día anterior a cumplir 31 años (18 a 30 años inclusive al entregar la carpeta; puedes ingresar a Japón y cursar el año teniendo 31). Las embajadas no revelan motivos de rechazo (art. 3.1.10 de la Ley de Procedimiento Administrativo de Japón), no devuelven los documentos entregados salvo el pasaporte, y en general no puedes volver a postularte durante 6 meses.',
-  },
-  {
-    question: '¿Puedo salir de Japón de vacaciones, trabajar sin límite de 28 horas y encadenar luego con Alemania?',
-    answer:
-      'Sí a las tres cosas. No tienes el tope de 28 horas semanales de las visas de estudiante (puedes hacer baito o Uber Eats evitando rubros Fuzoku). Para viajar fuera de Japón temporalmente (ej. Corea o Tailandia), marca el Permiso Especial de Reingreso (Minashi Sainyukoku Kyoka) al salir en el aeropuerto. Y una vez que vives legalmente en Japón con Zairyu Card vigente, puedes aplicar desde Tokio u Osaka a la Working Holiday de Alemania sin volver a tu país.',
+      'Sí. Aunque la visa se emite como entrada única para activar tu Zairyu Card, puedes hacer viajes temporales fuera de Japón marcando la casilla de Permiso Especial de Reingreso (Minashi Sainyukoku Kyoka) en el control de salida del aeropuerto junto a tu pasaporte y Zairyu Card.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Working Holiday Japón 2027: Cupos y Requisitos | TeAyudoJapón"
-  description="Guía 2027 para Argentina (4×100 trimestrales), Chile, España, Uruguay y Panamá: requisitos oficiales, fondos, anexos, turnos y consejos desde Tokio."
-  keywords="visa working holiday japon 2027, working holiday japon argentina, cupos trimestrales japon, embajada japon argentina turnos, anexo 1 anexo 2 anexo 5 japon, fondos working holiday japon, working holiday chile españa uruguay panama, minashi sainyukoku kyoka"
+  title="Working Holiday Japón 2027: Guía General y Países | TeAyudoJapón"
+  description="Guía general de la visa Working Holiday Japón 2027 para hispanohablantes: requisitos comunes, comparativa de los 5 acuerdos, solvencia en USD y entrada única."
+  keywords="working holiday japon 2027, visa working holiday japon requisitos, paises convenio working holiday japon, fondos working holiday japon usd, plan de viaje working holiday japon, entrada unica reingreso japon"
   canonicalPath="/working-holiday-japon"
   isGuide={true}
-  articleTitle="Visa Working Holiday Japón 2027: Guía Completa por País, Cupos y Requisitos"
+  articleTitle="Visa Working Holiday Japón 2027: Guía General, Requisitos Comunes y Comparativa"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-21"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
   ]}
 >
   <GuideHeader
-    title="Visa Working Holiday Japón 2027: Guía Maestra"
+    title="Visa Working Holiday Japón 2027: Guía General"
     highlight="Japón 2027"
     variant="etapa1"
-    subtitle="Requisitos detallados para Argentina, Chile, España, Uruguay y Panamá, con el esquema 2027 de 400 cupos trimestrales, escala de fondos, checklist oficial de anexos, cómo armar tu Plan de Viaje sin rebotes y regla de entrada única."
+    subtitle="Reglas comunes a los 5 convenios hispanohablantes, comparativa rápida en USD, documentación base, estrategia 80/20 para tu Plan de Viaje y paso a paso apenas aterrizas."
   >
     <Fragment slot="badge">
       <FlagIcon code="jp" size="sm" />
-      <span>Visa Working Holiday • Reglas 2026–2027</span>
+      <span>Hub General • 5 Convenios Hispanohablantes</span>
     </Fragment>
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
     <QuickSummaryCard
-      title="Ficha Técnica: Working Holiday Japón (Ciclo 2027)"
-      badge="TL;DR • Postulación Consular"
+      title="Resumen General: Working Holiday Japón"
+      badge="TL;DR • Reglas Comunes"
       flag="jp"
       columns={4}
       cards={[
@@ -103,181 +97,72 @@ const faqItems = [
           label: 'Edad límite',
           badge: 'AL POSTULAR',
           value: '18 a 30 años',
-          sublabel: 'Hasta el día previo a cumplir 31 (puedes entrar ya con 31).',
+          sublabel: 'Al aplicar; puedes viajar con 31.',
           tone: 'sky',
           icon: 'user',
         },
         {
           label: 'Duración',
           value: 'Hasta 1 año',
-          sublabel: '365 días desde el ingreso; 3 meses para entrar.',
+          sublabel: '3 meses para entrar al aprobarse.',
           tone: 'ocean',
           icon: 'calendar',
         },
         {
-          label: 'Cupos anuales',
-          badge: 'CON TOPE',
-          value: 'AR 400 · ES 700',
-          sublabel: 'AR 400 (4×100) · ES 700 · CL 200 · UY 100 · PA 100.',
-          tone: 'amber',
-          icon: 'ticket',
-        },
-        {
-          label: 'Costo de visa',
-          badge: 'AR / ES / UY / PA',
-          value: 'Gratuita*',
-          sublabel: 'En Chile se abonan CLP 94.000 en efectivo al retirar.',
-          tone: 'coral',
-          icon: 'wallet',
-        },
-        {
-          label: 'Solvencia',
-          badge: 'AR S/ PASAJE',
-          value: 'USD 4.000',
-          sublabel: 'USD 3.000 c/ ida · USD 2.000 i/v (sin tarjetas de crédito).',
+          label: 'Fondos',
+          badge: 'EN USD',
+          value: 'USD 2.000 a 4.000',
+          sublabel: 'Según embajada y pasajes emitidos.',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
         },
         {
-          label: 'Seguro médico',
-          value: 'Según embajada',
-          sublabel: 'CL: 1 año al retirar · AR/UY/PA: Anexo NHI o póliza · ES: recomendado.',
-          tone: 'teal',
-          icon: 'heart',
-        },
-        {
-          label: 'Residencia previa',
-          value: 'No aplica exterior',
-          sublabel: 'Exige residencia legal vigente en tu país al postular.',
-          tone: 'sky',
+          label: 'Convenios',
+          value: '5 países',
+          sublabel: 'Más alternativas si no hay acuerdo.',
+          tone: 'amber',
           icon: 'globe',
-        },
-        {
-          label: 'Modalidad AR',
-          badge: 'CICLO 2027',
-          value: '4×100 con turno',
-          sublabel: 'Turno obligatorio en CABA; correo o apoderado si vives a >300 km.',
-          tone: 'crimson',
-          icon: 'building',
         },
       ]}
       ultimaVerificacion="20 dic. 2026"
-      fuenteOficial="MOFA Japón & Embajada en Argentina"
+      fuenteOficial="MOFA Japón · Working Holiday Programmes"
       fuenteOficialUrl={MOFA_WH_URL}
+    />
+
+    <!-- Micro-CTA sutil de selección de pasaporte -->
+    <div
+      data-toc-ignore
+      class="rounded-2xl bg-rose-50/45 border border-slate-200/90 px-4 py-3 mb-7 flex flex-col gap-2.5"
     >
-      <p>
-        <strong>¿Buscas otro país?</strong> Usa el{' '}
-        <a href="#selector-pais" class="text-primary font-semibold underline hover:text-primary-dark">selector comparativo por país</a> o abre directo{' '}
-        <a href="/working-holiday/chile" class="text-primary font-semibold underline">Chile</a>,{' '}
-        <a href="/working-holiday/espana" class="text-primary font-semibold underline">España</a>,{' '}
-        <a href="/working-holiday/uruguay" class="text-primary font-semibold underline">Uruguay</a>,{' '}
-        <a href="/working-holiday/panama" class="text-primary font-semibold underline">Panamá</a> o{' '}
-        <a href="/visas-sin-convenio" class="text-primary font-semibold underline">Países sin convenio</a>.
+      <p class="text-xs sm:text-[13px] text-ink-muted leading-snug !mb-0">
+        Esta página resume las reglas comunes a los acuerdos hispanohablantes. Elige tu pasaporte para ver cupos, turnos y solvencia exacta de tu Embajada:
       </p>
-    </QuickSummaryCard>
+      <div class="flex flex-wrap gap-1.5">
+        {passportChips.map((chip) => (
+          <a
+            href={chip.href}
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200/90 hover:border-primary/45 hover:bg-rose-50/70 text-xs font-bold text-ink hover:text-primary transition-colors whitespace-nowrap"
+          >
+            <FlagIcon code={chip.code} size="xs" />
+            <span>{chip.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
 
     <GuideBannerImage
       src="/images/guides/japan-airport-train.webp"
-      alt="Tren Shinkansen estacionado en plataforma de Tokio, símbolo de movilidad para viajar por Japón con Working Holiday"
-      caption="Con la Working Holiday aprobada tienes 3 meses para aterrizar en Japón y 1 año completo para recorrer el país financiando tu estadía con trabajo temporal."
+      alt="Tren japonés estacionado en Tokio, símbolo de movilidad para viajar por Japón con Working Holiday"
+      caption="Con la visa aprobada dispones de 3 meses para ingresar a Japón y 1 año completo para recorrer el país."
     />
 
     <TableOfContents defaultOpen={false} />
 
-    <figure class="bg-white rounded-[20px] p-5 sm:p-8 mb-8 shadow-sm border border-slate-200/80">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-primary bg-indigo-50 px-3 py-1 rounded-full">
-          Esquema Oficial Argentina 2027
-        </span>
-        <span class="text-xs text-slate-500">400 cupos anuales en 4 ventanas de 100 + reloj de vigencia</span>
-      </div>
+    <CountryVisaSelector />
 
-      <div class="overflow-x-auto">
-        <svg
-          viewBox="0 0 960 300"
-          class="w-full min-w-[680px] h-auto"
-          role="img"
-          aria-label="Diagrama del esquema 2027 de 400 cupos trimestrales y línea de tiempo de vigencia de la visa Working Holiday Japón"
-        >
-          <defs>
-            <linearGradient id="whGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#4A55A2" />
-              <stop offset="50%" stop-color="#2563EB" />
-              <stop offset="100%" stop-color="#059669" />
-            </linearGradient>
-          </defs>
-
-          <rect x="0" y="0" width="960" height="300" rx="18" fill="#F8FAFC" />
-
-          <text x="32" y="36" font-family="Poppins, sans-serif" font-size="14" font-weight="800" fill="#1E293B">
-            CUPO ANUAL ARGENTINA: 400 VISAS (4 PERÍODOS DE 100 CUPOS CADA UNO)
-          </text>
-
-          <rect x="32" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#4A55A2" stroke-width="1.5" />
-          <rect x="32" y="52" width="212" height="30" rx="14" fill="#4A55A2" />
-          <rect x="32" y="68" width="212" height="14" fill="#4A55A2" />
-          <text x="138" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q1 · ENE – MAR</text>
-          <text x="138" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#4A55A2">100 cupos</text>
-          <text x="138" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1er día hábil enero</text>
-
-          <rect x="260" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
-          <rect x="260" y="52" width="212" height="30" rx="14" fill="#2563EB" />
-          <rect x="260" y="68" width="212" height="14" fill="#2563EB" />
-          <text x="366" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q2 · ABR – JUN</text>
-          <text x="366" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#2563EB">100 cupos</text>
-          <text x="366" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1er día hábil abril</text>
-
-          <rect x="488" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" />
-          <rect x="488" y="52" width="212" height="30" rx="14" fill="#059669" />
-          <rect x="488" y="68" width="212" height="14" fill="#059669" />
-          <text x="594" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q3 · JUL – SEP</text>
-          <text x="594" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#059669">100 cupos</text>
-          <text x="594" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1er día hábil julio</text>
-
-          <rect x="716" y="52" width="212" height="96" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" />
-          <rect x="716" y="52" width="212" height="30" rx="14" fill="#D97706" />
-          <rect x="716" y="68" width="212" height="14" fill="#D97706" />
-          <text x="822" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Q4 · OCT – DIC</text>
-          <text x="822" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#B45309">100 cupos</text>
-          <text x="822" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#475569">Desde 1er día hábil octubre</text>
-
-          <rect x="85" y="198" width="790" height="6" rx="3" fill="url(#whGrad)" opacity="0.85" />
-
-          <circle cx="95" cy="201" r="18" fill="#4A55A2" />
-          <text x="95" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">1</text>
-          <text x="95" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">Turno / Envío &gt;300km</text>
-          <text x="95" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Cita obligatoria en CABA</text>
-
-          <circle cx="288" cy="201" r="18" fill="#37408A" />
-          <text x="288" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">2</text>
-          <text x="288" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">Evaluación (5-10 días)</text>
-          <text x="288" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Revisión carpeta + anexos</text>
-
-          <circle cx="480" cy="201" r="18" fill="#2563EB" />
-          <text x="480" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">3</text>
-          <text x="480" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1E293B">Retiro Presencial</text>
-          <text x="480" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Pasaporte visado en mano</text>
-
-          <circle cx="672" cy="201" r="18" fill="#DC2626" />
-          <text x="672" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">4</text>
-          <text x="672" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#DC2626">Máx. 3 Meses p/ Entrar</text>
-          <text x="672" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Ventana crítica de ingreso</text>
-
-          <circle cx="865" cy="201" r="18" fill="#059669" />
-          <text x="865" y="206" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">5</text>
-          <text x="865" y="240" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#047857">1 Año en Japón</text>
-          <text x="865" y="256" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#475569">Corre desde tu aterrizaje</text>
-        </svg>
-      </div>
-
-      <figcaption class="text-xs text-slate-500 mt-3 text-center">
-        Distribución trimestral vigente desde 2027 para Argentina (400 cupos totales) y flujo completo desde la reserva del turno hasta tu llegada a Japón.
-      </figcaption>
-    </figure>
-
-    <ContentSection id="requisitos-base">
-      <h2>1. ¿Cuáles son los requisitos de la Working Holiday Japón 2027 por país?</h2>
+    <ContentSection id="comparativa-convenios">
+      <h2>Comparativa rápida de los 5 acuerdos hispanohablantes</h2>
       <SourceBadge
         type="official"
         sourceName="MOFA Japón · Working Holiday Programmes"
@@ -285,158 +170,30 @@ const faqItems = [
         verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
-        Para postular a la Working Holiday Japón 2027 debes tener entre <strong>18 y 30 años inclusive</strong>, pasaporte y residencia vigente de <strong>Argentina, Chile, España, Uruguay o Panamá</strong>, viajar sin dependientes y demostrar solvencia económica (desde USD 2.000 / €2.000 según pasajes). No se permite aplicar desde el exterior ni repetir el programa.
+        Aunque el espíritu del visado es idéntico, cada embajada fija sus propios cupos, aranceles, idioma de formularios y modalidad de entrega. Abre la guía de tu pasaporte para revisar cada detalle consular actualizado.
       </p>
+
+      <WhCountryComparator />
+    </ContentSection>
+
+    <ContentSection id="requisitos-comunes">
+      <h2>Requisitos comunes a todos los acuerdos</h2>
       <p>
-        Aunque el espíritu del programa es el mismo (vacacionar hasta 1 año en Japón financiando parte del viaje con trabajo ocasional), <strong>cada embajada fija sus propios cupos, aranceles, reglas de seguro médico y modalidad de turno</strong>. Elige tu país abajo para ver el checklist oficial exacto o abre la guía dedicada de tu nacionalidad.
+        Antes de elegir tu ruta en el comparador, asegúrate de cumplir las condiciones compartidas por todos los convenios bilaterales con Japón:
       </p>
-
-      <CountryVisaSelector />
-
-      <div class="guide-table-wrap">
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>País / Guía</th>
-              <th>Edad / Duración</th>
-              <th>Cupo Anual</th>
-              <th>Arancel</th>
-              <th>Seguro Médico</th>
-              <th>Fondos Referencia</th>
-              <th>¿Desde el exterior?</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <strong class="inline-flex items-center gap-2">
-                  <FlagIcon code="ar" size="sm" />
-                  <span>Argentina</span>
-                </strong>
-              </td>
-              <td>18–30 años · 1 año</td>
-              <td><strong>{ar.annualQuota}</strong> (4 × 100 trimestral 2027)</td>
-              <td>Gratuita</td>
-              <td><strong>{ar.insurance.consularLabel}</strong> (no exige póliza previa)</td>
-              <td>{ar.fundsSummary} (ARS al oficial BNA; NO padres ni tarjeta)</td>
-              <td>No (residir en Argentina)</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>
-                  <a href="/working-holiday/chile" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
-                    <FlagIcon code="cl" size="sm" />
-                    <span>Chile →</span>
-                  </a>
-                </strong>
-              </td>
-              <td>18–30 años · 1 año</td>
-              <td><strong>{cl.annualQuota}</strong> (cita online)</td>
-              <td>CLP 94.000 en efectivo al retirar</td>
-              <td><strong>{cl.insurance.consularLabel}</strong></td>
-              <td>{cl.fundsSummary} (NO tarjeta de crédito)</td>
-              <td>No (residir en Chile)</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>
-                  <a href="/working-holiday/espana" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
-                    <FlagIcon code="es" size="sm" />
-                    <span>España →</span>
-                  </a>
-                </strong>
-              </td>
-              <td>18–30 años · 1 año</td>
-              <td><strong>{es.annualQuota}</strong> (Madrid y Consulados)</td>
-              <td>Gratuita (€0)</td>
-              <td><strong>{es.insurance.consularLabel}</strong> (solo recomendado)</td>
-              <td>{es.fundsSummary} (admite garante familiar)</td>
-              <td>No (residir en España)</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>
-                  <a href="/working-holiday/uruguay" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
-                    <FlagIcon code="uy" size="sm" />
-                    <span>Uruguay →</span>
-                  </a>
-                </strong>
-              </td>
-              <td>18–30 años · 1 año</td>
-              <td><strong>{uy.annualQuota}</strong> (turno Montevideo)</td>
-              <td>Gratuita</td>
-              <td><strong>{uy.insurance.consularLabel}</strong></td>
-              <td>{uy.fundsSummary} (NO tarjeta de crédito)</td>
-              <td>No (residir en Uruguay)</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>
-                  <a href="/working-holiday/panama" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
-                    <FlagIcon code="pa" size="sm" />
-                    <span>Panamá →</span>
-                  </a>
-                </strong>
-              </td>
-              <td>18–30 años · 1 año</td>
-              <td><strong>{pa.annualQuota}</strong> (nov. 2026, sin cita)</td>
-              <td>Gratuita (B/. 0)</td>
-              <td><strong>{pa.insurance.consularLabel}</strong></td>
-              <td>{pa.fundsSummary} (NO padres ni tarjeta)</td>
-              <td>No (residir en Panamá)</td>
-            </tr>
-            <tr class="bg-slate-50/70">
-              <td>
-                <strong class="inline-flex items-center gap-2">
-                  <FlagIcon code="br" size="sm" />
-                  <span>Brasil</span>
-                </strong>
-                <span class="block text-xs text-slate-500 font-normal mt-0.5">Nota regional (lusófona)</span>
-              </td>
-              <td>18–30 años · 1 año</td>
-              <td><strong>500 / año</strong> (vigente desde dic. 2026)</td>
-              <td>Gratuita</td>
-              <td>Requisitos bilaterales en Japón/Brasil</td>
-              <td>
-                Convenio propio para quienes posean pasaporte brasileño. Ver{' '}
-                <a href="https://www.br.emb-japan.go.jp/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-primary-dark">
-                  Embajada en Brasilia ↗
-                </a>
-              </td>
-              <td>No (residir en Brasil)</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>
-                  <a href="/visas-sin-convenio" class="inline-flex items-center gap-2 text-primary underline hover:text-primary-dark">
-                    <FlagIcon code="latam" size="sm" />
-                    <span>Países sin convenio →</span>
-                  </a>
-                </strong>
-              </td>
-              <td>Según visa</td>
-              <td>Sin acuerdo WHV</td>
-              <td>Según visado</td>
-              <td>NHI (larga estadía) o seguro privado (Nómada)</td>
-              <td>Estudiante (28 h/sem máx.), Trabajo, Tokutei Ginou o Nómada Digital</td>
-              <td>COE previo en Japón</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Requisitos comunes en todos los acuerdos (18 a 30 años)</h3>
       <ul class="check-list">
-        <li><strong>Nacionalidad y residencia:</strong> Tener pasaporte vigente del país por el que aplicas (Argentina, Chile, España, Uruguay o Panamá en el mundo hispanohablante) y residir allí al momento de presentar la carpeta.</li>
-        <li><strong>Edad al aplicar (18 a 30 años inclusive):</strong> Puedes entregar tu solicitud hasta el día anterior a cumplir 31 años (incluso si cumples 31 antes de viajar a Japón).</li>
-        <li><strong>Sin dependientes:</strong> No puedes viajar acompañado de hijos ni cónyuges a cargo bajo esta visa (tu pareja debe postular por separado si califica).</li>
-        <li><strong>Sin antecedentes penales y buen estado de salud:</strong> Certificado de antecedentes penales o declaración jurada según sede y apto físico/mental.</li>
-        <li><strong>Primera vez y propósito principal de vacaciones:</strong> La Working Holiday de Japón se otorga <strong>una sola vez en la vida</strong> por nacionalidad; el Plan de Viaje debe reflejar turismo e intercambio cultural (regla 80 % viaje / 20 % trabajo ocasional) y compromiso de regresar al finalizar el año.</li>
+        <li><strong>Edad al postular (18 a 30 años inclusive):</strong> Puedes entregar tu carpeta hasta el día previo a cumplir 31 años. Si te aprueban la visa, puedes ingresar y vivir el año completo teniendo 31.</li>
+        <li><strong>Pasaporte y residencia legal vigente:</strong> Debes contar con pasaporte válido de uno de los países con convenio y residir legalmente allí al presentar la solicitud (no se permite aplicar desde el exterior).</li>
+        <li><strong>Sin dependientes a cargo:</strong> No puedes viajar acompañado de hijos ni cónyuge bajo esta visa. Si viajas en pareja, cada persona debe postular por separado cumpliendo los requisitos.</li>
+        <li><strong>Primera y única vez:</strong> La Working Holiday de Japón se otorga una sola vez en la vida por nacionalidad.</li>
+        <li><strong>Objetivo principal de turismo:</strong> El viaje debe enfocarse en vacaciones e intercambio cultural, usando el trabajo temporal solo como complemento económico. (No confundas esta visa con la <strong>Visa de Estudiante</strong>, que tiene un límite estricto de 28 horas semanales en relación de dependencia.)</li>
+        <li><strong>Buena salud y sin antecedentes:</strong> Todas las sedes solicitan certificado médico reciente y verificación de antecedentes penales (certificado o declaración jurada según el consulado).</li>
+        <li><strong>Seguro médico:</strong> Algunas embajadas exigen póliza internacional al retirar la visa y otras admiten declaración jurada para afiliarse al Seguro Nacional de Salud japonés (NHI). En todos los casos, si resides más de 3 meses en Japón con Zairyu Card, el alta en el NHI es obligatoria por ley.</li>
       </ul>
 
-      <CalloutBox type="tip" title="¿Tienes doble ciudadanía argentina + española o italiana?">
+      <CalloutBox type="tip" title="¿Tienes doble ciudadanía con otro país en convenio?">
         <p>
-          <strong>Evalúa qué pasaporte conviene:</strong> Si tienes nacionalidad argentina y española, compara el esquema de cupos trimestrales en Argentina (donde no te obligan a pagar seguro privado antes de viajar gracias al Anexo 5) contra España (Madrid tampoco exige póliza en ventanilla, pero tiene certificado médico ≤3 semanas y saldo ≤15 días, además de admitir garante familiar). Además, recuerda que cuando estés viviendo en Japón con Zairyu Card puedes evaluar{' '}
+          Solo puedes postular ante la embajada del país donde resides legalmente usando el pasaporte de ese acuerdo. Si tienes dos nacionalidades con convenio, compara cupos, exigencias de seguro y plazos de certificados antes de definir tu lugar de solicitud. Además, ya viviendo en Japón con Zairyu Card, algunas nacionalidades pueden evaluar{' '}
           <a href="/wh-alemania" class="font-bold underline hover:text-primary">
             encadenar la Working Holiday Alemania desde Japón →
           </a>
@@ -444,380 +201,265 @@ const faqItems = [
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection id="reglas-argentina-2027">
-      <h2>2. Novedades y cambios rumbo a 2027 en la Embajada de Japón en Argentina</h2>
-      <SourceBadge
-        type="official"
-        sourceName="Embajada del Japón en Argentina · Working Holiday 2027"
-        sourceUrl={ar.officialUrl}
-        verifiedDate="Verificado 20 dic. 2026"
-      />
+    <ContentSection id="solvencia-general">
+      <h2>Solvencia económica general en USD</h2>
       <p>
-        Si aplicas desde Argentina, el proceso dejó atrás las filas espontáneas de madrugada, los cupos agotados en enero y las entregas improvisadas sin cita. Estas son las <strong>reglas vigentes desde 2027</strong> en la Sección Consular de la Embajada de Japón en Buenos Aires (Bouchard 547, Piso 15, CABA); las fechas exactas de apertura de turnos de los próximos trimestres (Q2–Q4) quedan <strong>pendientes de publicación oficial en la web de la embajada</strong>:
+        Todas las embajadas piden demostrar liquidez real para sostener tus primeros meses en Japón (como tu{' '}
+        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">alojamiento inicial en sharehouse</a>, alimentación y{' '}
+        <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">transporte diario</a>) sin depender de conseguir ingresos el primer día.
       </p>
-
-      <h3>A. Cupo anual de 400 visas en 4 períodos trimestrales de 100</h3>
       <p>
-        En lugar de liberar las 400 visas juntas en un único bloque anual, el cupo se fracciona en <strong>4 trimestres de 100 visas cada uno</strong> (si se agota un trimestre, vuelves a intentar en la apertura del siguiente):
+        Como referencia general en dólares, el rango suele ubicarse <strong>entre USD 2.000 y USD 4.000 según tu embajada y si ya tienes pasajes emitidos</strong> (algunas sedes calculan en euros o moneda local equivalente, y unas pocas aceptan aval o garante familiar).
       </p>
       <ul class="bullet-list">
-        <li><strong>Período 1 (Enero – Marzo):</strong> 100 cupos. Turnos habilitados para presentarse desde el primer día hábil de la embajada en enero.</li>
-        <li><strong>Período 2 (Abril – Junio):</strong> 100 cupos. Turnos habilitados para presentarse desde el primer día hábil de abril.</li>
-        <li><strong>Período 3 (Julio – Septiembre):</strong> 100 cupos. Turnos habilitados para presentarse desde el primer día hábil de julio.</li>
-        <li><strong>Período 4 (Octubre – Diciembre):</strong> 100 cupos. Turnos habilitados para presentarse desde el primer día hábil de octubre.</li>
+        <li><strong>Extractos bancarios reales:</strong> La mayoría de las representaciones solicitan resúmenes mensuales de los últimos 3 meses (o certificado reciente de saldo, según sede) con tu nombre completo, entidad bancaria y saldo líquido visible.</li>
+        <li><strong>Qué no sirve en ningún consulado:</strong> Las <strong>tarjetas de crédito, líneas de crédito o préstamos</strong> no se aceptan para demostrar fondos en ninguna embajada japonesa.</li>
+        <li><strong>Movimientos bruscos de último momento:</strong> Evita depositar todo el saldo pocos días antes de la cita sin un respaldo claro del origen del dinero.</li>
+        <li><strong>No compres pasajes no reembolsables antes de la aprobación:</strong> Tener vuelo emitido puede bajar el monto mínimo requerido, pero no garantiza la aprobación de la visa.</li>
       </ul>
 
-      <h3>B. Turno previo obligatorio en CABA</h3>
-      <p>
-        <strong>Ya no se reciben carpetas sin turno.</strong> Si vives en CABA o Gran Buenos Aires (dentro del radio de 300 km), debes reservar tu turno a través del sistema oficial publicado por la embajada antes de presentarte. Llegar sin cita o con documentación incompleta implica perder el turno del trimestre.
+      <p class="mt-4 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-600 leading-snug">
+        Los montos exactos, la moneda y si admiten garante cambian según consulado →{' '}
+        <a
+          href="#selector-pais"
+          data-dynamic-passport-cta
+          class="font-bold text-primary underline hover:text-primary-dark"
+        >
+          Consulta los requisitos de tu pasaporte
+        </a>.
       </p>
 
-      <h3>C. Alternativa para residentes a más de 300 km de CABA</h3>
-      <p>
-        Para quienes viven en el interior del país a <strong>más de 300 km de la Ciudad Autónoma de Buenos Aires</strong>, la embajada mantiene una vía diferenciada para evitar un viaje inicial innecesario solo para entregar papeles:
-      </p>
-      <ul class="check-list">
-        <li><strong>Opción 1 (envío postal):</strong> Puedes enviar la carpeta completa por correo postal certificado/expreso dentro de la ventana correspondiente al trimestre, adjuntando tu certificado de domicilio físico que acredite la distancia mayor a 300 km.</li>
-        <li><strong>Opción 2 (mediante apoderado):</strong> Un tercero de tu confianza puede presentar la carpeta en Buenos Aires llevando un <strong>poder firmado a mano por ti</strong> (firma ológrafa idéntica a tu pasaporte y DNI) más una <strong>copia legible de tu DNI</strong> y la del apoderado.</li>
-        <li><strong>Retiro obligatorio en persona:</strong> Aunque presentes la carpeta por correo o apoderado, <strong>el retiro del pasaporte con la visa pegada sigue siendo presencial</strong> en la embajada en Buenos Aires. Planifica ese viaje con tiempo (puedes aprovechar para ir unos días antes de tu vuelo internacional si sales desde Ezeiza).</li>
-      </ul>
-
-      <CalloutBox type="trampa" title="Alerta Crítica: Solo tienes 3 meses para entrar a Japón desde la emisión">
+      <CalloutBox type="hack" title="Calcula tu colchón real de llegada">
         <p>
-          <strong>No te confundas con información vieja de blogs de 2019:</strong> Una vez que la embajada pega la visa Working Holiday en tu pasaporte, tienes <strong>3 meses de vigencia para ingresar a Japón</strong> (no 12 meses). Si la visa se emite el 10 de abril, debes aterrizar en Japón antes del 10 de julio. Recién el día que pasas migraciones en Narita, Haneda o Kansai comienza a correr tu año legal de estadía (365 días).
-        </p>
-      </CalloutBox>
-    </ContentSection>
-
-    <ContentSection id="solvencia-economica">
-      <h2>3. Escala Oficial de Fondos Económicos y Extractos Bancarios</h2>
-      <p>
-        La embajada necesita comprobar que puedes sostener tus primeros meses en Japón (pagar tu{' '}
-        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">alojamiento inicial en sharehouse</a>, comida y{' '}
-        <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">transporte urbano</a>) sin quedar varado ni depender de conseguir trabajo el día uno. En Argentina rige la siguiente escala oficial:
-      </p>
-
-      <div class="guide-table-wrap">
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Situación de Pasajes (Argentina)</th>
-              <th>Monto Mínimo Requerido</th>
-              <th>Qué Tienes que Presentar</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Sin pasajes comprados</strong></td>
-              <td><strong>USD 4.000</strong> (o equivalente)</td>
-              <td>Extractos bancarios oficiales de los últimos 3 meses a tu nombre que cubran fondos + pasajes ida y vuelta.</td>
-            </tr>
-            <tr>
-              <td><strong>Con pasaje de ida únicamente</strong></td>
-              <td><strong>USD 3.000</strong> (o equivalente)</td>
-              <td>Reserva/ticket aéreo emitido de ida + extractos bancarios de 3 meses por USD 3.000+ (cubre estadía y regreso).</td>
-            </tr>
-            <tr>
-              <td><strong>Con pasajes de ida y vuelta</strong></td>
-              <td><strong>USD 2.000</strong> (o equivalente)</td>
-              <td>Tickets emitidos ida y vuelta confirmados + extractos bancarios de 3 meses por USD 2.000+.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <CalloutBox type="hack" title="Cómo presentar los extractos de 3 meses sin rebotes">
-        <p>
-          <strong>Regla de oro bancaria:</strong> Presenta los últimos <strong>3 resúmenes mensuales completos</strong> (no una sola captura del saldo de hoy) de una cuenta a tu nombre como <strong>titular o cotitular</strong> (en Argentina NO se acepta cuenta de padres). Si el saldo está en pesos argentinos, la embajada toma el <strong>tipo de cambio oficial del Banco Nación (BNA)</strong>. Las <strong>tarjetas de crédito, líneas de crédito o préstamos NO sirven</strong> para acreditar fondos en Japón. Si usas cuentas digitales (Brubank, Reba, Mercado Pago), descarga el resumen mensual oficial en PDF con tu nombre, CUIT/DNI y CBU, y recuerda que comprar pasajes antes no garantiza la aprobación de la visa.
-        </p>
-      </CalloutBox>
-
-      <CalloutBox type="tip" title="Nota orientativa para Chile, España, Uruguay y Panamá">
-        <p>
-          <strong>Regla clave de seguridad financiera:</strong> en todos los países las <strong>tarjetas de crédito, líneas de crédito o préstamos NO sirven</strong> para demostrar fondos. <strong>España</strong> (€4.000 / €3.000 / €2.000, saldo ≤15 días) y <strong>Chile</strong> (cartolas 3 meses) admiten garante/aval familiar; <strong>Argentina</strong> y <strong>Panamá</strong> exigen cuenta propia (titular o cotitular). Revisa cada ficha en el{' '}
-          <a href="#selector-pais" class="font-bold underline">selector comparativo de arriba</a>.
-        </p>
-      </CalloutBox>
-
-      <CalloutBox type="hack" title="Calcula tu colchón real para aterrizar (más allá del mínimo consular)">
-        <p>
-          Una cosa es lo que te pide la embajada en el extracto y otra cuánto dinero te da tranquilidad real los primeros meses. Usa nuestra{' '}
+          Una cosa es el mínimo que pide el consulado y otra cuánto dinero te da margen real al aterrizar. Usa nuestra{' '}
           <a href="/presupuesto#colchon-aterrizaje" class="font-bold underline hover:text-primary">
             Calculadora de Colchón para Aterrizar en Japón →
           </a>{' '}
-          para sumar pasaje, sharehouse, meses sin ingresos y kit de arranque en yenes y dólares.
+          para sumar vuelos, sharehouse, primeros gastos y fondo de reserva en yenes y dólares.
         </p>
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection id="checklist-carpeta">
-      <h2>4. Checklist Completo de la Carpeta Consular (Anexos Oficiales)</h2>
-      <SourceBadge
-        type="official"
-        sourceName="Formularios Oficiales Working Holiday · Embajada del Japón en Argentina"
-        sourceUrl={ar.officialUrl}
-        verifiedDate="Verificado 20 dic. 2026"
-      />
+    <ContentSection id="documentacion-base">
+      <h2>Documentación base de la carpeta consular</h2>
       <p>
-        Descarga siempre las plantillas vigentes directamente desde la{' '}
-        <a
-          href="https://www.ar.emb-japan.go.jp/itpr_ja/NuevoAvisoWorkingHoliday03112020.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-primary font-semibold underline hover:text-primary-dark"
-        >
-          página oficial de Working Holiday de la Embajada del Japón en Argentina ↗
-        </a>{' '}
-        (donde están publicados el <strong>Formulario de Solicitud de Visa en inglés</strong>, el <strong>Anexo 1 (CV)</strong>, el <strong>Anexo 2 (Plan de Viaje)</strong> y el <strong>Anexo 5 (Declaración NHI)</strong>, además de las{' '}
-        <a
-          href="https://www.ar.emb-japan.go.jp/itpr_ja/WHpreguntasfrecuentes.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-primary font-semibold underline hover:text-primary-dark"
-        >
-          Preguntas Frecuentes oficiales ↗
-        </a>). Ordena la carpeta exactamente como indica el instructivo, sin engrapar las hojas (usa folios o clips) y verificando que ningún certificado supere los 3 meses de antigüedad el día de tu turno:
+        Cada embajada asigna un nombre o letra distinta a sus anexos oficiales y define en qué idioma debes entregarlos. Esta es la estructura base común en los 5 convenios:
       </p>
-
       <ul class="check-list">
-        <li>
-          <strong>Formulario de Solicitud de Visa:</strong> Completo escribiendo <strong>&quot;N/A&quot;</strong> donde no corresponda, firmado de puño y letra (sin firmas digitales ni escaneadas), con <strong>1 foto 4,5 × 3,5 cm</strong> fondo blanco impresa en papel fotográfico y pegada (no impresa digitalmente).
-        </li>
-        <li>
-          <strong>Pasaporte argentino original vigente y DNI físico vigente:</strong> El pasaporte debe tener al menos 1 año de vigencia y páginas libres disponibles; acompáñalo con tu DNI físico vigente.
-        </li>
-        <li>
-          <strong>Anexo 1 · Currículum Vitae (CV):</strong> En el formato oficial descargable de la embajada (en inglés o japonés), detallando formación académica y experiencia laboral cronológica sin huecos inexplicables.
-        </li>
-        <li>
-          <strong>Anexo 2 · Plan de Viaje (Itinerary):</strong> Planilla oficial mes por mes indicando ciudades, actividades culturales/turísticas, alojamiento estimado y cómo cubres los gastos.
-        </li>
-        <li>
-          <strong>Nota de Motivación:</strong> Carta redactada por ti (1 carilla bien estructurada en español o inglés según pida la sede) explicando por qué eliges Japón, qué quieres conocer culturalmente y qué planeas hacer al regresar a tu país.
-        </li>
-        <li>
-          <strong>Anexo 5 · Declaración de Seguro Médico (o póliza internacional):</strong> En Argentina firmas el <strong>Anexo 5</strong> comprometiéndote a inscribirte en el{' '}
-          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">Seguro Nacional de Salud japonés (NHI)</a> apenas registres tu domicilio en el ayuntamiento (trámite obligatorio de los{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">primeros 14 días en Japón</a>). Si aplicas con seguro privado internacional, adjunta el certificado de póliza completo.
-        </li>
-        <li>
-          <strong>Certificado Médico Oficial:</strong> Emitido por médico matriculado en el formulario o con los ítems exigidos (buena salud física y mental, ausencia de enfermedades infectocontagiosas), con sello, matrícula y fecha reciente.
-        </li>
-        <li>
-          <strong>Certificado de Antecedentes Penales:</strong> Tramitado en el Registro Nacional de Reincidencia (Argentina) o equivalente oficial de tu país, dentro de su ventana de validez (generalmente 3 meses).
-        </li>
-        <li>
-          <strong>Certificado de Domicilio (Comisaría o Registro Civil):</strong> Expedido en formato físico con firma ológrafa. <strong>NO se aceptan firmas digitales</strong>; si tu jurisdicción solo emite certificado digital, acompáñalo obligatoriamente con una factura de servicio a tu nombre, domicilio y fecha (clave también para acreditar distancia &gt;300 km de CABA).
-        </li>
-        <li>
-          <strong>Extractos bancarios (3 meses) + reservas/tickets aéreos (si aplica):</strong> Coincidentes con la escala de USD 4.000 / 3.000 / 2.000.
-        </li>
+        <li><strong>Pasaporte vigente y documento de identidad:</strong> Original en buen estado con páginas libres suficientes y copia de tu documento nacional para acreditar residencia.</li>
+        <li><strong>Formulario de solicitud oficial y foto carnet:</strong> Completo sin campos vacíos ambiguos (escribe <strong>&quot;N/A&quot;</strong> donde no corresponda), firmado a mano y con foto reciente en papel fotográfico real.</li>
+        <li><strong>Currículum Vitae (CV):</strong> En el formato oficial de tu sede, con trayectoria educativa y laboral ordenada cronológicamente.</li>
+        <li><strong>Plan de Viaje (itinerario mes a mes):</strong> Detalle realista por estaciones y ciudades con foco cultural y turístico.</li>
+        <li><strong>Carta de motivación:</strong> Explicación personal sobre tu interés en Japón, tu itinerario y tus planes al regresar.</li>
+        <li><strong>Certificado médico y antecedentes penales:</strong> Emitidos dentro de la ventana de vigencia exigida por tu representación (algunas sedes reemplazan el certificado penal por declaración jurada).</li>
+        <li><strong>Seguro médico o declaración jurada NHI:</strong> Según tu embajada, póliza internacional o compromiso escrito de afiliación al sistema público japonés al llegar.</li>
+        <li><strong>Comprobantes bancarios y reservas de vuelo (si aplica):</strong> Coincidentes con el umbral fijado por tu consulado.</li>
       </ul>
+
+      <p class="mt-4 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-600 leading-snug">
+        La numeración de anexos, vigencias y formato de foto cambian por sede →{' '}
+        <a
+          href="#selector-pais"
+          data-dynamic-passport-cta
+          class="font-bold text-primary underline hover:text-primary-dark"
+        >
+          Consulta los requisitos de tu pasaporte
+        </a>.
+      </p>
     </ContentSection>
 
-    <ContentSection id="plan-de-viaje">
-      <h2>5. Paso a Paso: Plan de Viaje (Anexo 2) y Nota de Motivación sin Rebotes</h2>
+    <ContentSection id="plan-viaje-motivacion">
+      <h2>Plan de Viaje (fórmula 80/20) y Carta de Motivación</h2>
       <SourceBadge
         type="experience"
-        note="Estrategia editorial 80/20 basada en carpetas aprobadas (valida siempre los anexos vigentes en tu consulado)"
+        note="Estrategia editorial 80/20 aplicable a todas las sedes (verifica siempre el número de formulario y el idioma de tu consulado)"
       />
       <p>
-        La causa número uno de rechazo en consulados japoneses no es la falta de dinero: es el rechazo por <strong>&quot;intención principal de trabajo&quot;</strong>. Japón no concibe la Working Holiday como una visa laboral encubierta, sino como un programa de intercambio cultural y vacaciones donde un <em>baito</em> ocasional ayuda a estirar el viaje.
+        El motivo más frecuente de rechazo consular no es la solvencia bancaria, sino transmitir una <strong>intención principal de trabajo</strong>. El nombre exacto del formulario (Anexo 2, Anexo C u otro) y el idioma permitido varían según la embajada, pero en todas funciona la regla <strong>80 % turismo e intercambio cultural / 20 % apoyo económico ocasional</strong>.
       </p>
 
-      <h3>La fórmula 80/20 para el Anexo 2 (Mes por Mes)</h3>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
               <th>Trimestre</th>
               <th>Región / Estación</th>
-              <th>Actividades Turísticas y Culturales (80%)</th>
-              <th>Apoyo Económico Ocasional (20%)</th>
+              <th>Turismo y cultura (80 %)</th>
+              <th>Apoyo ocasional (20 %)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Meses 1–3</strong></td>
+              <td><strong>Meses 1 a 3</strong></td>
               <td>Tokio y alrededores (Kanto)</td>
-              <td>Adaptación, barrio histórico Asakusa, Kamakura, Nikko, museos de Ueno, aprendizaje de idioma japonés.</td>
-              <td>Ahorros propios iniciales + búsqueda ocasional de <em>part-time</em> en cafetería o turismo.</td>
+              <td>Adaptación, barrios históricos, museos, Kamakura, Nikko y práctica del idioma japonés.</td>
+              <td>Ahorros propios iniciales y búsqueda ocasional de trabajo temporal.</td>
             </tr>
             <tr>
-              <td><strong>Meses 4–6</strong></td>
+              <td><strong>Meses 4 a 6</strong></td>
               <td>Alpes Japoneses / Hokkaido</td>
-              <td>Festivales de verano (Matsuri), senderismo en Nagano o Kamikochi, naturaleza en Sapporo/Furano.</td>
-              <td>Estancia temporal en hotel de montaña o <em>resort baito</em> para conocer el Japón rural.</td>
+              <td>Festivales de verano (<em>matsuri</em>), naturaleza y rutas de montaña.</td>
+              <td>Estancia temporal en hotelería o turismo estacional.</td>
             </tr>
             <tr>
-              <td><strong>Meses 7–9</strong></td>
+              <td><strong>Meses 7 a 9</strong></td>
               <td>Kioto, Osaka y Nara (Kansai)</td>
-              <td>Templos de Kioto, follaje de otoño (Momiji), gastronomía en Dotonbori, Himeji y Hiroshima.</td>
-              <td>Trabajos part-time ocasionales en hostelería o eventos culturales para solventar traslados.</td>
+              <td>Templos, follaje de otoño, gastronomía regional e Hiroshima.</td>
+              <td>Actividades part-time puntuales para cubrir traslados internos.</td>
             </tr>
             <tr>
-              <td><strong>Meses 10–12</strong></td>
-              <td>Kyushu o regreso a Tokio</td>
-              <td>Aguas termales (Onsen) en Beppu, Fukuoka, cierre de recorrido y compras finales antes del retorno.</td>
-              <td>Ahorros acumulados + preparación de regreso a Argentina/país de origen.</td>
+              <td><strong>Meses 10 a 12</strong></td>
+              <td>Kyushu o cierre en Tokio</td>
+              <td>Aguas termales (<em>onsen</em>), recorrido final y preparación del regreso.</td>
+              <td>Ahorros acumulados antes de volver a tu país.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>Cómo redactar la Nota de Motivación (y qué frases prohibir)</h3>
       <ul class="bullet-list">
-        <li><strong>Bloque 1 (Quién eres y por qué Japón):</strong> Presenta tu formación/trabajo actual y tu interés genuino por la cultura, historia, gastronomía, idioma o arquitectura japonesa (evita decir &quot;porque en mi país la economía está mal&quot;).</li>
-        <li><strong>Bloque 2 (Qué harás allá):</strong> Conecta con tus estaciones elegidas en el Anexo 2, remarcando que quieres practicar japonés, convivir en barrios locales y entender cómo organizas tu{' '}
-          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">presupuesto real en Japón</a>.</li>
-        <li><strong>Bloque 3 (El rol secundario del trabajo):</strong> Aclara explícitamente que llevas fondos propios suficientes y que realizarás trabajos temporales solo para complementar gastos de viaje e inmersión cultural.</li>
-        <li><strong>Bloque 4 (El cierre: tu regreso):</strong> Menciona qué te ata o qué proyecto profesional/académico quieres retomar al volver a tu país.</li>
+        <li><strong>Bloque 1 (Quién eres y por qué Japón):</strong> Cuenta tu perfil actual y tu interés genuino en cultura, idioma, historia o gastronomía.</li>
+        <li><strong>Bloque 2 (Tu ruta):</strong> Conecta tu carta con las ciudades y estaciones elegidas en el itinerario mensual, alineando con tu{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">presupuesto estimado en Japón</a>.</li>
+        <li><strong>Bloque 3 (El rol secundario del trabajo):</strong> Aclara que viajas con ahorros propios y que el trabajo temporal solo apoya gastos de viaje.</li>
+        <li><strong>Bloque 4 (Regreso):</strong> Explica qué proyecto personal, académico o laboral retomarás al volver a tu país.</li>
       </ul>
 
-      <CalloutBox type="trampa" title="Frases que activan alarma consular inmediata">
+      <CalloutBox type="trampa" title="Frases que activan alarma en cualquier embajada">
         <p>
-          <strong>Nunca escribas</strong> en tu carta ni en el Anexo 2 cosas como: <em>&quot;Voy a trabajar en Uber Eats todo el año para ahorrar en yenes&quot;</em>, <em>&quot;Quiero quedarme a vivir para siempre cambiando a visa de trabajo&quot;</em> o <em>&quot;Voy a mandar dinero a mi familia&quot;</em>. Todo eso contradice el espíritu del visado. Una vez en Japón con tu visa aprobada, puedes organizar legalmente tu{' '}
-          <a href="/trabajo" class="font-bold underline hover:text-primary">estrategia real de trabajo y delivery</a> sin problemas.
+          Evita escribir que vas a trabajar todo el año para ahorrar dinero, que piensas quedarte definitivamente en Japón o que emigras por la situación económica de tu país. Una vez dentro de Japón con visa aprobada, puedes organizar legalmente tu{' '}
+          <a href="/trabajo" class="font-bold underline hover:text-primary">estrategia de trabajo</a>.
         </p>
       </CalloutBox>
     </ContentSection>
 
-    <ContentSection id="errores-rechazo">
-      <h2>6. Errores Fatales al Llenar Formularios y Motivos de Rechazo</h2>
+    <ContentSection id="errores-comunes">
+      <h2>Errores comunes y motivos de rechazo</h2>
       <p>
-        En la ventanilla consular japonesa el nivel de detalle es quirúrgico. Un error de forma te puede dejar afuera del trimestre, y un rechazo formal te bloquea durante <strong>6 meses</strong> (tiempo en el que puedes perder la edad límite si estás cerca de los 30):
+        Un descuido formal puede devolverte la carpeta en ventanilla, y un rechazo consular suele bloquear una nueva postulación durante <strong>6 meses</strong>. Ten presentes estos tres controles:
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-lg">1. Campos vacíos o tachaduras</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-red-800 !text-base">Campos vacíos o tachaduras</h3>
           <p class="!mb-0 text-sm">
-            Si un campo del formulario no aplica (ej. segundo nombre, empleador previo), escribe <strong>N/A</strong> o <strong>NONE</strong>. Nunca uses corrector líquido ni taches sobre el papel: reimprime la hoja.
+            Usa <strong>N/A</strong> donde no aplique. No uses corrector líquido ni taches: si te equivocas, reimprime la hoja.
           </p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-lg">2. Fechas inconsistentes</h3>
+        <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-red-800 !text-base">Fechas inconsistentes</h3>
           <p class="!mb-0 text-sm">
-            La fecha prevista de ingreso en el formulario principal, la del Anexo 2 (Plan de viaje) y la del pasaje o reserva deben coincidir y respetar la ventana máxima de <strong>3 meses desde la emisión</strong>.
+            La fecha de entrada del formulario, del Plan de Viaje y de los vuelos debe coincidir y respetar los 3 meses tras la emisión. En campos libres usa <code>15 Mar 2027</code> o <code>YYYY/MM/DD</code>.
           </p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2.5 !text-red-800 !text-lg">3. Foto, firmas y engrapado inválidos</h3>
+        <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+          <h3 class="!mt-0 !mb-2 !text-red-800 !text-base">Firmas, foto y engrapado</h3>
           <p class="!mb-0 text-sm">
-            Foto impresa digitalmente sobre la hoja o fuera de la medida <strong>4,5 × 3,5 cm</strong> en papel fotográfico, firma digital pegada como imagen o documentos abrochados/engrapados: te devuelven la carpeta en ventanilla. Firma siempre de puño y letra.
+            Firma siempre de puño y letra, pega la foto en papel fotográfico real (sin impresión digital) y no engrapes las hojas; usa clips removibles.
           </p>
         </div>
       </div>
 
-      <div class="mt-6">
-        <SourceBadge
-          type="experience"
-          note="Consejo práctico para completar formularios en inglés sin confusiones de formato en ventanilla"
-        />
-        <CalloutBox type="hack" icon="📅" title="¿MM/DD/YYYY o DD/MM/YYYY? Cómo escribir fechas en formularios en inglés sin ambigüedad">
-          <p>
-            Una duda clásica al llenar el formulario en inglés, el CV (Anexo 1) y el Plan de Viaje (Anexo 2) es si poner primero el mes o el día. <strong>Regla simple para evitar rechazos:</strong> si el casillero del PDF oficial pide expresamente un orden (por ejemplo <code>YYYY/MM/DD</code> o <code>dd/mm/yyyy</code>), respétalo tal cual. Y en cualquier campo libre donde no esté especificado, <strong>escribe el mes con letras en inglés</strong> (ej. <code>15 Mar 2027</code> o <code>Mar 2027</code>) o usa el <strong>estándar japonés <code>YYYY/MM/DD</code></strong> (ej. <code>2027/03/15</code>) de forma consistente en toda la carpeta para eliminar cualquier ambigüedad en ventanilla.
-          </p>
-        </CalloutBox>
-      </div>
-
-      <CalloutBox type="tip" title="Siguiente paso apenas te estampen la visa">
-        <p>
-          Con la visa aprobada en tu pasaporte, no compres un alquiler definitivo desde tu país: reserva 5 a 7 noches temporales, revisa nuestra{' '}
-          <a href="/primeros-tramites-japon" class="font-bold underline hover:text-primary">hoja de ruta Día 1 a Día 14</a> para no fallar en el Kuyakusho, verifica los{' '}
-          <a href="/salud#medicamentos-japon" class="font-bold underline hover:text-primary">límites de medicamentos en aduana si llevas tratamiento o inhaladores</a> y prepara tu{' '}
-          <a href="/presupuesto#colchon-aterrizaje" class="font-bold underline hover:text-primary">colchón de entrada en yenes</a>.
-        </p>
-      </CalloutBox>
+      <p class="text-xs text-slate-500 mt-4 leading-relaxed">
+        Por norma administrativa japonesa (art. 3.1.10 de la Ley de Procedimiento Administrativo), las embajadas no revelan los motivos específicos de rechazo y solo devuelven el pasaporte.
+      </p>
     </ContentSection>
 
-    <ContentSection id="entrada-unica-reingreso">
-      <h2>7. Regla de Entrada Única, Permiso de Reingreso y Primeros Días</h2>
+    <ContentSection id="despues-de-aprobar">
+      <h2>Qué hacer una vez aprobada la visa</h2>
       <p>
-        Un error frecuente es creer que la etiqueta de la visa en el pasaporte te deja entrar y salir de Japón libremente durante todo el año. Además, no importa si entraste con pasaporte argentino, chileno, español, uruguayo o panameño: una vez que pisas Narita, Haneda o Kansai, todos jugamos bajo las mismas reglas de inmigración y municipio.
+        No importa con qué pasaporte entres: una vez que pasas migraciones en Japón con tu visa Working Holiday y recibes tu <strong>Zairyu Card</strong>, todos los residentes temporales siguen las mismas reglas municipales y migratorias.
       </p>
 
       <AlertBox variant="warning" icon="🛂">
         <p>
-          <strong>Cómo viajar fuera de Japón sin perder tu visa (Single Entry):</strong> La visa Working Holiday se emite como entrada única para aterrizar dentro de los 90 días de emisión y recibir tu <strong>Zairyu Card</strong>. Si durante tu año quieres visitar Corea del Sur, Taiwán o volver unos días a tu país, en el control de salida del aeropuerto japonés tienes que completar la tarjeta de embarque/reingreso marcando la opción de <strong>Permiso Especial de Reingreso (<em>Minashi Sainyukoku Kyoka</em>)</strong> y presentar tu Zairyu Card junto al pasaporte. Si sales sin marcar esa casilla, tu visa se cancela en el acto.
+          <strong>Entrada única y Permiso Especial de Reingreso:</strong> Tu visa te da <strong>3 meses para ingresar</strong>. Si durante tu año quieres salir de vacaciones fuera de Japón y regresar, marca la casilla de <strong>Permiso Especial de Reingreso (<em>Minashi Sainyukoku Kyoka</em>)</strong> en el aeropuerto junto con tu pasaporte y Zairyu Card. Si sales sin marcarla, pierdes la visa.
         </p>
       </AlertBox>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
-        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2 !text-lg">🛫 Entrada única, 90 días y Permiso de Reingreso</h3>
-          <p class="!mb-0 text-sm">
-            Tu visa emitida es de <strong>entrada única</strong> y te da 90 días (3 meses) para aterrizar. Si durante tu año en Japón quieres viajar a Corea o Tailandia unos días, pide en el aeropuerto el <strong>Permiso de Reingreso Especial</strong> (<em>Minashi Sainyukoku Kyoka</em>) marcando la casilla correspondiente al salir; si sales sin él, pierdes la visa en el acto.
-          </p>
-        </div>
-
-        <div class="bg-red-50/70 border border-red-200 p-6 rounded-2xl">
-          <h3 class="!mt-0 !mb-2 !text-red-900 !text-lg">⛔ Prohibición de entretenimiento adulto y apuestas</h3>
-          <p class="!mb-0 text-sm text-red-950">
-            Todas las Working Holiday prohíben terminantemente trabajar en bares de acompañantes, host clubs, clubes nocturnos de entretenimiento adulto (<em>Fuzoku Eigyo</em>) o locales de apuestas/pachinko vinculados. Violar esta regla implica cancelación de visa y deportación.
-          </p>
-        </div>
-      </div>
-
-      <h3>Tu hoja de ruta desde el Día 1</h3>
       <ul class="check-list">
         <li>
-          <strong>Antes y primeros 14 días (Kuyakusho, Zairyu Card y Yuucho Bank):</strong> Completa el QR gratuito en Visit Japan Web, registra tu domicilio dentro de los 14 días, tramita el NHI (y exención de pensión <em>Nenkin</em>) y abre cuenta bancaria en <strong>Yuucho Bank</strong> siguiendo{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites al Llegar a Japón →</a>
+          <strong>Primeros 14 días (Kuyakusho, NHI y banco):</strong> Registra tu domicilio en el municipio, inscríbete en el NHI, revisa la exención de pensión <em>Nenkin</em> si tus ingresos iniciales son bajos y abre tu cuenta bancaria. Sigue nuestra{' '}
+          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">hoja de ruta de Primeros Trámites Día 1 a 14 →</a>
         </li>
         <li>
-          <strong>Vivienda y chip japonés:</strong> Reserva una sharehouse que permita empadronar tu Zairyu Card en{' '}
+          <strong>Alojamiento y teléfono japonés:</strong> Busca sharehouses que te permitan registrar la Zairyu Card en{' '}
           <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a> y contrata tu línea 070/080/090 en{' '}
           <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip en Japón</a>.
         </li>
         <li>
-          <strong>Koban si pierdes la Zairyu Card y cobradores de NHK:</strong> Lleva siempre encima tu Zairyu Card original (si la pierdes, denuncia en la <strong>Koban</strong> más cercana). Y si tocan el timbre cobradores de NHK, di con calma <strong>&quot;TV arimasen&quot;</strong> y no firmes nada.
+          <strong>Trabajo legal y prohibiciones:</strong> No puedes trabajar en locales de entretenimiento adulto (<em>Fuzoku Eigyo</em>) ni apuestas. Explora rubros y salarios en{' '}
+          <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a>,{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a> y la guía de{' '}
+          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión</a>.
         </li>
         <li>
-          <strong>Médicos en tu idioma con Himawari y botiquín previo:</strong> Si llevas medicación recetada, inhaladores o tratamiento para varios meses, revisa antes de embarcar los{' '}
-          <a href="/salud#medicamentos-japon" class="text-primary font-semibold underline hover:text-primary-dark">límites de medicamentos en aduana y permiso Yunyu Kakunin-sho</a>. Y ante cualquier urgencia en Tokio, usa el buscador oficial <strong>Himawari</strong> para encontrar clínicas en español o inglés con tu NHI al 30 % en nuestra{' '}
-          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de Salud →</a>
-        </li>
-        <li>
-          <strong>Ahorro real (Gyomu Super + stickers Hangaku + Jimoty ¥0):</strong> Compra a granel en <em>Gyomu Super</em>, aprovecha los descuentos nocturnos <strong>Hangaku</strong> (50 % de descuento) y equipa tu cuarto gratis en <strong>Jimoty</strong>. Ver{' '}
-          <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a> y{' '}
-          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto Mensual →</a>
-        </li>
-        <li>
-          <strong>Ingresos semanales (Uber Eats + Rocket Now), impuestos y Alemania:</strong> Genera ingresos semanales con{' '}
-          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón (alta 1 a 1 gratis)</a> o explora rubros en{' '}
-          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">el simulador de ingresos y rubros de Trabajo en Japón</a>, revisando la retención del 20,42 % en{' '}
-          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">Impuestos y Pensión</a>. Y antes de terminar tu año, evalúa{' '}
-          <a href="/wh-alemania" class="text-primary font-semibold underline hover:text-primary-dark">aplicar a Alemania desde Tokio →</a>
+          <strong>Salud y ahorro diario:</strong> Revisa los límites de medicamentos antes de volar en{' '}
+          <a href="/salud#medicamentos-japon" class="text-primary font-semibold underline hover:text-primary-dark">Salud en Japón</a> y optimiza tus gastos con{' '}
+          <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a>.
         </li>
       </ul>
     </ContentSection>
 
     <FaqAccordion
-      title="Preguntas Frecuentes sobre Working Holiday Japón 2027"
-      subtitle="Respuestas reales sobre cupos trimestrales en Argentina, envío a +300 km, fondos, entrada única y requisitos por país."
+      title="Preguntas Frecuentes: Working Holiday Japón 2027"
+      subtitle="Respuestas generales sobre convenios activos, fondos en USD, edad límite, trabajo permitido y reingreso."
       items={faqItems}
     />
 
     <ContextualCta
-      topic="Visa Working Holiday Japón 2027"
-      title="¿Quieres que revisemos tu carpeta, Plan de Viaje y fondos antes de tu turno?"
-      description="Controlamos tu Plan de Viaje 80/20, extractos bancarios y anexos consulares (Argentina, Chile, España, Uruguay o Panamá) para evitar rechazos de 6 meses."
-      whatsappLabel="Revisar mi carpeta por WhatsApp"
+      topic="Working Holiday Japón 2027"
+      title="¿Tienes dudas sobre qué convenio te conviene o cómo preparar tu Plan de Viaje?"
+      description="Escríbenos y revisamos tu situación según tu pasaporte, tu itinerario 80/20 y tu presupuesto inicial para llegar a Japón con todo en orden."
+      whatsappLabel="Consultar mi plan Working Holiday por WhatsApp"
     />
 
-    <AuthorCard
-      updatedDate="Actualizado en Tokio · Diciembre 2026"
-      note="Guía elaborada por Agus · Equipo TeAyudoJapón luego de completar nuestra Working Holiday en Tokio y asesorar a cientos de postulantes hispanohablantes."
-    />
+    <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
 
     <LegalDisclaimer
       category="migratoria"
-      officialSourceName="Embajada del Japón en Argentina (Working Holiday 2027)"
-      officialSourceUrl={ar.officialUrl}
-      extraNote="Las guías satélite de Chile, España, Uruguay y Panamá enlazan a las páginas exactas de Working Holiday de cada embajada."
+      officialSourceName="MOFA Japón · Working Holiday Programmes"
+      officialSourceUrl={MOFA_WH_URL}
     />
   </main>
+
+  <script is:inline>
+    (() => {
+      const links = Array.from(document.querySelectorAll('[data-dynamic-passport-cta]'));
+      if (!links.length) return;
+
+      const ROUTE_BY_CODE = {
+        AR: '/working-holiday/argentina',
+        CL: '/working-holiday/chile',
+        ES: '/working-holiday/espana',
+        UY: '/working-holiday/uruguay',
+        PA: '/working-holiday/panama',
+        MX: '/visas-sin-convenio',
+        OTHER: '/visas-sin-convenio',
+      };
+
+      const syncLinks = (country) => {
+        const code = country?.code || document.documentElement.dataset.country || '';
+        const href = ROUTE_BY_CODE[code] || '#selector-pais';
+        const label =
+          code === 'MX' || code === 'OTHER'
+            ? 'Ver alternativas para países sin convenio'
+            : country?.name
+              ? `Ver guía exacta de ${country.name}`
+              : 'Consulta los requisitos de tu pasaporte';
+
+        links.forEach((a) => {
+          a.setAttribute('href', href);
+          a.textContent = label;
+        });
+      };
+
+      if (window.__tajCountry) syncLinks(window.__tajCountry);
+      window.addEventListener('taj:country-change', (ev) => {
+        syncLinks(ev?.detail?.country || null);
+      });
+    })();
+  </script>
 </BaseLayout>

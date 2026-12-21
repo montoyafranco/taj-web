@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
+import WhCountryNavStrip from '../../components/WhCountryNavStrip.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -71,7 +72,7 @@ const faqItems = [
     variant="etapa1"
     subtitle="Todos los requisitos de la Embajada en Montevideo: 100 cupos al año, arancel gratuito, solvencia bancaria, Anexo 2 en inglés, Anexo 3 de salud y consejos de llegada a Tokio."
     backHref="/working-holiday-japon?pais=uruguay"
-    backLabel="← Volver al Selector Working Holiday"
+    backLabel="← Volver al Hub Working Holiday"
   >
     <Fragment slot="badge">
       <FlagIcon code="uy" size="sm" />
@@ -80,6 +81,8 @@ const faqItems = [
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <WhCountryNavStrip active="uy" />
+
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · Uruguay (2027)"
       badge="TL;DR • Embajada en Montevideo"
@@ -90,14 +93,14 @@ const faqItems = [
           label: 'Edad límite',
           badge: 'AL POSTULAR',
           value: '18 a 30 años',
-          sublabel: uy.ageRule,
+          sublabel: 'Al aplicar; puedes viajar con 31.',
           tone: 'sky',
           icon: 'user',
         },
         {
           label: 'Duración',
           value: 'Hasta 1 año',
-          sublabel: uy.entryValidity,
+          sublabel: '90 días para entrar desde emisión.',
           tone: 'ocean',
           icon: 'calendar',
         },
@@ -105,7 +108,7 @@ const faqItems = [
           label: 'Cupos anuales',
           badge: 'MONTEVIDEO',
           value: '100 / año',
-          sublabel: 'Solicitud continua con turno previo en Montevideo hasta agotar cupo.',
+          sublabel: 'Recepción continua con turno.',
           tone: 'amber',
           icon: 'ticket',
         },
@@ -113,7 +116,7 @@ const faqItems = [
           label: 'Costo de visa',
           badge: 'UYU 0',
           value: 'Gratuita',
-          sublabel: 'Sin costo consular (¥0). Exige ciudadanía y residencia vigente en Uruguay.',
+          sublabel: 'Demora aprox. 5 días hábiles.',
           tone: 'emerald',
           icon: 'wallet',
         },
@@ -121,7 +124,7 @@ const faqItems = [
           label: 'Solvencia',
           badge: 'TITULAR',
           value: 'USD 2.000 + vuelo',
-          sublabel: 'Con ida y vuelta emitido, o ~USD 2.200 adicionales (extractos últimos 3 meses).',
+          sublabel: 'O ~USD 4.200 sin pasaje emitido.',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
@@ -130,7 +133,7 @@ const faqItems = [
           label: 'Seguro médico',
           badge: 'ANEXO 3',
           value: 'NHI o póliza',
-          sublabel: 'Declaración jurada de inscripción al NHI (Anexo 3) o seguro médico internacional.',
+          sublabel: 'Declaración NHI o seguro privado.',
           tone: 'teal',
           icon: 'heart',
         },

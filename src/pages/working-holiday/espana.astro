@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import FlagIcon from '../../components/FlagIcon.astro';
+import WhCountryNavStrip from '../../components/WhCountryNavStrip.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -71,7 +72,7 @@ const faqItems = [
     variant="etapa1"
     subtitle="Todos los detalles del ciclo 2027: 700 plazas anuales, tasa gratuita, certificado bancario emitido en 15 días, texto literal obligatorio del certificado médico y consejos prácticos en Tokio."
     backHref="/working-holiday-japon?pais=espana"
-    backLabel="← Volver al Selector Working Holiday"
+    backLabel="← Volver al Hub Working Holiday"
   >
     <Fragment slot="badge">
       <FlagIcon code="es" size="sm" />
@@ -80,6 +81,8 @@ const faqItems = [
   </GuideHeader>
 
   <main class="max-w-[1100px] mx-auto px-6">
+    <WhCountryNavStrip active="es" />
+
     <QuickSummaryCard
       title="Ficha Técnica: Working Holiday Japón · España (2027)"
       badge="TL;DR • Madrid / Barcelona / Las Palmas"
@@ -90,14 +93,14 @@ const faqItems = [
           label: 'Edad límite',
           badge: 'AL POSTULAR',
           value: '18 a 30 años',
-          sublabel: es.ageRule,
+          sublabel: 'Al aplicar; puedes viajar con 31.',
           tone: 'sky',
           icon: 'user',
         },
         {
           label: 'Duración',
           value: 'Hasta 1 año',
-          sublabel: es.entryValidity,
+          sublabel: '3 meses para entrar desde emisión.',
           tone: 'ocean',
           icon: 'calendar',
         },
@@ -105,7 +108,7 @@ const faqItems = [
           label: 'Cupos anuales',
           badge: 'MOFA 2026',
           value: '700 / año',
-          sublabel: 'Por demarcación consular (Madrid, Barcelona y Las Palmas). Ver nota FAQ Madrid.',
+          sublabel: 'Madrid, Barcelona y Las Palmas.',
           tone: 'amber',
           icon: 'ticket',
         },
@@ -113,7 +116,7 @@ const faqItems = [
           label: 'Costo de visa',
           badge: 'TASA €0',
           value: 'Gratuita',
-          sublabel: 'Sin tasa consular. Exige residencia legal vigente en España al postular.',
+          sublabel: 'Demora mín. 5 días hábiles.',
           tone: 'emerald',
           icon: 'wallet',
         },
@@ -121,15 +124,15 @@ const faqItems = [
           label: 'Solvencia',
           badge: 'SALDO ≤15 DÍAS',
           value: '€4.000',
-          sublabel: '€3.000 c/ ida · €2.000 i/v (admite garante familiar; sin tarjetas de crédito).',
+          sublabel: '€3.000 ida · €2.000 i/v (o garante).',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
         },
         {
-          label: 'Seguro en ventanilla',
+          label: 'Seguro médico',
           value: 'No exigido',
-          sublabel: 'Madrid solo lo recomienda; al residir >3 meses rige el NHI obligatorio en Japón.',
+          sublabel: 'Madrid recomienda; NHI al llegar.',
           tone: 'teal',
           icon: 'heart',
         },

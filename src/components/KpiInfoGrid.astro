@@ -55,9 +55,9 @@ const hasHeader = hasHeaderLeft || hasHeaderRight;
 const hasFooter = Astro.slots.has('default');
 
 const GRID_CLASS: Record<2 | 3 | 4, string> = {
-  2: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4',
-  3: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4',
-  4: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4',
+  2: 'grid grid-cols-2 gap-2.5 sm:gap-3.5',
+  3: 'grid grid-cols-2 gap-2.5 sm:gap-3.5 sm:grid-cols-3',
+  4: 'grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4',
 };
 ---
 
@@ -66,7 +66,7 @@ const GRID_CLASS: Record<2 | 3 | 4, string> = {
     aria-label={ariaLabel ?? title ?? 'Resumen técnico'}
     data-toc-ignore
     class:list={[
-      'rounded-2xl bg-slate-50/60 border border-slate-200/70 p-4 sm:p-6 mb-8',
+      'rounded-2xl bg-slate-50/60 border border-slate-200/70 p-3.5 sm:p-6 mb-8',
       className,
     ]}
   >
@@ -111,7 +111,7 @@ const GRID_CLASS: Record<2 | 3 | 4, string> = {
 
     <div class={GRID_CLASS[columns]}>
       {hasItems ? (
-        items.map((item) => (
+        items.map((item, idx) => (
           <KpiInfoCard
             label={item.label}
             value={item.value}
@@ -123,6 +123,7 @@ const GRID_CLASS: Record<2 | 3 | 4, string> = {
             noteHref={item.noteHref}
             noteLabel={item.noteLabel}
             valueClass={item.valueClass}
+            class={columns === 3 && items.length % 2 === 1 && idx === items.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
           />
         ))
       ) : (
@@ -182,7 +183,7 @@ const GRID_CLASS: Record<2 | 3 | 4, string> = {
 
     <div class={GRID_CLASS[columns]}>
       {hasItems ? (
-        items.map((item) => (
+        items.map((item, idx) => (
           <KpiInfoCard
             label={item.label}
             value={item.value}
@@ -194,6 +195,7 @@ const GRID_CLASS: Record<2 | 3 | 4, string> = {
             noteHref={item.noteHref}
             noteLabel={item.noteLabel}
             valueClass={item.valueClass}
+            class={columns === 3 && items.length % 2 === 1 && idx === items.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
           />
         ))
       ) : (

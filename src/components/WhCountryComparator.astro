@@ -1,0 +1,210 @@
+---
+import FlagIcon, { type FlagCode } from './FlagIcon.astro';
+
+interface ComparatorRow {
+  flag: FlagCode;
+  name: string;
+  href: string;
+  quota: string;
+  quotaNote: string;
+  fundsUsd: string;
+  fundsNote: string;
+  fee: string;
+  mode: string;
+}
+
+const ROWS: ComparatorRow[] = [
+  {
+    flag: 'ar',
+    name: 'Argentina',
+    href: '/working-holiday/argentina',
+    quota: '400 / año',
+    quotaNote: '4 ventanas de 100',
+    fundsUsd: 'USD 2.000 a 4.000',
+    fundsNote: 'Según pasajes (propio)',
+    fee: 'Gratuita',
+    mode: 'Turno CABA o >300 km',
+  },
+  {
+    flag: 'cl',
+    name: 'Chile',
+    href: '/working-holiday/chile',
+    quota: '200 / año',
+    quotaNote: 'Cupo anual',
+    fundsUsd: 'Ref. USD 2.500 a 4.000',
+    fundsNote: 'Cartolas o aval padres',
+    fee: 'CLP 94.000',
+    mode: 'Cita online Santiago',
+  },
+  {
+    flag: 'es',
+    name: 'España',
+    href: '/working-holiday/espana',
+    quota: '700 / año',
+    quotaNote: 'MOFA dic. 2026',
+    fundsUsd: '€2.000 a €4.000',
+    fundsNote: 'Aprox. USD 2.150 a 4.300',
+    fee: 'Gratuita',
+    mode: 'Cita Madrid / Consulados',
+  },
+  {
+    flag: 'uy',
+    name: 'Uruguay',
+    href: '/working-holiday/uruguay',
+    quota: '100 / año',
+    quotaNote: 'Recepción continua',
+    fundsUsd: 'USD 2.000 + vuelo',
+    fundsNote: 'O ~USD 4.200 sin vuelo',
+    fee: 'Gratuita',
+    mode: 'Turno Montevideo',
+  },
+  {
+    flag: 'pa',
+    name: 'Panamá',
+    href: '/working-holiday/panama',
+    quota: '100 / año',
+    quotaNote: 'Vigente nov. 2026',
+    fundsUsd: 'USD 2.200 a 4.200',
+    fundsNote: 'Equiv. B/. 1:1 USD',
+    fee: 'Gratuita',
+    mode: 'Sin cita, orden llegada',
+  },
+];
+---
+
+<div class="my-6" data-toc-ignore>
+  <!-- Vista Mobile: tarjetas compactas sin scroll horizontal -->
+  <div class="md:hidden space-y-2.5">
+    {ROWS.map((row) => (
+      <article class="rounded-2xl bg-white border border-slate-200/90 p-3 shadow-2xs">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <FlagIcon code={row.flag} size="sm" />
+            <span class="font-extrabold text-sm text-ink truncate">{row.name}</span>
+          </div>
+          <a
+            href={row.href}
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-primary hover:bg-primary hover:text-white text-[11px] font-bold transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Ver guía</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-3 gap-y-2 mt-2.5 pt-2.5 border-t border-slate-100">
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Cupo anual</span>
+            <span class="block text-[12px] font-bold text-ink leading-tight tabular-nums">{row.quota}</span>
+          </div>
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Solvencia (USD)</span>
+            <span class="block text-[12px] font-bold text-ink leading-tight tabular-nums">{row.fundsUsd}</span>
+          </div>
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Arancel</span>
+            <span class="block text-[12px] font-bold text-ink leading-tight tabular-nums">{row.fee}</span>
+          </div>
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Postulación</span>
+            <span class="block text-[12px] font-bold text-ink leading-tight">{row.mode}</span>
+          </div>
+        </div>
+      </article>
+    ))}
+
+    <a
+      href="/visas-sin-convenio"
+      class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-3 hover:border-primary/50 hover:bg-rose-50/40 transition-colors"
+    >
+      <div class="flex items-center gap-2.5 min-w-0">
+        <FlagIcon code="latam" size="sm" />
+        <div class="min-w-0">
+          <span class="block text-sm font-extrabold text-ink leading-tight">Países sin convenio</span>
+          <span class="block text-[11px] text-slate-600 leading-snug">Estudiante (28 h/sem), Trabajo, SSW o Nómada Digital</span>
+        </div>
+      </div>
+      <span class="text-xs font-bold text-primary whitespace-nowrap shrink-0">Ver rutas →</span>
+    </a>
+  </div>
+
+  <!-- Vista Desktop: tabla compacta de 5 columnas -->
+  <div class="hidden md:block overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
+    <table class="w-full text-left border-collapse text-[13px]">
+      <thead>
+        <tr class="bg-slate-50 border-b border-slate-200/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+          <th class="py-2.5 px-4">País</th>
+          <th class="py-2.5 px-4">Cupo anual</th>
+          <th class="py-2.5 px-4">Solvencia en USD</th>
+          <th class="py-2.5 px-4">Arancel y trámite</th>
+          <th class="py-2.5 px-4 text-right">Guía</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {ROWS.map((row) => (
+          <tr class="hover:bg-slate-50/60 transition-colors">
+            <td class="py-3 px-4 font-extrabold text-ink whitespace-nowrap">
+              <span class="inline-flex items-center gap-2">
+                <FlagIcon code={row.flag} size="sm" />
+                <span>{row.name}</span>
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="block font-bold text-ink tabular-nums leading-tight">{row.quota}</span>
+              <span class="block text-[11px] text-slate-500 leading-tight mt-0.5">{row.quotaNote}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="block font-bold text-ink tabular-nums leading-tight">{row.fundsUsd}</span>
+              <span class="block text-[11px] text-slate-500 leading-tight mt-0.5">{row.fundsNote}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="block font-bold text-ink tabular-nums leading-tight">{row.fee}</span>
+              <span class="block text-[11px] text-slate-500 leading-tight mt-0.5">{row.mode}</span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <a
+                href={row.href}
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rose-50 text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors"
+              >
+                <span>Ver guía</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </td>
+          </tr>
+        ))}
+        <tr class="bg-slate-50/70">
+          <td class="py-3 px-4 font-extrabold text-ink whitespace-nowrap">
+            <span class="inline-flex items-center gap-2">
+              <FlagIcon code="latam" size="sm" />
+              <span>Sin convenio</span>
+            </span>
+          </td>
+          <td class="py-3 px-4 text-slate-600 text-xs" colspan="3">
+            México, Colombia, Perú, Ecuador y otros: <strong>Visa de Estudiante</strong> (28 h/sem), Trabajo, Tokutei Ginou o Nómada Digital.
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <a
+              href="/visas-sin-convenio"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-primary hover:border-primary/40 hover:bg-rose-50 text-xs font-bold transition-colors"
+            >
+              <span>Ver rutas</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
+    Nota regional: <strong>Brasil</strong> posee su propio acuerdo bilateral lusófono (500 visas/año desde dic. 2026) gestionado en la{' '}
+    <a
+      href="https://www.br.emb-japan.go.jp/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-primary underline hover:text-primary-dark"
+    >
+      Embajada de Japón en Brasilia ↗
+    </a>
+    .
+  </p>
+</div>

@@ -87,7 +87,7 @@ const hasDefaultSlot = Astro.slots.has('default');
 <article
   data-kpi-card="1"
   class:list={[
-    'relative overflow-clip rounded-2xl bg-white p-4 sm:p-[18px] flex flex-col justify-start min-w-0 h-full transition-shadow duration-200 hover:shadow-sm',
+    'relative overflow-clip rounded-2xl bg-white p-3 sm:p-4 flex flex-col justify-start min-w-0 h-full transition-shadow duration-200 hover:shadow-sm',
     dashed ? 'border border-dashed' : 'border',
     t.border,
     className,
@@ -96,11 +96,11 @@ const hasDefaultSlot = Astro.slots.has('default');
   <div
     aria-hidden="true"
     data-kpi-corner="1"
-    class="pointer-events-none absolute top-0 right-0 w-12 h-12 select-none"
+    class="pointer-events-none absolute top-0 right-0 w-9 h-9 sm:w-12 sm:h-12 select-none"
     style={`background-color: ${t.ribbon}; clip-path: polygon(0 0, 100% 0, 100% 100%);`}
   >
     <svg
-      class="absolute top-[6px] right-[6px] w-[15px] h-[15px] text-white block"
+      class="absolute top-[4px] right-[4px] sm:top-[6px] sm:right-[6px] w-[13px] h-[13px] sm:w-[15px] sm:h-[15px] text-white block"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -256,8 +256,8 @@ const hasDefaultSlot = Astro.slots.has('default');
     </svg>
   </div>
 
-  <div data-kpi-header="1" class="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-11">
-    <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 leading-tight">
+  <div data-kpi-header="1" class="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-8 sm:pr-11">
+    <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.06em] text-slate-500 leading-tight">
       {label}
     </span>
     {badge && (
@@ -277,7 +277,7 @@ const hasDefaultSlot = Astro.slots.has('default');
       id={valueId}
       data-kpi-value="1"
       class:list={[
-        'mt-2.5 pr-4 text-[1.15rem] sm:text-[1.28rem] font-extrabold tracking-[-0.02em] text-slate-900 leading-tight tabular-nums break-words',
+        'mt-2 sm:mt-2.5 pr-3 sm:pr-4 text-[15px] sm:text-[1.18rem] font-extrabold tracking-[-0.02em] text-slate-900 leading-tight tabular-nums break-words',
         valueClass,
       ]}
     >
@@ -286,7 +286,7 @@ const hasDefaultSlot = Astro.slots.has('default');
   )}
 
   {hasSublabel && (
-    <div id={sublabelId} class="mt-1.5 text-[12px] text-slate-500 leading-[1.45]">
+    <div id={sublabelId} class="mt-1.5 text-[11px] sm:text-[12px] text-slate-500 leading-snug">
       <slot name="sublabel">{sublabel}</slot>
     </div>
   )}
@@ -295,7 +295,7 @@ const hasDefaultSlot = Astro.slots.has('default');
     <div class="mt-2 pt-2 border-t border-slate-100">
       <a
         href={noteHref}
-        class="inline-flex items-center gap-1 text-[12px] font-bold text-primary hover:text-primary-dark underline underline-offset-2"
+        class="inline-flex items-center gap-1 text-[11px] sm:text-[12px] font-bold text-primary hover:text-primary-dark underline underline-offset-2"
       >
         {noteLabel}
       </a>
@@ -303,7 +303,7 @@ const hasDefaultSlot = Astro.slots.has('default');
   )}
 
   {hasDefaultSlot && (
-    <div class="mt-1.5 text-[12px] text-slate-500 leading-[1.45] [&_p]:!mb-0">
+    <div class="mt-1.5 text-[11px] sm:text-[12px] text-slate-500 leading-snug [&_p]:!mb-0">
       <slot />
     </div>
   )}
