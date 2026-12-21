@@ -43,6 +43,7 @@ export interface CountryConfig {
   heroHeadline: string;
   heroNote: string;
   route: string;
+  howToApplyRoute?: string;
   ctaLabel: string;
   selectorSlug: string;
   // Campos estructurados y verificados (dic. 2026), fuente única para selector y guías
@@ -86,6 +87,7 @@ export const COUNTRIES: CountryConfig[] = [
     heroHeadline: 'Pasaporte argentino: 400 cupos 2027 en 4 ventanas trimestrales de 100.',
     heroNote: 'Turno obligatorio en CABA (envío postal o apoderado a >300 km). Visa gratuita y sin tope fijo de 28 horas para trabajar.',
     route: '/working-holiday/argentina',
+    howToApplyRoute: '/working-holiday/como-aplicar-argentina',
     ctaLabel: 'Ver guía Argentina 2027 →',
     selectorSlug: 'argentina',
     annualQuota: '400 visas/año',
@@ -149,6 +151,7 @@ export const COUNTRIES: CountryConfig[] = [
     heroHeadline: 'Pasaporte chileno: 200 cupos anuales con cita online en Santiago.',
     heroNote: 'Admite aval económico de los padres con carta notarial. Pago único de CLP 94.000 en efectivo al retirar el visado + seguro 1 año.',
     route: '/working-holiday/chile',
+    howToApplyRoute: '/working-holiday/como-aplicar-chile',
     ctaLabel: 'Ver guía Chile 2027 →',
     selectorSlug: 'chile',
     annualQuota: '200 visas/año',
@@ -215,6 +218,7 @@ export const COUNTRIES: CountryConfig[] = [
     heroHeadline: 'Pasaporte español: 700 cupos anuales por demarcación consular.',
     heroNote: 'Certificado médico de últimas 3 semanas con fórmula literal, saldo bancario ≤15 días y admite garante familiar.',
     route: '/working-holiday/espana',
+    howToApplyRoute: '/working-holiday/como-aplicar-espana',
     ctaLabel: 'Ver guía España 2027 →',
     selectorSlug: 'espana',
     annualQuota: '700 visas/año (según tabla MOFA, dic. 2026)',
@@ -329,6 +333,7 @@ export const COUNTRIES: CountryConfig[] = [
     heroHeadline: 'Pasaporte uruguayo: 100 cupos anuales ante la Embajada en Montevideo.',
     heroNote: 'Plan de Viaje (Anexo 2) redactado en inglés mes a mes y compromiso de afiliación al NHI (Anexo 3).',
     route: '/working-holiday/uruguay',
+    howToApplyRoute: '/working-holiday/como-aplicar-uruguay',
     ctaLabel: 'Ver guía Uruguay →',
     selectorSlug: 'uruguay',
     annualQuota: '100 visas/año',
@@ -389,6 +394,7 @@ export const COUNTRIES: CountryConfig[] = [
     heroHeadline: 'Pasaporte panameño: 100 cupos anuales gratuitos por orden de llegada.',
     heroNote: 'Convenio vigente desde nov. 2026. Atención lun–vie 8:30–12:00 sin cita previa. Las fechas del Plan de Viaje deben coincidir con tus pasajes.',
     route: '/working-holiday/panama',
+    howToApplyRoute: '/working-holiday/como-aplicar-panama',
     ctaLabel: 'Ver guía Panamá →',
     selectorSlug: 'panama',
     annualQuota: '100 visas/año',

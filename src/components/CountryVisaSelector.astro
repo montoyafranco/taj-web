@@ -27,6 +27,7 @@ interface CountryTab {
   lastVerified: string;
   guideUrl: string;
   guideLabel: string;
+  howToApplyUrl?: string;
   checklist: { id: string; label: string; detail: string }[];
   retirementItems?: string[];
 }
@@ -174,6 +175,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     lastVerified: data.lastVerified,
     guideUrl: cfg.guideUrl,
     guideLabel: cfg.guideLabel,
+    howToApplyUrl: data.howToApplyRoute,
     checklist: data.requiredDocs,
     retirementItems: data.retirementItems,
   };
@@ -246,9 +248,22 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
           </div>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
+          {c.howToApplyUrl && (
+            <a
+              href={c.howToApplyUrl}
+              class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
+            >
+              Cómo aplicar paso a paso
+            </a>
+          )}
           <a
             href={c.guideUrl}
-            class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs"
+            class:list={[
+              'inline-flex items-center justify-center gap-1.5 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl',
+              c.howToApplyUrl
+                ? 'bg-ink hover:bg-slate-800 text-white'
+                : 'bg-primary hover:bg-primary-dark text-white',
+            ]}
           >
             {c.guideLabel}
           </a>
@@ -258,7 +273,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
             rel="noopener noreferrer"
             data-source-link="1"
             data-source-name={c.embassy}
-            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-primary border border-primary/25 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl"
+            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl"
           >
             Web oficial ↗
           </a>

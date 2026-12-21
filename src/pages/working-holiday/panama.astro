@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GuideHeader from '../../components/GuideHeader.astro';
-import FlagIcon from '../../components/FlagIcon.astro';
-import WhCountryNavStrip from '../../components/WhCountryNavStrip.astro';
-import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
-import GuideBannerImage from '../../components/GuideBannerImage.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
+import GuideHero from '../../components/guide/GuideHero.astro';
+import BenefitBentoStrip from '../../components/guide/BenefitBentoStrip.astro';
+import KpiBentoStrip from '../../components/guide/KpiBentoStrip.astro';
+import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import Callout from '../../components/guide/Callout.astro';
+import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import ContentSection from '../../components/ContentSection.astro';
-import CalloutBox from '../../components/CalloutBox.astro';
+import GuideBannerImage from '../../components/GuideBannerImage.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
@@ -21,7 +21,7 @@ const faqItems = [
   {
     question: '¿Desde cuándo rige la Working Holiday de Japón para Panamá y cómo se asignan los 100 cupos?',
     answer:
-      'El convenio bilateral Panamá–Japón entró oficialmente en vigor el 1 de noviembre de 2026 con un cupo de 100 visas anuales, por lo que 2027 es su primer año calendario completo. La asignación en la Embajada de Japón en Ciudad de Panamá se realiza por orden de llegada cumpliendo íntegramente los requisitos documentales.',
+      'El convenio bilateral Panamá y Japón entró oficialmente en vigor el 1 de noviembre de 2026 con un cupo de 100 visas anuales, por lo que 2027 es su primer año calendario completo. La asignación en la Embajada de Japón en Ciudad de Panamá se realiza por orden de llegada cumpliendo íntegramente los requisitos documentales.',
   },
   {
     question: '¿Cuánto cuesta la visa Working Holiday para Panamá y hace falta cita previa?',
@@ -64,93 +64,94 @@ const faqItems = [
   isGuide={true}
   articleTitle="Working Holiday Japón para Panameños (Convenio Noviembre 2026 · Ciclo 2027)"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-21"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
     { name: 'Panamá', url: 'https://teayudojapon.com/working-holiday/panama' },
   ]}
 >
-  <GuideHeader
+  <GuideHero
+    slot="hero"
     title="Working Holiday Japón para Panameños 2027"
     highlight="Panameños 2027"
-    variant="etapa1"
-    subtitle="Guía dedicada del convenio Panamá–Japón vigente desde noviembre de 2026: 100 cupos anuales por orden de llegada en Ciudad de Panamá, escala en balboas y checklist completo."
-    backHref="/working-holiday-japon?pais=panama"
-    backLabel="← Volver al Hub Working Holiday"
-  >
-    <Fragment slot="badge">
-      <FlagIcon code="pa" size="sm" />
-      <span>Panamá • Embajada de Japón en Ciudad de Panamá</span>
-    </Fragment>
-  </GuideHeader>
+    subtitle="Requisitos oficiales y panorama del convenio vigente desde noviembre de 2026: 100 cupos gratuitos por orden de llegada sin cita previa en Ciudad de Panamá y escala en balboas."
+    eyebrow="Embajada de Japón en Ciudad de Panamá · Vigente nov. 2026"
+    flag="pa"
+    statusLabel="Vigente desde nov. 2026 · 100 cupos"
+    statusTone="open"
+    countryNavActive="pa"
+    countryNavMode="hub"
+    readTime="6 min"
+    sourceName="Embajada de Japón en Panamá"
+    sourceUrl={pa.officialUrl}
+    verifiedDate="20 dic. 2026"
+    primaryCtaHref="/working-holiday/como-aplicar-panama"
+    primaryCtaLabel="Cómo aplicar paso a paso"
+    breadcrumbs={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Working Holiday', href: '/working-holiday-japon' },
+      { label: 'Panamá' },
+    ]}
+  />
 
-  <main class="max-w-[1100px] mx-auto px-6">
-    <WhCountryNavStrip active="pa" />
-
-    <QuickSummaryCard
-      title="Ficha Técnica: Working Holiday Japón · Panamá (2027)"
-      badge="TL;DR • Vigente desde 1 nov. 2026"
-      flag="pa"
-      columns={3}
-      cards={[
+  <main class="min-w-0">
+    <BenefitBentoStrip
+      eyebrow="Alcance de la visa"
+      heading="Qué te permite la Working Holiday desde Panamá"
+      items={[
         {
-          label: 'Edad límite',
-          badge: 'AL POSTULAR',
-          value: '18 a 30 años',
-          sublabel: 'Al aplicar; puedes viajar con 31.',
-          tone: 'sky',
-          icon: 'user',
-        },
-        {
-          label: 'Duración',
-          value: 'Hasta 1 año',
-          sublabel: '90 días para entrar desde emisión.',
-          tone: 'ocean',
           icon: 'calendar',
+          eyebrow: 'Estadía',
+          titleBefore: 'Hasta ',
+          titleHighlight: '12 meses legales',
+          titleAfter: ' en Japón',
+          description: 'Tienes 90 días tras la emisión para ingresar a Japón y activar tu año completo de estadía.',
+          accent: 'crimson',
         },
         {
-          label: 'Cupos anuales',
-          badge: 'SIN CITA',
-          value: '100 / año',
-          sublabel: 'Orden de llegada, lun–vie 8:30–12.',
-          tone: 'amber',
-          icon: 'ticket',
+          icon: 'briefcase',
+          eyebrow: 'Trabajo',
+          titleBefore: 'Trabajo legal ',
+          titleHighlight: 'sin tope de 28 h',
+          description: 'Permite realizar trabajos temporales para apoyar tu viaje cultural (prohibido entretenimiento adulto o apuestas).',
+          accent: 'teal',
         },
         {
-          label: 'Costo de visa',
-          badge: 'B/. 0',
-          value: 'Gratuita',
-          sublabel: 'Demora aprox. 5 días hábiles.',
-          tone: 'emerald',
-          icon: 'wallet',
-        },
-        {
-          label: 'Solvencia',
-          badge: 'TITULAR',
-          value: 'B/. 4.200',
-          sublabel: 'O B/. 2.200 con ida y vuelta.',
-          tone: 'slate',
-          icon: 'shield',
-          dashed: true,
-        },
-        {
-          label: 'Seguro médico',
-          value: 'NHI o póliza',
-          sublabel: 'Declaración NHI sin compra previa.',
-          tone: 'teal',
-          icon: 'heart',
+          icon: 'clock',
+          eyebrow: 'Trámite ágil',
+          titleBefore: 'Gratuita y ',
+          titleHighlight: 'sin cita previa',
+          description: 'B/. 0 de tasa consular, ventanilla presencial lun–vie 8:30–12:00 y declaración NHI sin seguro privado previo.',
+          accent: 'slate',
         },
       ]}
-      ultimaVerificacion="20 dic. 2026"
-      fuenteOficial="Embajada de Japón en Panamá · Working Holiday"
-      fuenteOficialUrl={pa.officialUrl}
-    >
-      <p>
-        <strong>Regla clave en Ciudad de Panamá:</strong> El programa cuenta con <strong>100 cupos anuales</strong> asignados <strong>por orden de llegada</strong> y exige coincidencia exacta entre las fechas de tus pasajes o reservas y tu Plan de Viaje. Compara otros convenios en nuestra{' '}
-        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>.
-      </p>
-    </QuickSummaryCard>
+    />
+
+    <KpiBentoStrip
+      id="requisitos-clave"
+      eyebrow="Requisitos para aplicar"
+      heading="Ficha técnica Panamá 2027"
+      columns={4}
+      items={[
+        { icon: 'user', label: 'Edad límite', value: '18 a 30 años', sublabel: 'Al presentar carpeta; puedes viajar con 31.', tone: 'sky', badge: 'Al postular' },
+        { icon: 'ticket', label: 'Cupo anual', value: '100 / año', sublabel: 'Orden de llegada, lun–vie 8:30–12:00.', tone: 'rose', badge: 'Sin cita' },
+        { icon: 'banknote', label: 'Solvencia', value: 'B/. 2,2k a 4,2k', sublabel: 'Extractos 3 meses a tu nombre (1:1 USD).', tone: 'slate', badge: 'Titular' },
+        { icon: 'wallet', label: 'Costo y plazo', value: 'Gratuita (B/. 0)', sublabel: 'Demora aprox. 5 días hábiles.', tone: 'mint', badge: 'B/. 0' },
+      ]}
+    />
+
+    <CrossLinkBanner
+      eyebrow="Guía operativa paso a paso"
+      title="Cómo aplicar a la Working Holiday desde Panamá"
+      description="Revisa el proceso completo en Ciudad de Panamá: ventanilla sin cita, los 10 documentos numerados, coincidencia de fechas y cuestionario de retorno."
+      icon="clipboard-check"
+      variant="dark"
+      actions={[
+        { href: '/working-holiday/como-aplicar-panama', label: 'Ir a la guía paso a paso', primary: true },
+        { href: '/presupuesto#colchon-aterrizaje', label: 'Calcular colchón inicial' },
+      ]}
+    />
 
     <GuideBannerImage
       src="/images/guides/japan-station-mobile.webp"
@@ -158,10 +159,8 @@ const faqItems = [
       caption="100 cupos anuales para Panamá por orden de llegada en Ciudad de Panamá."
     />
 
-    <TableOfContents defaultOpen={false} />
-
-    <ContentSection>
-      <h2>1. Cómo Funciona el Convenio Panamá–Japón (Vigente desde Noviembre 2026 · Ciclo 2027)</h2>
+    <ContentSection id="novedades-2027">
+      <h2>Claves del convenio Panamá y Japón (vigente desde nov. 2026)</h2>
       <SourceBadge
         type="official"
         sourceName="Embajada de Japón en Panamá · Working Holiday"
@@ -169,170 +168,72 @@ const faqItems = [
         verifiedDate="Verificado 20 dic. 2026"
       />
       <p>
-        El convenio bilateral Working Holiday Panamá–Japón está oficialmente vigente desde el <strong>1 de noviembre de 2026</strong>, con <strong>100 cupos anuales gratuitos (B/. 0)</strong> asignados por orden de llegada en Ciudad de Panamá para ciudadanos panameños de <strong>18 a 30 años inclusive</strong> residentes en el país. Permite viajar por 1 año con trabajo ocasional complementario.
+        El acuerdo entró en vigor el <strong>1 de noviembre de 2026</strong> con <strong>100 visas anuales gratuitas (B/. 0)</strong> asignadas por orden de llegada en Ciudad de Panamá, siendo 2027 su primer año calendario completo.
       </p>
       <ul class="check-list">
-        <li><strong>Ventanilla sin cita y demora:</strong> Presentación presencial <strong>sin cita previa</strong>, lunes a viernes de <strong>8:30 a 12:00</strong> (excepto feriados). Si la carpeta está completa, la tramitación demora aprox. <strong>5 días hábiles</strong>. Verifica avisos actualizados en la{' '}
-          <a href={pa.officialUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="Embajada de Japón en Panamá" class="text-primary font-semibold underline hover:text-primary-dark">página oficial de Working Holiday en Panamá ↗</a>{' '}
-          y sus{' '}
-          <a href={pa.officialFaqUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="FAQ Working Holiday Panamá" class="text-primary font-semibold underline hover:text-primary-dark">Preguntas Frecuentes oficiales ↗</a>.</li>
-        <li><strong>Edad y primera vez:</strong> Tener entre 18 y 30 años inclusive al presentar la carpeta (puedes viajar y cursar el año teniendo 31), residir en Panamá, no viajar con dependientes y no haber obtenido antes esta visa.</li>
-        <li><strong>Ventana de ingreso, seguro y entrada única:</strong> Dispones de 90 días (3 meses) tras la emisión para aterrizar en Japón. NO exige contratar seguro privado antes de viajar (puedes presentar declaración jurada firmada de afiliarte al NHI al llegar, y al residir &gt; 3 meses rige el NHI obligatorio). Al regresar a Panamá, debes enviar el cuestionario de retroalimentación de la Embajada.</li>
-        <li><strong>Trabajo ocasional permitido:</strong> Puedes realizar trabajos temporales para apoyar tus gastos de viaje (prohibido en entretenimiento adulto o apuestas).</li>
-      </ul>
-    </ContentSection>
-
-    <ContentSection>
-      <h2>2. Requisitos Documentales Explícitos (Ciudad de Panamá)</h2>
-      <p>
-        Prepara tu carpeta completa antes de acercarte a la Embajada en Ciudad de Panamá. No abroches ni engrapes hojas (usa clips removibles si necesitas ordenar) y firma siempre de puño y letra:
-      </p>
-
-      <div class="guide-table-wrap">
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Documento</th>
-              <th>Requisito Explícito</th>
-              <th>Regla Formal en Ventanilla</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Pasaporte panameño vigente</strong></td>
-              <td>Original en perfecto estado con páginas libres disponibles.</td>
-              <td>Ideal vigencia superior a 1 año desde tu ingreso.</td>
-            </tr>
-            <tr>
-              <td><strong>Cédula de identidad personal vigente</strong></td>
-              <td>Cédula panameña vigente acreditando residencia en el país.</td>
-              <td>Original + copia legible frente y dorso.</td>
-            </tr>
-            <tr>
-              <td><strong>Formulario de solicitud</strong></td>
-              <td>Formulario consular completo sin campos vacíos ambiguos.</td>
-              <td><strong>Firmado de puño y letra</strong> (no firma digital).</td>
-            </tr>
-            <tr>
-              <td><strong>Foto carnet</strong></td>
-              <td>Foto reciente fondo blanco liso, rostro despejado.</td>
-              <td>Impresa en papel fotográfico real y pegada sin ganchos.</td>
-            </tr>
-            <tr>
-              <td><strong>Currículum Vitae (CV)</strong></td>
-              <td>Historial de estudios y trabajos actualizado.</td>
-              <td>Formato oficial ordenado cronológicamente.</td>
-            </tr>
-            <tr>
-              <td><strong>Plan de viaje</strong></td>
-              <td>Itinerario estimado mes a mes por Japón.</td>
-              <td><strong>Fechas coincidentes</strong> con los pasajes o reservas.</td>
-            </tr>
-            <tr>
-              <td><strong>Nota de motivación</strong></td>
-              <td>Carta explicando interés cultural y planes al volver a Panamá.</td>
-              <td>Enfoque turístico/cultural (regla 80/20).</td>
-            </tr>
-            <tr>
-              <td><strong>Declaración NHI o seguro internacional</strong></td>
-              <td>Declaración jurada de inscripción al NHI <strong>firmada a mano</strong> o póliza médica internacional.</td>
-              <td>Cobertura garantizada al residir en Japón.</td>
-            </tr>
-            <tr>
-              <td><strong>Certificado médico</strong></td>
-              <td>Certificado de buena salud física general.</td>
-              <td>Emitido por médico habilitado con fecha reciente.</td>
-            </tr>
-            <tr>
-              <td><strong>Récord policivo / Antecedentes penales</strong></td>
-              <td>Certificado nacional de antecedentes penales vigente.</td>
-              <td>Emitido por la autoridad panameña competente.</td>
-            </tr>
-            <tr>
-              <td><strong>Extracto bancario (3 meses)</strong></td>
-              <td>B/. 4.200 s/ pasaje o B/. 2.200 c/ ida y vuelta (manutención inicial desde B/. 2.000).</td>
-              <td>A nombre del titular cubriendo los últimos 3 meses.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </ContentSection>
-
-    <ContentSection>
-      <h2>3. Solvencia Económica y Estrategia por Orden de Llegada</h2>
-      <p>
-        Como los <strong>100 cupos anuales</strong> de Panamá se asignan <strong>por orden de llegada</strong>, el mayor error es perder tu lugar por un estado de cuenta incompleto o una diferencia de fechas en el pasaje:
-      </p>
-      <ul class="check-list">
-        <li><strong>B/. 4.200 sin pasaje comprado:</strong> Presenta estados de cuenta bancarios oficiales de los últimos 3 meses a tu nombre por al menos B/. 4.200 (equivalente directo en dólares estadounidenses) con membrete del banco y movimientos legibles.</li>
-        <li><strong>B/. 2.200 con pasaje de ida y vuelta emitido:</strong> Si ya tienes pasaje de ida y vuelta comprado, el umbral mínimo exigido baja a B/. 2.200 (para cubrir la manutención inicial en Japón, exigida a partir de B/. 2.000) junto con tu comprobante de vuelo.</li>
-        <li><strong>Coincidencia exacta de fechas:</strong> Verifica que la fecha de llegada de tu ticket o reserva aérea coincida exactamente con el Día 1 de tu Plan de Viaje y del Formulario de solicitud.</li>
+        <li><strong>Ventanilla sin cita previa:</strong> Lunes a viernes de 8:30 a 12:00 (excepto feriados). Tramitación aproximada de 5 días hábiles (<a href={pa.officialFaqUrl} target="_blank" rel="noopener noreferrer" data-source-link="1" data-source-name="FAQ Working Holiday Panamá">ver FAQ oficial</a>).</li>
+        <li><strong>Fondos en cuenta propia:</strong> B/. 4.200 sin pasaje comprado o B/. 2.200 con pasaje ida y vuelta emitido (extractos de 3 meses como titular o cotitular; no se admite cuenta de padres ni tarjetas de crédito).</li>
+        <li><strong>Declaración NHI o seguro privado:</strong> Puedes presentar declaración jurada firmada a mano comprometiéndote a afiliarte al NHI al llegar, o póliza internacional.</li>
+        <li><strong>Cuestionario de cierre:</strong> Al regresar a Panamá al terminar tu año, el programa solicita enviar un cuestionario de retroalimentación a la Embajada.</li>
       </ul>
 
-      <CalloutBox type="hack" title="Evita movimientos bancarios de último momento sin respaldo">
+      <Callout variant="warning" title="Coincidencia exacta de fechas entre vuelos y Plan de Viaje">
         <p>
-          Al ser un extracto de 3 meses, evita depositar de golpe todo el monto el día previo a presentar la carpeta sin justificante. Si recibiste una transferencia familiar o bono laboral reciente, acompáñalo con un respaldo simple para evitar observaciones en ventanilla.
+          La Embajada en Ciudad de Panamá exige que las fechas de entrada y salida de tus pasajes o reservas coincidan exactamente con tu Plan de Viaje y con tu formulario de solicitud.
         </p>
-      </CalloutBox>
+      </Callout>
     </ContentSection>
 
-    <ContentSection>
-      <h2>4. Cómo Armar el Plan de Viaje y la Carta de Motivación sin Rebotes</h2>
-      <SourceBadge
-        type="experience"
-        note="Estrategia práctica 80/20 del equipo (verifica los anexos vigentes de la Embajada en Panamá)"
+    <ContentSection id="plan-viaje-panama">
+      <h2>Plan de Viaje y Carta de Motivación (Fórmula 80/20)</h2>
+      <DoDontMatrix
+        doTitle="Qué fortalece tu carpeta en Panamá"
+        dontTitle="Qué activa rechazo consular"
+        doItems={[
+          'Alinea exactamente las fechas de tu Plan de Viaje con las de tus pasajes o reservas.',
+          'Arma un itinerario cultural por estaciones (Tokio, Kioto, Osaka, Alpes Japoneses, Hokkaido o Kyushu).',
+          'Aclara que llevas ahorros propios y que el trabajo ocasional será solo complemento.',
+          'Entrega todas las hojas sin engrapar y firmadas de puño y letra.',
+        ]}
+        dontItems={[
+          'Presentar extractos de cuenta de padres o límites de tarjeta de crédito.',
+          'Dejar diferencias de fechas entre el pasaje, el formulario y el Plan de Viaje.',
+          'Escribir que viajas a ahorrar dinero trabajando todo el año o a radicarte definitivamente.',
+          'Acudir con el récord policivo o certificado médico vencido.',
+        ]}
       />
-      <p>
-        Al tratarse de un convenio con 100 lugares anuales, la Sección Consular aplica el criterio estricto de Japón: <strong>la Working Holiday es para vacacionar e intercambiar cultura, no para trabajar tiempo completo todo el año</strong>.
-      </p>
-      <ul class="bullet-list">
-        <li><strong>Fórmula 80/20:</strong> Arma un itinerario realista por estaciones (Kanto/Tokio, Kansai/Kioto-Osaka, Alpes Japoneses, Hokkaido o Kyushu) mostrando curiosidad por la historia, gastronomía, idioma y tradiciones locales.</li>
-        <li><strong>El trabajo como apoyo:</strong> Aclara que llevas ahorros propios y que eventualmente harías un <em>part-time</em> breve para practicar japonés o solventar traslados internos.</li>
-        <li><strong>Prohibido escribir:</strong> &quot;Voy a ahorrar yenes trabajando todo el año&quot; o &quot;Busco quedarme a vivir permanentemente en Japón&quot;.</li>
-      </ul>
     </ContentSection>
 
-    <ContentSection>
-      <h2>5. Consejos prácticos al aterrizar en Japón</h2>
-      <SourceBadge
-        type="experience"
-        note="Consejos prácticos en Tokio (complementan los trámites oficiales de residencia)"
-      />
-      <p>
-        Apenas pises Japón con tu visa aprobada, aplican las mismas claves prácticas que para cualquier residente Working Holiday. Antes de volar, calcula tu capital real en nuestra{' '}
-        <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de colchón para aterrizar en Japón</a> y compara convenios en la{' '}
-        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía maestra de Working Holiday Japón</a>:
-      </p>
+    <ContentSection id="llegada-japon">
+      <h2>Consejos clave al aterrizar en Japón</h2>
       <ul class="check-list">
         <li>
-          <strong>Kuyakusho en 14 días, NHI y Yuucho Bank:</strong> Empadrónate en el municipio, inscríbete al NHI (sobre todo si presentaste la declaración jurada en vez de seguro privado) y abre cuenta bancaria en <strong>Yuucho Bank</strong>. Ver{' '}
-          <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">hoja de ruta de Primeros Trámites Día 1 a 14 →</a>
+          <strong>Primeros 14 días:</strong> Empadrónate en el Kuyakusho, inscríbete en el NHI obligatorio y abre cuenta en Yuucho Bank siguiendo nuestra <a href="/primeros-tramites-japon">guía de Primeros Trámites Día 0 a 14</a>.
         </li>
         <li>
-          <strong>Alojamiento sin garante ni key money:</strong> Revisa las opciones para reservar tu primera habitación sin depósito abusivo en la{' '}
-          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de Alojamiento y Sharehouses en Japón</a>.
+          <strong>Hospedaje y línea japonesa:</strong> Consulta sharehouses sin garante en <a href="/alojamiento-sharehouse-japon">Alojamiento y Sharehouses</a> y opciones de chip 070/080/090 en <a href="/internet-chip-japon">Internet y Chip en Japón</a>.
         </li>
         <li>
-          <strong>Koban y NHK:</strong> Ante extravío de la Zairyu Card denuncia en la <strong>Koban</strong> más cercana; si pasan cobradores de NHK di <strong>&quot;TV arimasen&quot;</strong> sin firmar nada.
-        </li>
-        <li>
-          <strong>Himawari, Gyomu Super, Hangaku y Jimoty ¥0:</strong> Busca médicos en tu idioma con <strong>Himawari</strong> en nuestra{' '}
-          <a href="/salud" class="text-primary font-semibold underline hover:text-primary-dark">guía de Salud y hospitales en Japón</a>, haz las compras en <strong>Gyomu Super</strong> con etiquetas <strong>Hangaku</strong> (50 % de descuento nocturno), equipa tu cuarto gratis en <strong>Jimoty</strong> y arma tu gasto mensual en la{' '}
-          <a href="/presupuesto#colchon-aterrizaje" class="text-primary font-semibold underline hover:text-primary-dark">calculadora de presupuesto</a>.
-        </li>
-        <li>
-          <strong>Ingresos semanales y prohibiciones:</strong> Recuerda la prohibición absoluta de trabajar en entretenimiento adulto o apuestas. Para generar ingresos semanales puedes usar{' '}
-          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón (alta 1 a 1 gratis)</a>, simular horas y sueldos en el{' '}
-          <a href="/trabajo#simulador-ingresos" class="text-primary font-semibold underline hover:text-primary-dark">simulador de ingresos de Trabajo en Japón</a> y revisar la retención del 20,42 % en la{' '}
-          <a href="/impuestos" class="text-primary font-semibold underline hover:text-primary-dark">guía de Impuestos y Pensión</a>.
+          <strong>Trabajo, ahorro e impuestos:</strong> Revisa <a href="/trabajo">Trabajo en Japón</a>, <a href="/uber-eats-japon">Uber Eats en Japón</a>, <a href="/salud">Salud y NHI</a> y <a href="/impuestos">Impuestos y Pensión</a>.
         </li>
       </ul>
     </ContentSection>
 
     <FaqAccordion
-      title="Preguntas Frecuentes: Working Holiday Japón desde Panamá"
+      title="Preguntas frecuentes: Working Holiday Japón desde Panamá"
       subtitle="Dudas sobre los 100 cupos anuales desde noviembre 2026, orden de llegada y solvencia en balboas."
       items={faqItems}
+    />
+
+    <CrossLinkBanner
+      eyebrow="Siguiente paso recomendado"
+      title="Armar tu carpeta paso a paso para Ciudad de Panamá"
+      description="Sigue las 4 fases completas con los 10 documentos numerados, horarios sin cita y ficha consular."
+      icon="folder-check"
+      variant="subtle"
+      actions={[
+        { href: '/working-holiday/como-aplicar-panama', label: 'Abrir guía: Cómo aplicar desde Panamá', primary: true },
+      ]}
     />
 
     <ContextualCta
