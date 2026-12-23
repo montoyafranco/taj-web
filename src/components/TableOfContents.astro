@@ -8,6 +8,7 @@ export interface Props {
   items?: TocItem[];
   title?: string;
   defaultOpen?: boolean;
+  tocDepth?: 'h2' | 'h3';
   class?: string;
 }
 
@@ -15,6 +16,7 @@ const {
   items = [],
   title = 'En esta guía verás...',
   defaultOpen = false,
+  tocDepth = 'h2',
   class: className = '',
 } = Astro.props;
 
@@ -30,7 +32,7 @@ const normalizedItems = items.map((item) => ({
 }));
 ---
 
-<nav aria-label="Índice de la guía" class:list={['mb-8', className]} data-toc-root>
+<nav aria-label="Índice de la guía" class:list={['mb-8', className]} data-toc-root data-toc-depth={tocDepth}>
   <details
     open={defaultOpen}
     class="group bg-white border border-slate-200/90 rounded-[20px] shadow-xs overflow-hidden"
@@ -122,7 +124,8 @@ const normalizedItems = items.map((item) => ({
       const countEl = root.querySelector('[data-toc-count]');
       if (!list) return;
 
-      const headings = Array.from(document.querySelectorAll('main h2')).filter(
+      const tocSelector = root.getAttribute('data-toc-depth') === 'h3' ? 'main h2, main h3' : 'main h2';
+      const headings = Array.from(document.querySelectorAll(tocSelector)).filter(
         (h2) => !h2.closest('[data-toc-ignore]') && h2.textContent && h2.textContent.trim().length > 0,
       );
 

@@ -49,7 +49,7 @@ const zones = [
 <section
   id="calculadora-presupuesto"
   data-toc-ignore
-  class="bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden mb-8"
+  class="min-w-0 max-w-full w-full bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden mb-8"
 >
   <div
     class="px-4 py-5 sm:px-8 sm:py-7 text-white"
@@ -70,9 +70,9 @@ const zones = [
     </p>
   </div>
 
-  <div class="p-4 sm:p-8 space-y-6" id="budgetCalcRoot">
+  <div class="min-w-0 p-4 sm:p-8 space-y-6" id="budgetCalcRoot">
     <!-- 1. Zona -->
-    <fieldset class="border-0 p-0 m-0">
+    <fieldset class="min-w-0 border-0 p-0 m-0">
       <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
         <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
         <span>Zona donde piensas vivir (preset editable)</span>
@@ -103,8 +103,8 @@ const zones = [
     </fieldset>
 
     <!-- 2. Vivienda + 1 de enero -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <fieldset class="border-0 p-0 m-0">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 min-w-0">
+      <fieldset class="min-w-0 border-0 p-0 m-0">
         <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">2</span>
           <span>Tipo de vivienda</span>
@@ -142,7 +142,7 @@ const zones = [
         </div>
       </fieldset>
 
-      <fieldset class="border-0 p-0 m-0">
+      <fieldset class="min-w-0 border-0 p-0 m-0">
         <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
           <span>¿Sigues empadronado el 1 de enero siguiente?</span>
@@ -172,7 +172,7 @@ const zones = [
     </div>
 
     <!-- Ajuste libre de gastos mensuales (incl. NHI editable) -->
-    <fieldset class="border border-slate-200 bg-slate-50/75 rounded-2xl p-4 sm:p-5 space-y-4 m-0">
+    <fieldset class="min-w-0 border border-slate-200 bg-slate-50/75 rounded-2xl p-4 sm:p-5 space-y-4 m-0">
       <legend class="px-2 text-xs sm:text-sm font-extrabold text-ink">
         Gastos mensuales editables (SIM ¥{SIM_MONTHLY_DEFAULT.toLocaleString('es-AR')} + NHI editable)
       </legend>
@@ -264,7 +264,7 @@ const zones = [
     </fieldset>
 
     <!-- 4. Perfil fiscal (3 modos separados) + Ingreso mensual -->
-    <fieldset class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4 m-0">
+    <fieldset class="min-w-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4 m-0">
       <legend class="px-2 text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
         <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">4</span>
         <span>Perfil fiscal e ingreso mensual bruto estimado</span>

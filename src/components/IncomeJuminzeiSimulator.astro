@@ -33,7 +33,7 @@ const hourPresets = [
 <section
   id="simulador-ingresos"
   data-toc-ignore
-  class="bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden mb-8"
+  class="min-w-0 max-w-full w-full bg-white rounded-[24px] border-2 border-primary/25 shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden mb-8"
 >
   <div
     class="px-4 py-5 sm:px-8 sm:py-7 text-white"
@@ -58,9 +58,9 @@ const hourPresets = [
     </p>
   </div>
 
-  <div class="p-4 sm:p-8 space-y-6" id="incomeSimRoot" data-default-mode={defaultMode}>
+  <div class="min-w-0 p-4 sm:p-8 space-y-6" id="incomeSimRoot" data-default-mode={defaultMode}>
     <!-- 1. Modalidad -->
-    <fieldset class="border-0 p-0 m-0">
+    <fieldset class="min-w-0 border-0 p-0 m-0">
       <legend class="text-sm sm:text-base font-extrabold text-ink mb-3 flex items-center gap-2">
         <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
         <span>Modalidad de trabajo</span>
@@ -115,7 +115,7 @@ const hourPresets = [
       </label>
       <select
         id="incomeSimZoneSelect"
-        class="w-full sm:w-auto min-w-[260px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-primary/40"
+        class="w-full max-w-full sm:w-auto sm:min-w-[260px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-primary/40"
       >
         {PREFECTURE_MIN_WAGES.map((z) => (
           <option value={z.id}>
@@ -125,7 +125,7 @@ const hourPresets = [
       </select>
     </div>
 
-    <fieldset id="incomeSimUberScenarioWrap" class:list={['border-0 p-0 m-0', { hidden: !isUberDefault }]}>
+    <fieldset id="incomeSimUberScenarioWrap" class:list={['min-w-0 border-0 p-0 m-0', { hidden: !isUberDefault }]}>
       <legend class="text-sm sm:text-base font-extrabold text-ink mb-3">
         2. Elige un escenario observado de Uber Eats (sin Quests garantizados)
       </legend>
@@ -136,7 +136,7 @@ const hourPresets = [
             data-uber-scenario={s.id}
             aria-pressed={s.id === 'base' ? 'true' : 'false'}
             class:list={[
-              'sim-scenario-btn text-left rounded-2xl p-3.5 border-2 transition-all cursor-pointer',
+              'sim-scenario-btn min-w-0 text-left rounded-2xl p-3.5 border-2 transition-all cursor-pointer',
               s.id === 'base'
                 ? 'border-emerald-600 bg-emerald-50/80 ring-2 ring-emerald-200'
                 : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400',
@@ -172,12 +172,12 @@ const hourPresets = [
           class="w-full accent-primary h-2.5 bg-slate-200 rounded-lg cursor-pointer"
         />
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {hourPresets.map((p) => (
             <button
               type="button"
               data-sim-hours={p.hours}
-              class="sim-hours-btn rounded-xl px-2.5 py-2 border border-slate-200 bg-white text-left hover:border-primary/50 cursor-pointer"
+              class="sim-hours-btn min-w-0 rounded-xl px-2.5 py-2 border border-slate-200 bg-white text-left hover:border-primary/50 cursor-pointer"
             >
               <span class="block text-xs font-extrabold text-ink">{p.title}</span>
               <span class="block text-[10px] text-slate-500">{p.sub}</span>

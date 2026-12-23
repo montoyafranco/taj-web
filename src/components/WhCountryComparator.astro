@@ -78,17 +78,17 @@ const ROWS: ComparatorRow[] = [
 ];
 ---
 
-<div class="my-6" data-toc-ignore>
+<div class="my-6 min-w-0 max-w-full" data-toc-ignore>
   <!-- Vista Mobile: tarjetas compactas sin scroll horizontal -->
-  <div class="md:hidden space-y-2.5">
+  <div class="md:hidden space-y-2.5 min-w-0">
     {ROWS.map((row) => (
-      <article class="rounded-2xl bg-white border border-slate-200/90 p-3 shadow-2xs">
-        <div class="flex items-center justify-between gap-2">
+      <article class="rounded-2xl bg-white border border-slate-200/90 p-3 shadow-2xs min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <FlagIcon code={row.flag} size="sm" />
             <span class="font-extrabold text-sm text-ink truncate">{row.name}</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <a
               href={row.href}
               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-ink hover:bg-slate-200 text-[11px] font-semibold transition-colors whitespace-nowrap"
@@ -140,9 +140,14 @@ const ROWS: ComparatorRow[] = [
     </a>
   </div>
 
-  <!-- Vista Desktop: tabla compacta de 5 columnas -->
-  <div class="hidden md:block overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
-    <table class="w-full text-left border-collapse text-[13px]">
+  <!-- Vista Desktop: tabla compacta de 5 columnas con scroll interno seguro -->
+  <div
+    tabindex="0"
+    role="region"
+    aria-label="Comparativa de los 5 convenios Working Holiday Japón"
+    class="hidden md:block w-full max-w-full overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xs"
+  >
+    <table class="w-full min-w-[640px] text-left border-collapse text-[13px]">
       <thead>
         <tr class="bg-slate-50 border-b border-slate-200/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
           <th class="py-2.5 px-4">País</th>

@@ -182,11 +182,12 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
 });
 ---
 
+<div class="@container min-w-0 w-full mb-8">
 <section
   id="selector-pais"
   aria-label="Selector interactivo de requisitos Working Holiday por país"
   data-toc-ignore
-  class="bg-white rounded-[24px] p-4 sm:p-7 mb-8 shadow-sm border border-slate-200/90"
+  class="min-w-0 w-full max-w-full bg-white rounded-[24px] p-4 sm:p-7 shadow-sm border border-slate-200/90"
 >
   <div class="mb-4">
     <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-primary bg-rose-50 px-3 py-1 rounded-full mb-2">
@@ -201,11 +202,11 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     </p>
   </div>
 
-  <!-- Grid 100% visible sin recorte horizontal en mobile -->
+  <!-- Tabs de países sin truncado horizontal -->
   <div
     role="tablist"
     aria-label="Países y acuerdos Working Holiday Japón"
-    class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-5"
+    class="flex flex-wrap gap-2 mb-5 min-w-0"
   >
     {countries.map((c, idx) => (
       <button
@@ -216,14 +217,14 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
         aria-selected={idx === 0 ? 'true' : 'false'}
         aria-controls={`panel-${c.slug}`}
         class:list={[
-          'min-h-[42px] w-full inline-flex items-center justify-center gap-2 px-2.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold border transition-all cursor-pointer',
+          'min-h-[44px] sm:min-h-[40px] inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold border transition-all cursor-pointer whitespace-nowrap',
           idx === 0
             ? 'bg-rose-50 text-primary border-primary/50 ring-1 ring-primary/15 shadow-2xs'
             : 'bg-slate-50/90 text-slate-700 border-slate-200/90 hover:bg-white hover:border-slate-300 hover:text-ink',
         ]}
       >
-        <FlagIcon code={c.flag} size="sm" />
-        <span class="truncate">{c.name}</span>
+        <FlagIcon code={c.flag} size="sm" class="shrink-0" />
+        <span>{c.name}</span>
       </button>
     ))}
   </div>
@@ -235,23 +236,23 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
       role="tabpanel"
       aria-labelledby={`tab-${c.slug}`}
       data-country-panel={c.slug}
-      class={idx === 0 ? 'block space-y-4' : 'hidden space-y-4'}
+      class={idx === 0 ? 'block space-y-4 min-w-0 max-w-full' : 'hidden space-y-4 min-w-0 max-w-full'}
     >
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-gradient-to-br from-rose-50/70 via-white to-slate-50 border border-primary/15 rounded-2xl p-3.5 sm:p-5">
-        <div class="flex items-start sm:items-center gap-3">
+      <div class="overflow-hidden min-w-0 flex flex-col gap-4 @4xl:flex-row @4xl:items-center @4xl:justify-between bg-gradient-to-br from-rose-50/70 via-white to-slate-50 border border-primary/15 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
           <FlagIcon code={c.flag} size="lg" class="mt-0.5 sm:mt-0 shrink-0" />
-          <div class="min-w-0">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-primary mb-0.5">
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-primary mb-0.5 break-words">
               {c.embassy}
             </p>
             <p class="text-sm sm:text-base font-extrabold text-ink leading-snug">{c.badge}</p>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 w-full @4xl:w-auto @4xl:justify-end min-w-0">
           {c.howToApplyUrl && (
             <a
               href={c.howToApplyUrl}
-              class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] max-w-full bg-primary hover:bg-primary-dark text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center"
             >
               Cómo aplicar paso a paso
             </a>
@@ -259,7 +260,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
           <a
             href={c.guideUrl}
             class:list={[
-              'inline-flex items-center justify-center gap-1.5 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl',
+              'inline-flex items-center justify-center gap-1.5 min-h-[40px] max-w-full font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center',
               c.howToApplyUrl
                 ? 'bg-ink hover:bg-slate-800 text-white'
                 : 'bg-primary hover:bg-primary-dark text-white',
@@ -273,21 +274,22 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
             rel="noopener noreferrer"
             data-source-link="1"
             data-source-name={c.embassy}
-            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[40px] max-w-full bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl whitespace-nowrap"
           >
             Web oficial ↗
           </a>
         </div>
       </div>
 
-      <!-- 4 KPIs compactos en grid 2x2 desde 375px -->
-      <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+      <!-- 4 KPIs responsivos al ancho real del contenedor -->
+      <div class="grid grid-cols-1 @sm:grid-cols-2 @4xl:grid-cols-4 gap-3 min-w-0">
         <KpiInfoCard
           label="Cupos anuales"
           value={c.cuposValue}
           sublabel={c.cuposSublabel}
           tone="amber"
           icon="ticket"
+          valueClass="whitespace-nowrap tabular-nums"
         />
         <KpiInfoCard
           label="Arancel"
@@ -295,6 +297,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
           sublabel={c.arancelSublabel}
           tone={c.arancelValue === 'Gratuita' ? 'emerald' : 'coral'}
           icon="wallet"
+          valueClass="whitespace-nowrap tabular-nums"
         />
         <KpiInfoCard
           label="Solvencia"
@@ -303,6 +306,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
           tone="slate"
           icon="shield"
           dashed={true}
+          valueClass={c.solvenciaValue.length <= 14 ? 'whitespace-nowrap tabular-nums' : 'tabular-nums'}
         />
         <KpiInfoCard
           label="Edad límite"
@@ -310,6 +314,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
           sublabel={c.edadSublabel}
           tone="sky"
           icon="user"
+          valueClass="whitespace-nowrap tabular-nums"
         />
       </div>
 
@@ -425,6 +430,7 @@ const countries: CountryTab[] = TAB_CONFIG.map((cfg) => {
     </div>
   ))}
 </section>
+</div>
 
 <script is:inline>
   (() => {

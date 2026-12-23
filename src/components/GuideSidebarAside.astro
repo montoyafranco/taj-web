@@ -4,9 +4,10 @@ import Icon from './ui/Icon.astro';
 
 export interface Props {
   context: GuideWayfindingContext;
+  tocDepth?: 'h2' | 'h3';
 }
 
-const { context } = Astro.props;
+const { context, tocDepth = 'h2' } = Astro.props;
 const { guide, stage, starGuides } = context;
 
 const showHospedaje = guide.slug === '/trabajo' || guide.slug === '/uber-eats-japon' || guide.slug === '/impuestos';
@@ -17,8 +18,9 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
 
 <aside
   data-guide-desktop-toc
+  data-toc-depth={tocDepth}
   aria-label="Índice y navegación de la guía"
-  class="hidden lg:block sticky top-[92px] self-start space-y-6 pb-8 max-h-[calc(100vh-110px)] overflow-y-auto pr-1 min-w-0"
+  class="hidden lg:block sticky top-[88px] self-start space-y-5 pb-6 min-w-0"
 >
   <div>
     <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -32,17 +34,23 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
     </div>
 
     <!-- Barra de progreso integrada (3px) -->
-    <div class="h-[3px] w-full bg-slate-100 rounded-full overflow-hidden mb-4" aria-hidden="true">
+    <div class="h-[3px] w-full bg-slate-100 rounded-full overflow-hidden mb-3.5" aria-hidden="true">
       <div
         id="guideDesktopProgressBar"
         class="h-full w-0 bg-[#C8102E] transition-[width] duration-100 ease-out rounded-full"
       ></div>
     </div>
 
-    <ol
-      data-desktop-toc-list
-      class="relative list-none p-0 m-0 max-h-[54vh] overflow-y-auto pr-1 text-[13px] border-l-2 border-slate-200 space-y-0.5"
-    ></ol>
+    <nav
+      aria-label="Secciones de la guía"
+      data-desktop-toc-scroll
+      class="max-h-[46vh] overflow-y-auto overscroll-contain toc-scroll pr-1"
+    >
+      <ol
+        data-desktop-toc-list
+        class="relative list-none p-0 m-0 text-[13px] border-l-2 border-slate-200 space-y-0.5"
+      ></ol>
+    </nav>
   </div>
 
   <!-- Único módulo CTA contextual compacto en tinta oscura -->
@@ -72,6 +80,8 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
     const main = document.querySelector('.guide-layout main') || document.querySelector('main');
     if (!main) return;
 
+    const asideEl = document.querySelector('[data-guide-desktop-toc]');
+    const desktopScrollEl = document.querySelector('[data-desktop-toc-scroll]') || document.querySelector('[data-desktop-toc-list]');
     const desktopList = document.querySelector('[data-desktop-toc-list]');
     const mobileList = document.querySelector('[data-mobile-toc-list]');
     const mobileToggle = document.getElementById('guideMobileTocToggle');
@@ -82,7 +92,8 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
     const mobileProgressBar = document.getElementById('guideMobileProgressBar');
     const desktopProgressBar = document.getElementById('guideDesktopProgressBar');
 
-    const tocSelector = main.getAttribute('data-toc-depth') === 'h2' ? 'h2' : 'h2, h3';
+    const depthPref = main.getAttribute('data-toc-depth') || asideEl?.getAttribute('data-toc-depth') || 'h2';
+    const tocSelector = depthPref === 'h3' ? 'h2, h3' : 'h2';
     const headings = Array.from(main.querySelectorAll(tocSelector)).filter((el) => {
       if (el.closest('[data-toc-ignore]')) return false;
       if (el.closest('summary')) return false;
@@ -249,10 +260,10 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
       lastManualTocInput = Date.now();
     };
 
-    if (desktopList) {
-      desktopList.addEventListener('wheel', markManualTocInput, { passive: true });
-      desktopList.addEventListener('touchstart', markManualTocInput, { passive: true });
-      desktopList.addEventListener('pointerdown', markManualTocInput, { passive: true });
+    if (desktopScrollEl) {
+      desktopScrollEl.addEventListener('wheel', markManualTocInput, { passive: true });
+      desktopScrollEl.addEventListener('touchstart', markManualTocInput, { passive: true });
+      desktopScrollEl.addEventListener('pointerdown', markManualTocInput, { passive: true });
     }
 
     const scrollTocToActive = (tocScrollEl, activeLink, isInitial = false) => {
@@ -303,8 +314,8 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
               setActive(firstVisible);
               const activeLink = desktopLinks.get(firstVisible.id);
               const manualRecent = Date.now() - lastManualTocInput < 1800;
-              if (desktopList && activeLink && !manualRecent) {
-                scrollTocToActive(desktopList, activeLink, false);
+              if (desktopScrollEl && activeLink && !manualRecent) {
+                scrollTocToActive(desktopScrollEl, activeLink, false);
               }
             }
           }
@@ -347,8 +358,8 @@ const promoCta = showHospedaje ? 'Ver guía de Hospedaje' : 'Ver guía de Trabaj
       if (activeItem.id !== prevId || isInitial) {
         const activeLink = desktopLinks.get(activeItem.id);
         const manualRecent = !isInitial && Date.now() - lastManualTocInput < 1800;
-        if (desktopList && activeLink && !manualRecent) {
-          scrollTocToActive(desktopList, activeLink, isInitial);
+        if (desktopScrollEl && activeLink && !manualRecent) {
+          scrollTocToActive(desktopScrollEl, activeLink, isInitial);
         }
       }
     };

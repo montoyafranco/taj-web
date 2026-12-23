@@ -34,6 +34,7 @@ export interface Props {
   dateModified?: string;
   breadcrumbs?: BreadcrumbItem[];
   showReadingProgress?: boolean;
+  tocDepth?: 'h2' | 'h3';
   extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -56,6 +57,7 @@ const {
   dateModified = '2026-12-21',
   breadcrumbs,
   showReadingProgress = isGuide,
+  tocDepth = 'h2',
   extraJsonLd,
 } = Astro.props;
 
@@ -394,7 +396,7 @@ const isProd = import.meta.env.PROD;
           )}
           <div class="guide-layout w-full max-w-[1220px] mx-auto px-4 sm:px-6 pt-6 lg:pt-8">
             <slot />
-            <GuideSidebarAside context={guideContext} />
+            <GuideSidebarAside context={guideContext} tocDepth={tocDepth} />
           </div>
           <GuideNextPrev context={guideContext} />
         </>
