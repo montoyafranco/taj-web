@@ -60,7 +60,7 @@ const normalizedItems = items.map((item) => ({
             items.length === 0 ? 'hidden' : '',
           ]}
         >
-          {items.length} secciones
+          {items.length > 0 ? `${items.length} ${items.length === 1 ? 'sección' : 'secciones'}` : ''}
         </span>
         <svg
           class="w-5 h-5 text-slate-400 group-hover:text-primary transition-transform duration-200 group-open:rotate-180"
