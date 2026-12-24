@@ -115,9 +115,9 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     demonym: 'argentinos',
     canonicalPath: '/working-holiday/como-aplicar-argentina',
     hubPath: '/working-holiday/argentina',
-    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Argentina 2027 | TeAyudoJapón',
+    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Argentina (2027)',
     seoDescription:
-      'Guía paso a paso para tramitar la Working Holiday Japón desde Argentina en 2027: turnos trimestrales, carpeta Anexo 1–5, fondos USD 2.000–4.000, envío >300 km y retiro en CABA.',
+      'Paso a paso para sacar la Working Holiday Japón en Buenos Aires (2027): turno trimestral, carpeta Anexos 1–5, fondos USD 2.000–4.000 y retiro.',
     seoKeywords:
       'como aplicar working holiday japon argentina 2027, paso a paso visa working holiday japon buenos aires, carpeta working holiday japon argentina, turnos embajada japon caba, anexo 1 anexo 2 anexo 5',
     articleTitle: 'Cómo Aplicar a la Working Holiday Japón desde Argentina (Paso a Paso 2027)',
@@ -355,9 +355,9 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     demonym: 'chilenos',
     canonicalPath: '/working-holiday/como-aplicar-chile',
     hubPath: '/working-holiday/chile',
-    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Chile 2027 | TeAyudoJapón',
+    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Chile (2027)',
     seoDescription:
-      'Paso a paso oficial Working Holiday Japón desde Chile 2027: cita online en Santiago, cartolas 3 meses o aval notarial de padres, CLP 94.000 en efectivo y seguro 1 año al retirar.',
+      'Paso a paso para tramitar la Working Holiday Japón en Santiago (2027): cita online, cartolas o aval notarial, carpeta sin corchetes y seguro 1 año.',
     seoKeywords:
       'como aplicar working holiday japon chile 2027, paso a paso visa working holiday japon santiago, cita embajada japon chile, clp 94000 efectivo, aval padres carta notarial working holiday japon',
     articleTitle: 'Cómo Aplicar a la Working Holiday Japón desde Chile (Paso a Paso 2027)',
@@ -574,9 +574,9 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     demonym: 'españoles',
     canonicalPath: '/working-holiday/como-aplicar-espana',
     hubPath: '/working-holiday/espana',
-    seoTitle: 'Cómo Aplicar Working Holiday Japón desde España 2027 | TeAyudoJapón',
+    seoTitle: 'Cómo Aplicar Working Holiday Japón desde España (2027)',
     seoDescription:
-      'Paso a paso Working Holiday Japón desde España 2027: 700 cupos en Madrid, Barcelona y Las Palmas, Anexos A–D, saldo ≤15 días (€2.000–€4.000) y certificado médico ≤3 semanas.',
+      'Paso a paso Working Holiday Japón en Madrid, Barcelona y Las Palmas (2027): cita previa, Anexos A–D, saldo ≤15 días y certificado médico literal.',
     seoKeywords:
       'como aplicar working holiday japon españa 2027, paso a paso embajada japon madrid working holiday, anexos a b c d japon españa, certificado saldo 15 dias, certificado medico 3 semanas frase literal',
     articleTitle: 'Cómo Aplicar a la Working Holiday Japón desde España (Paso a Paso 2027)',
@@ -792,9 +792,9 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     demonym: 'uruguayos',
     canonicalPath: '/working-holiday/como-aplicar-uruguay',
     hubPath: '/working-holiday/uruguay',
-    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Uruguay 2027 | TeAyudoJapón',
+    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Uruguay (2027)',
     seoDescription:
-      'Paso a paso Working Holiday Japón desde Uruguay 2027: 100 cupos en Montevideo, turno por correo, Plan de Viaje (Anexo 2) en inglés, USD 2.000 + pasaje y Anexo 3 NHI.',
+      'Paso a paso para aplicar a la Working Holiday Japón en Montevideo (2027): turno por correo, Plan de Viaje en inglés, extractos 3 meses y Anexo 3.',
     seoKeywords:
       'como aplicar working holiday japon uruguay 2027, embajada japon montevideo working holiday paso a paso, anexo 2 en ingles uruguay, anexo 3 nhi uruguay, bulevar artigas 953',
     articleTitle: 'Cómo Aplicar a la Working Holiday Japón desde Uruguay (Paso a Paso 2027)',
@@ -1014,9 +1014,9 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
     demonym: 'panameños',
     canonicalPath: '/working-holiday/como-aplicar-panama',
     hubPath: '/working-holiday/panama',
-    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Panamá 2027 | TeAyudoJapón',
+    seoTitle: 'Cómo Aplicar Working Holiday Japón desde Panamá (2027)',
     seoDescription:
-      'Paso a paso Working Holiday Japón desde Panamá 2027: 100 cupos gratuitos sin cita (lun–vie 8:30–12:00), fondos B/. 4.200 o B/. 2.200 y coincidencia exacta de fechas.',
+      'Paso a paso Working Holiday Japón en Ciudad de Panamá (2027): ventanilla sin cita lun–vie 8:30–12:00, fondos en balboas y fechas de pasaje.',
     seoKeywords:
       'como aplicar working holiday japon panama 2027, embajada japon ciudad de panama sin cita, working holiday panama balboas 4200 2200, record policivo working holiday japon',
     articleTitle: 'Cómo Aplicar a la Working Holiday Japón desde Panamá (Paso a Paso 2027)',
