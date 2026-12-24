@@ -3,10 +3,11 @@ export interface Props {
   src: string;
   alt: string;
   caption?: string;
+  priority?: boolean;
   class?: string;
 }
 
-const { src, alt, caption, class: className = '' } = Astro.props;
+const { src, alt, caption, priority = true, class: className = '' } = Astro.props;
 ---
 
 <figure class:list={['mb-8', className]}>
@@ -16,7 +17,8 @@ const { src, alt, caption, class: className = '' } = Astro.props;
       alt={alt}
       width="1200"
       height="675"
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
       decoding="async"
       class="w-full h-full object-cover block"
     />

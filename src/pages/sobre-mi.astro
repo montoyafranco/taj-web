@@ -9,7 +9,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import KpiInfoGrid from '../components/KpiInfoGrid.astro';
-import { BRAND, SAME_AS_LINKS } from '../data/socials';
+import { BRAND } from '../data/socials';
 
 const faqItems = [
   {
@@ -35,49 +35,15 @@ const faqItems = [
 ];
 
 const aboutJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'AboutPage',
+  '@id': `${BRAND.url}/sobre-mi#about`,
   dateCreated: '2026-02-01',
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-24',
   publisher: {
-    '@type': 'Organization',
-    name: BRAND.name,
-    url: BRAND.url,
-    email: `mailto:${BRAND.email}`,
-    sameAs: SAME_AS_LINKS,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${BRAND.url}/icon-512.png`,
-      width: 512,
-      height: 512,
-    },
+    '@id': `${BRAND.url}/#organization`,
   },
   mainEntity: {
-    '@type': 'Person',
-    name: 'Agus · Equipo TeAyudoJapón',
-    alternateName: BRAND.name,
-    description:
-      'Equipo editorial de Te Ayudo Japón. Experiencia real viviendo y trabajando en Takenotsuka (Adachi-ku, Tokio) y Alemania, creando guías técnicas DIY en español sin sobreprecios.',
-    url: `${BRAND.url}/sobre-mi`,
-    email: `mailto:${BRAND.email}`,
-    worksFor: {
-      '@type': 'Organization',
-      name: BRAND.name,
-      url: BRAND.url,
-    },
-    homeLocation: {
-      '@type': 'Place',
-      name: 'Takenotsuka, Adachi-ku, Tokio, Japón',
-    },
-    knowsAbout: [
-      'Working Holiday Japón',
-      'Working Holiday Alemania desde Japón',
-      'Trámites de residencia en Japón',
-      'Alojamiento en Tokio',
-      'Costo de vida en Japón',
-      'Trabajo en Japón para extranjeros',
-    ],
-    sameAs: SAME_AS_LINKS,
+    '@id': `${BRAND.url}/sobre-mi#author`,
   },
 };
 ---
@@ -86,7 +52,7 @@ const aboutJsonLd = {
   title="Sobre Te Ayudo Japón: Experiencia Real en Tokio y Alemania"
   description="Conoce a Agus y el equipo detrás de Te Ayudo Japón: experiencia real viviendo en Adachi-ku (Tokio) y Alemania, fuentes oficiales y guías sin agencias."
   canonicalPath="/sobre-mi"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   showReadingProgress={true}
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
@@ -106,7 +72,7 @@ const aboutJsonLd = {
     </Fragment>
   </GuideHeader>
 
-  <main class="max-w-[1100px] mx-auto px-6">
+  <main id="contenido-principal" tabindex="-1" class="max-w-[1100px] mx-auto px-6">
     <TableOfContents defaultOpen={false} />
 
     <ContentSection>

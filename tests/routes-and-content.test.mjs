@@ -40,7 +40,7 @@ test('Sitemap estático incluye las 5 rutas nuevas como-aplicar-*', () => {
 
 test('Higiene editorial y tipográfica: cero Poppins, guiones largos, voseo ni check emoji', () => {
   const files = walkFiles(path.join(ROOT, 'src'), ['.astro', '.ts', '.css']);
-  const voseoRe = /\b(tenés|podés|vas a|armás|pedís|llevá|fijate|revisá|elegí)\b/i;
+  const voseoRe = /\b(tenés|podés|vas a|armás|pedís|llevá|fijate|revisá|elegí|acá|querés|mirá|che)\b/i;
 
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');

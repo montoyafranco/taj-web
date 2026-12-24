@@ -135,7 +135,7 @@ const potions = [
     </div>
   </header>
 
-  <main class="max-w-[1100px] mx-auto px-6">
+  <main id="contenido-principal" tabindex="-1" class="max-w-[1100px] mx-auto px-6">
     <!-- Resumen Rápido (TL;DR) -->
     <KpiInfoGrid
       title="Precios cotidianos verificados en Tokio"
@@ -312,6 +312,7 @@ const potions = [
         src="/images/guides/tokyo-street-night.webp"
         alt="Calle comercial nocturna iluminada con neones en Tokio"
         caption="Las noches de Tokio se disfrutan mucho más gastando lo justo y respetando las ordenanzas locales de cada barrio."
+        priority={false}
         class="my-6"
       />
       <p>
