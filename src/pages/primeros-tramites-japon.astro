@@ -8,6 +8,7 @@ import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
@@ -64,7 +65,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Primeros trámites en Japón (2027): el orden exacto de tus primeros 14 días"
   datePublished="2026-02-01"
-  dateModified="2026-12-19"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Primeros Trámites en Japón (Día 0 a 14)', url: 'https://teayudojapon.com/primeros-tramites-japon' },
@@ -132,6 +133,11 @@ const faqItems = [
     <!-- BLOQUE DE CALMA: #tranqui-inicio -->
     <ContentSection id="tranqui-inicio">
       <h2>Respira hondo: lo que necesitas saber antes de empezar</h2>
+      <p>
+        <strong>Respuesta rápida:</strong> el orden que evita rechazos en tus primeros 14 días es <strong>Zairyu Card → chip japonés 070/080/090 → Kuyakusho (domicilio, NHI con reducción del 70 % y exención de pensión Nenkin) → Yuucho Bank</strong>. Con esos cuatro pasos cerrados ya puedes postular a empleos en{' '}
+        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a> bajo tu visa{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday</a>.
+      </p>
       <p>
         Si recién llegaste (o estás por viajar), es normal sentir un poco de vértigo frente a tantos nombres nuevos. La buena noticia es clara: el sistema japonés parece complicado desde afuera, pero por dentro es ordenado y predecible.
       </p>
@@ -612,6 +618,10 @@ const faqItems = [
       </div>
 
       <h3>Paso a paso práctico en Yuucho Bank</h3>
+      <p class="text-sm text-ink-muted">
+        <strong>En la práctica:</strong> usamos <strong>Japan Post Bank (Yuucho)</strong> como primera cuenta operativa para recibir pagos de reparto y trabajo en Tokio, y combinamos transferencias internacionales con plataformas como <strong>Wise</strong> (comparada en{' '}
+        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto y remesas</a>).
+      </p>
       <ul class="check-list">
         <li>
           <strong>Dos vías para iniciar el trámite:</strong> adelanta el formulario en la app oficial <strong>Yucho Tetsuzuki (Japan Post Bank)</strong> para evitar errores de escritura a mano. O acércate a una oficina de correo grande (<em>Yubinkyoku</em>, de <strong>9:00 a 16:00</strong>) e indica que deseas abrir una cuenta bancaria (<em>koza kaisetsu</em>).
@@ -751,12 +761,7 @@ const faqItems = [
       items={faqItems}
     />
 
-    <LegalDisclaimer
-      category="migratoria"
-      officialSourceName="Japan Pension Service · Exención de aportes"
-      officialSourceUrl="https://www.nenkin.go.jp/international/english/japanese-system/nationalpension/np_exemption.html"
-      extraNote="Nota editorial: los montos, formularios y criterios de Shotoku Shinkoku y Keigen, los requisitos por sucursal bancaria y las políticas municipales pueden variar según cada municipio y año fiscal. Confirma siempre en tu Kuyakusho o Shiyakusho y en las fuentes oficiales."
-    />
+    <CommunityBanner />
 
     <ContextualCta
       topic="Primeros trámites en Japón (Día 0 a 14)"
@@ -768,6 +773,13 @@ const faqItems = [
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
       note="Guía revisada en persona por Agus · Equipo TeAyudoJapón en Kuyakusho y sucursales de Yuucho Bank en Tokio."
+    />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Japan Pension Service · Exención de aportes"
+      officialSourceUrl="https://www.nenkin.go.jp/international/english/japanese-system/nationalpension/np_exemption.html"
+      extraNote="Nota editorial: los montos, formularios y criterios de Shotoku Shinkoku y Keigen, los requisitos por sucursal bancaria y las políticas municipales pueden variar según cada municipio y año fiscal. Confirma siempre en tu Kuyakusho o Shiyakusho y en las fuentes oficiales."
     />
   </main>
 </BaseLayout>

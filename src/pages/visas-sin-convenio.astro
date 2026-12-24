@@ -9,6 +9,7 @@ import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
@@ -56,7 +57,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Visas para Japón sin Convenio Working Holiday (2027): Alternativas Legales Reales"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Visas sin Convenio WHV', url: 'https://teayudojapon.com/visas-sin-convenio' },
@@ -132,7 +133,7 @@ const faqItems = [
       fuenteOficialUrl="https://www.moj.go.jp/isa/applications/procedures/16-8.html"
     >
       <p>
-        <strong>Realidad directa:</strong> Pasaportes de Ecuador, Colombia, México, Perú, Bolivia, Venezuela o Centroamérica (salvo Panamá) <strong>no tienen acuerdo Working Holiday con Japón</strong> a diciembre de 2026. No existe truco para esquivarlo salvo contar con doble ciudadanía de un país con convenio o usar una de las 4 visas regulares de abajo.
+        <strong>Respuesta rápida:</strong> Si tu pasaporte es de México, Colombia, Perú, Ecuador, Venezuela u otro país sin convenio Working Holiday en 2027, los cuatro caminos legales son: <strong>Visa de Estudiante</strong> (28 h/sem con permiso), <strong>Trabajo Profesional</strong>, <strong>Tokutei Ginou (SSW)</strong> o <strong>Nómada Digital</strong>, además de doble nacionalidad elegible. Desconfía de agencias que venden &quot;Working Holiday para cualquier país&quot;.
       </p>
     </QuickSummaryCard>
 
@@ -265,7 +266,9 @@ const faqItems = [
         </li>
         <li>
           <strong>Vivienda sin garante ni key money:</strong> Reserva tu primer cuarto revisando nuestra{' '}
-          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de Alojamiento y Sharehouses en Japón</a>.
+          <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de Alojamiento y Sharehouses en Japón</a>, contrata un número local según{' '}
+          <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">Internet y Chip japonés</a> y configura tu Suica desde{' '}
+          <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">Transporte en Japón</a>.
         </li>
         <li>
           <strong>Koban y NHK:</strong> Lleva tu Zairyu Card siempre encima (si se pierde, denuncia en la <strong>Koban</strong>). Si llegan cobradores de NHK a tu puerta, di <strong>&quot;TV arimasen&quot;</strong> y no firmes nada.
@@ -288,6 +291,8 @@ const faqItems = [
       subtitle="Dudas reales de viajeros de Colombia, México, Perú, Ecuador, Bolivia y Venezuela."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Alternativas de Visa a Japón sin Convenio WHV"

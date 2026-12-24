@@ -7,6 +7,7 @@ import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
@@ -59,7 +60,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Impuestos, Pensión y Finanzas Reales en Japón 2027"
   datePublished="2026-12-11"
-  dateModified="2026-12-20"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Impuestos y Finanzas en Japón', url: 'https://teayudojapon.com/impuestos' },
@@ -636,7 +637,9 @@ const faqItems = [
         <p>
           <strong>No te pases del tope:</strong> Tanto Satoful como Rakuten tienen calculadoras gratuitas donde cargas tu sueldo bruto anual y estado civil. Donar por encima de tu límite sí sale de tu bolsillo. Y recuerda: solo conviene cuando ya eres <strong>residente fiscal</strong> y tendrás Juminzei en Japón al año siguiente. Si recién aterrizas, revisa primero la exención de pensión en{' '}
           <a href="/primeros-tramites-japon#combo-kuyakusho" class="font-bold underline hover:text-primary">Primeros Trámites (Kuyakusho: NHI + Nenkin)</a> y recuerda que siendo residente tampoco aplicas al{' '}
-          <a href="/tax-free-compras-japon" class="font-bold underline hover:text-primary">Tax-Free turístico</a>.
+          <a href="/tax-free-compras-japon" class="font-bold underline hover:text-primary">Tax-Free turístico</a>. Para proyectar tu ahorro real con Juminzei incluido usa{' '}
+          <a href="/presupuesto" class="font-bold underline hover:text-primary">Presupuesto y Calculadora</a>, y recuerda conservar las facturas de tu línea en{' '}
+          <a href="/internet-chip-japon" class="font-bold underline hover:text-primary">Internet y Chip japonés</a> si haces reparto.
         </p>
       </CalloutBox>
     </ContentSection>
@@ -646,6 +649,8 @@ const faqItems = [
       subtitle="Dudas reales sobre la retención del 20.42 %, Uber Eats, Juminzei y devolución de aportes."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Impuestos, Pensión y Finanzas en Japón"

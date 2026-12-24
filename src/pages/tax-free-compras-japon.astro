@@ -8,8 +8,10 @@ import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 
 const faqItems = [
@@ -54,7 +56,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Nuevo Tax-Free en Japón (Solo Turistas · 2026–2027): Aduana y Devolución Real"
   datePublished="2026-12-11"
-  dateModified="2026-12-20"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Tax-Free y Compras en Japón', url: 'https://teayudojapon.com/tax-free-compras-japon' },
@@ -296,7 +298,8 @@ const faqItems = [
       <p>
         ¿Recién estás armando tu presupuesto total o ya estás por aterrizar? Sigue por{' '}
         <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites al Llegar</a>,{' '}
-        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Calculadora de Presupuesto</a> o{' '}
+        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Calculadora de Presupuesto</a>,{' '}
+        <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">Vida Barata en Japón</a> o{' '}
         <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">cómo empezar en Uber Eats en Japón</a> para financiar tus compras desde la primera semana.
       </p>
     </ContentSection>
@@ -307,6 +310,8 @@ const faqItems = [
       items={faqItems}
     />
 
+    <CommunityBanner />
+
     <ContextualCta
       topic="Tax-Free, presupuesto y compras en Japón"
       title="¿Quieres armar tu presupuesto real de viaje o estadía en Japón?"
@@ -316,6 +321,13 @@ const faqItems = [
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
       note="Guía redactada por Agus · Equipo TeAyudoJapón combinando la normativa vigente de la reforma Tax-Free 2026 y la experiencia diaria comprando barato en barrios de Tokio."
+    />
+
+    <LegalDisclaimer
+      category="fiscal"
+      officialSourceName="Japan Customs · Tax Exemption (Refund) Program"
+      officialSourceUrl="https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
+      extraNote="Las reglas aduaneras y de reembolso aplican únicamente a turistas de corta estancia (Temporary Visitor), no a residentes con Zairyu Card."
     />
   </main>
 </BaseLayout>

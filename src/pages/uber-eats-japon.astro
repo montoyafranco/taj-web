@@ -5,7 +5,10 @@ import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import UberWhatsAppFunnel from '../components/UberWhatsAppFunnel.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
+import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 import GuideBannerImage from '../components/GuideBannerImage.astro';
 import IncomeJuminzeiSimulator from '../components/IncomeJuminzeiSimulator.astro';
 import SourceBadge from '../components/SourceBadge.astro';
@@ -104,7 +107,7 @@ const strategies: {
   isGuide={true}
   articleTitle="Trabajar en Uber Eats en Japón 2027: Guía Real, Alta sin Rechazos y Estrategias"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Trabajo en Japón', url: 'https://teayudojapon.com/trabajo' },
@@ -274,7 +277,9 @@ const strategies: {
           Para ser claros: <strong>en tu Semana 1 ganas menos por hora que en la Semana 3</strong>. Es normal, porque los primeros días estás conociendo tu barrio, aprendiendo dónde estacionar la bici, ubicando accesos traseros en edificios grandes y tomando ritmo con la app.
         </p>
         <p>
-          A medida que sumas entregas e historial limpio, Uber Eats habilita <strong>pedidos de supermercados y tiendas</strong>, que pagan mejor tarifa base y rinden muy bien junto con viajes cortos en hora pico.
+          A medida que sumas entregas e historial limpio, Uber Eats habilita <strong>pedidos de supermercados y tiendas</strong>, que pagan mejor tarifa base y rinden muy bien junto con viajes cortos en hora pico. En nuestra experiencia en Tokio, usar <strong>Japan Post Bank (Yuucho)</strong> como primera cuenta para recibir estos depósitos semanales y Wise para envíos internacionales ahorra fricción desde el primer mes. Muchos viajeros con Working Holiday también combinan bici eléctrica con otros rubros sin japonés avanzado como clases de inglés o limpieza (ver{' '}
+          <a href="/trabajo" class="font-bold underline hover:text-primary">Trabajo en Japón</a> y{' '}
+          <a href="/presupuesto" class="font-bold underline hover:text-primary">Presupuesto mensual</a>).
         </p>
       </CalloutBox>
 
@@ -418,9 +423,25 @@ const strategies: {
       items={faqItems}
     />
 
+    <CommunityBanner />
+
+    <ContextualCta
+      topic="Uber Eats y reparto en Japón"
+      title="¿Tienes otra consulta sobre tu alta o documentos en Japón?"
+      description="Además de la guía 1 a 1 gratuita para cuentas nuevas de repartidor con Working Holiday, puedes escribirnos para resolver dudas sobre Yucho Bank, bici eléctrica o trámites previos."
+      whatsappLabel="Escribir a Agus por WhatsApp"
+    />
+
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
       note="Guía creada desde nuestra experiencia real repartiendo y acompañando a hispanohablantes en Tokio (Adachi-ku). Escríbenos sin compromiso y revisamos tus documentos antes de subirlos a la app."
+    />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="ISA Japón · Permiso Shikakugai Katsudo (28 h)"
+      officialSourceUrl="https://www.moj.go.jp/isa/applications/procedures/16-8.html"
+      extraNote="Las políticas de registro, bonos y zonas habilitadas dependen de Uber Eats Japón y pueden actualizarse sin previo aviso."
     />
   </main>
 </BaseLayout>

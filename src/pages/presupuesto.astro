@@ -10,10 +10,12 @@ import BudgetCalculator from '../components/BudgetCalculator.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
@@ -57,7 +59,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Presupuesto, Costo de Vida y Ahorro en Japón 2027"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Presupuesto y Ahorro en Japón', url: 'https://teayudojapon.com/presupuesto' },
@@ -106,7 +108,8 @@ const faqItems = [
       fuenteOficialUrl="https://www.e-stat.go.jp/en"
     >
       <p>
-        <strong>La verdad sobre vivir en Japón:</strong> Alquilar caro te come el sueldo; comer afuera en restaurantes turísticos también. En cambio, viviendo en barrios inteligentes y cocinando con compras de <strong>Gyomu Super / OK Store</strong>, Japón es sorprendentemente accesible y permite ahorrar fuerte.
+        <strong>Respuesta rápida:</strong> Para aterrizar sin ahogarte en 2027 calcula un colchón mínimo de <strong>¥180.000</strong> (sharehouse económica y perfil ajustado) o <strong>¥250.000</strong> para ir con margen real hasta cobrar. Mes a mes en Tokio te mueves entre <strong>¥110.000–¥120.000</strong> (ahorro estricto) y <strong>¥155.000–¥175.000</strong> (equilibrado); ese desembolso es aparte de los <strong>USD 2.000–4.000</strong> de solvencia consular de la{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday Japón</a>, que siguen en tu propia cuenta.
       </p>
     </QuickSummaryCard>
 
@@ -199,13 +202,23 @@ const faqItems = [
         type="estimate"
         note="Rangos observados de alquiler y gasto mensual en Tokio/Osaka (ajusta los valores en las calculadoras según tu estilo de vida)"
       />
+      <h3>Gasto real del primer mes vs. gasto mensual recurrente</h3>
       <p>
-        Para aterrizar con margen en Japón en 2027 necesitas entre <strong>¥180,000 y ¥250,000 (~USD 1,200–1,670) disponibles</strong> al llegar (sumando ingreso a sharehouse, primer mes de comida, transporte, SIM y kit inicial), además de tu pasaje. Mes a mes en Tokio vives cómodo con <strong>¥155,000–¥175,000</strong> (o ~¥115,000 en ahorro estricto).
+        Para aterrizar con margen en Japón en 2027 necesitas entre <strong>¥180,000 y ¥250,000 (~USD 1,200–1,670) disponibles</strong> al llegar (depósito e ingreso a sharehouse, primer mes de comida, transporte, chip japonés y kit inicial), además de tu pasaje. A partir del segundo mes, sin repetir depósitos ni equipamiento, en Tokio vives cómodo con <strong>¥155,000–¥175,000</strong> (o ~¥115,000 en ahorro estricto). Revisa el orden para no pagar de más en{' '}
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites Día 0 a 14</a>.
       </p>
       <p>
         Antes de mirar el gasto mensual, recuerda el escalón inicial que analizamos en la{' '}
         <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">guía de alojamiento estratégico</a>: entrar a una sharehouse cuesta alrededor de <strong>¥85,000–¥100,000</strong> llave en mano, mientras que un departamento privado tradicional supera los <strong>¥420,000+</strong> entre <em>Shikikin</em>, <em>Reikin</em>, garante y muebles.
       </p>
+
+      <CalloutBox type="tip" label="Experiencia en Tokio" title="Vivir fuera del anillo céntrico y cocinar en casa">
+        <p>
+          Alquilando en barrios residenciales fuera del centro de Shibuya o Shinjuku, como <strong>Adachi-ku / Takenotsuka</strong> en Tokio, el costo mensual fijo baja con fuerza sin perder conexión directa en tren. Sumando compras en supermercados locales para cocinar en casa y baños públicos de barrio (<em>sento</em> / <em>super sento</em>), sostienes el presupuesto mensual sin sentir que vives recortando todo.
+        </p>
+      </CalloutBox>
+
+      <h3>Solvencia exigida por la embajada vs. costo real de instalarse</h3>
 
       <KpiInfoGrid
         surface="plain"
@@ -290,7 +303,8 @@ const faqItems = [
       </div>
 
       <p>
-        Con ingresos promedio de <strong>¥220,000 a ¥280,000 mensuales</strong> combinando baito o turno noche (<em>Yakin</em>) y{' '}
+        Con ingresos promedio de <strong>¥220,000 a ¥280,000 mensuales</strong> combinando baito o turno noche (<em>Yakin</em>) (consulta rangos por rubro en{' '}
+        <a href="/trabajo" class="text-primary font-semibold underline hover:text-primary-dark">Trabajo en Japón</a>) y{' '}
         <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">delivery en Uber Eats</a>, un perfil equilibrado en Tokio puede ahorrar entre <strong>¥60,000 y ¥110,000 por mes</strong> (y aún más si aplicas trucos de{' '}
         <a href="/vida-barata-japon" class="text-primary font-semibold underline hover:text-primary-dark">salidas y comida barata en Japón</a> o haces temporada en Resort Baito).
       </p>
@@ -499,6 +513,8 @@ const faqItems = [
       items={faqItems}
     />
 
+    <CommunityBanner />
+
     <ContextualCta
       topic="Presupuesto, Ahorro y Finanzas en Japón"
       title="¿Quieres armar tu presupuesto real antes de viajar o proyectar cuánto puedes ahorrar en Tokio?"
@@ -507,5 +523,12 @@ const faqItems = [
     />
 
     <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="fiscal"
+      officialSourceName="e-Stat · Oficina de Estadística de Japón"
+      officialSourceUrl="https://www.e-stat.go.jp/en"
+      extraNote="Los presupuestos mensuales y precios de supermercado son referencias orientativas y cambian según barrio, consumo y tipo de cambio."
+    />
   </main>
 </BaseLayout>

@@ -8,8 +8,11 @@ import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 
 const faqItems = [
   {
@@ -33,6 +36,16 @@ const faqItems = [
       'Tanto los bancos japoneses como las apps de trabajo, alquiler de bicicletas (LUUP / Docomo Bike Share), reservas médicas y verificación de dos pasos por SMS (OTP) exigen un prefijo doméstico japonés +81 (070, 080 o 090). Sin ese número activo el proceso se traba.',
   },
   {
+    question: '¿Mobal SIM física o Mobal eSIM? ¿Puedo retirarla en el aeropuerto de Narita?',
+    answer:
+      'La SIM física de Mobal se puede retirar directamente en el aeropuerto el mismo día de tu llegada (por ejemplo en Narita), lo que evita depender de una dirección postal fija en Japón. La eSIM te ahorra el retiro físico si tu teléfono es compatible y está liberado. Ambas entregan número japonés 070/080/090 pagando con tarjeta extranjera y en inglés.',
+  },
+  {
+    question: '¿Hace falta tener número japonés desde la primera semana?',
+    answer:
+      'No es obligatorio para tomar el tren ni usar mapas, pero sí te destraba casi todos los pasos clave: el registro municipal en algunos formularios, la apertura de cuenta bancaria en Yuucho Bank, las postulaciones a baitos y las apps de reparto o alquiler de bicicleta. Si aterrizas sin dirección fija y quieres resolver banco y trabajo rápido, conviene un número local desde el inicio.',
+  },
+  {
     question: '¿Conviene Pocket Wi-Fi o eSIM si viajo por turismo de 2 a 3 semanas?',
     answer:
       'Si viajas solo o en pareja con celulares desbloqueados, una eSIM de datos (Ubigi, Airalo o Holafly) es mucho más cómoda y económica que el Pocket Wi-Fi, porque no cargas otro aparato ni pagas envío o devolución en el aeropuerto. El Pocket Wi-Fi solo conviene si viajan 3 o 4 personas compartiendo datos todo el día o si tu teléfono no soporta eSIM.',
@@ -48,7 +61,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Internet en Japón 2027: Mejor eSIM Turística vs. Chip con Número Japonés (070/080/090)"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Internet y Chip en Japón', url: 'https://teayudojapon.com/internet-chip-japon' },
@@ -97,7 +110,8 @@ const faqItems = [
       fuenteOficialUrl="https://network.mobile.rakuten.co.jp/"
     >
       <p>
-        <strong>La regla de oro:</strong> Si viajas de turismo, una eSIM de datos (Ubigi/Airalo) te resuelve todo. Si planeas vivir, trabajar o estudiar, usa la eSIM solo la primera semana y pásate pronto a un chip o eSIM con <strong>número japonés real 070/080/090</strong>.
+        <strong>Veredicto rápido:</strong> Si vienes de turismo o ya tienes una dirección fija confirmada y no te urge abrir banco el día 1, una <strong>eSIM solo datos</strong> alcanza para la primera semana. Si aterrizas con{' '}
+        <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday</a> y quieres salir del aeropuerto listo para empadronarte, abrir cuenta bancaria y postular a trabajos, elige desde el inicio una <strong>SIM o eSIM con número japonés 070/080/090</strong>.
       </p>
     </QuickSummaryCard>
 
@@ -226,10 +240,34 @@ const faqItems = [
           <a href="/primeros-tramites-japon#orden-exacto" class="font-bold underline">Primeros Trámites → Orden exacto Día 0 a 14 →</a>.
         </p>
       </CalloutBox>
+
+      <AffiliateDisclosure class="mt-4" />
+    </ContentSection>
+
+    <ContentSection id="mobal-sim-vs-esim">
+      <h2>3. Mobal en Japón: SIM física vs. eSIM, retiro en Narita y cuándo conviene</h2>
+      <p>
+        Entre quienes llegan con Working Holiday, <strong>Mobal</strong> suele aparecer por una razón concreta: permite contratar una línea japonesa con número <code>070/080/090</code> pagando con tarjeta extranjera y con soporte en inglés, antes de abrir cuenta en un banco local o cerrar contrato de{' '}
+        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">sharehouse o departamento</a>.
+      </p>
+      <p>
+        La diferencia entre la <strong>SIM física de Mobal</strong> y la <strong>eSIM de Mobal</strong> es práctica: la eSIM evita retirar el plástico si tu móvil está liberado y admite eSIM; la SIM física sirve en cualquier equipo desbloqueado y permite retiro presencial en el aeropuerto el día que aterrizas.
+      </p>
+
+      <CalloutBox type="tip" label="Experiencia en Tokio" title="En la práctica: retirar la SIM física de Mobal en Narita">
+        <p>
+          Cuando llegamos a Japón, retiramos el chip físico de Mobal directamente en el <strong>Aeropuerto de Narita el mismo día de arribo</strong>. Eso nos evitó depender de una dirección postal fija para recibir la tarjeta y nos permitió salir del aeropuerto conectados y con número japonés activo para el registro municipal, el banco y la búsqueda de empleo, sin pagar doble entre una eSIM turística y una línea local después.
+        </p>
+      </CalloutBox>
+
+      <p>
+        <strong>Lo que molesta y cuándo NO conviene Mobal:</strong> es más cara mes a mes (~¥4.380 por 7 GB hasta ~¥6.980 en planes altos) que <strong>Rakuten Mobile</strong> (¥1.078 a ¥3.278), <strong>IIJmio</strong> (~¥850 a ¥2.000) o <strong>LINEMO</strong> (¥990 a ¥2.728). Si tu{' '}
+        <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">presupuesto inicial</a> es ajustado y no necesitas número japonés durante tus primeros días, usa una eSIM de datos barata y pásate a Rakuten en cuanto tengas la Zairyu Card sellada. Si priorizas destrabar banco y trabajo desde la primera semana sin esperar envíos, Mobal resuelve ese cuello de botella y luego puedes cambiar de operadora.
+      </p>
     </ContentSection>
 
     <ContentSection id="embudo-trabajo-bancos">
-      <h2>3. Por qué este paso destraba tu banco, tu bici y tus primeros ingresos</h2>
+      <h2>4. Por qué este paso destraba tu banco, tu bici y tus primeros ingresos</h2>
       <p>
         En Japón casi todo está encadenado a tu teléfono local. Cuando dejas lista tu línea 070/080/090 con SMS y datos amplios:
       </p>
@@ -252,9 +290,11 @@ const faqItems = [
 
     <FaqAccordion
       title="Preguntas Frecuentes sobre Internet y Chip en Japón"
-      subtitle="Dudas sobre eSIM turísticas, líneas 070/080/090, Rakuten Mobile, Mobal y requisitos para residentes."
+      subtitle="Dudas sobre eSIM turísticas, líneas 070/080/090, Mobal en Narita, Rakuten Mobile y requisitos para residentes."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Internet, chip 070/080/090 y arranque en Japón"
@@ -264,7 +304,14 @@ const faqItems = [
 
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
-      note="Guía escrita por Agus · Equipo TeAyudoJapón probando en Tokio Ubigi, Rakuten Mobile y líneas MVNO repartiendo."
+      note="Guía escrita por Agus · Equipo TeAyudoJapón probando en Tokio Mobal (retiro físico en Narita), Ubigi, Rakuten Mobile y líneas MVNO repartiendo."
+    />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="Rakuten Mobile / Mobal Japón"
+      officialSourceUrl="https://network.mobile.rakuten.co.jp/"
+      extraNote="Las tarifas, planes y condiciones de contratación móvil pueden variar sin previo aviso según cada operadora."
     />
   </main>
 </BaseLayout>

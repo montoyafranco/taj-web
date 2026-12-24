@@ -9,6 +9,7 @@ import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import CountryVisaSelector from '../components/CountryVisaSelector.astro';
@@ -68,7 +69,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Visa Working Holiday Japón 2027: Guía General, Requisitos Comunes y Comparativa"
   datePublished="2026-02-01"
-  dateModified="2026-12-21"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Japón', url: 'https://teayudojapon.com/working-holiday-japon' },
@@ -136,7 +137,8 @@ const faqItems = [
       class="rounded-2xl bg-rose-50/45 border border-slate-200/90 px-4 py-3 mb-7 flex flex-col gap-2.5"
     >
       <p class="text-xs sm:text-[13px] text-ink-muted leading-snug !mb-0">
-        Esta página resume las reglas comunes a los acuerdos hispanohablantes. Elige tu pasaporte para ver cupos, turnos y solvencia exacta de tu Embajada:
+        <strong>Respuesta rápida:</strong> Cinco países hispanohablantes tienen convenio Working Holiday (a veces buscado como <em>Work and Travel Japón</em>) en 2027: Argentina, Chile, España, Uruguay y Panamá. El trámite se hace directo en la Embajada (gratis en AR/ES/UY/PA y CLP 94.000 en CL, sin pagar agencias), y los fondos quedan en tu propia cuenta. Si tu pasaporte no está en la lista, revisa{' '}
+        <a href="/visas-sin-convenio" class="font-bold text-primary underline hover:text-primary-dark">visas sin convenio</a>.
       </p>
       <div class="flex flex-wrap gap-1.5">
         {passportChips.map((chip) => (
@@ -265,6 +267,15 @@ const faqItems = [
         >
           Consulta los requisitos de tu pasaporte
         </a>.
+      </p>
+
+      <p class="text-xs sm:text-[13.5px] text-slate-600 mt-3 mb-0 leading-relaxed">
+        Si ya cumples los requisitos, ve directo al paso a paso de carpeta y cita de tu país:{' '}
+        <a href="/working-holiday/como-aplicar-argentina" class="font-semibold text-primary underline hover:text-primary-dark">aplicar desde Argentina</a>,{' '}
+        <a href="/working-holiday/como-aplicar-chile" class="font-semibold text-primary underline hover:text-primary-dark">aplicar desde Chile</a>,{' '}
+        <a href="/working-holiday/como-aplicar-espana" class="font-semibold text-primary underline hover:text-primary-dark">aplicar desde España</a>,{' '}
+        <a href="/working-holiday/como-aplicar-uruguay" class="font-semibold text-primary underline hover:text-primary-dark">aplicar desde Uruguay</a> o{' '}
+        <a href="/working-holiday/como-aplicar-panama" class="font-semibold text-primary underline hover:text-primary-dark">aplicar desde Panamá</a>.
       </p>
     </ContentSection>
 
@@ -408,6 +419,8 @@ const faqItems = [
       subtitle="Respuestas generales sobre convenios activos, fondos en USD, edad límite, trabajo permitido y reingreso."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Working Holiday Japón 2027"

@@ -9,6 +9,7 @@ import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
@@ -79,7 +80,7 @@ const waSegurosHref = buildWhatsappDirectUrl(
   isGuide={true}
   articleTitle="Working Holiday Alemania 2027 desde Japón: Guía Completa"
   datePublished="2026-02-01"
-  dateModified="2026-12-21"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Working Holiday Alemania desde Japón', url: 'https://teayudojapon.com/wh-alemania' },
@@ -494,7 +495,11 @@ const waSegurosHref = buildWhatsappDirectUrl(
       </div>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed !mb-0">
         <strong>¿Por qué Alemania es el mejor segundo paso después de Japón?</strong><br />
-        A diferencia de otras Working Holiday que exigen aplicar desde tu país de origen, Alemania permite solicitar la visa ante su Embajada o Consulado en Japón si cuentas con residencia legal vigente. Además, la cita en Tokio u Osaka acepta cuentas bancarias japonesas y puedes seguir viajando y ahorrando en euros sin volver antes a tu país.
+        A diferencia de otras Working Holiday que exigen aplicar desde tu país de origen, Alemania permite solicitar la visa ante su Embajada o Consulado en Japón si cuentas con residencia legal vigente. Además, la cita en Tokio u Osaka acepta cuentas bancarias japonesas y puedes seguir viajando y ahorrando en euros sin volver antes a tu país. Si aún estás armando tu año en Japón, repasa{' '}
+        <a href="/working-holiday-japon" class="font-semibold text-primary underline hover:text-primary-dark">Working Holiday Japón</a>,{' '}
+        <a href="/trabajo" class="font-semibold text-primary underline hover:text-primary-dark">Trabajo en Japón</a>,{' '}
+        <a href="/presupuesto" class="font-semibold text-primary underline hover:text-primary-dark">Presupuesto mensual</a> e{' '}
+        <a href="/internet-chip-japon" class="font-semibold text-primary underline hover:text-primary-dark">Internet y chip japonés</a>.
       </p>
     </div>
 
@@ -1318,7 +1323,7 @@ const waSegurosHref = buildWhatsappDirectUrl(
             </span>
           </div>
           <p class="!mb-3 text-sm text-ink-muted leading-relaxed">
-            Pueblos de la <strong>Selva Negra</strong>, los <strong>Alpes</strong> o zonas termales y de montaña.
+            Pueblos de la <strong>Selva Negra</strong>, los <strong>Alpes</strong> o zonas termales y de montaña. En nuestro caso, al cerrar el año en Japón encadenamos con hotelería en <strong>Titisee-Neustadt (Selva Negra)</strong> como aterrizaje ordenado antes de definir los pasos siguientes.
           </p>
           <ul class="bullet-list !my-0 text-sm">
             <li><strong>Lo bueno:</strong> muy seguro para aterrizar sin sufrir buscando alquiler, suele incluir alojamiento económico y te permite ahorrar rápido porque tienes pocos gastos.</li>
@@ -1394,6 +1399,8 @@ const waSegurosHref = buildWhatsappDirectUrl(
       subtitle="Las dudas reales que aparecen antes de sacar turno en RK-Termin y presentar tu carpeta en Tokio u Osaka."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Working Holiday Alemania desde Japón"

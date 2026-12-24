@@ -7,6 +7,7 @@ import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
@@ -53,7 +54,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Irse de Japón 2027: Checklist Definitiva de Salida, Tenshutsu y Pensión"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Irse de Japón', url: 'https://teayudojapon.com/irse-de-japon' },
@@ -399,6 +400,14 @@ const faqItems = [
         <a href="/tax-free-compras-japon" class="text-primary font-semibold underline hover:text-primary-dark">nuevo reembolso Tax-Free en el aeropuerto</a> y ten presente el flujo inicial en{' '}
         <a href="/primeros-tramites-japon#combo-kuyakusho" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites → Combo del Kuyakusho</a>.
       </p>
+      <CalloutBox type="tip" label="Experiencia real" title="Cerrar el año en Japón y encadenar Alemania">
+        <p>
+          En nuestro propio recorrido, cerramos el año en Japón con la baja municipal y el banco limpio y encadenamos directo con la <strong>Working Holiday en Alemania</strong> (trabajando luego en hotelería en la Selva Negra / Titisee-Neustadt). Si evalúas el mismo salto, revisa{' '}
+          <a href="/wh-alemania" class="font-bold underline hover:text-primary">Working Holiday Alemania desde Japón</a>, ordena tu cierre de ahorro en{' '}
+          <a href="/presupuesto" class="font-bold underline hover:text-primary">Presupuesto y Wise</a> y confirma tu último cobro según{' '}
+          <a href="/trabajo" class="font-bold underline hover:text-primary">Trabajo en Japón</a>.
+        </p>
+      </CalloutBox>
     </ContentSection>
 
     <FaqAccordion
@@ -406,6 +415,8 @@ const faqItems = [
       subtitle="Dudas reales sobre el Tenshutsu-todoke, el cierre de Yuucho Bank, la Zairyu Card en el aeropuerto y el reembolso de pensión."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Salida Definitiva de Japón (Tenshutsu, Bancos y Pensión)"

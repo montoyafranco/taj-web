@@ -5,7 +5,10 @@ import GuideBannerImage from '../components/GuideBannerImage.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
+import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 import KpiInfoGrid from '../components/KpiInfoGrid.astro';
 
 const faqItems = [
@@ -88,7 +91,7 @@ const potions = [
   isGuide={true}
   articleTitle="Cómo Salir y Comer Barato en Japón 2027: Supermercados, Karaoke, Saizeriya y Trucos Reales"
   datePublished="2026-12-11"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Vida Barata en Japón', url: 'https://teayudojapon.com/vida-barata-japon' },
@@ -206,8 +209,16 @@ const potions = [
           guía de Presupuesto y Supermercados en Japón
         </a>. Si además compras ropa o electrónica en Don Quijote o Bic Camera, recuerda cómo funciona el{' '}
         <a href="/tax-free-compras-japon" class="text-primary font-semibold underline hover:text-primary-dark">nuevo Tax-Free y compras baratas</a> (y por qué quienes tienen Working Holiday no califican), y reduce tu gasto fijo desde el día 1 con{' '}
-        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses sin garante</a>.
+        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses sin garante</a>,{' '}
+        <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">planes móviles económicos 070/080/090</a> y{' '}
+        <a href="/transporte" class="text-primary font-semibold underline hover:text-primary-dark">abonos de transporte y bici</a>.
       </p>
+
+      <CalloutBox type="tip" label="En la práctica" title="Cocinar en casa y baños públicos de barrio (sento)">
+        <p>
+          Dos hábitos simples ayudan a sostener el presupuesto mensual sin sentir que recortas calidad de vida: cocinar la mayor parte de la semana comprando en supermercados locales y aprovechar los baños públicos de barrio (<em>sento</em> / <em>super sento</em>) cuando quieres desconectar sin gastar en escapadas caras.
+        </p>
+      </CalloutBox>
 
       <h3>El truco de Utahiroba: app oficial + mochikomi</h3>
       <p>
@@ -465,9 +476,25 @@ const potions = [
       items={faqItems}
     />
 
+    <CommunityBanner />
+
+    <ContextualCta
+      topic="Ahorro diario y vida barata en Japón"
+      title="¿Quieres bajar tu gasto mensual en Tokio sin perder calidad de vida?"
+      description="Si estás por aterrizar y quieres ajustar tu presupuesto entre supermercados, vivienda fuera del centro y transporte diario, escríbenos por WhatsApp."
+      whatsappLabel="Consultar tips de ahorro por WhatsApp"
+    />
+
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
       note="Guía práctica escrita por Agus · Equipo TeAyudoJapón desde la experiencia real viviendo en Adachi-ku, Tokio: comprando con waribiki en el súper del barrio, trabajando tardes en Saizeriya y organizando salidas en Utahiroba."
+    />
+
+    <LegalDisclaimer
+      category="fiscal"
+      officialSourceName="e-Stat · Oficina de Estadística de Japón"
+      officialSourceUrl="https://www.e-stat.go.jp/en"
+      extraNote="Los precios de restaurantes, supermercados y locales pueden variar por sucursal, horario y temporada."
     />
   </main>
 </BaseLayout>

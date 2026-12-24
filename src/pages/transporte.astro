@@ -7,8 +7,10 @@ import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
@@ -52,7 +54,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Guía Maestra de Transporte y Movilidad en Japón 2027"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Transporte y Movilidad en Japón', url: 'https://teayudojapon.com/transporte' },
@@ -436,7 +438,9 @@ const faqItems = [
       <CalloutBox type="tip" title="Casco en bicicleta y accidentes viales">
         <p>
           Desde 2023 rige la obligación de esfuerzo (<em>Doryoku Gimu</em>) de usar casco para todo ciclista en Japón: no te multan por no llevarlo, pero reduce lesiones graves y es clave si haces delivery muchas horas. En caso de choque en bicicleta, nunca arregles "de palabra" y te vayas: llama al <strong>110</strong> (policía) para el parte de seguro, y si hay heridos al <strong>119</strong> como detallamos en nuestra{' '}
-          <a href="/salud" class="font-bold underline hover:text-primary">guía de salud y emergencias</a>.
+          <a href="/salud" class="font-bold underline hover:text-primary">guía de salud y emergencias</a>. Para usar apps de bici compartida como LUUP o Docomo Bike Share también necesitarás un número japonés activo (ver{' '}
+          <a href="/internet-chip-japon" class="font-bold underline hover:text-primary">Internet y Chip japonés</a> y{' '}
+          <a href="/primeros-tramites-japon" class="font-bold underline hover:text-primary">Primeros Trámites</a>).
         </p>
       </CalloutBox>
     </ContentSection>
@@ -447,6 +451,8 @@ const faqItems = [
       items={faqItems}
     />
 
+    <CommunityBanner />
+
     <ContextualCta
       topic="Transporte, Suica y Bicicletas en Japón"
       title="¿Tienes dudas sobre qué abono sacar o cómo moverte barato desde tu barrio?"
@@ -455,5 +461,12 @@ const faqItems = [
     />
 
     <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="JR East (Suica & Pases Regionales)"
+      officialSourceUrl="https://www.jreast.co.jp/multi/en/"
+      extraNote="Las tarifas ferroviarias, condiciones de pases regionales y ordenanzas de bicicletas pueden actualizarse sin previo aviso."
+    />
   </main>
 </BaseLayout>

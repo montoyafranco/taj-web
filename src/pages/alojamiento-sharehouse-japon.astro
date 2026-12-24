@@ -8,8 +8,11 @@ import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import AlertBox from '../components/AlertBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
@@ -63,7 +66,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Alojamiento y Sharehouses en Japón 2027: Costos Reales, Barrios y Jimoty"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Alojamiento y Sharehouses', url: 'https://teayudojapon.com/alojamiento-sharehouse-japon' },
@@ -352,6 +355,8 @@ const faqItems = [
         </div>
       </div>
 
+      <AffiliateDisclosure class="my-4" />
+
       <h3 id="departamentos-privados-ur-leopalace">Departamentos Privados Sin Morir en el Intento: UR Housing, Leopalace e Inmobiliarias Foreigner-Friendly</h3>
       <ul class="bullet-list">
         <li>
@@ -453,6 +458,12 @@ const faqItems = [
         </table>
       </div>
 
+      <CalloutBox type="tip" label="Experiencia en Tokio" title="Ahorro real viviendo en Adachi-ku / Takenotsuka">
+        <p>
+          En lugar de pagar un alquiler céntrico en Shibuya o Shinjuku, establecernos en <strong>Adachi-ku (Takenotsuka)</strong> redujo de forma clara el gasto mensual fijo de vivienda y nos dejó con conexión directa en tren hacia el centro, además de calles planas cómodas para moverse en bicicleta.
+        </p>
+      </CalloutBox>
+
       <CalloutBox type="hack" title="Consejo extra: cruzar el río hacia Saitama o Chiba">
         <p>
           Si tu prioridad absoluta es bajar gastos fijos, vivir a una o dos estaciones fuera del límite de Tokio (por ejemplo <strong>Soka / Kawaguchi en Saitama</strong> o <strong>Ichikawa / Matsudo en Chiba</strong>) baja la sharehouse a <strong>¥35,000–¥45,000/mes</strong> y sigues a 20–30 minutos de Ueno o Akihabara. Solo calcula la diferencia del{' '}
@@ -512,6 +523,8 @@ const faqItems = [
       items={faqItems}
     />
 
+    <CommunityBanner />
+
     <ContextualCta
       topic="Alojamiento y sharehouses en Japón"
       title="¿Quieres validar barrios, presupuesto o un contrato antes de pagar depósito?"
@@ -522,6 +535,13 @@ const faqItems = [
     <AuthorCard
       updatedDate="Actualizado en Tokio · Diciembre 2026"
       note="Guía escrita por Agus · Equipo TeAyudoJapón desde Takenotsuka (Adachi-ku, Tokio), donde recorrimos sharehouses, UR Housing y equipamos habitación desde cero sin pagar key money."
+    />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="UR Housing (Urban Renaissance Agency)"
+      officialSourceUrl="https://www.ur-net.go.jp/chintai/english/"
+      extraNote="Los valores de alquiler, gastos comunes y requisitos de ingreso cambian según propiedad, temporada y operador."
     />
   </main>
 </BaseLayout>

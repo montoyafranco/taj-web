@@ -8,6 +8,7 @@ import TableOfContents from '../components/TableOfContents.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
@@ -60,7 +61,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Salud, NHI y Hospitales en Japón 2027: Guía Completa"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Salud y Hospitales en Japón', url: 'https://teayudojapon.com/salud' },
@@ -540,7 +541,9 @@ const faqItems = [
         </li>
         <li>
           <strong>Psicoterapia / Terapia hablada:</strong> La psicoterapia privada (counseling en inglés o español dentro de Tokio) <strong>no suele entrar en el seguro nacional</strong> y cuesta ¥8,000–¥18,000 por sesión. Muchos hispanohablantes optan por continuar terapia online con su psicólogo de confianza pagando vía{' '}
-          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Wise o tarjeta internacional</a>.
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Wise o tarjeta internacional</a>. Si todavía estás preparando tu visa, confirma si tu embajada pide póliza al retirar en{' '}
+          <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday Japón</a> o{' '}
+          <a href="/visas-sin-convenio" class="text-primary font-semibold underline hover:text-primary-dark">visas sin convenio</a>.
         </li>
         <li>
           <strong>Líneas gratuitas y confidenciales de contención:</strong> <strong>Yorisoi Hotline (0120-279-338)</strong> atiende 24 horas gratis con opción en idiomas extranjeros (marcando extensión 2 para lenguas no japonesas, incluye español en franjas asignadas) y <strong>TELL Japan Lifeline (03-5774-0992)</strong> ofrece apoyo gratuito en inglés todos los días.
@@ -553,6 +556,8 @@ const faqItems = [
       subtitle="Respuestas claras sobre cobertura NHI 70/30, Sentei Ryo, farmacias, dentistas y líneas de emergencia."
       items={faqItems}
     />
+
+    <CommunityBanner />
 
     <ContextualCta
       topic="Salud, NHI y Clínicas en Japón"

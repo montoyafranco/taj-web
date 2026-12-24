@@ -9,8 +9,10 @@ import SourceBadge from '../components/SourceBadge.astro';
 import ContentSection from '../components/ContentSection.astro';
 import CalloutBox from '../components/CalloutBox.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 
 const faqItems = [
   {
@@ -34,6 +36,11 @@ const faqItems = [
       'Para ahorrar al máximo, sí: aunque el sueldo por hora en zonas rurales o de montaña (¥1,150–¥1,450) es menor que el pico de delivery en Tokio, las agencias incluyen habitación y 2 a 3 comidas diarias sin costo, permitiéndote ahorrar entre ¥150,000 y ¥220,000 limpios por mes.',
   },
   {
+    question: '¿Qué necesito para cobrar mi primer sueldo o pagos de reparto en Japón?',
+    answer:
+      'Necesitas cuenta bancaria japonesa (Japan Post Bank / Yuucho es la más práctica para recién llegados), número japonés 070/080/090 activo y tu My Number si el empleador o banco lo solicita. En baito cobras el día 15 o 25 a mes vencido; en reparto independiente como Uber Eats cobras cada semana. Para mover ahorros al exterior se suele usar Wise.',
+  },
+  {
     question: '¿Cómo funcionan los impuestos en baito vs. trabajo independiente?',
     answer:
       'En baito o fábrica, según NTA No. 12020, quien permanece menos de 1 año bajo Working Holiday es básicamente No Residente Fiscal y se le aplica retención fija definitiva del 20,42 % sobre el salario (sin devolución salarial). En reparto independiente (Uber Eats) no te retienen por viaje porque eres autónomo (Kojin Jigyonushi) y declaras tu ganancia neta deduciendo gastos reales en el Kakutei Shinkoku.',
@@ -49,7 +56,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Trabajar en Japón 2027: Rubros, Sueldos, Resort Baito y Búsqueda de Empleo"
   datePublished="2026-02-01"
-  dateModified="2026-12-15"
+  dateModified="2026-12-24"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Trabajo en Japón', url: 'https://teayudojapon.com/trabajo' },
@@ -99,9 +106,9 @@ const faqItems = [
       fuenteOficialUrl="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/index.html"
     >
       <p>
-        <strong>Requisito previo indispensable:</strong> Antes de postularte a cualquier empleo o app, completa tus{' '}
-        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">primeros trámites en el Kuyakusho y Yuucho Bank</a>, contrata tu{' '}
-        <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">chip con número japonés 070/080/090</a> y verifica las reglas de tu visa en{' '}
+        <strong>Respuesta rápida:</strong> Con Working Holiday trabajas legalmente sin el tope fijo de 28 horas semanales. El mínimo legal en Tokio es <strong>¥1.280/h</strong> (promedio nacional ¥1.177/h), y sin japonés N3 salen puestos reales en reparto, fábricas con turno noche (<em>Yakin</em>, ¥1.600–¥1.950/h), limpieza y <em>Resort Baito</em>. Antes de postularte, deja listos tus{' '}
+        <a href="/primeros-tramites-japon" class="text-primary font-semibold underline hover:text-primary-dark">trámites en el Kuyakusho y Yuucho Bank</a>, tu{' '}
+        <a href="/internet-chip-japon" class="text-primary font-semibold underline hover:text-primary-dark">chip con número japonés 070/080/090</a> y las reglas de tu visa en{' '}
         <a href="/working-holiday-japon" class="text-primary font-semibold underline hover:text-primary-dark">Working Holiday Japón</a>.
       </p>
     </QuickSummaryCard>
@@ -262,6 +269,12 @@ const faqItems = [
       <p>
         Si hablas inglés fluido (C1/nativo o certificaciones TEFL) o quieres enseñar español, puedes trabajar en escuelas de conversación (<em>Eikaiwa</em>), academias infantiles o como profesor particular mediante plataformas como <strong>Hello Sensei</strong>, <strong>Flamingo</strong> o <strong>CafeTalk</strong>. Las clases particulares en cafeterías de Tokio se cobran entre <strong>¥2,500 y ¥4,000 por hora</strong> (más tu café), aunque lleva tiempo armar una agenda llena desde cero.
       </p>
+
+      <CalloutBox type="tip" label="Experiencia en Tokio" title="En la práctica: combinar rubros sin japonés avanzado">
+        <p>
+          En nuestra propia etapa Working Holiday en Tokio sin japonés avanzado al inicio, combinamos tres rubros habituales que se complementan bien: <strong>clases de inglés</strong> (en escuelas de conversación en zonas como Ueno o Iidabashi), <strong>reparto en bicicleta eléctrica</strong> (Uber Eats y plataformas locales) y <strong>limpieza de departamentos o sharehouses</strong>. Mezclar un trabajo de horario fijo con horas de reparto evita depender de un solo empleador.
+        </p>
+      </CalloutBox>
 
       <CalloutBox type="hack" title="Combinación inteligente para tus primeros meses">
         <p>
@@ -426,8 +439,33 @@ const faqItems = [
       </div>
     </ContentSection>
 
+    <ContentSection id="como-cobrar-primer-sueldo">
+      <h2>4. Cómo cobrar tu primer sueldo en Japón (Yucho Bank, My Number y plazos)</h2>
+      <p>
+        En Japón nadie te paga en mano de forma informal en empleos registrados: antes de aceptar un turno necesitas la secuencia básica cerrada para que la transferencia no rebote.
+      </p>
+      <ul class="check-list">
+        <li>
+          <strong>Japan Post Bank (Yuucho) como primera cuenta:</strong> es la cuenta más práctica al llegar con Working Holiday para recibir pagos de reparto y sueldos de <em>baito</em>. Revisa el paso a paso de apertura en{' '}
+          <a href="/primeros-tramites-japon#banco" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites → Yuucho Bank</a>.
+        </li>
+        <li>
+          <strong>Número japonés 070/080/090 y My Number:</strong> te los piden para validar códigos SMS bancarios, dar el alta de impuestos y verificar cuentas en plataformas de transferencias como <strong>Wise</strong> si necesitas enviar ahorros fuera de Japón (ver comparativa en{' '}
+          <a href="/presupuesto" class="text-primary font-semibold underline hover:text-primary-dark">Presupuesto y remesas</a>).
+        </li>
+        <li>
+          <strong>Cuándo entra el dinero:</strong> en <em>baito</em> o fábrica cobras el día 15 o 25 a mes vencido (si entras a principio de mes, el primer pago tarda casi 50 días). En reparto independiente como{' '}
+          <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats en Japón</a> cobras cada semana.
+        </li>
+      </ul>
+      <p>
+        Si buscas bajar el alquiler mientras esperas tu primer sueldo completo, combina esto con un barrio económico en{' '}
+        <a href="/alojamiento-sharehouse-japon" class="text-primary font-semibold underline hover:text-primary-dark">Alojamiento y Sharehouses</a>.
+      </p>
+    </ContentSection>
+
     <ContentSection>
-      <h2>4. Derechos Laborales Básicos y Vocabulario de Supervivencia</h2>
+      <h2>5. Derechos Laborales Básicos y Vocabulario de Supervivencia</h2>
       <SourceBadge
         type="official"
         sourceName="MHLW Japón · Jornada y Normas Laborales"
@@ -466,6 +504,8 @@ const faqItems = [
       items={faqItems}
     />
 
+    <CommunityBanner />
+
     <ContextualCta
       topic="Trabajo en Japón"
       title="¿Tienes dudas sobre cómo buscar trabajo, Resort Baito o tu Rirekisho?"
@@ -474,5 +514,11 @@ const faqItems = [
     />
 
     <AuthorCard updatedDate="Actualizado en Tokio · Diciembre 2026" />
+
+    <LegalDisclaimer
+      category="migratoria"
+      officialSourceName="MHLW Japón · Salarios Mínimos y Normas Laborales"
+      officialSourceUrl="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/index.html"
+    />
   </main>
 </BaseLayout>
