@@ -51,3 +51,21 @@ test('Higiene editorial y tipográfica: cero Poppins, guiones largos, voseo ni c
     assert.equal(voseoRe.test(content), false, `Voseo o "vas a" detectado en ${rel}`);
   }
 });
+
+test('Tablas responsivas mobile: celdas en modo tarjeta usan display: block (no flex/grid) y label ::before en bloque', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'global.css'), 'utf8');
+
+  const tdBlock = css.match(/\.guide-table\.guide-table-cards\s+tbody\s+td\s*\{([^}]*)\}/);
+  assert.ok(tdBlock, 'Falta regla .guide-table.guide-table-cards tbody td en global.css');
+  assert.match(tdBlock[1], /display\s*:\s*block\s*;/, 'tbody td en modo tarjeta debe usar display: block para no fragmentar <strong>/<em>/<a>');
+  assert.equal(/display\s*:\s*(?:inline-)?(?:flex|grid)\b/.test(tdBlock[1]), false, 'tbody td en modo tarjeta no debe usar flex ni grid');
+
+  const labelBlock = css.match(/\.guide-table\.guide-table-cards\s+tbody\s+td\[data-label\]::before\s*\{([^}]*)\}/);
+  assert.ok(labelBlock, 'Falta regla ::before para data-label en global.css');
+  assert.match(labelBlock[1], /display\s*:\s*block\s*;/, 'td[data-label]::before debe usar display: block');
+
+  const baseTableBlock = css.match(/\.guide-table\s*\{([^}]*)\}/);
+  assert.ok(baseTableBlock, 'Falta regla base .guide-table en global.css');
+  assert.equal(/min-width\s*:\s*560px/.test(baseTableBlock[1]), false, '.guide-table base no debe forzar min-width: 560px en tablas de 2 columnas');
+});
+

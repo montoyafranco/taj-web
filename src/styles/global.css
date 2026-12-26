@@ -124,7 +124,7 @@
   color: #0F172A;
 }
 
-.guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]) {
+.guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]):not([data-source-badge-link]) {
   color: #B91C1C;
   font-weight: 500;
   text-decoration: underline;
@@ -133,7 +133,7 @@
   text-decoration-color: rgba(200, 16, 46, 0.35);
 }
 
-.guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]):hover {
+.guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]):not([data-source-badge-link]):hover {
   color: #9B0D24;
   text-decoration-color: #C8102E;
 }
@@ -235,6 +235,9 @@ main [id] {
 .guide-table {
   width: 100%;
   border-collapse: collapse;
+}
+
+.guide-table:where(:has(thead th:nth-child(3))) {
   min-width: 560px;
 }
 
@@ -267,15 +270,7 @@ main [id] {
   }
 
   .guide-table.guide-table-cards thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    display: none;
   }
 
   .guide-table.guide-table-cards tbody {
@@ -293,14 +288,12 @@ main [id] {
   }
 
   .guide-table.guide-table-cards tbody td {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
+    display: block;
     padding: 0.45rem 0;
     border-bottom: 1px solid #F1F5F9;
     font-size: 0.875rem;
     line-height: 1.5;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .guide-table.guide-table-cards tbody td:first-child {
@@ -316,6 +309,8 @@ main [id] {
 
   .guide-table.guide-table-cards tbody td[data-label]::before {
     content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
     font-size: 0.6875rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -325,8 +320,15 @@ main [id] {
 
   .guide-table.guide-table-cards tbody tr[class*="!bg-"] td,
   .guide-table.guide-table-cards tbody td[class*="!bg-"] {
-    padding: 0.45rem 0.55rem;
+    padding: 0.5rem 0.65rem;
     border-radius: 0.5rem;
+    border-bottom: none;
+    margin-bottom: 0.35rem;
+  }
+
+  .guide-table.guide-table-cards tbody tr[class*="!bg-"] td:last-child,
+  .guide-table.guide-table-cards tbody td[class*="!bg-"]:last-child {
+    margin-bottom: 0;
   }
 }
 
