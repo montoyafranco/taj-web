@@ -40,7 +40,7 @@ test('Sitemap estático incluye las 5 rutas nuevas como-aplicar-*', () => {
 
 test('Higiene editorial y tipográfica: cero Poppins, guiones largos, voseo ni check emoji', () => {
   const files = walkFiles(path.join(ROOT, 'src'), ['.astro', '.ts', '.css']);
-  const voseoRe = /\b(tenés|podés|vas a|armás|pedís|llevá|fijate|revisá|elegí|acá|querés|mirá|che)\b/i;
+  const voseoRe = /\b(tenés|podés|vas a|armás|pedís|llevá|fijate|revisá|elegí|acá|querés|mirá|che|figurás|sabés|hacés|venís|volvés|salís|encontrás)\b/i;
 
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
@@ -49,6 +49,20 @@ test('Higiene editorial y tipográfica: cero Poppins, guiones largos, voseo ni c
     assert.equal(content.includes('—'), false, `Guión largo detectado en ${rel}`);
     assert.equal(content.includes('✅'), false, `Emoji ✅ detectado en ${rel}`);
     assert.equal(voseoRe.test(content), false, `Voseo o "vas a" detectado en ${rel}`);
+  }
+});
+
+test('Higiene editorial: cero caracteres CJK (kanji/hiragana/katakana) en src/pages y src/data', () => {
+  const dirs = [path.join(ROOT, 'src', 'pages'), path.join(ROOT, 'src', 'data')];
+  const cjkRe = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/;
+
+  for (const dir of dirs) {
+    const files = walkFiles(dir, ['.astro', '.ts']);
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(ROOT, file);
+      assert.equal(cjkRe.test(content), false, `Caracteres CJK detectados en ${rel}`);
+    }
   }
 });
 

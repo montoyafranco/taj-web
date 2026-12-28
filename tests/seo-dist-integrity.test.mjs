@@ -169,3 +169,70 @@ test('dist/: todos los enlaces con data-affiliate incluyen rel="sponsored" e ind
   assert.ok(indexHtml.includes('db0efb7d-7ff6-440d-b5a4-685558f8273e'), 'Falta value de impact-site-verification en dist/index.html');
   assert.ok(indexHtml.includes('G-C0P26WTETJ'), 'Falta GA4 G-C0P26WTETJ en dist/index.html');
 });
+
+test('dist/: cero copyright viejo suelto (© 2025 o © 2026 sin rango a 2027)', () => {
+  const pages = loadDistPages();
+  const staleCopyrightRe = /©\s*(?:2025|2026)(?!\s*[–-]\s*2027)\b/;
+  for (const [route, { html }] of pages) {
+    assert.equal(
+      staleCopyrightRe.test(html),
+      false,
+      `Copyright desactualizado detectado en ${route}`,
+    );
+  }
+});
+
+test('dist/: cero <title> o <h1> con año "2026" suelto donde corresponde 2027', () => {
+  const pages = loadDistPages();
+  const allowed2026CtxRe = /(?:2026\s*[/–-]\s*2027|(?:jul|oct|nov|dic|julio|octubre|noviembre|diciembre)\.?\s+(?:de\s+)?2026)/i;
+  for (const [route, { html }] of pages) {
+    if (route === '/404') continue;
+    const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || '';
+    const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || '';
+
+    for (const [kind, text] of [['<title>', title], ['<h1>', h1]]) {
+      if (/\b2026\b/.test(text)) {
+        assert.ok(
+          allowed2026CtxRe.test(text),
+          `Año "2026" suelto en ${kind} de ${route}: "${text}"`,
+        );
+      }
+    }
+  }
+});
+
+test('CSS: .guide-table-cards tbody td[data-label]::before tiene margin-bottom >= 0.25rem (4px)', () => {
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', 'global.css'), 'utf8');
+  const match = css.match(/\.guide-table\.guide-table-cards\s+tbody\s+td\[data-label\]::before\s*\{([^}]*)\}/);
+  assert.ok(match, 'Falta regla .guide-table.guide-table-cards tbody td[data-label]::before');
+  const mbMatch = match[1].match(/margin-bottom\s*:\s*([\d.]+)(rem|px)\s*;/);
+  assert.ok(mbMatch, 'Falta margin-bottom en .guide-table.guide-table-cards tbody td[data-label]::before');
+  const pxVal = mbMatch[2] === 'rem' ? Number(mbMatch[1]) * 16 : Number(mbMatch[1]);
+  assert.ok(pxVal >= 4, `margin-bottom insuficiente (${mbMatch[1]}${mbMatch[2]} = ${pxVal}px, mínimo 4px)`);
+});
+
+test('TOC: CountryVisaSelector h2 queda excluido con data-toc-ignore en fuente y dist/', () => {
+  const root = process.cwd();
+  const selectorSrc = fs.readFileSync(path.join(root, 'src', 'components', 'CountryVisaSelector.astro'), 'utf8');
+  assert.match(selectorSrc, /<section[^>]*id=["']selector-pais["'][^>]*data-toc-ignore/s, 'Falta data-toc-ignore en #selector-pais de CountryVisaSelector.astro');
+
+  const sidebarSrc = fs.readFileSync(path.join(root, 'src', 'components', 'GuideSidebarAside.astro'), 'utf8');
+  const tocSrc = fs.readFileSync(path.join(root, 'src', 'components', 'TableOfContents.astro'), 'utf8');
+  assert.ok(sidebarSrc.includes('[data-toc-ignore]'), 'GuideSidebarAside.astro debe filtrar [data-toc-ignore]');
+  assert.ok(tocSrc.includes('[data-toc-ignore]'), 'TableOfContents.astro debe filtrar [data-toc-ignore]');
+
+  const whHtml = loadDistPages().get('/working-holiday-japon').html;
+  const selectorMatch = whHtml.match(/<section\b[^>]*id=["']selector-pais["'][^>]*>([\s\S]*?)<\/section>/i);
+  assert.ok(selectorMatch, 'No se encontró #selector-pais en dist/working-holiday-japon.html');
+  assert.ok(/data-toc-ignore/i.test(selectorMatch[0].split('>')[0]), '#selector-pais en dist/ no conserva data-toc-ignore');
+  assert.ok(/<h2\b/i.test(selectorMatch[1]), 'Se esperaba h2 dentro de #selector-pais para jerarquía a11y');
+});
+
+test('CSS: scroll-margin-top >= 112px en móvil definido para h2, h3 y section[id]', () => {
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', 'global.css'), 'utf8');
+  const rule = css.match(/h2,\s*h3,\s*h4,\s*section\[id\][\s\S]*?\{([^}]*)\}/);
+  assert.ok(rule, 'Falta regla global de scroll-margin-top para h2, h3 y section[id] en global.css');
+  const smt = rule[1].match(/scroll-margin-top\s*:\s*([\d.]+)px\s*;/);
+  assert.ok(smt && Number(smt[1]) >= 112, `scroll-margin-top móvil inválido o < 112px: ${smt ? smt[0] : 'ausente'}`);
+});
+
