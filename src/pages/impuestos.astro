@@ -27,12 +27,12 @@ const faqItems = [
   {
     question: 'Hago Uber Eats o Rocket Now en Japón, ¿tengo que presentar el Kakutei Shinkoku?',
     answer:
-      'Sí, si superas los pisos anuales aplicables. Al trabajar como repartidor independiente (Kojin Jigyonushi) nadie retiene impuestos automáticamente y NO aplica la deducción salarial (Kyuyo Shotoku Kojo). En la declaración nacional (Kakutei Shinkoku, 16 feb–15 mar) cuenta tu ganancia neta (ingresos menos gastos deducibles reales): como única actividad si excede la deducción básica vigente (hasta ¥1.040.000 para residentes en 2026/2027 con renta ≤ ¥4,89M, o tope ¥620.000 para no residentes); como ingreso extra sumado a salario principal si supera ¥200.000 anuales. Aunque no obligue a declarar a nivel nacional, puede corresponder la declaración municipal (Juminzei Shinkoku) en tu Kuyakusho.',
+      'Sí, si superas los pisos anuales aplicables. Al trabajar como repartidor independiente (Kojin Jigyonushi) nadie retiene impuestos automáticamente y NO aplica la deducción salarial (Kyuyo Shotoku Kojo). En la declaración nacional (Kakutei Shinkoku 2027: 16 de febrero al 15 de marzo de 2027, por ingresos de 2026) cuenta tu ganancia neta (ingresos menos gastos deducibles reales): como única actividad si excede la deducción básica vigente (hasta ¥1.040.000 para residentes en 2026/2027 con renta ≤ ¥4,89M, o tope ¥620.000 para no residentes); como ingreso extra sumado a salario principal si supera ¥200.000 anuales. Aunque no obligue a declarar a nivel nacional, puede corresponder la declaración municipal (Juminzei Shinkoku) en tu Kuyakusho.',
   },
   {
     question: '¿Qué pasa si no pido la exención de pensión (Menjo) y simplemente no pago las boletas?',
     answer:
-      'Es un error grave. Si dejas acumular boletas impagas de Kokumin Nenkin (¥17.920/mes en FY2026) sin tramitar Zengaku Menjo (exención total de pensión) o Nofu Yuyo (aplazamiento de pago), figuras como moroso (Mino) en el sistema. Eso puede derivar en intimaciones, embargo de cuentas bancarias japonesas y complicaciones serias si en el futuro quieres renovar visa o pedir residencia permanente.',
+      'Es un error grave. Si dejas acumular boletas impagas de Kokumin Nenkin (¥17.920/mes en FY2026, vigente hasta marzo de 2027) sin tramitar Zengaku Menjo (exención total de pensión) o Nofu Yuyo (aplazamiento de pago), figuras como moroso (Mino) en el sistema. Eso puede derivar en intimaciones, embargo de cuentas bancarias japonesas y complicaciones serias si en el futuro quieres renovar visa o pedir residencia permanente.',
   },
   {
     question: '¿Puedo recuperar lo que aporté a la pensión cuando me voy de Japón?',
@@ -60,7 +60,7 @@ const faqItems = [
   isGuide={true}
   articleTitle="Impuestos, Pensión y Finanzas Reales en Japón 2027"
   datePublished="2026-12-11"
-  dateModified="2026-12-24"
+  dateModified="2026-12-28"
   breadcrumbs={[
     { name: 'Inicio', url: 'https://teayudojapon.com/' },
     { name: 'Impuestos y Finanzas en Japón', url: 'https://teayudojapon.com/impuestos' },
@@ -90,22 +90,22 @@ const faqItems = [
         },
         {
           label: 'Reserva y pensión',
-          badge: 'FY2026',
+          badge: 'FY2026 (MAR 2027)',
           value: '¥17.920 / mes',
-          sublabel: 'Pensión Nacional (¥0 con Zengaku Menjo) · Sugerido: ahorrar 10 % para Juminzei Año 2.',
+          sublabel: 'Pensión Nacional vigente hasta mar. 2027 (¥0 con Menjo) · Reserva 10 % para Juminzei.',
           tone: 'slate',
           icon: 'shield',
           dashed: true,
         },
         {
-          label: 'Fechas clave',
+          label: 'Fechas clave 2027',
           value: '16 feb – 15 mar',
-          sublabel: 'Ventana Kakutei Shinkoku · Solicitud de Menjo: en el día en tu Kuyakusho.',
+          sublabel: 'Kakutei Shinkoku 2027 (ingresos 2026) · Menjo: en el día en tu Kuyakusho.',
           tone: 'ocean',
           icon: 'calendar',
         },
       ]}
-      ultimaVerificacion="20 dic. 2026"
+      ultimaVerificacion="28 dic. 2026"
       fuenteOficial="NTA No. 12020 (Working Holiday)"
       fuenteOficialUrl="https://www.nta.go.jp/english/taxes/individual/12020.htm"
     >
@@ -209,7 +209,7 @@ const faqItems = [
         type="official"
         sourceName="NTA Japón · No. 12020 (Working Holiday)"
         sourceUrl="https://www.nta.go.jp/english/taxes/individual/12020.htm"
-        verifiedDate="Verificado 20 dic. 2026"
+        verifiedDate="Verificado 28 dic. 2026"
       />
       <p>
         El primer shock al cobrar tu primer sueldo en Japón suele ser ver el recibo (<em>Kyuyo Meisai</em>) y notar que te descontaron exactamente un <strong>20,42 %</strong> de impuesto a la renta (<em>Shotokuzei</em> + recargo de reconstrucción), incluso ganando el salario mínimo. Según la{' '}
@@ -349,7 +349,7 @@ const faqItems = [
 
       <h3>Declaración nacional (NTA) vs. Declaración municipal (Kuyakusho)</h3>
       <p>
-        No confundas ambos planos: el <strong><em>Kakutei Shinkoku</em></strong> es la declaración <strong>nacional</strong> ante la NTA (impuesto a la renta <em>Shotokuzei</em>, 16 feb–15 mar). En paralelo, existe la <strong>declaración municipal (<em>Juminzei Shinkoku</em>)</strong> ante tu ayuntamiento: el impuesto municipal mantiene sus propias deducciones locales (no se aplican automáticamente las subas temporales nacionales de Reiwa 8), por lo que aunque quedes exento a nivel nacional o tengas ingresos extra ≤ ¥200.000, puede corresponder declarar en tu municipio. Además, es el paso indispensable para activar el <strong>Keigen (reducción del 70 % sobre la cuota fija del seguro)</strong> del NHI cuando tus ingresos previos fueron ¥0.
+        No confundas ambos planos: el <strong><em>Kakutei Shinkoku</em></strong> es la declaración <strong>nacional</strong> ante la NTA (impuesto a la renta <em>Shotokuzei</em>; campaña 2027: <strong>16 de febrero al 15 de marzo de 2027</strong> por ingresos de 2026). En paralelo, existe la <strong>declaración municipal (<em>Juminzei Shinkoku</em>)</strong> ante tu ayuntamiento: el impuesto municipal mantiene sus propias deducciones locales (no se aplican automáticamente las subas temporales nacionales de Reiwa 8), por lo que aunque quedes exento a nivel nacional o tengas ingresos extra ≤ ¥200.000, puede corresponder declarar en tu municipio. Además, es el paso indispensable para activar el <strong>Keigen (reducción del 70 % sobre la cuota fija del seguro)</strong> del NHI cuando tus ingresos previos fueron ¥0.
       </p>
     </ContentSection>
 
@@ -472,7 +472,7 @@ const faqItems = [
     <ContentSection>
       <h2>3. Impuestos para Uber Eats, Delivery y Freelancers (Kakutei Shinkoku)</h2>
       <p>
-        Si haces <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats</a>, Rocket Now o trabajos freelance de diseño, programación o clases, para la NTA eres trabajador autónomo (<em>Kojin Jigyonushi</em>). Nadie descuenta impuestos de cada viaje: <strong>debes presentar tu declaración anual (<em>Kakutei Shinkoku</em>) entre el 16 de febrero y el 15 de marzo</strong> de cada año por los ingresos del año anterior.
+        Si haces <a href="/uber-eats-japon" class="text-primary font-semibold underline hover:text-primary-dark">Uber Eats</a>, Rocket Now o trabajos freelance de diseño, programación o clases, para la NTA eres trabajador autónomo (<em>Kojin Jigyonushi</em>). Nadie descuenta impuestos de cada viaje: <strong>debes presentar tu declaración anual (<em>Kakutei Shinkoku</em>; campaña 2027 del 16 de febrero al 15 de marzo de 2027)</strong> por los ingresos del año anterior.
       </p>
 
       <h3>¿Quiénes están obligados a declarar (Nacional vs. Municipal)?</h3>
@@ -534,13 +534,13 @@ const faqItems = [
         type="official"
         sourceName="Japan Pension Service · Exención de aportes"
         sourceUrl="https://www.nenkin.go.jp/international/english/japanese-system/nationalpension/np_exemption.html"
-        verifiedDate="Verificado 20 dic. 2026"
+        verifiedDate="Verificado 28 dic. 2026"
       />
       <p>
-        Todo residente en Japón de 20 a 59 años (Working Holiday y estudiantes) queda inscrito en el sistema público de pensiones: <strong>Kokumin Nenkin (Pensión Nacional)</strong> si no aporta a <strong>Kosei Nenkin (pensión de empleados dentro de Shakai Hoken)</strong>. El valor oficial vigente para <strong>FY2026 es ¥17.920/mes</strong> (~¥215.040/año).
+        Todo residente en Japón de 20 a 59 años (Working Holiday y estudiantes) queda inscrito en el sistema público de pensiones: <strong>Kokumin Nenkin (Pensión Nacional)</strong> si no aporta a <strong>Kosei Nenkin (pensión de empleados dentro de Shakai Hoken)</strong>. El valor oficial vigente para <strong>FY2026 (abril 2026 a marzo 2027) es ¥17.920/mes</strong> (~¥215.040/año; la tarifa FY2027 se publica a comienzos de año).
       </p>
 
-      <h3>Cómo evitar deuda de ¥17.920/mes (FY2026): opciones de exención y ciclo anual</h3>
+      <h3>Cómo evitar deuda de ¥17.920/mes (FY2026, vigente hasta mar. 2027): exención y ciclo anual</h3>
       <p>
         Si recién llegaste y no tuviste ingresos en Japón el año calendario previo, <strong>no dejes las boletas sin pagar ni pagues los meses que pediste bajo exención total</strong>. En la ventanilla de Nenkin de tu municipio (mira cómo hacer todo en una sola mañana en{' '}
         <a href="/primeros-tramites-japon#combo-kuyakusho" class="text-primary font-semibold underline hover:text-primary-dark">Primeros Trámites → Combo del Kuyakusho</a>) puedes solicitar:

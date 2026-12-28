@@ -348,7 +348,7 @@ export const JOURNEY_GUIDES: JourneyGuide[] = [
   },
   {
     slug: '/tax-free-compras-japon',
-    title: 'Tax-Free y Compras 2026–2027',
+    title: 'Tax-Free y Compras 2027',
     shortTitle: 'Tax-Free y Compras',
     stageId: 5,
     readTime: '6 min',
