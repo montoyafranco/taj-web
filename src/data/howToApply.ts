@@ -164,17 +164,17 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
       title: 'Turno en CABA y ventanas trimestrales',
       summary: 'Cómo acceder a uno de los 100 cupos trimestrales según si resides cerca de Buenos Aires o a más de 300 km.',
       paragraphs: [
-        'La Embajada del Japón en Buenos Aires distribuye sus 400 visas anuales en 4 trimestres de 100 cupos (enero a marzo, abril a junio, julio a septiembre y octubre a diciembre). Los turnos se habilitan para presentarse desde el primer día hábil de cada trimestre.',
+        'La Embajada del Japón en Buenos Aires distribuye sus 400 visas anuales en 4 trimestres de 100 cupos (enero a marzo, abril a junio, julio a septiembre y octubre a diciembre). Para 2027 la recepción inicia el lunes 4 de enero de 2027: los turnos de enero de 2027 ya cerraron y la reserva de turnos para febrero de 2027 se habilita el lunes 4 de enero de 2027.',
         'Si resides en CABA o dentro de un radio de 300 km, debes reservar cita previa en el sistema oficial. No se reciben carpetas espontáneas sin turno.',
       ],
       bullets: [
         'Radio menor a 300 km de CABA: presentación presencial con turno previo obligatorio.',
-        'Residentes a más de 300 km de CABA: puedes enviar la carpeta por correo postal certificado (bajo tu responsabilidad) o presentarla mediante un apoderado con poder manuscrito firmado y copia de DNI de ambos.',
+        'Residentes a más de 300 km de CABA: puedes enviar la carpeta por correo postal certificado (bajo tu responsabilidad) o presentarla mediante un apoderado con poder manuscrito firmado y copia de DNI de ambos. En 2027 esta modalidad reemplaza al antiguo envío por correo electrónico.',
         'Retiro obligatorio en persona: incluso si enviaste la carpeta por correo o apoderado, el retiro del pasaporte con visa es siempre personal en la Embajada en Buenos Aires.',
       ],
       calloutVariant: 'warning',
       calloutTitle: 'Verifica las fechas exactas de apertura antes de sacar certificados',
-      calloutBody: 'Las fechas puntuales de habilitación de turnos de cada trimestre se publican en la página oficial de la Embajada. Coordina tus certificados médicos y penales para que no superen los 3 meses de antigüedad el día de la cita.',
+      calloutBody: 'Las fechas puntuales de habilitación de turnos de cada trimestre se publican en la página oficial de la Embajada. Coordina tus certificados médicos y penales para que no superen los 3 meses de antigüedad el día de la cita, y si compras pasajes antes, verifica que coincidan con tu Plan de Viaje.',
     },
     phaseB: {
       title: 'Armar la carpeta documento por documento',
@@ -307,8 +307,9 @@ export const HOW_TO_APPLY_DATA: Record<WhCountrySlug, HowToApplyCountryConfig> =
       embassy: {
         embassyName: ar.embassyName,
         address: 'Bouchard 547, Piso 15, Ciudad Autónoma de Buenos Aires (CABA)',
+        schedule: 'Lun–vie 9:00–12:30 y 14:30–17:00 (con turno previo obligatorio)',
         submissionSummary: ar.submissionMode,
-        missingFieldsNote: 'Los horarios exactos de ventanilla, teléfono, correo consular y el enlace vigente del turnero trimestral se confirman directamente en la web oficial de la Embajada.',
+        missingFieldsNote: 'Teléfono consular: 011-4318-8220 · Correo oficial WH: workingholidayvisa@bn.mofa.go.jp. Confirma el enlace vigente del turnero trimestral directamente en la web oficial de la Embajada.',
       },
     },
     phaseD: {

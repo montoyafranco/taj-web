@@ -4,7 +4,7 @@
  * Notas técnicas:
  * - Sintaxis TypeScript 100 % borrable (sin `enum` ni parameter properties) para
  *   importación directa en Node 22/24 (`node --test`) y en Astro/Vite.
- * - Fuentes verificadas al 20 dic. 2026:
+ * - Fuentes verificadas al 28 dic. 2026:
  *   - NTA No. 12020 (WH no residente 20,42 %): https://www.nta.go.jp/english/taxes/individual/12020.htm
  *   - NTA No. 1410 (Deducción salarial Reiwa 8/9 = 2026/2027): https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm
  *   - NTA No. 1199 (Deducción básica Reiwa 8/9 = 2026/2027): https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm
@@ -54,7 +54,7 @@ export const PREFECTURE_MIN_WAGES: readonly PrefectureMinWage[] = [
   { id: 'hokkaido', label: 'Hokkaido (Sapporo)', minHourlyJpy: 1131, effectiveDate: '2026-10-01' },
   { id: 'fukuoka', label: 'Fukuoka', minHourlyJpy: 1114, effectiveDate: '2026-10-04' },
   { id: 'promedio-nacional', label: 'Promedio nacional (MHLW)', minHourlyJpy: 1177, effectiveDate: '2026-10-01' },
-  { id: 'rural', label: 'Piso mínimo regional', minHourlyJpy: 1085, effectiveDate: '2026-10-01' },
+  { id: 'rural', label: 'Piso mínimo regional', minHourlyJpy: 1085, effectiveDate: '2026-10-24' },
 ] as const;
 
 export function getMinWageForZone(zoneId: PrefectureZoneId): PrefectureMinWage {
@@ -229,7 +229,7 @@ export function calculateTaxProfile(input: TaxProfileInput): TaxProfileResult {
       annualJuminzeiEstimateJpy: 0,
       monthlyJuminzeiReserveJpy: 0,
       explanation:
-        'Perfil WH No Residente (<1 año, NTA No. 12020): retención fija definitiva del 20,42 % sobre salario bruto (sin devolución salarial). El Juminzei municipal solo se devenga si figurás empadronado el 1 de enero del año siguiente.',
+        'Perfil WH No Residente (<1 año, NTA No. 12020): retención fija definitiva del 20,42 % sobre salario bruto (sin devolución salarial). El Juminzei municipal solo se devenga si figuras empadronado el 1 de enero del año siguiente.',
     };
   }
 

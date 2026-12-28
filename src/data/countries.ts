@@ -72,7 +72,7 @@ export interface CountryConfig {
 
 export const MOFA_WH_URL = 'https://www.mofa.go.jp/j_info/visit/w_holiday/index.html';
 export const ISA_ACTIVITY_PERMIT_URL = 'https://www.moj.go.jp/isa/applications/procedures/16-8.html';
-export const COUNTRIES_LAST_VERIFIED = '2026-12-20';
+export const COUNTRIES_LAST_VERIFIED = '2026-12-28';
 
 export const COUNTRIES: CountryConfig[] = [
   {
@@ -91,7 +91,7 @@ export const COUNTRIES: CountryConfig[] = [
     ctaLabel: 'Ver guía Argentina 2027 →',
     selectorSlug: 'argentina',
     annualQuota: '400 visas/año',
-    quotaCycle: '4 trimestres de 100 cupos (ene–mar, abr–jun, jul–sep, oct–dic); turnos mensuales habilitados desde el 1.er día hábil de cada período.',
+    quotaCycle: '4 trimestres de 100 cupos (ene–mar, abr–jun, jul–sep, oct–dic). Para 2027 la recepción inicia el lunes 4 de enero de 2027; los turnos de enero 2027 ya cerraron y la reserva para febrero 2027 abre el lunes 4 de enero de 2027.',
     ageRule: '18 a 30 años inclusive al momento de entregar la solicitud (hasta el día previo a cumplir 31). Puedes ingresar y cursar el año teniendo 31.',
     funds: {
       summary: 'USD 4.000 sin pasajes · USD 3.000 con pasaje de ida · USD 2.000 con ida y vuelta (o equivalente en ARS al dólar oficial Banco Nación).',
@@ -115,7 +115,7 @@ export const COUNTRIES: CountryConfig[] = [
     visaFee: 'Gratuita (¥0 / ARS 0).',
     entryValidity: '3 meses desde la emisión para ingresar a Japón (estadía de hasta 1 año desde la fecha de entrada).',
     processingTime: 'Aprox. 5 días hábiles.',
-    submissionMode: 'Presencial con turno previo obligatorio en CABA (no se reciben carpetas sin turno). Residentes a >300 km de CABA pueden enviar por correo postal (bajo exclusiva responsabilidad del solicitante) o presentar mediante apoderado con poder en formato libre firmado a mano y copia de DNI del apoderado. En todos los casos el retiro del pasaporte con visa es personal y presencial.',
+    submissionMode: 'Presencial con turno previo obligatorio en CABA (no se reciben carpetas sin turno). Residentes a >300 km de CABA pueden enviar por correo postal (bajo exclusiva responsabilidad del solicitante) o presentar mediante apoderado con poder en formato libre firmado a mano y copia de DNI del apoderado; en 2027 este mecanismo reemplaza al envío por correo electrónico. Si compras pasajes antes, las fechas deben coincidir con tu Plan de Viaje. En todos los casos el retiro del pasaporte con visa es personal y presencial.',
     embassyName: 'Embajada del Japón en Buenos Aires (Reglas 2027)',
     officialUrl: 'https://www.ar.emb-japan.go.jp/itpr_ja/NuevoAvisoWorkingHoliday03112020.html',
     officialFaqUrl: 'https://www.ar.emb-japan.go.jp/itpr_ja/WHpreguntasfrecuentes.html',
