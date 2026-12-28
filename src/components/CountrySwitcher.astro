@@ -225,12 +225,18 @@ const clientCountries = COUNTRIES.map((c) => ({
       );
     };
 
+    let justOpenedExternally = false;
+
     window.__tajSetCountry = (code) => applyCountry(code, 'manual', true);
     window.__tajOpenCountrySwitcher = () => {
       if (!menu) return;
       if (menu.classList.contains('hidden')) {
+        justOpenedExternally = true;
         openMenu();
         btn?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        window.setTimeout(() => {
+          justOpenedExternally = false;
+        }, 0);
       } else {
         closeMenu();
       }
@@ -261,6 +267,10 @@ const clientCountries = COUNTRIES.map((c) => ({
     });
 
     document.addEventListener('click', (e) => {
+      if (justOpenedExternally) {
+        justOpenedExternally = false;
+        return;
+      }
       if (root && e.target instanceof Node && !root.contains(e.target)) {
         closeMenu();
       }
